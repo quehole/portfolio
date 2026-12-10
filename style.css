@@ -3137,3 +3137,14 @@ body.sidebar-open { overflow: hidden; }
     position: absolute;
     inset: 0;
 }
+
+/* Control-center repair: isolate its toggle from the primary navigation. */
+.site-nav .nav-content { grid-template-columns:auto minmax(0,1fr) auto !important; }
+.site-nav .nav-left { display:flex; align-items:center; gap:0 !important; }
+.site-nav .nav-right { display:flex; align-items:center; flex-wrap:nowrap; }
+#sidebar-toggle.sidebar-toggle { position:fixed !important; right:22px !important; bottom:22px !important; top:auto !important; z-index:1400 !important; width:auto !important; height:42px !important; min-width:88px !important; display:inline-flex !important; gap:9px !important; padding:0 13px !important; border:1px solid var(--line) !important; background:var(--panel) !important; color:var(--text) !important; box-shadow:0 8px 30px rgba(0,0,0,.22); }
+#sidebar-toggle.sidebar-toggle span { display:inline !important; }
+#sidebar-toggle.sidebar-toggle svg { width:15px; height:15px; }
+.site-sidebar { z-index:1600 !important; }
+.sidebar-backdrop { z-index:1590 !important; }
+@media(max-width:850px) { .site-nav .nav-content { display:flex !important; justify-content:space-between !important; gap:8px !important; } .site-nav .nav-left,.site-nav .nav-right { flex:0 0 auto !important; } .site-nav .nav-right { gap:5px !important; } #sidebar-toggle.sidebar-toggle { right:14px !important; bottom:14px !important; } }
