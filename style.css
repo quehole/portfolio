@@ -3307,6 +3307,7 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
     transform-origin: center;
     transition:
         transform .38s cubic-bezier(.22,1,.36,1),
+        top .38s cubic-bezier(.22,1,.36,1),
         background-color .28s ease,
         border-color .28s ease,
         color .28s ease,
@@ -3316,6 +3317,9 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
     transform: rotate(0deg);
     transform-origin: center;
     transition: transform .42s cubic-bezier(.22,1,.36,1);
+}
+body.sidebar-open #sidebar-toggle.sidebar-toggle {
+    top: calc(41px + env(safe-area-inset-top)) !important;
 }
 #sidebar-toggle.sidebar-toggle[aria-expanded="true"] {
     transform: translateX(-8px) scale(.97);
@@ -3332,6 +3336,9 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
         left: auto !important;
         right: max(14px, env(safe-area-inset-right)) !important;
         top: calc(64px + env(safe-area-inset-top)) !important;
+    }
+    body.sidebar-open #sidebar-toggle.sidebar-toggle {
+        top: calc(33px + env(safe-area-inset-top)) !important;
     }
 }
 @media (prefers-reduced-motion: reduce) {
