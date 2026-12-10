@@ -65,68 +65,6 @@
   });
   updateScrollUI();
 
-  // Accessible slide-out utility sidebar.
-  const sidebar = document.getElementById("site-sidebar");
-  const sidebarToggle = document.getElementById("sidebar-toggle");
-  const sidebarClose = document.getElementById("sidebar-close");
-  const sidebarBackdrop = document.getElementById("sidebar-backdrop");
-
-  if (sidebar && sidebarToggle && sidebarClose && sidebarBackdrop) {
-    const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    const openSidebar = () => {
-      sidebarBackdrop.hidden = false;
-      sidebar.inert = false;
-      sidebar.classList.add("is-open");
-      sidebarBackdrop.classList.add("is-open");
-      sidebar.setAttribute("aria-hidden", "false");
-      sidebarToggle.setAttribute("aria-expanded", "true");
-      sidebarToggle.setAttribute("aria-label", "Close control center");
-      document.body.classList.add("sidebar-open");
-      sidebarClose.focus();
-    };
-    const closeSidebar = (restoreFocus = true) => {
-      sidebar.classList.remove("is-open");
-      sidebarBackdrop.classList.remove("is-open");
-      sidebar.setAttribute("aria-hidden", "true");
-      sidebar.inert = true;
-      sidebarToggle.setAttribute("aria-expanded", "false");
-      sidebarToggle.setAttribute("aria-label", "Open control center");
-      sidebarBackdrop.hidden = true;
-      document.body.classList.remove("sidebar-open");
-      if (restoreFocus) sidebarToggle.focus();
-    };
-
-    sidebarToggle.addEventListener("click", () => {
-      if (sidebarToggle.getAttribute("aria-expanded") === "true") closeSidebar(false);
-      else openSidebar();
-    });
-    sidebarClose.addEventListener("click", () => closeSidebar());
-    sidebarBackdrop.addEventListener("click", () => closeSidebar());
-    sidebar.querySelectorAll("a[href]").forEach(link => link.addEventListener("click", () => closeSidebar(false)));
-    document.addEventListener("keydown", event => {
-      if (!sidebar.classList.contains("is-open")) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeSidebar();
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const focusable = [...sidebar.querySelectorAll(focusableSelector)].filter(element => element.getClientRects().length);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-  }
-
-
-
   const explorer = document.getElementById("project-explorer-grid");
   const search = document.getElementById("project-search");
   const status = document.getElementById("project-filter-status");
