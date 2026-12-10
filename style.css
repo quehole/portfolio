@@ -3121,3 +3121,19 @@ body.sidebar-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .site-sidebar,.sidebar-backdrop,.sidebar-toggle { transition: none !important; }
 }
+
+
+/* The old compact-header rules must not hide the controls after moving them into the sidebar. */
+@media (max-width: 850px) {
+    .site-sidebar .sound-select-wrap { display: block !important; }
+    .site-sidebar .volume-control { display: flex !important; }
+    .site-sidebar .audio-now-playing { display: flex !important; }
+}
+.site-sidebar .volume-control input[type="range"] {
+    min-width: 0;
+    opacity: 0;
+}
+.site-sidebar .volume-control .volume-slider input[type="range"] {
+    position: absolute;
+    inset: 0;
+}
