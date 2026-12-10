@@ -131,17 +131,26 @@ document.addEventListener("DOMContentLoaded", () => {
        Local clock
     ------------------------------ */
     const clock = document.getElementById("clock");
+    const sidebarDate = document.getElementById("sidebar-date");
 
     const updateClock = () => {
-        if (!clock) return;
-
         const now = new Date();
-        clock.textContent = now.toLocaleTimeString("en-GB", {
-            hour12: false,
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
-        });
+        if (clock) {
+            clock.textContent = now.toLocaleTimeString("en-GB", {
+                hour12: false,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+        }
+        if (sidebarDate) {
+            sidebarDate.textContent = now.toLocaleDateString("en-GB", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }).toUpperCase().replace(/, /g, " / ");
+        }
     };
 
     updateClock();
