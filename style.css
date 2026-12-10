@@ -3300,7 +3300,7 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 #sidebar-toggle.sidebar-toggle {
     left: auto !important;
     right: max(22px, env(safe-area-inset-right)) !important;
-    top: calc(76px + env(safe-area-inset-top)) !important;
+    top: calc(72px + env(safe-area-inset-top)) !important;
     bottom: auto !important;
     z-index: 1610 !important;
     transform: translateX(0) scale(1);
@@ -3331,7 +3331,7 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
     #sidebar-toggle.sidebar-toggle {
         left: auto !important;
         right: max(14px, env(safe-area-inset-right)) !important;
-        top: calc(68px + env(safe-area-inset-top)) !important;
+        top: calc(64px + env(safe-area-inset-top)) !important;
     }
 }
 @media (prefers-reduced-motion: reduce) {
