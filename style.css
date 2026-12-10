@@ -3277,3 +3277,20 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 @media (prefers-reduced-motion: reduce) {
     .site-nav .nav-links a::after { transition: none; }
 }
+
+
+/* Control-center toggle: keep it at the upper-left, clear of the back-to-top control. */
+#sidebar-toggle.sidebar-toggle {
+    left: max(22px, env(safe-area-inset-left)) !important;
+    right: auto !important;
+    top: calc(84px + env(safe-area-inset-top)) !important;
+    bottom: auto !important;
+}
+@media (max-width: 850px) {
+    #sidebar-toggle.sidebar-toggle {
+        left: max(14px, env(safe-area-inset-left)) !important;
+        right: auto !important;
+        top: calc(76px + env(safe-area-inset-top)) !important;
+        bottom: auto !important;
+    }
+}
