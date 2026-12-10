@@ -66,40 +66,6 @@
   updateScrollUI();
 
 
-  const interactiveOrb = document.getElementById("interactive-orb");
-  if (interactiveOrb) {
-    const resetOrbTilt = () => {
-      interactiveOrb.style.setProperty("--orb-tilt-x", "0deg");
-      interactiveOrb.style.setProperty("--orb-tilt-y", "0deg");
-      interactiveOrb.style.setProperty("--orb-pointer-x", "0px");
-      interactiveOrb.style.setProperty("--orb-pointer-y", "0px");
-    };
-
-    interactiveOrb.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch" || reducedMotion) return;
-      const bounds = interactiveOrb.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      interactiveOrb.style.setProperty("--orb-tilt-y", `${(x * 15).toFixed(2)}deg`);
-      interactiveOrb.style.setProperty("--orb-tilt-x", `${(-y * 15).toFixed(2)}deg`);
-      interactiveOrb.style.setProperty("--orb-pointer-x", `${(x * 12).toFixed(1)}px`);
-      interactiveOrb.style.setProperty("--orb-pointer-y", `${(y * 12).toFixed(1)}px`);
-    });
-
-    interactiveOrb.addEventListener("pointerleave", resetOrbTilt);
-    interactiveOrb.addEventListener("click", () => {
-      const energized = interactiveOrb.classList.toggle("is-awake");
-      interactiveOrb.setAttribute("aria-pressed", String(energized));
-      interactiveOrb.title = energized ? "Click to calm" : "Click to energize";
-    });
-    interactiveOrb.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        interactiveOrb.click();
-      }
-    });
-  }
-
   const explorer = document.getElementById("project-explorer-grid");
   const search = document.getElementById("project-search");
   const status = document.getElementById("project-filter-status");
