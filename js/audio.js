@@ -21,7 +21,8 @@
         const settingsPanel = document.createElement("div");
         settingsPanel.className = "audio-settings-panel";
         settingsPanel.id = "audio-settings-panel";
-        settingsPanel.hidden = true;
+        const mobileAudioQuery = window.matchMedia("(max-width: 850px)");
+        settingsPanel.hidden = mobileAudioQuery.matches;
         settingsToggle.setAttribute("aria-controls", settingsPanel.id);
 
         const trackControl = select.closest(".sound-select-wrap");
@@ -40,7 +41,18 @@
             settingsToggle.setAttribute("aria-expanded", "false");
             settingsToggle.setAttribute("aria-label", "Open audio settings");
         };
+        const syncSettingsVisibility = () => {
+            if (mobileAudioQuery.matches) {
+                closeSettings();
+            } else {
+                settingsPanel.classList.remove("is-open");
+                settingsPanel.hidden = false;
+                settingsToggle.setAttribute("aria-expanded", "false");
+                settingsToggle.setAttribute("aria-label", "Open audio settings");
+            }
+        };
         settingsToggle.addEventListener("click", () => {
+            if (!mobileAudioQuery.matches) return;
             const open = !settingsPanel.classList.contains("is-open");
             settingsPanel.hidden = !open;
             settingsPanel.classList.toggle("is-open", open);
@@ -48,14 +60,16 @@
             settingsToggle.setAttribute("aria-label", open ? "Close audio settings" : "Open audio settings");
         });
         document.addEventListener("pointerdown", (event) => {
-            if (!soundControl.contains(event.target)) closeSettings();
+            if (mobileAudioQuery.matches && !soundControl.contains(event.target)) closeSettings();
         });
         document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && settingsPanel.classList.contains("is-open")) {
+            if (mobileAudioQuery.matches && event.key === "Escape" && settingsPanel.classList.contains("is-open")) {
                 closeSettings();
                 settingsToggle.focus();
             }
         });
+        syncSettingsVisibility();
+        mobileAudioQuery.addEventListener?.("change", syncSettingsVisibility);
     }
 
 
