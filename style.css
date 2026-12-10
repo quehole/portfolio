@@ -3279,7 +3279,7 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 }
 
 
-/* Control-center toggle: keep it at the upper-left, clear of the back-to-top control. */
+/* Previous upper-left toggle placement superseded by the upper-right control below. */
 #sidebar-toggle.sidebar-toggle {
     left: max(22px, env(safe-area-inset-left)) !important;
     right: auto !important;
@@ -3292,5 +3292,51 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
         right: auto !important;
         top: calc(76px + env(safe-area-inset-top)) !important;
         bottom: auto !important;
+    }
+}
+
+
+/* Control-center toggle: upper-right placement with open/close motion. */
+#sidebar-toggle.sidebar-toggle {
+    left: auto !important;
+    right: max(22px, env(safe-area-inset-right)) !important;
+    top: calc(84px + env(safe-area-inset-top)) !important;
+    bottom: auto !important;
+    z-index: 1610 !important;
+    transform: translateX(0) scale(1);
+    transform-origin: center;
+    transition:
+        transform .38s cubic-bezier(.22,1,.36,1),
+        background-color .28s ease,
+        border-color .28s ease,
+        color .28s ease,
+        box-shadow .38s ease !important;
+}
+#sidebar-toggle.sidebar-toggle svg {
+    transform: rotate(0deg);
+    transform-origin: center;
+    transition: transform .42s cubic-bezier(.22,1,.36,1);
+}
+#sidebar-toggle.sidebar-toggle[aria-expanded="true"] {
+    transform: translateX(-8px) scale(.97);
+    background: rgba(var(--rgb-text),.09) !important;
+    border-color: rgba(var(--rgb-text),.36) !important;
+    color: var(--text-bright) !important;
+    box-shadow: 0 10px 34px rgba(0,0,0,.34);
+}
+#sidebar-toggle.sidebar-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+@media (max-width: 850px) {
+    #sidebar-toggle.sidebar-toggle {
+        left: auto !important;
+        right: max(14px, env(safe-area-inset-right)) !important;
+        top: calc(76px + env(safe-area-inset-top)) !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #sidebar-toggle.sidebar-toggle,
+    #sidebar-toggle.sidebar-toggle svg {
+        transition: none !important;
     }
 }
