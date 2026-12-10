@@ -75,6 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     syncThemeUI();
+    const currentPage = document.body.dataset.page;
+    document.querySelectorAll(".nav-links [data-page]").forEach(link => {
+        if (link.dataset.page === currentPage) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+    });
     themeButton?.addEventListener("click", (event) => applyTheme(!getTheme(), event));
     mobileThemeButton?.addEventListener("click", (event) => applyTheme(!getTheme(), event));
 
@@ -101,8 +106,13 @@ document.addEventListener("DOMContentLoaded", () => {
         mouseY = event.clientY;
     }, { passive: true });
 
-    const animateOrb = () => {
-        if (orb && window.innerWidth > 850) {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (orb && !reducedMotion && window.innerWidth > 850) {
+        const animateOrb = () => {
+            if (document.hidden || window.innerWidth <= 850) {
+                requestAnimationFrame(animateOrb);
+                return;
+            }
             const targetX = (mouseX / window.innerWidth - 0.5) * 22;
             const targetY = (mouseY / window.innerHeight - 0.5) * 18;
             const targetScroll = Math.max(-170, Math.min(22, -scrollY * 0.22));
@@ -112,10 +122,10 @@ document.addEventListener("DOMContentLoaded", () => {
             orb.style.setProperty("--orb-x", `${orbX}px`);
             orb.style.setProperty("--orb-y", `${orbY}px`);
             orb.style.setProperty("--orb-scroll-y", `${orbScroll}px`);
-        }
+            requestAnimationFrame(animateOrb);
+        };
         requestAnimationFrame(animateOrb);
-    };
-    animateOrb();
+    }
 
     /* ------------------------------
        Local clock
@@ -140,112 +150,164 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ------------------------------
        Discord / Lanyard presence
     ------------------------------ */
-    const updatePresence = (data) => {
-        if (!data?.discord_user) return;
+    const presenceName = document.getElementById("discord-name");
+    const presenceStatus = document.getElementById("discord-status");
+    const spotifySong = document.getElementById("spotify-song");
+    const spotifyArtist = document.getElementById("spotify-artist");
+    const spotifyContainer = document.getElementById("spotify-container");
+    const statusDot = document.getElementById("status-indicator");
+    const systemDiscordStatus = document.getElementById("system-discord-status");
 
-        const {
-            discord_user,
-            discord_status,
-            activities = [],
-            spotify,
-            listening_to_spotify
-        } = data;
+    if (presenceName || presenceStatus || spotifySong || systemDiscordStatus) {
+        let socket = null;
+        let heartbeatTimer = null;
+        let reconnectTimer = null;
+        let connectionTimer = null;
+        let helloTimer = null;
+        let reconnectDelay = 2000;
+        let intentionalClose = false;
 
-        const name = document.getElementById("discord-name");
-        const avatar = document.getElementById("discord-avatar");
-        const status = document.getElementById("discord-status");
-        const statusDot = document.getElementById("status-indicator");
-        const spotifySong = document.getElementById("spotify-song");
-        const spotifyArtist = document.getElementById("spotify-artist");
-        const spotifyContainer = document.getElementById("spotify-container");
-
-        if (name) {
-            name.textContent = discord_user.global_name || discord_user.username;
-        }
-
-        if (avatar) {
-            if (discord_user.avatar) {
-                avatar.src = `https://cdn.discordapp.com/avatars/${discord_user.id}/${discord_user.avatar}.png?size=128`;
-            } else {
-                const index = Number(discord_user.discriminator || 0) % 5;
-                avatar.src = `https://cdn.discordapp.com/embed/avatars/${index}.png`;
+        const setPresenceState = (state, message) => {
+            if (presenceName) {
+                presenceName.textContent = state === "connecting" ? "Connecting to Discord…" :
+                    state === "offline" ? "Discord offline" : "Discord unavailable";
             }
-        }
-
-        const statusColors = {
-            online: "#79f2a4",
-            idle: "#e7c75a",
-            dnd: "#ef6d6d",
-            offline: "#555"
+            if (presenceStatus) presenceStatus.textContent = message;
+            if (statusDot) {
+                statusDot.style.backgroundColor = state === "connected" ? "#79f2a4" :
+                    state === "offline" ? "#555" : "#b68a45";
+                statusDot.dataset.state = state;
+            }
+            if (spotifySong) {
+                spotifySong.textContent = state === "connecting" ? "Checking listening activity…" :
+                    state === "offline" ? "Discord is offline" : "Listening activity unavailable";
+            }
+            window.dispatchEvent(new CustomEvent("portfolio:discord", { detail: state }));
         };
 
-        if (statusDot) {
-            statusDot.style.backgroundColor = statusColors[discord_status] || statusColors.offline;
-        }
+        const clearSocketTimers = () => {
+            clearInterval(heartbeatTimer);
+            clearTimeout(connectionTimer);
+            clearTimeout(helloTimer);
+            heartbeatTimer = connectionTimer = helloTimer = null;
+        };
 
-        window.dispatchEvent(new CustomEvent("portfolio:discord", { detail: discord_status || "offline" }));
-
-        const customActivity = activities.find((activity) => activity.type === 4);
-
-        if (status) {
-            status.textContent = customActivity?.state ||
-                (discord_status ? discord_status.charAt(0).toUpperCase() + discord_status.slice(1) : "Offline");
-        }
-
-        if (listening_to_spotify && spotify) {
-            if (spotifySong) spotifySong.textContent = spotify.song || spotify.track || "Unknown track";
-            if (spotifyArtist) spotifyArtist.textContent = spotify.artist ? `by ${spotify.artist}` : "";
-            if (spotifyContainer) spotifyContainer.style.opacity = "1";
-        } else {
-            if (spotifySong) spotifySong.textContent = "Nothing playing";
-            if (spotifyArtist) spotifyArtist.textContent = "";
-            if (spotifyContainer) spotifyContainer.style.opacity = ".58";
-        }
-    };
-
-    const connectLanyard = () => {
-        const socket = new WebSocket("wss://api.lanyard.rest/socket");
-
-        socket.addEventListener("open", () => {
-            // Connection established; Lanyard will send HELLO.
-        });
-
-        socket.addEventListener("message", (event) => {
-            try {
-                const data = JSON.parse(event.data);
-
-                if (data.op === 1) {
-                    socket.send(JSON.stringify({
-                        op: 2,
-                        d: { subscribe_to_id: DISCORD_ID }
-                    }));
-
-                    setInterval(() => {
-                        if (socket.readyState === WebSocket.OPEN) {
-                            socket.send(JSON.stringify({ op: 3 }));
-                        }
-                    }, data.d.heartbeat_interval);
-                }
-
-                if (data.t === "INIT_STATE" || data.t === "PRESENCE_UPDATE") {
-                    updatePresence(data.d);
-                }
-            } catch (error) {
-                console.warn("Unable to parse presence update.", error);
+        const updatePresence = (data) => {
+            if (!data || !data.discord_user) {
+                setPresenceState("offline", "No public presence available");
+                return;
             }
-        });
+            const user = data.discord_user;
+            const activities = Array.isArray(data.activities) ? data.activities : [];
+            const status = data.discord_status || "offline";
+            const avatar = document.getElementById("discord-avatar");
+            if (presenceName) presenceName.textContent = user.global_name || user.username || "Discord user";
+            if (avatar) {
+                avatar.src = user.avatar
+                    ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
+                    : `https://cdn.discordapp.com/embed/avatars/${Number(user.discriminator || 0) % 5}.png`;
+                avatar.alt = `${user.global_name || user.username || "Discord"} avatar`;
+                avatar.loading = "lazy";
+            }
+            const colors = { online:"#79f2a4", idle:"#e7c75a", dnd:"#ef6d6d", offline:"#555" };
+            if (statusDot) {
+                statusDot.style.backgroundColor = colors[status] || colors.offline;
+                statusDot.dataset.state = status;
+            }
+            const custom = activities.find(activity => activity.type === 4);
+            if (presenceStatus) presenceStatus.textContent = custom?.state ||
+                ({online:"Online", idle:"Idle", dnd:"Do not disturb", offline:"Offline"}[status] || "Status unavailable");
+            window.dispatchEvent(new CustomEvent("portfolio:discord", { detail: status }));
 
-        socket.addEventListener("error", () => {
-            const status = document.getElementById("discord-status");
-            if (status) status.textContent = "Presence unavailable";
-        });
+            const spotify = data.spotify;
+            const listening = data.listening_to_spotify === true && spotify;
+            if (spotifySong) spotifySong.textContent = listening ? (spotify.song || spotify.track || "Unknown track") :
+                status === "offline" ? "Discord is offline" : "Not listening right now";
+            if (spotifyArtist) spotifyArtist.textContent = listening && spotify.artist ? `by ${spotify.artist}` : "";
+            if (spotifyContainer) spotifyContainer.style.opacity = listening ? "1" : ".72";
+        };
 
-        socket.addEventListener("close", () => {
-            setTimeout(connectLanyard, 5000);
-        });
-    };
+        const scheduleReconnect = () => {
+            if (intentionalClose || reconnectTimer) return;
+            setPresenceState("unavailable", "Presence connection lost · retrying");
+            reconnectTimer = setTimeout(() => {
+                reconnectTimer = null;
+                connectLanyard();
+            }, reconnectDelay);
+            reconnectDelay = Math.min(reconnectDelay * 1.7, 30000);
+        };
 
-    connectLanyard();
+        const connectLanyard = () => {
+            if (intentionalClose || (socket && [WebSocket.CONNECTING, WebSocket.OPEN].includes(socket.readyState))) return;
+            setPresenceState("connecting", "Connecting to Discord presence…");
+            try {
+                socket = new WebSocket("wss://api.lanyard.rest/socket");
+            } catch {
+                scheduleReconnect();
+                return;
+            }
+
+            connectionTimer = setTimeout(() => {
+                if (socket?.readyState === WebSocket.CONNECTING) socket.close();
+            }, 10000);
+
+            socket.addEventListener("open", () => {
+                clearTimeout(connectionTimer);
+                connectionTimer = null;
+                helloTimer = setTimeout(() => socket?.close(), 10000);
+            });
+
+            socket.addEventListener("message", (event) => {
+                let packet;
+                try { packet = JSON.parse(event.data); }
+                catch { setPresenceState("unavailable", "Invalid presence response · retrying"); return; }
+
+                if (packet.op === 1) {
+                    clearTimeout(helloTimer);
+                    helloTimer = null;
+                    const interval = Number(packet.d?.heartbeat_interval);
+                    if (!Number.isFinite(interval) || interval <= 0) {
+                        socket.close();
+                        return;
+                    }
+                    socket.send(JSON.stringify({ op:2, d:{ subscribe_to_id:DISCORD_ID } }));
+                    clearInterval(heartbeatTimer);
+                    heartbeatTimer = setInterval(() => {
+                        if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ op:3 }));
+                    }, interval);
+                }
+
+                if (packet.t === "INIT_STATE" || packet.t === "PRESENCE_UPDATE") {
+                    reconnectDelay = 2000;
+                    updatePresence(packet.d);
+                }
+            });
+
+            socket.addEventListener("error", () => {
+                setPresenceState("unavailable", "Discord presence unavailable · retrying");
+                socket?.close();
+            });
+            socket.addEventListener("close", () => {
+                clearSocketTimers();
+                if (!intentionalClose) scheduleReconnect();
+            });
+        };
+
+        connectLanyard();
+        window.addEventListener("pagehide", () => {
+            intentionalClose = true;
+            clearSocketTimers();
+            clearTimeout(reconnectTimer);
+            reconnectTimer = null;
+            socket?.close(1000, "Page hidden");
+        });
+        window.addEventListener("pageshow", (event) => {
+            if (!event.persisted) return;
+            intentionalClose = false;
+            connectLanyard();
+        });
+    }
+
 });
 
 /* ------------------------------

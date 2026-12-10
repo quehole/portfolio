@@ -50,7 +50,7 @@
     window.addEventListener("keydown", (event) => {
         if (event.key === "?") { overlay?.classList.toggle("open"); return; }
         if (event.key === "Escape") overlay?.classList.remove("open");
-        if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "d") { event.preventDefault(); toggleBuild(); }
+        if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "b") { event.preventDefault(); toggleBuild(); }
     });
 })();
 

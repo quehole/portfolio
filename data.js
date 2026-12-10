@@ -6,10 +6,12 @@ window.PORTFOLIO_DATA = {
       "name": "UTA",
       "status": "NOW BUILDING",
       "type": "WEB APPLICATION",
+      "role": "CREATOR & DEVELOPER",
       "stack": [
         "SVELTEKIT",
+        "SVELTE",
         "TYPESCRIPT",
-        "TAILWIND",
+        "TAILWIND CSS",
         "VERCEL"
       ],
       "focus": "YOUTUBE METADATA / THUMBNAILS / LOCAL MEDIA",
@@ -27,10 +29,12 @@ window.PORTFOLIO_DATA = {
       "name": "GRAPHGARDEN",
       "status": "PUBLIC REPOSITORY",
       "type": "PYTHON CLI UTILITY",
+      "role": "DEVELOPER / CLI ADAPTATION",
+      "linkLabel": "OPEN SOURCE REPOSITORY",
       "stack": [
-        "PYTHON",
+        "PYTHON 3",
         "GIT",
-        "CLI"
+        "STANDARD LIBRARY"
       ],
       "focus": "GIT WORKFLOW EXPERIMENT",
       "description": "A Python CLI adaptation of a Git-based contribution-graph experiment. Generated commits use adjusted timestamps and are synthetic, not records of work completed on those dates.",
@@ -47,6 +51,8 @@ window.PORTFOLIO_DATA = {
       "name": "SPOTIFY ACTIVITY CARD",
       "status": "PUBLIC REPOSITORY",
       "type": "SERVERLESS IMAGE GENERATOR",
+      "role": "CREATOR & DEVELOPER",
+      "repository": "https://github.com/quehole/spotify-activity",
       "stack": [
         "JAVASCRIPT",
         "NODE.JS",
@@ -88,10 +94,9 @@ window.PORTFOLIO_DATA = {
       "name": "FINDA",
       "status": "USER-REPORTED / NOT RE-AUDITED",
       "type": "ONLINE STORE PROJECT",
+      "role": "FOUNDER & OWNER",
       "stack": [
-        "E-COMMERCE CONCEPT",
-        "PRODUCT UI",
-        "VERCEL"
+        "STACK NOT PUBLICLY VERIFIED"
       ],
       "focus": "STORE EXPERIENCE / PRODUCT PRESENTATION",
       "description": "A storefront project built around a distinctive orange, dark and beige visual identity. Current commerce functionality has not been independently verified.",

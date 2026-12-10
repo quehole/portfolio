@@ -64,8 +64,10 @@
     const message = document.getElementById("boot-message");
     const progress = document.getElementById("boot-progress-bar");
     if (!screen || !message || !progress) return;
-    if (sessionStorage.getItem("abdullah-boot-seen")) { screen.classList.add("done"); return; }
-    sessionStorage.setItem("abdullah-boot-seen", "1");
+    try {
+        if (sessionStorage.getItem("abdullah-boot-seen")) { screen.classList.add("done"); return; }
+        sessionStorage.setItem("abdullah-boot-seen", "1");
+    } catch { screen.classList.add("done"); return; }
     const messages = ["INITIALIZING INTERFACE", "MOUNTING PORTFOLIO", "CONNECTING SERVICES", "SYSTEM READY"];
     let index = 0;
     const tick = () => {

@@ -2,6 +2,19 @@
     const data = window.PORTFOLIO_DATA;
     if (!data) return;
 
+    const featuredGrid = document.getElementById('home-featured-grid');
+    if (featuredGrid) {
+        const featuredIds = ['uta', 'spotify-activity', 'graphgarden', 'finda'];
+        const featured = featuredIds.map(id => data.projects.find(project => project.id === id)).filter(Boolean);
+        featuredGrid.innerHTML = featured.map((project, index) => {
+            const href = project.casePage || '#';
+            const logo = project.logo ? `<img src="${project.logo}" alt="" loading="lazy" decoding="async">` : '';
+            const stack = (project.stack || []).slice(0, 4).map(item => `<i>${escapeHTML(item)}</i>`).join('');
+            const repo = project.repository ? `<a class="featured-source-link" href="${project.repository}" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>` : '';
+            return `<article class="home-featured-card">${logo}<span>${String(index + 1).padStart(2, '0')} / ${escapeHTML(project.type)}</span><strong>${escapeHTML(project.name)}</strong><p>${escapeHTML(project.description)}</p><small>ROLE / ${escapeHTML(project.role || 'PROJECT CONTRIBUTOR')}</small><div class="featured-stack">${stack}</div><div class="featured-card-actions"><a href="${href}">VIEW PROJECT ↗</a>${repo}</div></article>`;
+        }).join('');
+    }
+
     const buildGrid = document.getElementById('build-plan-grid');
     const projectLogos = Object.fromEntries(data.projects.filter(project => project.logo).map(project => [project.name.toLowerCase(), project.logo]));
     const safeImage = (src, alt, className = 'project-brand-logo') => `<img class="${className}" src="${src}" alt="${alt}" loading="lazy" onerror="this.hidden=true">`;
@@ -21,9 +34,13 @@
                 ? `<a class="project-case-link" href="${project.casePage}">VIEW PROJECT FILE →</a>`
                 : '';
             const externalAction = hasExternalLink
-                ? `<a href="${project.link}" target="_blank" rel="noopener">OPEN LIVE PROJECT ↗</a>`
+                ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.linkLabel || 'OPEN LIVE PROJECT')} ↗</a>`
                 : `<span class="project-unavailable">NO PUBLIC LINK LISTED</span>`;
-            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}">${project.logo ? safeImage(project.logo, `${project.name} logo`) : ''}<span class="project-os-status">${project.pinned ? '★ PINNED / ' : ''}${project.status}</span><h3>${project.name}</h3><p>${project.description}</p><div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}</div></article>`;
+            const repositoryAction = project.repository
+                ? `<a href="${project.repository}" target="_blank" rel="noopener noreferrer">SOURCE REPOSITORY ↗</a>`
+                : '';
+            const role = project.role ? `<span class="project-os-role">ROLE / ${escapeHTML(project.role)}</span>` : '';
+            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}">${project.logo ? safeImage(project.logo, `${project.name} logo`) : ''}<span class="project-os-status">${project.pinned ? '★ PINNED / ' : ''}${project.status}</span><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>${role}<div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}${repositoryAction}</div></article>`;
         };
         explorer.innerHTML = `<div class="project-group-label">PINNED PROJECTS <span>04 / FEATURED</span></div>${pinned.map(renderProject).join('')}<div class="project-group-label">MORE PROJECTS <span>${String(others.length).padStart(2,'0')} / INDEXED</span></div>${others.map(renderProject).join('')}`;
     }
@@ -34,7 +51,7 @@
     const projectCount = document.getElementById('os-project-count');
     const activeCount = document.getElementById('os-active-count');
     if (projectCount) projectCount.textContent = String(data.projects.length).padStart(2,'0');
-    if (activeCount) activeCount.textContent = String(data.projects.filter(p => p.status.includes('ACTIVE')).length).padStart(2,'0');
+    if (activeCount) activeCount.textContent = String(data.projects.filter(p => p.status.includes('ACTIVE') || p.status.includes('NOW BUILDING')).length).padStart(2,'0');
 
     function escapeHTML(value){return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));}
 
@@ -113,22 +130,55 @@
 })();
 
 /* ------------------------------
-   Public deployment status
+   GitHub repository + Pages deployment status
 ------------------------------ */
 (function initDeploymentStatus(){
     const state = document.getElementById('deployment-state');
     const github = document.getElementById('deployment-github');
     const publicTarget = document.getElementById('deployment-public');
     const note = document.getElementById('deployment-note');
-    if (!state) return;
-    Promise.all(['szh-website','pretend'].map(repo => fetch(`https://api.github.com/repos/quehole/${repo}/deployments?per_page=1`,{headers:{Accept:'application/vnd.github+json'}}).then(r=>r.ok?r.json():[]).catch(()=>[])))
-      .then(results => {
-          const deployments = results.flat();
-          state.textContent='CHECKED';
-          github.textContent='CONNECTED';
-          publicTarget.textContent=deployments.length ? 'FOUND' : 'NO PUBLIC RECORD';
-          note.textContent = deployments.length ? `${deployments.length} public deployment record${deployments.length===1?'':'s'} returned for tracked project repositories.` : 'No public deployment record was returned for the tracked repositories.';
-      }).catch(() => { state.textContent='CHECKED'; github.textContent='PUBLIC PROFILE'; publicTarget.textContent='OPEN GITHUB'; note.textContent='Live deployment metadata is temporarily unavailable. Public project links remain available.'; });
+    const site = document.getElementById('deployment-site');
+    if (!state && !github && !publicTarget) return;
+
+    const request = async (url) => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 9000);
+        try {
+            const response = await fetch(url, { headers:{ Accept:'application/vnd.github+json' }, signal:controller.signal });
+            if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+            return response.json();
+        } finally { clearTimeout(timeout); }
+    };
+    const set = (node, value) => { if (node) node.textContent = value; };
+    set(state, 'CHECKING'); set(github, 'CHECKING'); set(publicTarget, 'CHECKING'); set(site, 'CHECKING');
+
+    Promise.allSettled([
+        request('https://api.github.com/repos/quehole/portfolio'),
+        request('https://api.github.com/repos/quehole/portfolio/pages')
+    ]).then(([repoResult, pagesResult]) => {
+        const repo = repoResult.status === 'fulfilled' ? repoResult.value : null;
+        const pages = pagesResult.status === 'fulfilled' ? pagesResult.value : null;
+        set(github, repo ? 'REACHABLE' : 'UNAVAILABLE');
+        if (repo) {
+            const updated = repo.pushed_at ? new Date(repo.pushed_at) : null;
+            const stamp = updated && !Number.isNaN(updated.getTime()) ? updated.toLocaleString() : 'timestamp unavailable';
+            set(state, 'CHECKED');
+            if (note) note.textContent = `GitHub repository API responded. Latest repository push: ${stamp}. This is not a deployment timestamp.`;
+        } else {
+            set(state, 'PARTIAL');
+            if (note) note.textContent = 'The GitHub repository endpoint could not be reached. No synchronization claim is available.';
+        }
+        if (pages) {
+            const status = String(pages.status || 'unknown').toUpperCase();
+            set(publicTarget, status);
+            set(site, pages.html_url ? 'CONFIGURED' : 'URL UNAVAILABLE');
+            if (note && pages.updated_at) note.textContent += ` Pages status: ${status}; Pages metadata updated ${new Date(pages.updated_at).toLocaleString()}.`;
+        } else {
+            set(publicTarget, 'UNAVAILABLE');
+            set(site, 'NOT VERIFIED');
+            if (note) note.textContent += ' GitHub Pages deployment metadata is unavailable; the live site is not inferred from repository reachability.';
+        }
+    });
 })();
 
 /* ------------------------------

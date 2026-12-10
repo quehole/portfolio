@@ -30,55 +30,58 @@
 ------------------------------ */
 (function initKeyboardAndDevMode() {
     const indicator = document.getElementById("developer-mode-indicator");
-    let sequence = [];
-    const konami = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+    const panel = document.getElementById("developer-panel");
+    const toggle = document.getElementById("developer-mode-toggle");
 
-    const showDev = () => {
-        const enabled = document.body.classList.toggle("developer-mode");
-        document.getElementById("developer-panel")?.classList.toggle("open", enabled);
-        document.getElementById("developer-panel")?.setAttribute("aria-hidden", String(!enabled));
-        indicator?.classList.add("show");
-        clearTimeout(showDev.timer);
-        showDev.timer = setTimeout(() => indicator?.classList.remove("show"), 1800);
-        window.dispatchEvent(new CustomEvent("portfolio:log", { detail:{ code:"MODE", message:document.body.classList.contains("developer-mode") ? "developer mode enabled" : "developer mode disabled" } }));
+    const setDeveloperMode = (enabled) => {
+        document.body.classList.toggle("developer-mode", enabled);
+        panel?.classList.toggle("open", enabled);
+        panel?.setAttribute("aria-hidden", String(!enabled));
+        toggle?.setAttribute("aria-pressed", String(enabled));
+        if (enabled) {
+            indicator?.classList.add("show");
+            window.setTimeout(() => indicator?.classList.remove("show"), 1800);
+        }
+        window.dispatchEvent(new CustomEvent("portfolio:log", { detail:{ code:"MODE", message:enabled ? "developer mode enabled" : "developer mode disabled" } }));
     };
+    const toggleDeveloperMode = () => setDeveloperMode(!document.body.classList.contains("developer-mode"));
+
+    toggle?.addEventListener("click", toggleDeveloperMode);
+    window.addEventListener("portfolio:developer-toggle", toggleDeveloperMode);
+    window.addEventListener("portfolio:developer-close", () => setDeveloperMode(false));
 
     document.addEventListener("keydown", (event) => {
         const tag = document.activeElement?.tagName;
-        const typing = tag === "INPUT" || tag === "TEXTAREA";
-        const key = event.key;
-        sequence.push(key);
-        if (sequence.length > konami.length) sequence.shift();
-        if (sequence.every((value, index) => value.toLowerCase?.() === konami[index].toLowerCase?.())) showDev(), sequence=[];
-
-        if (!typing && event.ctrlKey && event.key === "/") {
+        const typing = tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable;
+        if (!typing && (event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "d") {
             event.preventDefault();
-            const input = document.getElementById("terminal-input");
-            location.href = "contact.html#terminal";
-            setTimeout(() => input?.focus(), 100);
+            toggleDeveloperMode();
             return;
         }
-
+        if (!typing && event.ctrlKey && event.key === "/") {
+            event.preventDefault();
+            location.href = "contact.html#terminal";
+            return;
+        }
         if (!typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
-            if (key === "j") window.scrollBy({ top: window.innerHeight * .8, behavior:"smooth" });
-            if (key === "k") window.scrollBy({ top: -window.innerHeight * .8, behavior:"smooth" });
-            if (key.toLowerCase() === "f") window.dispatchEvent(new CustomEvent("portfolio:focus-toggle"));
+            const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+            if (event.key === "j") window.scrollBy({ top:window.innerHeight * .8, behavior });
+            if (event.key === "k") window.scrollBy({ top:-window.innerHeight * .8, behavior });
+            if (event.key.toLowerCase() === "f") window.dispatchEvent(new CustomEvent("portfolio:focus-toggle"));
         }
     });
 
     window.addEventListener("keydown", (event) => {
-        if (event.key.toLowerCase() === "g") {
-            const next = (e) => {
-                const map = { a:"about.html", p:"work.html", h:"system.html#github", l:"lab.html", t:"contact.html#terminal", c:"contact.html", s:"system.html#logs", b:"index.html#building" };
-                const target = map[e.key.toLowerCase()];
-                if (target) location.href = target;
-                window.removeEventListener("keydown", next);
-            };
-            window.addEventListener("keydown", next, { once:true });
-            setTimeout(() => window.removeEventListener("keydown", next), 1200);
-        }
+        if (event.key.toLowerCase() !== "g" || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) return;
+        const next = (e) => {
+            const map = { a:"about.html", p:"work.html", h:"system.html#github", l:"lab.html", t:"contact.html#terminal", c:"contact.html", s:"system.html#logs", b:"index.html#building" };
+            const target = map[e.key.toLowerCase()];
+            if (target) location.href = target;
+        };
+        window.addEventListener("keydown", next, { once:true });
+        window.setTimeout(() => window.removeEventListener("keydown", next), 1200);
     });
-})();
+})();;
 
 
 /* ------------------------------
@@ -89,7 +92,7 @@
     const close = document.getElementById("developer-panel-close");
     const output = document.getElementById("developer-output");
     if (!panel || !output) return;
-    const shut = () => { panel.classList.remove("open"); panel.setAttribute("aria-hidden","true"); };
+    const shut = () => window.dispatchEvent(new CustomEvent("portfolio:developer-close"));
     close?.addEventListener("click", shut);
     panel.addEventListener("click", (event) => { if (event.target === panel) shut(); });
     document.querySelectorAll("[data-dev-action]").forEach((button) => button.addEventListener("click", () => {

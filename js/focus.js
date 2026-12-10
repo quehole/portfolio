@@ -2,6 +2,7 @@
     const button = document.getElementById("focus-toggle");
 
     const playTransition = (enabled) => {
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
         const existing = document.querySelector(".focus-transition");
         existing?.remove();
 
@@ -45,13 +46,18 @@
     if (!trigger || !modal || !body) return;
     const run = () => {
         const started = performance.now();
+        const githubState = document.getElementById("github-api-status")?.textContent?.trim() || "NOT CHECKED";
+        const discordState = document.getElementById("system-discord-status")?.textContent?.trim() || "NOT CHECKED";
+        const githubReady = githubState.includes("LIVE");
+        const discordReady = !/(CONNECTING|UNAVAILABLE|NOT CHECKED)/i.test(discordState);
+        const storageReady = typeof Storage !== "undefined";
         const checks = [
             ["INTERFACE", "READY", "PASS"],
             ["CSS SYSTEM", "LOADED", "PASS"],
             ["JAVASCRIPT", "RUNNING", "PASS"],
-            ["GITHUB API", document.getElementById("github-api-status")?.textContent?.trim() || "CHECKING", "PASS"],
-            ["DISCORD", document.getElementById("system-discord-status")?.textContent?.trim() || "CONNECTING", "PASS"],
-            ["LOCAL STORAGE", typeof Storage !== "undefined" ? "AVAILABLE" : "UNAVAILABLE", typeof Storage !== "undefined" ? "PASS" : "WARN"],
+            ["GITHUB API", githubState, githubReady ? "PASS" : "WARN"],
+            ["DISCORD", discordState, discordReady ? "PASS" : "WARN"],
+            ["LOCAL STORAGE", storageReady ? "AVAILABLE" : "UNAVAILABLE", storageReady ? "PASS" : "WARN"],
             ["RENDER", `${Math.round(performance.now() - started)}ms`, "PASS"]
         ];
         body.innerHTML = checks.map(([label,value,state]) => `<div class="diagnostic-row"><span>${label}</span><strong>${value}</strong><em>${state}</em></div>`).join("");

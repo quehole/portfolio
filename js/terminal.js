@@ -45,7 +45,7 @@
         clear: () => [],
         logs: () => ["Opening system logs..."],
         lab: () => { location.hash = "lab"; return ["Opening lab..."]; },
-        architecture: () => { location.hash = "architecture"; return ["Opening architecture graph..."]; },
+        architecture: () => { location.href = "lab.html#architecture"; return ["Opening architecture graph..."]; },
         network: () => { location.hash = "network"; return ["Opening project network..."]; },
         history: () => { location.hash = "history"; return ["Opening portfolio history..."]; },
         contributions: () => { location.hash = "contributions"; return ["Opening GitHub activity matrix..."]; },
@@ -60,11 +60,11 @@
         "case": (args) => { const name = (args[0] || "").toLowerCase(); if (name === "pretend" || name === "szh") { document.querySelector(`.project-terminal-link[data-project="${name}"]`)?.click(); return [`Opening ${name} case file...`]; } return ["Usage: case pretend or case szh"]; },
         ls: () => ["about/", "projects/", "stack/", "github/", "lab/", "music/", "system/", "contact/"],
         tree: () => [".", "├── about/", "├── projects/", "│   ├── uta/", "│   ├── spotify-activity/", "│   ├── graphgarden/", "│   ├── finda/", "│   ├── fluxbox/", "│   ├── pretend/", "│   ├── szh/", "│   ├── navithingy/", "│   ├── tidal-subsonic/", "│   └── peekless/", "├── stack/", "├── github/", "├── lab/", "├── music/", "├── system/", "└── contact/"],
-        dev: () => { document.getElementById("developer-panel")?.classList.add("open"); document.getElementById("developer-panel")?.setAttribute("aria-hidden","false"); return ["Developer controls exposed."]; },
+        dev: () => { window.dispatchEvent(new CustomEvent("portfolio:developer-toggle")); return ["Developer Mode toggled."]; },
         cd: (args) => { const dir = args[0] || "~"; const map = { about:["profile", "experience", "stack"], projects:["szh/", "pretend/", "navithingy/", "tidal-subsonic/", "peekless/"], stack:["javascript", "typescript", "python", "nodejs", "discordjs"], github:["activity", "repositories"], lab:["liquid-interface", "discord-systems", "unknown"], music:["brown-noise", "rain", "deep-space", "night-drive", "low-frequency"], contact:["email"] }; return map[dir] ? [`/${dir}`, ...map[dir]] : [`cd: no such directory: ${dir}`]; },
         cat: (args) => { const file = (args[0] || "").toLowerCase(); const docs = { "szh/info":["SZH  /  web and systems project space.","Focus: interactive web work and experimentation."], "pretend/info":["Pretend  /  multifunctional Discord bot.","Focus: Discord systems, automation and community tooling."], "system/status":["Portfolio systems  /  online.","GitHub API, Discord presence, audio and interface modules are available."], "about/profile":["Abdullah  /  Full-Stack Developer.","Web applications, Discord systems, automation and custom tools."], "stack/javascript":["JavaScript  /  language / web runtime."], "contact/email":["quehole13@gmail.com"] }; return docs[file] || ["cat: file not found. Try cat szh/info, cat pretend/info or cat about/profile"]; },
         build: () => { window.dispatchEvent(new CustomEvent("portfolio:build-toggle")); return [document.body.classList.contains("build-mode") ? "Build mode enabled." : "Build mode disabled."]; },
-        "sudo": (args) => { if (args[0] === "mode") { document.body.classList.toggle("developer-mode"); return [document.body.classList.contains("developer-mode") ? "Developer mode enabled." : "Developer mode disabled."]; } return ["Usage: sudo mode"]; }
+        "sudo": (args) => { if (args[0] === "mode") { window.dispatchEvent(new CustomEvent("portfolio:developer-toggle")); return ["Developer Mode toggled."]; } return ["Usage: sudo mode"]; }
     };
 
     const links = {

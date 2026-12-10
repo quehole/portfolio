@@ -23,13 +23,15 @@
     let dataArray = null;
     let visualizerFrame = null;
     let enabled = false;
-    let selectedTrack = localStorage.getItem("portfolio-bgm") || select.value;
+    const readSetting = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+    const saveSetting = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+    let selectedTrack = readSetting("portfolio-bgm") || select.value;
     if (selectedTrack === "white-noise.mp3") {
         selectedTrack = "brown-noise.mp3";
-        localStorage.setItem("portfolio-bgm", selectedTrack);
+        saveSetting("portfolio-bgm", selectedTrack);
     }
 
-    const savedVolume = Number(localStorage.getItem("portfolio-volume"));
+    const savedVolume = Number(readSetting("portfolio-volume"));
     const initialVolume = Number.isFinite(savedVolume) ? Math.min(100, Math.max(0, savedVolume)) : 18;
     audio.volume = initialVolume / 100;
     volume.value = String(initialVolume);
@@ -160,13 +162,13 @@
         audio.volume = value / 100;
         volumeValue.textContent = `${value}%`;
         syncVolumeVisual(value);
-        localStorage.setItem("portfolio-volume", String(value));
+        saveSetting("portfolio-volume", String(value));
         window.dispatchEvent(new CustomEvent("portfolio:log", { detail:{ code:"AUDIO", message:`volume set to ${value}%` } }));
     });
 
     select.addEventListener("change", async () => {
         selectedTrack = select.value;
-        localStorage.setItem("portfolio-bgm", selectedTrack);
+        saveSetting("portfolio-bgm", selectedTrack);
         if (enabled) {
             await start();
         } else {
