@@ -3467,3 +3467,36 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
     .sidebar-mobile-nav > a,
     .sidebar-tools-disclosure > summary::after { transition:none !important; }
 }
+
+
+/* Mobile header: the Control Center replaces the old menu trigger. */
+@media (max-width: 850px) {
+    .site-nav .nav-content { grid-template-columns:minmax(0,1fr) auto !important; }
+    .site-nav .nav-right { display:flex !important; align-items:center; justify-content:flex-end; gap:clamp(3px,1.2vw,7px) !important; }
+    #sidebar-toggle.sidebar-toggle {
+        position:relative !important;
+        inset:auto !important;
+        display:inline-flex !important;
+        flex:0 0 34px !important;
+        width:34px !important;
+        min-width:34px !important;
+        height:34px !important;
+        padding:0 !important;
+        margin-left:2px;
+        align-items:center;
+        justify-content:center;
+        border:1px solid var(--line) !important;
+        border-radius:3px;
+        background:var(--panel) !important;
+        color:var(--text) !important;
+        box-shadow:none !important;
+        z-index:20 !important;
+    }
+    #sidebar-toggle.sidebar-toggle span { display:none !important; }
+    #sidebar-toggle.sidebar-toggle svg { width:17px !important; height:17px !important; }
+    .site-nav .theme-toggle,
+    .site-nav .nav-control,
+    .site-nav .sound-toggle,
+    .site-nav .command-trigger { flex:0 0 32px; width:32px; min-width:32px; height:34px; }
+    .sidebar-mobile-nav .mobile-theme-toggle { display:none !important; }
+}
