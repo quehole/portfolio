@@ -25,7 +25,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "graphgarden",
-      "logo": "projects/graphgarden/graph-gardener.png",
+      "logo": "projects/graphgarden/graph-gardener.webp",
       "name": "GRAPHGARDEN",
       "status": "PUBLIC REPOSITORY",
       "type": "PYTHON CLI UTILITY",
@@ -37,17 +37,17 @@ window.PORTFOLIO_DATA = {
         "STANDARD LIBRARY"
       ],
       "focus": "GIT WORKFLOW EXPERIMENT",
-      "description": "A Python CLI adaptation of a Git-based contribution-graph experiment. Generated commits use adjusted timestamps and are synthetic, not records of work completed on those dates.",
+      "description": "A Python CLI adaptation of a Git contribution-graph experiment. It appends timestamped content, creates commits with adjusted author and committer dates, and pushes them to the configured repository.",
       "link": "https://github.com/quehole/GraphGarden",
       "casePage": "projects/graphgarden/",
       "route": "casefile://graphgarden",
-      "build": "Adapted an existing GraphGreener-style workflow into a renamed CLI utility that appends timestamped content and creates Git commits using configured author and committer dates.",
-      "limitations": "Generated commits are synthetic and do not represent work completed on those historical dates. This is an adaptation, not an original contribution-graph concept.",
+      "build": "The CLI prompts for a positive commit count, local repository path and target filename; generates randomized dates across a 1,142-day window; appends a timestamp line; stages the file with Git; sets GIT_AUTHOR_DATE and GIT_COMMITTER_DATE for each commit; then runs git push.",
+      "limitations": "Generated commits are synthetic and do not represent work completed on those dates. The script pushes to the remote repository after generating commits. This is an adaptation of an existing GraphGreener-style workflow, not an original contribution-graph concept.",
       "pinned": true
     },
     {
       "id": "spotify-activity",
-      "logo": "projects/spotify-activity/spotify-activity-card.png",
+      "logo": "projects/spotify-activity/spotify-activity-card.webp",
       "name": "SPOTIFY ACTIVITY CARD",
       "status": "PUBLIC REPOSITORY",
       "type": "SERVERLESS IMAGE GENERATOR",
@@ -61,12 +61,12 @@ window.PORTFOLIO_DATA = {
         "RESVG"
       ],
       "focus": "DISCORD PRESENCE / SVG TO PNG",
-      "description": "A dynamic Spotify listening-activity card that reads Discord presence through Lanyard and renders a shareable PNG image.",
+      "description": "A Vercel serverless endpoint that reads Spotify activity from Discord presence via Lanyard and renders a shareable PNG card.",
       "link": "https://spotify-activity-mu.vercel.app",
       "casePage": "projects/spotify-activity/",
       "route": "casefile://spotify-activity",
-      "build": "Implemented a Node.js Vercel function that reads Lanyard presence data, composes an SVG card with track and playback details when available, processes artwork with Sharp, and renders the result to PNG with Resvg.",
-      "limitations": "The card displays activity information; it does not play or stream music. Live endpoint availability should be checked independently.",
+      "build": "The endpoint fetches the user's Lanyard presence, checks Spotify playback, retrieves album artwork when available, resizes artwork with Sharp, builds a responsive SVG card with wrapped track metadata and playback progress, then rasterizes it to PNG with Resvg. It renders an idle card when playback is absent and a fallback card if presence or artwork retrieval fails.",
+      "limitations": "Requires the Discord account to be in the Lanyard server, Spotify connected to Discord, and activity sharing enabled. The card displays activity; it does not play or stream music.",
       "pinned": true
     },
     {
@@ -86,7 +86,7 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://fluxbox",
       "build": "Listed under its current project name, Fluxbox. The portfolio does not claim specific integrations, encryption behavior or deployment capabilities without current source verification.",
       "limitations": "The supplied repository reference was unavailable during the audit; deployment and functionality should be checked before relying on it.",
-      "pinned": true
+      "pinned": false
     },
     {
       "id": "finda",
@@ -105,12 +105,12 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://finda",
       "build": "The project has been discussed as an online store concept. The portfolio lists the project while avoiding claims about payment, checkout, inventory or admin functionality until those features are verified.",
       "limitations": "Live implementation and feature completeness have not been independently checked.",
-      "pinned": false
+      "pinned": true
     },
     {
       "id": "szh",
       "logo": "projects/szh/logo.webp",
-      "name": "SZH",
+      "name": "SZH DEVELOPMENT",
       "status": "PROJECT / PREVIOUSLY FEATURED",
       "type": "WEB / DEVELOPMENT PROJECT",
       "stack": [
@@ -119,13 +119,14 @@ window.PORTFOLIO_DATA = {
         "INTERACTION"
       ],
       "focus": "DIGITAL PROJECTS / EXPERIMENTATION",
-      "description": "A project space associated with interactive web work, systems and experiments. The current implementation and scope have not been independently re-audited.",
+      "description": "A development initiative associated with custom development, cybersecurity and social-growth services. The currently linked website is an earlier project-space presentation; current service implementation and delivery details have not been independently re-audited.",
       "link": "https://quehole.github.io/szh-website/",
       "casePage": "projects/szh/",
       "route": "casefile://szh",
-      "build": "Previously featured in the original portfolio. This entry retains the existing project reference without making new claims about its current implementation.",
-      "limitations": "The current source and live deployment have not been independently validated.",
-      "pinned": false
+      "build": "This portfolio retains the existing SZH website link and identifies the initiative's stated areas of work. No specific current client systems, security services, integrations or measurable outcomes are claimed.",
+      "limitations": "The linked website and current service scope have not been independently re-audited.",
+      "pinned": false,
+      "role": "FOUNDER & OWNER"
     },
     {
       "id": "pretend",
@@ -195,6 +196,23 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://peekless",
       "build": "Retained as a known previous project. Further technical and implementation claims are omitted because the current source was not part of the audit.",
       "pinned": false
+    },
+    {
+      "id": "herculean-esports",
+      "logo": "assets/herculean-esports-mark.webp",
+      "name": "HERCULEAN ESPORTS",
+      "status": "ORGANIZATION PROFILE",
+      "type": "ESPORTS ORGANIZATION",
+      "role": "FOUNDER & OWNER",
+      "stack": [],
+      "focus": "ESPORTS / ORGANIZATION",
+      "description": "An esports organization founded and owned by Abdullah. Its profile and team identity are presented in the portfolio's Esports section.",
+      "link": "esports.html",
+      "casePage": "projects/herculean-esports/",
+      "route": "casefile://herculean-esports",
+      "build": "This case file documents the organization and the founder/owner role. It does not claim tournament results, roster history, sponsorships or technical products that are not documented here.",
+      "limitations": "No public organization repository or independently verified competition record is linked in this portfolio.",
+      "pinned": false
     }
   ],
   "timeline": [
@@ -206,12 +224,12 @@ window.PORTFOLIO_DATA = {
     [
       "02",
       "GRAPHGARDEN",
-      "A Python CLI adaptation of a Git-based contribution-graph experiment. Generated commits use adjusted timestamps and are synthetic, not records of work completed on those dates."
+      "A Python CLI adaptation that generates synthetic, date-adjusted Git commits and pushes them to a selected remote repository."
     ],
     [
       "03",
       "SPOTIFY ACTIVITY CARD",
-      "A dynamic Spotify listening-activity card that reads Discord presence through Lanyard and renders a shareable PNG image."
+      "A Vercel serverless image endpoint that reads Spotify activity through Lanyard and renders a PNG card using SVG, Sharp and Resvg."
     ],
     [
       "04",
@@ -225,8 +243,8 @@ window.PORTFOLIO_DATA = {
     ],
     [
       "06",
-      "SZH",
-      "A project space associated with interactive web work, systems and experiments. The current implementation and scope have not been independently re-audited."
+      "SZH DEVELOPMENT",
+      "A development initiative associated with custom development, cybersecurity and social-growth services; current delivery details are not independently verified."
     ],
     [
       "07",
@@ -247,6 +265,11 @@ window.PORTFOLIO_DATA = {
       "10",
       "PEEKLESS",
       "A previously listed privacy-focused search project. Current implementation details have not been re-audited."
+    ],
+    [
+      "11",
+      "HERCULEAN ESPORTS",
+      "An esports organization founded and owned by Abdullah; profile details are documented on the Esports page."
     ]
   ],
   "codeVault": [

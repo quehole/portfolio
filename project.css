@@ -2,3 +2,37 @@
 
 .case-brand-logo{width:76px;height:76px;object-fit:contain;display:block;margin:0 0 22px;border-radius:14px;}
 @media(max-width:640px){.case-brand-logo{width:64px;height:64px}}
+
+
+/* Accessibility: keyboard skip navigation */
+.skip-link {
+    position: fixed;
+    z-index: 100000;
+    top: 12px;
+    left: 12px;
+    transform: translateY(-160%);
+    padding: 11px 15px;
+    border: 1px solid var(--accent, #c9a66b);
+    border-radius: 4px;
+    background: #111;
+    color: #fff;
+    font: 500 13px/1.3 "DM Mono", monospace;
+    text-decoration: none;
+}
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+:focus-visible {
+    outline: 2px solid var(--accent, #c9a66b);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

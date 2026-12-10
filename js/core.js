@@ -164,10 +164,13 @@ document.addEventListener("DOMContentLoaded", () => {
         let reconnectTimer = null;
         let connectionTimer = null;
         let helloTimer = null;
+        let presenceDataTimer = null;
         let reconnectDelay = 2000;
         let intentionalClose = false;
+        let hasPresencePayload = false;
 
         const setPresenceState = (state, message) => {
+            if (state === "connecting") hasPresencePayload = false;
             if (presenceName) {
                 presenceName.textContent = state === "connecting" ? "Connecting to Discord…" :
                     state === "offline" ? "Discord offline" : "Discord unavailable";
@@ -189,10 +192,14 @@ document.addEventListener("DOMContentLoaded", () => {
             clearInterval(heartbeatTimer);
             clearTimeout(connectionTimer);
             clearTimeout(helloTimer);
-            heartbeatTimer = connectionTimer = helloTimer = null;
+            clearTimeout(presenceDataTimer);
+            heartbeatTimer = connectionTimer = helloTimer = presenceDataTimer = null;
         };
 
         const updatePresence = (data) => {
+            clearTimeout(presenceDataTimer);
+            presenceDataTimer = null;
+            hasPresencePayload = true;
             if (!data || !data.discord_user) {
                 setPresenceState("offline", "No public presence available");
                 return;
@@ -215,8 +222,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 statusDot.dataset.state = status;
             }
             const custom = activities.find(activity => activity.type === 4);
-            if (presenceStatus) presenceStatus.textContent = custom?.state ||
-                ({online:"Online", idle:"Idle", dnd:"Do not disturb", offline:"Offline"}[status] || "Status unavailable");
+            const activity = activities.find(item => item.type !== 4 && item.name);
+            const statusLabel = ({online:"Online", idle:"Idle", dnd:"Do not disturb", offline:"Offline"}[status] || "Status unavailable");
+            const activityLabel = activity
+                ? `${({0:"Playing",1:"Streaming",2:"Listening to",3:"Watching",5:"Competing"}[activity.type] || "Active")}: ${activity.name}`
+                : "";
+            if (presenceStatus) presenceStatus.textContent = [custom?.state, activityLabel, !custom?.state && !activityLabel ? statusLabel : ""].filter(Boolean).join(" · ");
             window.dispatchEvent(new CustomEvent("portfolio:discord", { detail: status }));
 
             const spotify = data.spotify;
@@ -238,11 +249,17 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const connectLanyard = () => {
-            if (intentionalClose || (socket && [WebSocket.CONNECTING, WebSocket.OPEN].includes(socket.readyState))) return;
+            if (intentionalClose) return;
+            if (typeof WebSocket === "undefined") {
+                setPresenceState("unavailable", "Live presence is unsupported in this browser");
+                return;
+            }
+            if (socket && [WebSocket.CONNECTING, WebSocket.OPEN].includes(socket.readyState)) return;
             setPresenceState("connecting", "Connecting to Discord presence…");
             try {
                 socket = new WebSocket("wss://api.lanyard.rest/socket");
             } catch {
+                setPresenceState("unavailable", "Live presence is unavailable in this browser · retrying");
                 scheduleReconnect();
                 return;
             }
@@ -271,6 +288,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         return;
                     }
                     socket.send(JSON.stringify({ op:2, d:{ subscribe_to_id:DISCORD_ID } }));
+                    clearTimeout(presenceDataTimer);
+                    presenceDataTimer = setTimeout(() => {
+                        if (!hasPresencePayload) {
+                            setPresenceState("unavailable", "Presence data did not arrive · retrying");
+                            socket?.close();
+                        }
+                    }, 12000);
                     clearInterval(heartbeatTimer);
                     heartbeatTimer = setInterval(() => {
                         if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ op:3 }));
