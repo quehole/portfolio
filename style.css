@@ -2696,6 +2696,16 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
 .back-to-top:hover { background: var(--text); color: var(--bg); }
 .back-to-top[hidden] { display: none !important; }
 
+.mobile-menu-links a[aria-current="page"] {
+    color: var(--text-strong);
+    border-color: var(--line);
+}
+.mobile-menu-links a[aria-current="page"]::after {
+    content: " / CURRENT";
+    color: var(--dim);
+    font: 8px var(--mono);
+    letter-spacing: .12em;
+}
 .project-filter-panel {
     display: grid;
     gap: 16px;
