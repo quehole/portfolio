@@ -1,39 +1,56 @@
-/* Reversible scroll reveals. Kept independent from core.js so unrelated UI errors cannot disable it. */
+/* Direction-aware, reversible scroll reveals. */
 (() => {
+    "use strict";
+
     const elements = Array.from(document.querySelectorAll(".reveal"));
     if (!elements.length) return;
 
-    elements.forEach((element, index) => {
-        element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
-    });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        elements.forEach((element) => element.classList.add("active"));
+        return;
+    }
 
-    const setVisibility = (element, visible) => {
-        element.classList.toggle("active", visible);
+    let lastScrollY = window.scrollY;
+    let scrollDirection = "down";
+    let scrollFrame = 0;
+
+    const updateDirection = () => {
+        scrollFrame = 0;
+        const currentY = window.scrollY;
+        if (Math.abs(currentY - lastScrollY) > 2) {
+            scrollDirection = currentY < lastScrollY ? "up" : "down";
+            lastScrollY = currentY;
+        }
     };
 
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                setVisibility(entry.target, entry.isIntersecting);
-            });
-        }, {
-            root: null,
-            rootMargin: "-7% 0px -7% 0px",
-            threshold: 0
-        });
+    window.addEventListener("scroll", () => {
+        if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateDirection);
+    }, { passive: true });
 
-        elements.forEach((element) => observer.observe(element));
-    } else {
-        const update = () => {
-            const topLimit = window.innerHeight * 0.93;
-            const bottomLimit = window.innerHeight * 0.07;
-            elements.forEach((element) => {
-                const rect = element.getBoundingClientRect();
-                setVisibility(element, rect.bottom > bottomLimit && rect.top < topLimit);
-            });
-        };
-        window.addEventListener("scroll", update, { passive: true });
-        window.addEventListener("resize", update);
-        update();
-    }
+    elements.forEach((element, index) => {
+        element.style.setProperty("--reveal-delay", `${(index % 4) * 65}ms`);
+        element.style.setProperty("--reveal-offset", "34px");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const element = entry.target;
+            const entering = entry.isIntersecting;
+
+            if (entering) {
+                element.style.setProperty("--reveal-offset", scrollDirection === "up" ? "-34px" : "34px");
+                element.classList.add("active");
+            } else {
+                element.style.setProperty("--reveal-offset", scrollDirection === "up" ? "34px" : "-34px");
+                element.classList.remove("active");
+            }
+        });
+    }, {
+        root: null,
+        rootMargin: "-8% 0px -8% 0px",
+        threshold: 0
+    });
+
+    elements.forEach((element) => observer.observe(element));
 })();
