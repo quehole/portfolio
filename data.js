@@ -198,6 +198,29 @@ window.PORTFOLIO_DATA = {
       "pinned": false
     },
     {
+      "id": "reloaded",
+      "name": "RELOADED 2.0",
+      "status": "PUBLIC ROBLOX EXPERIENCE",
+      "type": "ROBLOX GAME",
+      "role": "CREATOR & GAME DEVELOPER",
+      "stack": [
+        "ROBLOX STUDIO",
+        "LUAU",
+        "ROJO",
+        "VS CODE",
+        "CLAUDE CODE"
+      ],
+      "focus": "MULTIPLAYER GAME SYSTEMS / CROSS-PLATFORM DESIGN",
+      "description": "A Roblox first-person team-based multiplayer game built around 5v5 matches, objective-based modes, player progression and cross-platform controls.",
+      "link": "https://www.roblox.com/games/4897318364/RELOADED",
+      "linkLabel": "PLAY ON ROBLOX",
+      "casePage": "projects/reloaded/",
+      "route": "casefile://reloaded",
+      "build": "The known project scope includes Team Deathmatch, Domination and Search and Destroy modes, alongside loadouts, XP and rank progression, cosmetics, daily missions and leaderboards. The intended platform targets include PC, mobile and controller input. Development focuses on Luau gameplay systems, client/server architecture, interface flow and Roblox Studio integration.",
+      "limitations": "This case file describes the project's documented scope and development goals. Individual feature completion, cross-platform behavior and live multiplayer stability have not been independently audited in this portfolio.",
+      "pinned": false
+    },
+    {
       "id": "herculean-esports",
       "logo": "assets/herculean-esports-mark.webp",
       "name": "HERCULEAN ESPORTS",
@@ -270,6 +293,11 @@ window.PORTFOLIO_DATA = {
       "11",
       "HERCULEAN ESPORTS",
       "An esports organization founded and owned by Abdullah; profile details are documented on the Esports page."
+    ],
+    [
+      "12",
+      "RELOADED 2.0",
+      "A Roblox multiplayer game project focused on 5v5 modes, player progression, modular game systems and cross-platform controls."
     ]
   ],
   "codeVault": [
@@ -320,7 +348,8 @@ window.PORTFOLIO_DATA = {
       "FLUXBOX",
       "NAVITHINGY",
       "TIDAL SUBSONIC",
-      "PEEKLESS"
+      "PEEKLESS",
+      "RELOADED 2.0"
     ],
     "systems": [
       "YOUTUBE DATA API",
@@ -330,7 +359,10 @@ window.PORTFOLIO_DATA = {
       "DISCORD",
       "GIT",
       "STORE EXPERIENCE",
-      "TEMPORARY EMAIL"
+      "TEMPORARY EMAIL",
+      "ROBLOX STUDIO",
+      "LUAU",
+      "MULTIPLAYER GAME SYSTEMS"
     ]
   },
   "experimentTracks": [
@@ -358,6 +390,11 @@ window.PORTFOLIO_DATA = {
       "INTERACTIVE UI",
       "MOTION / TERMINAL / INTERFACE EXPERIMENTS",
       "TRACK / 005"
+    ],
+    [
+      "GAME DEVELOPMENT",
+      "ROBLOX STUDIO / LUAU / MULTIPLAYER SYSTEMS",
+      "TRACK / 006"
     ]
   ],
   "buildPlan": [
@@ -395,6 +432,11 @@ window.PORTFOLIO_DATA = {
       "EARLIER WORK",
       "NAVITHINGY / TIDAL SUBSONIC / PEEKLESS",
       "Previous projects retained in the project index."
+    ],
+    [
+      "GAME PROJECT",
+      "RELOADED 2.0",
+      "Roblox game development across multiplayer modes, progression, UI and cross-platform input."
     ],
     [
       "PROJECT INDEX",
