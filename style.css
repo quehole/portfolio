@@ -3283,7 +3283,7 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 #sidebar-toggle.sidebar-toggle {
     left: max(22px, env(safe-area-inset-left)) !important;
     right: auto !important;
-    top: calc(84px + env(safe-area-inset-top)) !important;
+    top: calc(68px + env(safe-area-inset-top)) !important;
     bottom: auto !important;
 }
 @media (max-width: 850px) {
