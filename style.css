@@ -2657,3 +2657,136 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
 }
 
 .error-page .error-code { margin: 0; }
+
+
+/* Portfolio-wide interaction and performance refinements */
+.page-progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 100000;
+    width: 100%;
+    height: 2px;
+    background: var(--text-strong);
+    opacity: .82;
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+.back-to-top {
+    position: fixed;
+    z-index: 500;
+    right: 24px;
+    bottom: 24px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 8px 28px rgba(0,0,0,.18);
+    font: 20px/1 Inter, sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.back-to-top.is-visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { background: var(--text); color: var(--bg); }
+.back-to-top[hidden] { display: none !important; }
+
+.project-filter-panel {
+    display: grid;
+    gap: 16px;
+    margin: 0 0 28px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: rgba(var(--rgb-text), .018);
+}
+.project-filter-search {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: end;
+    gap: 10px;
+}
+.project-filter-search label {
+    grid-column: 1 / -1;
+    color: var(--dim);
+    font: 9px var(--mono);
+    letter-spacing: .14em;
+}
+.project-filter-search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--text);
+    font: 12px Inter, sans-serif;
+}
+.project-filter-search input::placeholder { color: var(--dim); }
+.project-filter-search button,
+.project-filter-options button {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: 9px var(--mono);
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.project-filter-search button:hover,
+.project-filter-options button:hover { border-color: var(--text); color: var(--text); }
+.project-filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-filter-options button[aria-pressed="true"] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+}
+.project-filter-status,
+.project-filter-empty {
+    color: var(--muted);
+    font: 10px/1.6 var(--mono);
+}
+.project-filter-empty { padding: 16px; border: 1px dashed var(--line); }
+.project-filter-panel [hidden],
+.project-explorer-grid [hidden] { display: none !important; }
+.project-filter-search input:focus-visible,
+.project-filter-search button:focus-visible,
+.project-filter-options button:focus-visible,
+.back-to-top:focus-visible {
+    outline: 2px solid var(--text-strong);
+    outline-offset: 3px;
+}
+
+/* Avoid unnecessary blur layers and permanent compositing on every reveal. */
+.reveal {
+    filter: none;
+    will-change: auto;
+    transition: opacity .45s ease var(--reveal-delay, 0ms),
+                transform .5s cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms);
+}
+@media (max-width: 680px) {
+    .project-filter-panel { padding: 14px; }
+    .project-filter-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .project-filter-options button { width: 100%; }
+    .back-to-top { right: 15px; bottom: 15px; width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    .reveal,
+    .reveal.active {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+    .page-progress,
+    .back-to-top { transition: none !important; }
+}
