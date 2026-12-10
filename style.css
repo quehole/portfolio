@@ -2800,3 +2800,28 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
     .page-progress,
     .back-to-top { transition: none !important; }
 }
+
+
+/* Direction-aware scroll motion: soft fade + vertical movement, reversible on exit. */
+.reveal {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-offset, 34px), 0);
+    filter: none;
+    transition:
+        opacity .72s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+        transform .82s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.active {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
