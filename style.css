@@ -2920,3 +2920,84 @@ body.light-theme .liquid-orb:hover,body.light-theme .liquid-orb.is-awake { opaci
     .orb-wireframe,.orb-rotation,.orb-satellite,.orb-signal { animation:none !important; }
     .orb-wireframe { transform:none !important; transition:none !important; }
 }
+
+
+/* Hero orb layout: keep the sculpture in its own space, never over the copy. */
+.page-main > .hero {
+    display: grid;
+    grid-template-columns: minmax(230px, .86fr) minmax(0, 1.35fr);
+    grid-template-areas: "orb copy";
+    align-items: center;
+    column-gap: clamp(28px, 5vw, 76px);
+}
+.page-main > .hero > .liquid-orb {
+    position: relative;
+    inset: auto;
+    grid-area: orb;
+    width: min(100%, 410px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+    z-index: 1;
+}
+.page-main > .hero > .hero-copy {
+    grid-area: copy;
+    width: 100%;
+    max-width: 800px;
+    min-width: 0;
+    z-index: 2;
+}
+
+/* A slow, gentle sway: drift to one side, return, and repeat. */
+.orb-wireframe {
+    animation: orb-sway 7.5s ease-in-out infinite alternate;
+}
+@keyframes orb-sway {
+    from {
+        transform: translate3d(calc(var(--orb-pointer-x) - 7px), calc(var(--orb-pointer-y) + 2px), 0)
+                   perspective(700px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y));
+    }
+    to {
+        transform: translate3d(calc(var(--orb-pointer-x) + 7px), calc(var(--orb-pointer-y) - 2px), 0)
+                   perspective(700px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y));
+    }
+}
+
+@media (max-width: 850px) {
+    .page-main > .hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "orb"
+            "copy";
+        gap: 8px;
+        min-height: auto;
+        padding-top: 115px;
+        padding-bottom: 70px;
+    }
+    .page-main > .hero > .liquid-orb {
+        width: min(44vw, 190px);
+        margin: 0 auto 4px;
+        opacity: .28;
+    }
+    .page-main > .hero > .hero-copy {
+        width: 100%;
+    }
+    .orb-hint { display: none; }
+}
+
+@media (max-width: 520px) {
+    .page-main > .hero {
+        gap: 6px;
+        padding-top: 105px;
+        padding-bottom: 60px;
+    }
+    .page-main > .hero > .liquid-orb {
+        width: min(36vw, 145px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orb-wireframe { animation: none !important; }
+}
