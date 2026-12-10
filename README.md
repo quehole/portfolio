@@ -57,3 +57,13 @@ GitHub Pages publishes the static site from the repository's configured branch a
 The original portfolio source, design, written content and assets are proprietary. See [`LICENSE`](LICENSE) and [`COPYRIGHT`](COPYRIGHT). Third-party libraries, fonts, APIs and assets remain subject to their respective terms.
 
 Built by **Abdullah**.
+
+## Interface and accessibility
+
+The Work page includes a searchable project index with category filters. Shared interface enhancements provide a scroll-progress indicator, a back-to-top control, active mobile-navigation state, safer new-tab links, and deferred decoding/loading for below-the-fold images. Reduced-motion preferences are respected by the shared stylesheet.
+
+The homepage includes Person structured data. The sitemap lists the published portfolio routes, and `robots.txt` points crawlers to that sitemap.
+
+## Analytics
+
+No third-party analytics tracker is enabled by default. Add one only after creating an owned analytics property and deciding which privacy and consent requirements apply.
