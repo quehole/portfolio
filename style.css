@@ -3197,3 +3197,31 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
  .contact-intro { font-size:13px; }
  .contact-side { max-width:none; }
 }
+
+
+/* Homepage name treatment mirrors the outlined second line in the contact heading. */
+.page-main > .hero > .hero-copy { width:min(920px,100%); }
+.page-main > .hero .hero-name {
+    margin:0;
+    text-align:left;
+    text-transform:none;
+    font-size:clamp(4rem,9vw,8rem);
+    line-height:.84;
+    letter-spacing:-.08em;
+    font-weight:800;
+}
+.page-main > .hero .hero-name span {
+    display:block;
+    color:transparent;
+    -webkit-text-stroke:1px rgba(var(--rgb-text),.55);
+}
+.page-main > .hero .hero-bottom { max-width:880px; margin-top:48px; }
+@media(max-width:850px) {
+    .page-main > .hero > .hero-copy { width:100%; }
+    .page-main > .hero .hero-name { font-size:clamp(4rem,12vw,7rem); }
+    .page-main > .hero .hero-bottom { margin-top:42px; }
+}
+@media(max-width:520px) {
+    .page-main > .hero .hero-name { font-size:clamp(3.55rem,17.5vw,5.8rem); line-height:.88; }
+    .page-main > .hero .hero-bottom { margin-top:34px; }
+}
