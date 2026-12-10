@@ -18,7 +18,7 @@
     if (link.dataset.page === currentPage) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  const selector = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const selector = 'a[href],button:not([disabled]),summary,input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
   const open = () => { backdrop.hidden=false; sidebar.inert=false; sidebar.classList.add("is-open"); backdrop.classList.add("is-open"); sidebar.setAttribute("aria-hidden","false"); toggle.setAttribute("aria-expanded","true"); toggle.setAttribute("aria-label","Close control center"); document.body.classList.add("sidebar-open"); const first=sidebar.querySelector(selector); if(first) first.focus(); };
   const shut = (restore=true) => { sidebar.classList.remove("is-open"); backdrop.classList.remove("is-open"); sidebar.setAttribute("aria-hidden","true"); sidebar.inert=true; toggle.setAttribute("aria-expanded","false"); toggle.setAttribute("aria-label","Open control center"); backdrop.hidden=true; document.body.classList.remove("sidebar-open"); if(restore) toggle.focus(); };
   toggle.addEventListener("click",()=>toggle.getAttribute("aria-expanded")==="true"?shut(false):open());
