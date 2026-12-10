@@ -36,6 +36,7 @@ html { scroll-behavior: smooth; }
 html {
     scrollbar-width: thin;
     scrollbar-color: rgba(var(--rgb-text),.18) transparent;
+    scrollbar-gutter: stable;
 }
 
 ::-webkit-scrollbar { width: 7px; }
