@@ -13,6 +13,7 @@ A multi-page, static developer portfolio built with semantic HTML, CSS and vanil
 - **FINDA** — storefront project; current implementation details remain marked as not independently re-audited.
 - **SZH Development** — development initiative profile.
 - **Herculean Esports** — esports organization profile.
+- **RELOADED 2.0** — Roblox multiplayer game project focused on team-based modes, progression and cross-platform gameplay.
 
 See the Work section for the complete project index and individual case files.
 
