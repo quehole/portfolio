@@ -6,6 +6,14 @@
   const page = document.body.dataset.page;
   if (page) {
     const currentFile = page === "home" ? "index.html" : page + ".html";
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      const href = (link.getAttribute("href") || "").split("#")[0];
+      if (href === currentFile) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  if (page) {
+    const currentFile = page === "home" ? "index.html" : page + ".html";
     document.querySelectorAll(".mobile-menu-links a").forEach((link) => {
       const href = (link.getAttribute("href") || "").split("#")[0];
       if (href === currentFile) link.setAttribute("aria-current", "page");
