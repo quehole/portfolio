@@ -2922,82 +2922,216 @@ body.light-theme .liquid-orb:hover,body.light-theme .liquid-orb.is-awake { opaci
 }
 
 
-/* Hero orb layout: keep the sculpture in its own space, never over the copy. */
+/* Centered home hero: clear hierarchy and no decorative object over the content. */
 .page-main > .hero {
-    display: grid;
-    grid-template-columns: minmax(230px, .86fr) minmax(0, 1.35fr);
-    grid-template-areas: "orb copy";
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    column-gap: clamp(28px, 5vw, 76px);
-}
-.page-main > .hero > .liquid-orb {
-    position: relative;
-    inset: auto;
-    grid-area: orb;
-    width: min(100%, 410px);
-    height: auto;
-    aspect-ratio: 1;
-    margin: 0;
-    justify-self: center;
-    align-self: center;
-    z-index: 1;
+    justify-content: center;
+    min-height: calc(100svh - 90px);
+    padding: clamp(92px, 12vh, 140px) 0 clamp(64px, 9vh, 100px);
+    text-align: center;
+    box-sizing: border-box;
 }
 .page-main > .hero > .hero-copy {
-    grid-area: copy;
-    width: 100%;
-    max-width: 800px;
+    width: min(100%, 960px);
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+}
+.page-main > .hero .eyebrow {
+    justify-content: center;
+    margin: 0 0 28px;
+    text-align: center;
+}
+.page-main > .hero h1 {
+    margin: 0 auto;
+    text-align: center;
+    font-size: clamp(4.4rem, 10.5vw, 9rem);
+    line-height: .88;
+}
+.page-main > .hero .role {
+    margin: 24px 0 0;
+    text-align: center;
+}
+.page-main > .hero .hero-tech {
+    margin: 11px auto 0;
+    text-align: center;
+    line-height: 1.8;
+}
+.page-main > .hero .hero-description {
+    max-width: 670px;
+    margin: 24px auto 0;
+    text-align: center;
+    line-height: 1.85;
+}
+.page-main > .hero .hero-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
     min-width: 0;
-    z-index: 2;
+    margin: 34px auto 0;
 }
-
-/* A slow, gentle sway: drift to one side, return, and repeat. */
-.orb-wireframe {
-    animation: orb-sway 7.5s ease-in-out infinite alternate;
+.page-main > .hero .hero-actions .button {
+    flex: 0 0 auto;
+    min-width: 150px;
+    justify-content: space-between;
 }
-@keyframes orb-sway {
-    from {
-        transform: translate3d(calc(var(--orb-pointer-x) - 7px), calc(var(--orb-pointer-y) + 2px), 0)
-                   perspective(700px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y));
-    }
-    to {
-        transform: translate3d(calc(var(--orb-pointer-x) + 7px), calc(var(--orb-pointer-y) - 2px), 0)
-                   perspective(700px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y));
-    }
-}
-
 @media (max-width: 850px) {
     .page-main > .hero {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "orb"
-            "copy";
-        gap: 8px;
-        min-height: auto;
-        padding-top: 115px;
-        padding-bottom: 70px;
+        min-height: calc(100svh - 78px);
+        padding: 96px 0 64px;
+        gap: 0;
     }
-    .page-main > .hero > .liquid-orb {
-        width: min(44vw, 190px);
-        margin: 0 auto 4px;
-        opacity: .28;
+    .page-main > .hero h1 {
+        font-size: clamp(3.8rem, 17vw, 6.5rem);
     }
-    .page-main > .hero > .hero-copy {
+    .page-main > .hero .hero-description {
+        max-width: 560px;
+        font-size: 14px;
+    }
+    .page-main > .hero .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100%, 390px);
+        gap: 9px;
+        margin-top: 28px;
+    }
+    .page-main > .hero .hero-actions .button {
         width: 100%;
+        min-width: 0;
     }
-    .orb-hint { display: none; }
+    .page-main > .hero .hero-actions .button:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 4.5px);
+    }
 }
-
 @media (max-width: 520px) {
     .page-main > .hero {
-        gap: 6px;
-        padding-top: 105px;
-        padding-bottom: 60px;
+        padding-top: 82px;
+        padding-bottom: 58px;
     }
-    .page-main > .hero > .liquid-orb {
-        width: min(36vw, 145px);
+    .page-main > .hero .eyebrow {
+        margin-bottom: 24px;
+        font-size: 8px;
+    }
+    .page-main > .hero h1 {
+        font-size: clamp(3.55rem, 17vw, 5rem);
+    }
+    .page-main > .hero .role {
+        margin-top: 20px;
+    }
+    .page-main > .hero .hero-tech {
+        max-width: 330px;
+        font-size: 9px;
+        letter-spacing: .045em;
+    }
+    .page-main > .hero .hero-description {
+        margin-top: 20px;
+        font-size: 13px;
+    }
+    .page-main > .hero .hero-actions .button {
+        min-height: 46px;
+        padding-inline: 10px;
+        gap: 8px;
+        font-size: 9px;
     }
 }
 
+/* Mobile ambient-audio panel. Desktop keeps the existing compact inline controls. */
+.audio-settings-toggle { display: none; }
+.audio-settings-panel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.audio-settings-panel[hidden] { display: none !important; }
+@media (max-width: 850px) {
+    .sound-control { position: relative; }
+    .audio-settings-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 52px;
+        height: 36px;
+        padding: 0 9px;
+        border: 1px solid var(--line);
+        background: rgba(var(--rgb-text), .025);
+        color: var(--gray-low);
+        font: 8px var(--mono);
+        letter-spacing: .1em;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .audio-settings-toggle[aria-expanded="true"] {
+        border-color: rgba(var(--rgb-text), .3);
+        color: var(--text-bright);
+        background: rgba(var(--rgb-text), .06);
+    }
+    .audio-settings-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        z-index: 3000;
+        width: min(88vw, 340px);
+        padding: 16px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text);
+        box-shadow: 0 18px 55px rgba(0,0,0,.28);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+    .audio-settings-panel.is-open { display: flex !important; }
+    .audio-settings-panel .sound-select-wrap {
+        display: block !important;
+        width: 100%;
+    }
+    .audio-settings-panel .sound-select-wrap select {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 42px;
+        padding-inline: 12px 30px;
+        font-size: 10px;
+    }
+    .audio-settings-panel .sound-select-wrap::after { right: 12px; }
+    .audio-settings-panel .volume-control {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .audio-settings-panel .volume-label { font-size: 10px; }
+    .audio-settings-panel .volume-slider {
+        width: min(58vw, 210px);
+        height: 30px;
+        flex: 1 1 auto;
+    }
+    .audio-settings-panel .volume-slider-track { top: 14px; }
+    .audio-settings-panel .volume-slider input[type="range"] {
+        width: 100%;
+        height: 30px;
+        touch-action: pan-x;
+    }
+    .audio-settings-panel .audio-now-playing {
+        display: flex !important;
+        width: 100%;
+        min-width: 0;
+        padding: 12px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        justify-content: space-between;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
-    .orb-wireframe { animation: none !important; }
+    .audio-settings-toggle { transition: none; }
 }
