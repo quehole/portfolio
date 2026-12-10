@@ -3225,3 +3225,55 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
     .page-main > .hero .hero-name { font-size:clamp(3.55rem,17.5vw,5.8rem); line-height:.88; }
     .page-main > .hero .hero-bottom { margin-top:34px; }
 }
+
+
+/* Navigation hover: animated underline and an explicit link cursor. */
+.site-nav .nav-links a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+    cursor: pointer;
+}
+.site-nav .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: .8;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .32s cubic-bezier(.22,1,.36,1);
+}
+.site-nav .nav-links a:hover::after,
+.site-nav .nav-links a:focus-visible::after,
+.site-nav .nav-links a.active::after,
+.site-nav .nav-links a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+.site-nav .nav-links a:focus-visible { outline-offset: 7px; }
+
+.esports-team-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+.esports-team-heading h2 { margin-top: 0; }
+.esports-team-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 8px;
+    border: 1px solid rgba(var(--rgb-text),.24);
+    color: var(--silver);
+    font: 9px var(--mono);
+    letter-spacing: .12em;
+    line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-nav .nav-links a::after { transition: none; }
+}
