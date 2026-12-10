@@ -2825,3 +2825,98 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
         will-change: auto !important;
     }
 }
+
+
+/* Interactive wireframe sculpture — replaces the former liquid blob. */
+.liquid-orb {
+    --orb-tilt-x: 0deg;
+    --orb-tilt-y: 0deg;
+    --orb-pointer-x: 0px;
+    --orb-pointer-y: 0px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-strong);
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: .52;
+    filter: none;
+    outline: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.orb-wireframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    color: currentColor;
+    transform: translate3d(var(--orb-pointer-x), var(--orb-pointer-y), 0)
+               perspective(700px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y));
+    transform-style: preserve-3d;
+    transition: transform .42s cubic-bezier(.2,.8,.2,1), filter .45s ease;
+    animation: orb-drift 8s ease-in-out infinite;
+}
+.orb-rotation {
+    transform-origin: 120px 120px;
+    animation: orb-rotate 34s linear infinite;
+}
+.orb-outline,.orb-latitude,.orb-longitude,.orb-meridian,.orb-axis {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: .85;
+    vector-effect: non-scaling-stroke;
+}
+.orb-outline { stroke-opacity: .62; stroke-width: 1.15; }
+.orb-latitude { stroke-opacity: .32; }
+.orb-latitude-two { stroke-opacity: .18; stroke-dasharray: 2 5; }
+.orb-longitude { stroke-opacity: .3; }
+.orb-longitude-two { stroke-opacity: .17; stroke-dasharray: 2 5; }
+.orb-meridian { stroke-opacity: .5; stroke-width: 1; }
+.orb-axis { stroke-opacity: .12; stroke-dasharray: 2 7; }
+.orb-satellite { fill: currentColor; opacity: .8; transform-box: fill-box; transform-origin: center; }
+.orbit-one { animation: orb-satellite-pulse 3.8s ease-in-out infinite; }
+.orbit-two { animation: orb-satellite-pulse 4.6s ease-in-out -1.5s infinite; }
+.orbit-three { animation: orb-satellite-pulse 4.1s ease-in-out -2.7s infinite; }
+.orb-center { fill: currentColor; opacity: .75; }
+.orb-signal { fill: none; stroke: currentColor; stroke-width: .7; stroke-opacity: .16; stroke-dasharray: 2 7; transform-origin: 120px 120px; animation: orb-signal 5s ease-out infinite; }
+.orb-aura { opacity: .32; transition: opacity .4s ease; }
+.orb-hint {
+    position: absolute;
+    right: 2%;
+    bottom: 8%;
+    color: currentColor;
+    font: 8px var(--mono);
+    letter-spacing: .16em;
+    opacity: .38;
+    transition: opacity .3s ease, transform .3s ease;
+}
+.liquid-orb:hover,.liquid-orb:focus-visible { opacity: .88; }
+.liquid-orb:hover .orb-wireframe,.liquid-orb:focus-visible .orb-wireframe { filter: drop-shadow(0 0 15px rgba(var(--rgb-text),.18)); }
+.liquid-orb:hover .orb-hint,.liquid-orb:focus-visible .orb-hint { opacity: .85; transform: translateY(-3px); }
+.liquid-orb:hover .orb-aura,.liquid-orb.is-awake .orb-aura { opacity: .75; }
+.liquid-orb.is-awake { opacity: .92; }
+.liquid-orb.is-awake .orb-rotation { animation-duration: 8s; }
+.liquid-orb.is-awake .orb-signal { animation-duration: 1.8s; stroke-opacity: .42; }
+.liquid-orb.is-awake .orb-wireframe { filter: drop-shadow(0 0 22px rgba(var(--rgb-text),.22)); }
+.liquid-orb.is-awake .orb-satellite { opacity: 1; }
+@keyframes orb-drift {
+    0%,100% { transform: translate3d(var(--orb-pointer-x),var(--orb-pointer-y),0) perspective(700px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y)) translateY(0); }
+    50% { transform: translate3d(var(--orb-pointer-x),var(--orb-pointer-y),0) perspective(700px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y)) translateY(-9px); }
+}
+@keyframes orb-rotate { to { transform: rotate(360deg); } }
+@keyframes orb-satellite-pulse { 0%,100% { opacity:.35; } 50% { opacity:1; } }
+@keyframes orb-signal { 0% { transform:scale(.78);opacity:.65; } 100% { transform:scale(1.22);opacity:0; } }
+body.light-theme .liquid-orb { opacity:.38; color:#171715; }
+body.light-theme .liquid-orb:hover,body.light-theme .liquid-orb.is-awake { opacity:.72; }
+@media(max-width:850px) {
+    .liquid-orb { right:-105px; top:21vh; opacity:.25; }
+    .orb-hint { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .orb-wireframe,.orb-rotation,.orb-satellite,.orb-signal { animation:none !important; }
+    .orb-wireframe { transform:none !important; transition:none !important; }
+}
