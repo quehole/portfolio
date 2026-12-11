@@ -4911,12 +4911,15 @@ body.light-theme .focus-transition-label {
     }
 
     .page-main .section-header {
+        grid-template-columns: 30px max-content minmax(0, 1fr);
         align-items: center;
         min-width: 0;
     }
 
     .page-main .section-header h2 {
-        min-width: 0;
-        overflow-wrap: anywhere;
+        min-width: max-content;
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
     }
 }
