@@ -1,24 +1,4 @@
-/* ------------------------------
-   Skill constellation
------------------------------- */
-(function initConstellation() {
-    const info = document.getElementById("constellation-info");
-    const nodes = [...document.querySelectorAll(".constellation-node")];
-    const details = {
-        "JavaScript":"Core language for interactive web work and runtime tooling.",
-        "TypeScript":"Typed JavaScript for larger, safer application code.",
-        "Node.js":"Server-side runtime used for tooling, automation and applications.",
-        "Python":"Used for scripting, automation and experimental utilities.",
-        "Discord.js":"Discord application and bot development.",
-        "Web":"HTML, CSS and interface engineering across the portfolio stack."
-    };
-    nodes.forEach(node => node.addEventListener("click", () => {
-        nodes.forEach(n => n.classList.remove("active"));
-        node.classList.add("active");
-        if (info) info.textContent = `${node.dataset.skill.toUpperCase()} / ${details[node.dataset.skill]}`;
-        window.dispatchEvent(new CustomEvent("portfolio:log", { detail:{ code:"STACK", message:`inspected ${node.dataset.skill}` } }));
-    }));
-})();
+
 
 /* ------------------------------
    GitHub repository filtering
