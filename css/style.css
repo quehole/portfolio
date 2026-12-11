@@ -5131,3 +5131,71 @@ body.focus-mode *::after {
         min-height: 72vh;
     }
 }
+
+
+/* Focus Mode: keep the full site available while quieting decorative UI. */
+body.focus-mode .nav-links {
+    opacity: .72;
+    filter: saturate(.72);
+}
+body.focus-mode .nav-status,
+body.focus-mode .nav-clock {
+    opacity: .58;
+}
+body.focus-mode .liquid-orb {
+    opacity: .045;
+    filter: blur(3px) saturate(.35);
+    transform: scale(.97);
+    animation-play-state: paused !important;
+}
+body.focus-mode .orb-wireframe,
+body.focus-mode .orb-rotation,
+body.focus-mode .orb-satellite,
+body.focus-mode .orb-signal,
+body.focus-mode .cursor-line {
+    animation-play-state: paused !important;
+}
+body.focus-mode main > section,
+body.focus-mode main > section:not(.hero),
+body.focus-mode main > section:hover {
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+body.focus-mode .hero {
+    min-height: 0;
+}
+body.focus-mode footer {
+    opacity: .68;
+    filter: none;
+}
+body.focus-mode .page-main p {
+    line-height: 1.78;
+}
+body.focus-mode .page-main .reveal,
+body.focus-mode .page-main .reveal.active {
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+body.focus-mode .page-main [class*="card"],
+body.focus-mode .page-main [class*="panel"] {
+    box-shadow: none;
+}
+body.focus-mode .site-nav {
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    border-bottom-color: rgba(var(--surface-accent), .12);
+}
+body.focus-mode .site-nav .nav-right > .focus-toggle[aria-pressed="true"] {
+    color: var(--surface-accent-solid);
+    border-color: rgba(var(--surface-accent), .72);
+    background: rgba(var(--surface-accent), .13);
+    box-shadow: 0 0 0 1px rgba(var(--surface-accent), .10);
+}
+@media (prefers-reduced-motion: reduce) {
+    body.focus-mode *,
+    body.focus-mode *::before,
+    body.focus-mode *::after {
+        scroll-behavior: auto !important;
+    }
+}
