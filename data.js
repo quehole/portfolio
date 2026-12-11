@@ -15,7 +15,7 @@ window.PORTFOLIO_DATA = {
         "VERCEL"
       ],
       "focus": "YOUTUBE METADATA / THUMBNAILS / LOCAL MEDIA",
-      "description": "A SvelteKit utility for YouTube video metadata and thumbnail workflows, alongside browser-based tools for user-selected local media. It does not extract YouTube video or audio streams.",
+      "description": "A SvelteKit utility for YouTube metadata, thumbnail workflows, and browser-based local media tools.",
       "link": "https://utahelper.vercel.app",
       "casePage": "projects/uta/",
       "route": "casefile://uta",
@@ -73,14 +73,14 @@ window.PORTFOLIO_DATA = {
       "id": "fluxbox",
       "logo": "projects/fluxbox/logo.svg",
       "name": "FLUXBOX",
-      "status": "USER-REPORTED / NOT RE-AUDITED",
+      "status": "DETAILS UNVERIFIED",
       "type": "TEMPORARY EMAIL UTILITY",
       "stack": [
         "WEB UTILITY",
         "EMAIL WORKFLOW"
       ],
       "focus": "TEMPORARY EMAIL / WEB TOOLING",
-      "description": "A temporary-email utility project, previously known as SZH Mail. Its current source and working feature set have not been independently verified.",
+      "description": "A temporary-email utility, previously known as SZH Mail.",
       "link": "https://szh-mail.vercel.app",
       "casePage": "projects/fluxbox/",
       "route": "casefile://fluxbox",
@@ -92,14 +92,14 @@ window.PORTFOLIO_DATA = {
       "id": "finda",
       "logo": "projects/finda/logo.svg",
       "name": "FINDA",
-      "status": "USER-REPORTED / NOT RE-AUDITED",
+      "status": "DETAILS UNVERIFIED",
       "type": "ONLINE STORE PROJECT",
       "role": "FOUNDER & OWNER",
       "stack": [
         "STACK NOT PUBLICLY VERIFIED"
       ],
       "focus": "STORE EXPERIENCE / PRODUCT PRESENTATION",
-      "description": "A storefront project built around a distinctive orange, dark and beige visual identity. Current commerce functionality has not been independently verified.",
+      "description": "A storefront concept with an orange, dark, and beige visual identity.",
       "link": "https://finda-store.vercel.app",
       "casePage": "projects/finda/",
       "route": "casefile://finda",
@@ -119,7 +119,7 @@ window.PORTFOLIO_DATA = {
         "INTERACTION"
       ],
       "focus": "DIGITAL PROJECTS / EXPERIMENTATION",
-      "description": "A development initiative associated with custom development, cybersecurity and social-growth services. The currently linked website is an earlier project-space presentation; current service implementation and delivery details have not been independently re-audited.",
+      "description": "A project space for custom development, web work, and technical experiments.",
       "link": "https://quehole.github.io/szh-website/",
       "casePage": "projects/szh/",
       "route": "casefile://szh",
@@ -149,14 +149,14 @@ window.PORTFOLIO_DATA = {
     {
       "id": "navithingy",
       "name": "NAVITHINGY",
-      "status": "PREVIOUS PROJECT / NOT RE-AUDITED",
+      "status": "PREVIOUS PROJECT",
       "type": "DESKTOP CLIENT",
       "stack": [
         "DESKTOP",
         "MUSIC"
       ],
       "focus": "NAVIDROME / SUBSONIC",
-      "description": "A previously listed desktop client project for Navidrome and Subsonic music servers. Current implementation details have not been re-audited.",
+      "description": "A desktop client project for Navidrome and Subsonic music servers.",
       "link": "#projects-os",
       "casePage": "projects/navithingy/",
       "route": "casefile://navithingy",
@@ -166,14 +166,14 @@ window.PORTFOLIO_DATA = {
     {
       "id": "tidal-subsonic",
       "name": "TIDAL SUBSONIC",
-      "status": "PREVIOUS PROJECT / NOT RE-AUDITED",
+      "status": "PREVIOUS PROJECT",
       "type": "COMPATIBILITY PROJECT",
       "stack": [
         "BACKEND",
         "INTEGRATION"
       ],
       "focus": "TIDAL / SUBSONIC WORKFLOWS",
-      "description": "A previously listed compatibility-layer project connecting Tidal and Subsonic workflows. Current implementation details have not been re-audited.",
+      "description": "A compatibility-layer project connecting Tidal and Subsonic workflows.",
       "link": "#projects-os",
       "casePage": "projects/tidal-subsonic/",
       "route": "casefile://tidal-subsonic",
@@ -183,14 +183,14 @@ window.PORTFOLIO_DATA = {
     {
       "id": "peekless",
       "name": "PEEKLESS",
-      "status": "PREVIOUS PROJECT / NOT RE-AUDITED",
+      "status": "PREVIOUS PROJECT",
       "type": "WEB PROJECT",
       "stack": [
         "WEB",
         "PRIVACY"
       ],
       "focus": "PRIVACY-FOCUSED SEARCH",
-      "description": "A previously listed privacy-focused search project. Current implementation details have not been re-audited.",
+      "description": "A privacy-focused search project.",
       "link": "#projects-os",
       "casePage": "projects/peekless/",
       "route": "casefile://peekless",
@@ -365,38 +365,6 @@ window.PORTFOLIO_DATA = {
       "MULTIPLAYER GAME SYSTEMS"
     ]
   },
-  "experimentTracks": [
-    [
-      "WEB APPLICATIONS",
-      "SVELTEKIT / TYPESCRIPT / FRONTEND SYSTEMS",
-      "TRACK / 001"
-    ],
-    [
-      "API INTEGRATIONS",
-      "YOUTUBE DATA API / LANYARD / OEMBED",
-      "TRACK / 002"
-    ],
-    [
-      "IMAGE RENDERING",
-      "SVG / SHARP / RESVG / PNG",
-      "TRACK / 003"
-    ],
-    [
-      "DEVELOPER UTILITIES",
-      "PYTHON / GIT / CLI WORKFLOWS",
-      "TRACK / 004"
-    ],
-    [
-      "INTERACTIVE UI",
-      "MOTION / TERMINAL / INTERFACE EXPERIMENTS",
-      "TRACK / 005"
-    ],
-    [
-      "GAME DEVELOPMENT",
-      "ROBLOX STUDIO / LUAU / MULTIPLAYER SYSTEMS",
-      "TRACK / 006"
-    ]
-  ],
   "buildPlan": [
     [
       "CORE PROJECT",
