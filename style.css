@@ -3814,3 +3814,114 @@ body.light-theme .valorant-guide-dialog { background:var(--panel-alt); }
   .valorant-guide-trigger,.valorant-guide-modal,.valorant-guide-dialog { transition:none; }
   .valorant-guide-trigger:hover { transform:none; }
 }
+
+
+/* Esports hub: distinct VALORANT and Minecraft player profiles */
+.esports-hub-section { padding-top:136px; }
+.esports-hub-hero { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; margin-bottom:72px; }
+.esports-hub-heading { max-width:680px; }
+.esports-hub-heading h1 { margin-top:14px; color:var(--text-strong); font-size:clamp(64px,10vw,112px); line-height:.86; letter-spacing:-.085em; }
+.esports-hub-heading h1 span { color:var(--dim); }
+.esports-hub-heading p { max-width:560px; margin-top:24px; color:var(--muted); font-size:14px; line-height:1.85; }
+.esports-hub-nav { display:flex; flex-wrap:wrap; gap:8px; }
+.esports-hub-nav a { display:flex; align-items:center; gap:12px; min-height:42px; padding:0 14px; border:1px solid var(--line); border-radius:8px; color:var(--text); background:rgba(var(--rgb-text),.025); font:9px var(--mono); letter-spacing:.1em; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
+.esports-hub-nav a span { color:var(--dim); }
+.esports-hub-nav a b { color:var(--muted); font-size:13px; font-weight:400; }
+.esports-hub-nav a:hover { transform:translateY(-2px); border-color:rgba(var(--rgb-text),.38); background:rgba(var(--rgb-text),.07); }
+.esports-game-section { margin-top:76px; scroll-margin-top:116px; }
+.esports-game-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:22px; margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+.esports-section-index,.esports-game-status { color:var(--dim); font:8px var(--mono); letter-spacing:.16em; }
+.esports-game-heading h2 { margin-top:10px; color:var(--text-strong); font-size:clamp(32px,5vw,48px); line-height:1; letter-spacing:-.06em; }
+.esports-game-heading p { margin-top:9px; color:var(--muted); font-size:12px; line-height:1.7; }
+.esports-game-status { padding:9px 11px; border:1px solid var(--line); border-radius:6px; white-space:nowrap; }
+.esports-surface { min-width:0; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,rgba(var(--rgb-text),.055),rgba(var(--rgb-text),.012) 68%,transparent); box-shadow:0 16px 42px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.025); }
+.esports-surface-top { display:flex; justify-content:space-between; gap:14px; color:var(--dim); font:8px var(--mono); letter-spacing:.13em; }
+.esports-valorant-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr); gap:14px; }
+.esports-valorant-profile,.esports-valorant-guide { padding:clamp(20px,3vw,30px); }
+.esports-valorant-profile { display:flex; flex-direction:column; }
+.esports-valorant-person { display:flex; align-items:center; gap:17px; margin:30px 0 22px; }
+.esports-valorant-mark { width:62px; height:62px; flex:0 0 62px; display:grid; place-items:center; border:1px solid rgba(var(--rgb-text),.28); border-radius:15px 6px 13px 7px; }
+.esports-valorant-mark img { width:100%; height:100%; padding:9px; object-fit:contain; }
+.esports-valorant-person h3 { color:var(--text-strong); font-size:clamp(23px,3vw,32px); letter-spacing:-.055em; }
+.esports-valorant-person p { margin-top:5px; color:var(--dim); font:8px var(--mono); letter-spacing:.12em; }
+.esports-valorant-ign { display:flex; flex-direction:column; gap:7px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.esports-valorant-ign span,.esports-valorant-stats span { color:var(--dim); font:8px var(--mono); letter-spacing:.12em; }
+.esports-valorant-ign strong { color:var(--text-strong); font:13px var(--mono); letter-spacing:.04em; }
+.esports-valorant-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px 14px; padding:22px 0; }
+.esports-valorant-stats>div { min-width:0; display:flex; flex-direction:column; gap:7px; }
+.esports-valorant-stats>div.wide { grid-column:1/-1; }
+.esports-valorant-stats strong { color:var(--text); font:10px/1.55 var(--mono); overflow-wrap:anywhere; }
+.esports-valorant-guide { position:relative; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; min-height:390px; }
+.esports-surface-kicker { position:relative; z-index:1; color:var(--dim); font:8px var(--mono); letter-spacing:.14em; }
+.esports-guide-mark { position:absolute; top:56px; right:22px; color:rgba(var(--rgb-text),.045); font:240px/.8 var(--mono); font-weight:700; letter-spacing:-.12em; pointer-events:none; }
+.esports-valorant-guide h3 { position:relative; z-index:1; max-width:300px; margin-top:auto; color:var(--text-strong); font-size:clamp(26px,3vw,38px); line-height:1.04; letter-spacing:-.055em; }
+.esports-valorant-guide>p { position:relative; z-index:1; margin-top:13px; color:var(--muted); font-size:12px; line-height:1.8; }
+.esports-valorant-guide .valorant-guide-trigger { position:relative; z-index:1; width:100%; margin-top:24px; }
+.minecraft-game-section { margin-top:88px; }
+.minecraft-status { border-color:rgba(226,43,151,.32); color:#e75aa8; }
+.minecraft-profile-layout { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:14px; align-items:stretch; }
+.minecraft-identity-card { padding:clamp(20px,3vw,30px); }
+.minecraft-identity-main { display:flex; align-items:center; gap:22px; margin:28px 0 26px; }
+.minecraft-avatar-frame { width:clamp(118px,15vw,160px); height:clamp(118px,15vw,160px); flex:0 0 clamp(118px,15vw,160px); overflow:hidden; border:1px solid rgba(231,49,157,.48); border-radius:12px; background:#171313; box-shadow:0 0 0 6px rgba(231,49,157,.055),0 20px 40px rgba(0,0,0,.18); }
+.minecraft-avatar-frame img { display:block; width:100%; height:100%; object-fit:cover; image-rendering:pixelated; }
+.minecraft-identity-kicker { color:#e75aa8; font:8px var(--mono); letter-spacing:.14em; }
+.minecraft-identity-copy h3 { margin-top:11px; color:var(--text-strong); font-size:clamp(25px,3.2vw,39px); line-height:1; letter-spacing:-.065em; overflow-wrap:anywhere; }
+.minecraft-identity-copy h3 em { color:#e75aa8; font-style:normal; font-weight:400; }
+.minecraft-identity-copy p { margin-top:10px; color:var(--muted); font-size:11px; line-height:1.7; }
+.minecraft-account-list { border-top:1px solid var(--line); }
+.minecraft-account-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); }
+.minecraft-account-row>div { display:flex; flex-direction:column; gap:5px; }
+.minecraft-account-row span { color:var(--dim); font:8px var(--mono); letter-spacing:.12em; }
+.minecraft-account-row strong { color:var(--text-strong); font:12px var(--mono); }
+.minecraft-account-row>a,.minecraft-inline-link { color:var(--text); font:8px var(--mono); letter-spacing:.08em; text-decoration:none; }
+.minecraft-account-row>a:hover,.minecraft-inline-link:hover { color:#e75aa8; }
+.minecraft-account-history { margin-top:17px; padding:14px 15px; border:1px solid rgba(231,49,157,.2); border-radius:8px; background:rgba(231,49,157,.035); }
+.minecraft-account-history>span { color:#e75aa8; font:8px var(--mono); letter-spacing:.13em; }
+.minecraft-account-history p { margin-top:8px; color:var(--muted); font-size:11px; line-height:1.8; }
+.minecraft-achievements { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.minecraft-achievement { display:flex; flex-direction:column; align-items:flex-start; min-height:205px; padding:22px; }
+.minecraft-achievement-feature { grid-column:1/-1; min-height:224px; background:radial-gradient(circle at 90% 15%,rgba(231,49,157,.1),transparent 40%),linear-gradient(145deg,rgba(var(--rgb-text),.055),rgba(var(--rgb-text),.012) 68%,transparent); }
+.minecraft-achievement-index { color:var(--dim); font:8px var(--mono); letter-spacing:.13em; }
+.minecraft-achievement-number { margin-top:19px; color:#e75aa8; font:clamp(50px,7vw,76px)/.9 var(--mono); letter-spacing:-.1em; }
+.minecraft-achievement-word { margin-top:22px; color:#e75aa8; font:clamp(27px,4vw,38px)/1 var(--mono); letter-spacing:-.07em; }
+.minecraft-achievement h3 { margin-top:12px; color:var(--text-strong); font-size:15px; letter-spacing:-.035em; }
+.minecraft-achievement p { margin-top:7px; color:var(--muted); font-size:11px; line-height:1.75; }
+.minecraft-achievement .minecraft-inline-link { margin-top:auto; padding-top:14px; }
+.esports-team-strip { display:flex; align-items:center; gap:20px; margin-top:22px; padding:19px 22px; }
+.esports-team-strip>img { display:block; width:58px; height:58px; object-fit:contain; flex:0 0 58px; }
+.esports-team-strip-copy { flex:1; min-width:0; }
+.esports-team-strip-copy>span { color:var(--dim); font:8px var(--mono); letter-spacing:.13em; }
+.esports-team-strip-copy h3 { margin-top:7px; color:var(--text-strong); font-size:17px; letter-spacing:-.035em; }
+.esports-team-strip-copy p { margin-top:4px; color:var(--muted); font-size:10px; }
+.esports-team-strip .esports-action-link { flex:0 0 auto; min-width:210px; margin:0; padding:12px 14px; }
+body.light-theme .esports-surface { background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(246,246,242,.84)); box-shadow:0 14px 34px rgba(30,30,25,.055),inset 0 1px 0 rgba(255,255,255,.85); }
+body.light-theme .minecraft-account-history { background:rgba(231,49,157,.055); }
+@media(max-width:900px) {
+  .esports-hub-hero { align-items:flex-start; flex-direction:column; }
+  .esports-valorant-layout,.minecraft-profile-layout { grid-template-columns:1fr; }
+  .esports-valorant-guide { min-height:300px; }
+}
+@media(max-width:620px) {
+  .esports-hub-section { padding-top:112px; }
+  .esports-hub-hero { margin-bottom:52px; }
+  .esports-game-section,.minecraft-game-section { margin-top:58px; }
+  .esports-game-heading { align-items:flex-start; flex-direction:column; }
+  .minecraft-identity-main { align-items:flex-start; gap:15px; }
+  .minecraft-avatar-frame { width:106px; height:106px; flex-basis:106px; }
+  .minecraft-account-row { align-items:flex-start; flex-direction:column; gap:9px; }
+  .minecraft-achievements { grid-template-columns:1fr; }
+  .minecraft-achievement-feature { grid-column:auto; }
+  .esports-team-strip { align-items:flex-start; flex-wrap:wrap; }
+  .esports-team-strip-copy { flex:1 1 calc(100% - 90px); }
+  .esports-team-strip .esports-action-link { flex:1 1 100%; min-width:0; }
+}
+@media(max-width:390px) {
+  .minecraft-identity-main { flex-direction:column; }
+  .minecraft-avatar-frame { width:136px; height:136px; flex-basis:136px; }
+  .esports-hub-nav { width:100%; }
+  .esports-hub-nav a { flex:1; justify-content:space-between; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .esports-hub-nav a { transition:none; }
+  .esports-hub-nav a:hover { transform:none; }
+}
