@@ -34,7 +34,6 @@
             "  architecture /  open project architecture",
             
             "  playground   /  open code playground",
-            "  unknown      /  open unknown system"
         ],
         whoami: () => ["Abdullah  /  Full-Stack Developer"],
         about: () => ["Web applications, Discord systems, automation and custom tools."],
@@ -55,7 +54,6 @@
         
         
         playground: () => { location.href = "lab.html#playground"; return ["Opening code playground..."]; },
-        unknown: () => { document.getElementById("unknown-overlay")?.classList.add("open"); document.getElementById("unknown-overlay")?.setAttribute("aria-hidden","false"); return ["Unknown route opened."]; },
         
         focus: () => { window.dispatchEvent(new CustomEvent("portfolio:focus-toggle")); return [document.body.classList.contains("focus-mode") ? "Focus mode enabled." : "Focus mode disabled."]; },
         sound: () => { window.dispatchEvent(new CustomEvent("portfolio:sound-toggle")); return ["Ambient sound toggled."]; },
@@ -134,7 +132,7 @@
 
     output.addEventListener("click", () => input.focus());
 
-    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","pretend","github","discord","guns","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case pretend","case szh","architecture","contributions","vault","playground","unknown"];
+    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","pretend","github","discord","guns","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case pretend","case szh","architecture","contributions","vault","playground"];
     input.addEventListener("keydown", (event) => {
         if (event.key !== "Tab") return;
         event.preventDefault();
