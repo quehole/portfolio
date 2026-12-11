@@ -66,16 +66,16 @@
         if (sessionStorage.getItem("abdullah-boot-seen")) { screen.classList.add("done"); return; }
         sessionStorage.setItem("abdullah-boot-seen", "1");
     } catch { screen.classList.add("done"); return; }
-    const messages = ["INITIALIZING INTERFACE", "MOUNTING PORTFOLIO", "CONNECTING SERVICES", "SYSTEM READY"];
+    const messages = ["INITIALIZING INTERFACE", "LOADING WORK", "READY"];
     let index = 0;
     const tick = () => {
         message.textContent = messages[index];
-        progress.style.width = `${Math.min(100, (index + 1) * 25)}%`;
+        progress.style.width = `${Math.min(100, (index + 1) * 34)}%`;
         index += 1;
-        if (index < messages.length) setTimeout(tick, 260);
-        else setTimeout(() => screen.classList.add("done"), 420);
+        if (index < messages.length) setTimeout(tick, 150);
+        else setTimeout(() => screen.classList.add("done"), 220);
     };
-    setTimeout(tick, 120);
+    setTimeout(tick, 60);
 })();
 
 /* ------------------------------
