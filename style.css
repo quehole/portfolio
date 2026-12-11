@@ -3481,3 +3481,9 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 .home-contact-section .hero-actions { margin-top:26px; }
 
 .sidebar-mobile-nav .sidebar-section-label:not(:first-child) { margin-top:16px; }
+
+
+/* Technical Skills layout: give the primary language card both grid columns. */
+#tech-stack .stack-grid > .stack-card:first-child {
+    grid-column: 1 / -1;
+}
