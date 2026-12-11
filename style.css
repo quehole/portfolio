@@ -4207,3 +4207,31 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
         right: -4px;
     }
 }
+
+/* Accent-matched gradient surfaces across the esports cards.
+   These scoped selectors intentionally outrank the parent VALORANT section accent. */
+.esports-game-section#valorant .esports-valorant-profile {
+    border-color: rgba(239, 68, 68, .24);
+    background:
+        radial-gradient(circle at 90% 12%, rgba(239, 68, 68, .105), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+.esports-game-section#valorant .esports-valorant-guide {
+    border-color: rgba(var(--guide-accent), .28);
+    background:
+        radial-gradient(circle at 85% 12%, rgba(var(--guide-accent), .11), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+.esports-game-section#valorant .esports-team-strip {
+    border-color: rgba(var(--team-accent), .32);
+    background:
+        radial-gradient(circle at 12% 50%, rgba(var(--team-accent), .11), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+.esports-game-section.minecraft-game-section .minecraft-identity-card,
+.esports-game-section.minecraft-game-section .minecraft-achievement {
+    border-color: rgba(var(--game-accent), .2);
+    background:
+        radial-gradient(circle at 90% 15%, rgba(var(--game-accent), .1), transparent 40%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
