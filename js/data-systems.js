@@ -2,13 +2,27 @@
     const data = window.PORTFOLIO_DATA;
     if (!data) return;
 
+    // Resolve project assets from the deployed site root, not the current page.
+    // This keeps the same data paths working on both /portfolio/ and /portfolio/html/*.
+    const scriptURL = document.currentScript?.src || [...document.scripts].find(script => script.src.includes('/js/data-systems.js'))?.src;
+    const siteRoot = scriptURL ? new URL('../', scriptURL) : new URL('/portfolio/', window.location.origin);
+    const resolveSitePath = path => {
+        if (!path || /^(?:[a-z]+:|\/\/|\/)/i.test(path)) return path || '#';
+        return new URL(path, siteRoot).href;
+    };
+    const resolveProjectPage = path => {
+        const url = new URL(path, siteRoot);
+        if (url.pathname.endsWith('/')) url.pathname += 'index.html';
+        return url.href;
+    };
+
     const featuredGrid = document.getElementById('home-featured-grid');
     if (featuredGrid) {
         const featuredIds = ['uta', 'spotify-activity', 'graphgarden', 'finda'];
         const featured = featuredIds.map(id => data.projects.find(project => project.id === id)).filter(Boolean);
         featuredGrid.innerHTML = featured.map((project, index) => {
-            const href = project.casePage || '#';
-            const logo = project.logo ? `<img src="${project.logo}" alt="" loading="lazy" decoding="async">` : '';
+            const href = project.casePage ? resolveProjectPage(project.casePage) : '#';
+            const logo = project.logo ? `<img src="${resolveSitePath(project.logo)}" alt="" loading="lazy" decoding="async">` : '';
             const stack = (project.stack || []).slice(0, 4).map(item => `<i>${escapeHTML(item)}</i>`).join('');
             const repo = project.repository ? `<a class="featured-source-link" href="${project.repository}" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>` : '';
             return `<article class="home-featured-card">${logo}<span>${String(index + 1).padStart(2, '0')} / ${escapeHTML(project.type)}</span><strong>${escapeHTML(project.name)}</strong><p>${escapeHTML(project.description)}</p><small>ROLE / ${escapeHTML(project.role || 'PROJECT CONTRIBUTOR')}</small><div class="featured-stack">${stack}</div><div class="featured-card-actions"><a href="${href}">VIEW PROJECT ↗</a>${repo}</div></article>`;
@@ -25,7 +39,7 @@
             const stack = project.stack.map(item => `<span>${item}</span>`).join('');
             const hasExternalLink = project.link && /^https?:\/\//i.test(project.link);
             const caseAction = project.casePage
-                ? `<a class="project-case-link" href="${project.casePage}">VIEW PROJECT FILE →</a>`
+                ? `<a class="project-case-link" href="${resolveProjectPage(project.casePage)}">VIEW PROJECT FILE →</a>`
                 : '';
             const externalAction = hasExternalLink
                 ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.linkLabel || 'OPEN LIVE PROJECT')} ↗</a>`
@@ -34,7 +48,7 @@
                 ? `<a href="${project.repository}" target="_blank" rel="noopener noreferrer">SOURCE REPOSITORY ↗</a>`
                 : '';
             const role = project.role ? `<span class="project-os-role">ROLE / ${escapeHTML(project.role)}</span>` : '';
-            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}" data-project-type="${escapeHTML(project.type || '')}" data-project-status="${escapeHTML(project.status || '')}">${project.logo ? safeImage(project.logo, `${project.name} logo`) : ''}<span class="project-os-status">${project.status}</span><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>${role}<div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}${repositoryAction}</div></article>`;
+            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}" data-project-type="${escapeHTML(project.type || '')}" data-project-status="${escapeHTML(project.status || '')}">${project.logo ? safeImage(resolveSitePath(project.logo), `${project.name} logo`) : ''}<span class="project-os-status">${project.status}</span><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>${role}<div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}${repositoryAction}</div></article>`;
         };
         explorer.innerHTML = `<div class="project-group-label">FEATURED PROJECTS</div>${pinned.map(renderProject).join('')}<div class="project-group-label">OTHER PROJECTS</div>${others.map(renderProject).join('')}`;
     }
