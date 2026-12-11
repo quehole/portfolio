@@ -4867,3 +4867,34 @@ body[data-page="work"] .cybersecurity-card p {
         transform: none;
     }
 }
+
+
+/* Normalize every desktop header control to the same 36px square. */
+.site-nav .nav-right > .theme-toggle,
+.site-nav .nav-right > .nav-control,
+.site-nav .nav-right > .sound-control .sound-toggle,
+.site-nav .nav-right > .command-trigger,
+.site-nav .nav-right > .sidebar-toggle {
+    box-sizing: border-box;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+}
+.site-nav .nav-right > .theme-toggle svg,
+.site-nav .nav-right > .nav-control svg,
+.site-nav .nav-right > .sound-control .sound-toggle svg,
+.site-nav .nav-right > .sidebar-toggle svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+}
+.site-nav .nav-right > .sidebar-toggle span {
+    display: none;
+}
