@@ -219,23 +219,6 @@ window.PORTFOLIO_DATA = {
       "build": "The known project scope includes Team Deathmatch, Domination and Search and Destroy modes, alongside loadouts, XP and rank progression, cosmetics, daily missions and leaderboards. The intended platform targets include PC, mobile and controller input. Development focuses on Luau gameplay systems, client/server architecture, interface flow and Roblox Studio integration.",
       "limitations": "This case file describes the project's documented scope and development goals. Individual feature completion, cross-platform behavior and live multiplayer stability have not been independently audited in this portfolio.",
       "pinned": false
-    },
-    {
-      "id": "herculean-esports",
-      "logo": "assets/herculean-esports-mark.webp",
-      "name": "HERCULEAN ESPORTS",
-      "status": "ORGANIZATION PROFILE",
-      "type": "ESPORTS ORGANIZATION",
-      "role": "FOUNDER & OWNER",
-      "stack": [],
-      "focus": "ESPORTS / ORGANIZATION",
-      "description": "An esports organization founded and owned by Abdullah. Its profile and team identity are presented in the portfolio's Esports section.",
-      "link": "esports.html",
-      "casePage": "projects/herculean-esports/",
-      "route": "casefile://herculean-esports",
-      "build": "This case file documents the organization and the founder/owner role. It does not claim tournament results, roster history, sponsorships or technical products that are not documented here.",
-      "limitations": "No public organization repository or independently verified competition record is linked in this portfolio.",
-      "pinned": false
     }
   ],
   "codeVault": [
