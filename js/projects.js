@@ -42,7 +42,6 @@
         discord: ["LAB / 002", "DISCORD SYSTEMS", "Experiments around live presence, automation and event-driven interfaces."],
         terminal: ["LAB / 003", "TERMINAL UI", "The command interface connects project files, system actions, navigation and internal state."],
         audio: ["LAB / 004", "AUDIO REACTIVITY", "Web Audio analysis drives the visualizer and subtly changes the liquid orb while ambient sound is playing."],
-        webgl: ["LAB / 005", "WEBGL / NEXT", "A reserved experiment space for future spatial graphics and interactive scenes."],
         unknown: ["LAB / ???", "UNKNOWN", "A hidden experiment. The interface is not ready to reveal what is inside." ]
     };
     document.querySelectorAll(".lab-expand").forEach((button) => button.addEventListener("click", () => {
