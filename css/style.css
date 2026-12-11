@@ -5065,3 +5065,69 @@ body.light-theme .focus-transition-label {
     visibility: hidden !important;
     pointer-events: none !important;
 }
+
+/* Focus Mode: a practical reading layout, not just a dimmed interface. */
+body.focus-mode {
+    scroll-behavior: auto;
+    line-height: 1.75;
+}
+body.focus-mode .page-main {
+    width: min(1040px, calc(100% - 48px));
+}
+body.focus-mode .liquid-orb,
+body.focus-mode .orb-wireframe,
+body.focus-mode .orb-rotation,
+body.focus-mode .orb-satellite,
+body.focus-mode .orb-signal {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+body.focus-mode .nav-links,
+body.focus-mode .nav-status,
+body.focus-mode .nav-clock {
+    opacity: .58;
+    filter: none;
+}
+body.focus-mode .page-main p,
+body.focus-mode .page-main li {
+    line-height: 1.85;
+}
+body.focus-mode .page-main p {
+    text-wrap: pretty;
+}
+body.focus-mode .page-main .section {
+    padding-block: clamp(76px, 8vw, 108px);
+}
+body.focus-mode .page-main .hero {
+    min-height: min(82vh, 760px);
+}
+body.focus-mode .page-main .hero-description,
+body.focus-mode .page-main .muted-copy,
+body.focus-mode .page-main .project-description {
+    max-width: 68ch;
+    font-size: 1.04em;
+    line-height: 1.9;
+}
+body.focus-mode .page-main .section-header {
+    margin-bottom: 42px;
+}
+body.focus-mode footer {
+    opacity: .58;
+    filter: none;
+}
+body.focus-mode *,
+body.focus-mode *::before,
+body.focus-mode *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+}
+@media (max-width: 850px) {
+    body.focus-mode .page-main {
+        width: min(100% - 32px, 1040px);
+    }
+    body.focus-mode .page-main .hero {
+        min-height: 72vh;
+    }
+}
