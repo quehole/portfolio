@@ -4423,6 +4423,8 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     font-weight: 400;
 }
 .roblox-game-feature {
+    --game-accent: 249, 115, 22;
+    --game-accent-solid: #f97316;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -4493,6 +4495,14 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
 }
 .roblox-game-feature-note { margin-top: -6px; }
 .roblox-game-feature-link { margin-top: 0; }
+.roblox-game-feature .roblox-community-link {
+    border-color: rgba(var(--game-accent), .28);
+    color: var(--game-accent-solid);
+}
+.roblox-game-feature .roblox-community-link:hover {
+    border-color: rgba(var(--game-accent), .58);
+    background: rgba(var(--game-accent), .07);
+}
 @media(max-width:620px) {
     .roblox-game-feature { padding: 19px; }
     .roblox-game-feature-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
