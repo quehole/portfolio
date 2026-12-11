@@ -197,10 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const setPresenceState = (state, message) => {
             if (state === "connecting") hasPresencePayload = false;
-            if (presenceName) {
-                presenceName.textContent = state === "connecting" ? "Connecting to Discord…" :
-                    state === "offline" ? "Discord offline" : "Discord unavailable";
-            }
+            if (presenceName) presenceName.textContent = "quehole";
             if (presenceStatus) presenceStatus.textContent = message;
             if (statusDot) {
                 statusDot.style.backgroundColor = state === "connected" ? "#79f2a4" :
@@ -208,8 +205,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 statusDot.dataset.state = state;
             }
             if (spotifySong) {
-                spotifySong.textContent = state === "connecting" ? "Checking listening activity…" :
-                    state === "offline" ? "Discord is offline" : "Listening activity unavailable";
+                spotifySong.textContent = state === "connecting" ? "Checking for shared listening activity…" :
+                    state === "offline" ? "No listening activity shared." : "Listening activity unavailable right now.";
             }
             window.dispatchEvent(new CustomEvent("portfolio:discord", { detail: state }));
         };
