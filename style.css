@@ -4792,3 +4792,78 @@ body.light-theme .focus-transition-label {
         transition: none !important;
     }
 }
+
+
+/* Work page: cybersecurity experience and online-safety focus. */
+body[data-page="work"] .cybersecurity-section {
+    padding-top: 46px;
+    padding-bottom: 54px;
+}
+body[data-page="work"] .cybersecurity-section > .section-header {
+    margin-bottom: 20px;
+}
+body[data-page="work"] .cybersecurity-intro {
+    max-width: 790px;
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+}
+body[data-page="work"] .cybersecurity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+body[data-page="work"] .cybersecurity-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid rgba(232,121,249,.2);
+    border-radius: 15px;
+    background:
+        radial-gradient(ellipse at 0% 0%, rgba(232,121,249,.09), transparent 65%),
+        linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 30px rgba(0,0,0,.12);
+    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+body[data-page="work"] .cybersecurity-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(232,121,249,.42);
+    box-shadow: 0 12px 34px rgba(232,121,249,.08);
+}
+body[data-page="work"] .cybersecurity-index {
+    color: #e879f9;
+    font: 9px var(--mono);
+    letter-spacing: .13em;
+}
+body[data-page="work"] .cybersecurity-card h3 {
+    margin: 19px 0 9px;
+    color: var(--text-bright);
+    font-size: 16px;
+    line-height: 1.35;
+}
+body[data-page="work"] .cybersecurity-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+@media (max-width: 680px) {
+    body[data-page="work"] .cybersecurity-section {
+        padding-top: 30px;
+        padding-bottom: 38px;
+    }
+    body[data-page="work"] .cybersecurity-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+    body[data-page="work"] .cybersecurity-card {
+        padding: 20px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="work"] .cybersecurity-card {
+        transition: none;
+    }
+    body[data-page="work"] .cybersecurity-card:hover {
+        transform: none;
+    }
+}
