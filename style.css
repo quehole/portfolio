@@ -4131,3 +4131,42 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
 @media (prefers-reduced-motion: reduce) {
     .valorant-guide-bar { transition: none; }
 }
+
+/* Keep guide accordion titles on a single line and give the subtitle its own row. */
+.valorant-guide-section summary {
+    grid-template-columns: 38px minmax(0, 1fr) 18px;
+    column-gap: 12px;
+}
+.valorant-guide-section summary>span {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+.valorant-guide-section summary strong {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    padding-right: 0;
+    white-space: nowrap;
+    font-size: clamp(10px, 1.45vw, 13px);
+    line-height: 1.35;
+}
+.valorant-guide-section summary small {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    padding-right: 0;
+}
+.valorant-guide-section summary:after {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+}
+@media(max-width:650px) {
+    .valorant-guide-section summary {
+        grid-template-columns: 28px minmax(0, 1fr) 16px;
+        column-gap: 9px;
+    }
+    .valorant-guide-section summary strong {
+        font-size: 10px;
+    }
+}
