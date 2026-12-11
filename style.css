@@ -4072,11 +4072,18 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     background: rgba(var(--game-accent), .055);
 }
 
-/* Gold identity accent also carries through the full VALORANT Tips & Guides popup. */
+/* The full VALORANT Tips & Guides popup matches its magenta resource card. */
 .valorant-guide-dialog {
-    --guide-accent: 212, 175, 55;
-    --guide-accent-solid: #D4AF37;
-    border-color: rgba(var(--guide-accent), .34);
+    --guide-accent: 232, 121, 249;
+    --guide-accent-solid: #e879f9;
+    border-color: rgba(var(--guide-accent), .42);
+    background:
+        radial-gradient(circle at 88% 4%, rgba(var(--guide-accent), .13), transparent 38%),
+        linear-gradient(145deg, rgba(var(--guide-accent), .045), var(--panel-alt) 42%, rgba(var(--guide-accent), .025));
+    box-shadow:
+        0 40px 140px rgba(0,0,0,.72),
+        0 0 0 1px rgba(var(--guide-accent), .12),
+        0 0 34px rgba(var(--guide-accent), .09);
 }
 .valorant-guide-bar {
     border-bottom: 1px solid rgba(var(--guide-accent), .24);
@@ -4413,4 +4420,25 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
 @media(max-width:620px) {
     .roblox-communities { grid-template-columns: 1fr; }
     .roblox-community-card { min-height: 190px; }
+}
+
+
+/* Color-code every esports jump link to its matching game identity. */
+.esports-hub-nav a[href="#valorant"] span,
+.esports-hub-nav a[href="#valorant"] b { color: #ef4444; }
+.esports-hub-nav a[href="#minecraft"] span,
+.esports-hub-nav a[href="#minecraft"] b { color: #4ade80; }
+.esports-hub-nav a[href="#roblox"] span,
+.esports-hub-nav a[href="#roblox"] b { color: #00a2ff; }
+.esports-hub-nav a[href="#valorant"]:hover {
+    border-color: rgba(239, 68, 68, .48);
+    background: rgba(239, 68, 68, .055);
+}
+.esports-hub-nav a[href="#minecraft"]:hover {
+    border-color: rgba(74, 222, 128, .48);
+    background: rgba(74, 222, 128, .055);
+}
+.esports-hub-nav a[href="#roblox"]:hover {
+    border-color: rgba(0, 162, 255, .48);
+    background: rgba(0, 162, 255, .055);
 }
