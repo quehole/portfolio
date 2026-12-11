@@ -3925,3 +3925,15 @@ body.light-theme .minecraft-account-history { background:rgba(231,49,157,.055); 
   .esports-hub-nav a { transition:none; }
   .esports-hub-nav a:hover { transform:none; }
 }
+
+/* Separate Minecraft account avatars */
+.minecraft-account-avatars { display:flex; align-items:flex-start; gap:13px; flex:0 0 auto; }
+.minecraft-avatar-profile { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.minecraft-avatar-profile .minecraft-avatar-frame { width:clamp(92px,11vw,124px); height:clamp(92px,11vw,124px); flex:0 0 auto; }
+.minecraft-avatar-profile>span { color:var(--dim); font:7px var(--mono); letter-spacing:.09em; text-align:center; white-space:nowrap; }
+.minecraft-identity-main { align-items:center; }
+@media(max-width:620px) {
+  .minecraft-identity-main { flex-wrap:wrap; }
+  .minecraft-account-avatars { gap:11px; }
+  .minecraft-avatar-profile .minecraft-avatar-frame { width:96px; height:96px; }
+}
