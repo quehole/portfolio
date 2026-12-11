@@ -4288,19 +4288,17 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     width: 66px;
     height: 66px;
     flex: 0 0 66px;
-    display: grid;
-    place-items: center;
+    overflow: hidden;
     border: 1px solid rgba(var(--game-accent), .38);
-    border-radius: 16px 7px 14px 8px;
-    color: var(--game-accent-solid);
-    background: rgba(var(--game-accent), .075);
+    border-radius: 50%;
+    background: #080808;
     box-shadow: 0 0 28px rgba(var(--game-accent), .12);
-    transform: rotate(-4deg);
 }
-.roblox-profile-mark span {
-    font: 800 39px/.9 var(--mono);
-    letter-spacing: -.12em;
-    transform: rotate(4deg);
+.roblox-profile-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 .roblox-profile-copy h3 {
     color: var(--text-strong);
