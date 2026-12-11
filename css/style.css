@@ -3846,6 +3846,11 @@ body.light-theme .valorant-guide-dialog { background:var(--panel-alt); }
 .esports-game-heading h2 { margin-top:10px; color:var(--text-strong); font-size:clamp(32px,5vw,48px); line-height:1; letter-spacing:-.06em; }
 .esports-game-heading p { margin-top:9px; color:var(--muted); font-size:12px; line-height:1.7; }
 .esports-game-status { padding:9px 11px; border:1px solid var(--line); border-radius:6px; white-space:nowrap; }
+.esports-game-tags { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.esports-game-tags .esports-game-status { color:var(--game-accent-solid); border-color:rgba(var(--game-accent),.28); background:rgba(var(--game-accent),.045); }
+@media(max-width:620px) {
+    .esports-game-tags { justify-content:flex-start; }
+}
 .esports-surface { min-width:0; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,rgba(var(--rgb-text),.055),rgba(var(--rgb-text),.012) 68%,transparent); box-shadow:0 16px 42px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.025); }
 .esports-surface-top { display:flex; justify-content:space-between; gap:14px; color:var(--dim); font:8px var(--mono); letter-spacing:.13em; }
 .esports-valorant-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr); gap:14px; }
@@ -4418,9 +4423,12 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     font-weight: 400;
 }
 .roblox-game-feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
-    gap: 18px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
     margin-top: 16px;
     padding: 25px;
     border-color: rgba(var(--game-accent), .28);
