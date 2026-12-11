@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const sidebar = document.getElementById("site-sidebar"), toggle = document.getElementById("sidebar-toggle");
+  const closeButton = document.getElementById("sidebar-close");
   const backdrop = document.getElementById("sidebar-backdrop");
   if (!sidebar || !toggle || !backdrop || toggle.dataset.bound === "true") return;
   toggle.dataset.bound = "true";
@@ -22,6 +23,7 @@
   const open = () => { backdrop.hidden=false; sidebar.inert=false; sidebar.classList.add("is-open"); backdrop.classList.add("is-open"); sidebar.setAttribute("aria-hidden","false"); toggle.setAttribute("aria-expanded","true"); toggle.setAttribute("aria-label","Close control center"); document.body.classList.add("sidebar-open"); const first=sidebar.querySelector(selector); if(first) first.focus(); };
   const shut = (restore=true) => { sidebar.classList.remove("is-open"); backdrop.classList.remove("is-open"); sidebar.setAttribute("aria-hidden","true"); sidebar.inert=true; toggle.setAttribute("aria-expanded","false"); toggle.setAttribute("aria-label","Open control center"); backdrop.hidden=true; document.body.classList.remove("sidebar-open"); if(restore) toggle.focus(); };
   toggle.addEventListener("click",()=>toggle.getAttribute("aria-expanded")==="true"?shut(false):open());
+  closeButton?.addEventListener("click",()=>shut());
   backdrop.addEventListener("click",()=>shut());
   sidebar.querySelectorAll("a[href]").forEach(a=>a.addEventListener("click",()=>shut(false)));
   document.addEventListener("keydown",e=>{ if(!sidebar.classList.contains("is-open"))return; if(e.key==="Escape"){e.preventDefault();shut();return;} if(e.key!=="Tab")return; const items=[...sidebar.querySelectorAll(selector)].filter(el=>el.getClientRects().length); if(!items.length)return; if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items[items.length-1].focus();} else if(!e.shiftKey&&document.activeElement===items[items.length-1]){e.preventDefault();items[0].focus();} });
