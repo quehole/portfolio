@@ -75,7 +75,10 @@
         <div class="esports-page-intro reveal">
             <span class="esports-page-kicker">COMPETITIVE PROFILE / VALORANT</span>
             <h1>Esports</h1>
-            
+            <p>VALORANT resources for aim, movement, game sense, teamwork and competitive improvement.</p>
+            <button class="valorant-guide-trigger" id="valorant-guide-open" type="button" aria-haspopup="dialog" aria-controls="valorant-guide-modal" aria-expanded="false">
+                <span><small>PLAYER RESOURCE / 10 TOPICS</small><strong>OPEN VALORANT TIPS &amp; GUIDES</strong></span><b aria-hidden="true">↗</b>
+            </button>
         </div>
 
         <div class="esports-page-grid">
@@ -120,7 +123,237 @@
         </div>
         
     </section>
-</main><div class="diagnostics-modal" id="diagnostics-modal" aria-hidden="true"><div class="diagnostics-backdrop"></div><div class="diagnostics-dialog"><div class="terminal-bar"><div class="terminal-lights"><i></i><i></i><i></i></div><span id="diagnostics-title">system://diagnostics</span><button id="diagnostics-close" type="button">ESC</button></div><div class="diagnostics-body" id="diagnostics-body"></div></div></div><div class="developer-mode-indicator" id="developer-mode-indicator">DEVELOPER MODE / ENABLED</div><div class="developer-panel" id="developer-panel" aria-hidden="true">
+</main>
+<div class="valorant-guide-modal" id="valorant-guide-modal" aria-hidden="true">
+    <div class="valorant-guide-backdrop" data-valorant-guide-close></div>
+    <section class="valorant-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="valorant-guide-title" tabindex="-1">
+        <div class="terminal-bar valorant-guide-bar">
+            <div class="terminal-lights"><i></i><i></i><i></i></div>
+            <span>GUIDE://VALORANT</span>
+            <button class="valorant-guide-close" type="button" data-valorant-guide-close aria-label="Close VALORANT guide">ESC</button>
+        </div>
+        <div class="valorant-guide-content">
+            <span class="valorant-guide-kicker">PLAYER RESOURCE / FUNDAMENTALS TO COMPETITIVE</span>
+            <h2 id="valorant-guide-title">VALORANT Tips <span>&amp;</span> Guides</h2>
+            <p class="valorant-guide-lead">Improve your aim, movement, game sense, and overall performance with practical tips and guides for every skill level.</p>
+
+            <details class="valorant-guide-section" open>
+                <summary><span>01</span><strong>Beginner Guides</strong><small>Learn the fundamentals and pick an agent</small></summary>
+                <div class="valorant-guide-section-body">
+                    <h3>Learn the Basics</h3>
+                    <ul>
+                        <li>Understand the difference between Attackers and Defenders.</li>
+                        <li>Learn how Spike planting and defusing work.</li>
+                        <li>Familiarize yourself with maps, callouts, and common positions.</li>
+                        <li>Learn the abilities of your chosen agents.</li>
+                        <li>Understand the economy before spending your credits.</li>
+                    </ul>
+                    <h3>Choose Your Agent</h3>
+                    <ul>
+                        <li><b>Duelist:</b> Create space and take aggressive fights.</li>
+                        <li><b>Initiator:</b> Gather information and help teammates enter sites.</li>
+                        <li><b>Controller:</b> Block enemy vision and control important areas.</li>
+                        <li><b>Sentinel:</b> Lock down areas and protect your team's flanks.</li>
+                    </ul>
+                    <p>Start with one or two agents and learn their abilities properly before constantly switching.</p>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>02</span><strong>Aim &amp; Shooting Guide</strong><small>Crosshair placement, shooting and warm-ups</small></summary>
+                <div class="valorant-guide-section-body">
+                    <h3>Crosshair Placement</h3>
+                    <ul>
+                        <li>Keep your crosshair at head level.</li>
+                        <li>Pre-aim common enemy positions.</li>
+                        <li>Avoid aiming at the ground while moving.</li>
+                        <li>Minimize unnecessary crosshair adjustments.</li>
+                    </ul>
+                    <h3>Shooting Techniques</h3>
+                    <ul>
+                        <li><b>Tap:</b> Best for precise long-range shots.</li>
+                        <li><b>Burst:</b> Fire short controlled bursts at medium range.</li>
+                        <li><b>Spray:</b> Useful at closer distances, but control your recoil.</li>
+                        <li><b>Counter-strafing:</b> Briefly stop your movement before shooting accurately.</li>
+                    </ul>
+                    <h3>Aim Training</h3>
+                    <ul>
+                        <li>Spend 10–15 minutes warming up in the Range or Deathmatch.</li>
+                        <li>Practice tracking and flicking.</li>
+                        <li>Focus on accuracy rather than speed.</li>
+                        <li>Avoid changing sensitivity constantly.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>03</span><strong>Movement Guide</strong><small>Peeking, positioning and movement discipline</small></summary>
+                <div class="valorant-guide-section-body">
+                    <ul>
+                        <li>Stop moving before taking accurate shots.</li>
+                        <li>Avoid jumping or running while firing.</li>
+                        <li>Learn how to jiggle peek dangerous angles.</li>
+                        <li>Use strafing to make yourself harder to hit.</li>
+                        <li>Avoid exposing yourself to multiple angles simultaneously.</li>
+                        <li>Use cover whenever possible.</li>
+                    </ul>
+                    <p class="valorant-guide-note"><b>Remember:</b> Good movement is not about moving constantly. It is about knowing when to move and when to stop.</p>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>04</span><strong>Attacking Guide</strong><small>Plan the execute and play the post-plant</small></summary>
+                <div class="valorant-guide-section-body">
+                    <h3>Before the Round</h3>
+                    <ul>
+                        <li>Discuss which site your team wants to attack.</li>
+                        <li>Decide who will entry, provide utility, and watch flanks.</li>
+                        <li>Avoid spreading across the map without a plan.</li>
+                    </ul>
+                    <h3>During the Execute</h3>
+                    <ul>
+                        <li>Use smokes to block important defender sightlines.</li>
+                        <li>Use flashes and recon abilities to clear dangerous positions.</li>
+                        <li>Enter together instead of taking isolated fights.</li>
+                        <li>Trade teammates when they take engagements.</li>
+                    </ul>
+                    <h3>After Planting</h3>
+                    <ul>
+                        <li>Play post-plant positions instead of chasing kills.</li>
+                        <li>Watch the Spike and communicate enemy positions.</li>
+                        <li>Use utility to delay the defuse.</li>
+                        <li>Avoid unnecessary aggressive peeks.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>05</span><strong>Defending Guide</strong><small>Hold space, delay pushes and coordinate retakes</small></summary>
+                <div class="valorant-guide-section-body">
+                    <ul>
+                        <li>Hold angles with a teammate whenever possible.</li>
+                        <li>Avoid repeatedly peeking the same position.</li>
+                        <li>Use utility to slow enemy pushes.</li>
+                        <li>Communicate enemy sightings immediately.</li>
+                        <li>Rotate when you have enough information.</li>
+                        <li>Don't abandon a site too early without a reason.</li>
+                    </ul>
+                    <h3>Retake Tips</h3>
+                    <ul>
+                        <li>Wait for teammates before retaking when possible.</li>
+                        <li>Coordinate flashes, smokes, and other abilities.</li>
+                        <li>Clear angles systematically.</li>
+                        <li>Focus on regaining site control rather than chasing individual kills.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>06</span><strong>Game Sense &amp; Strategy</strong><small>Read the map and make better decisions</small></summary>
+                <div class="valorant-guide-section-body">
+                    <h3>Map Awareness</h3>
+                    <ul>
+                        <li>Check your minimap regularly.</li>
+                        <li>Remember where enemies were last spotted.</li>
+                        <li>Pay attention to missing enemies.</li>
+                        <li>Understand common rotation routes.</li>
+                        <li>Recognize when the enemy team is faking a site attack.</li>
+                    </ul>
+                    <h3>Decision Making</h3>
+                    <ul>
+                        <li>Don't take fights without a reason.</li>
+                        <li>Know when to save your weapon.</li>
+                        <li>Avoid giving away unnecessary information.</li>
+                        <li>Play according to your team's advantage.</li>
+                        <li>Adapt your strategy when the enemy starts predicting your decisions.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>07</span><strong>Economy Guide</strong><small>Buy together and plan for future rounds</small></summary>
+                <div class="valorant-guide-section-body">
+                    <ul>
+                        <li>Coordinate purchases with your team.</li>
+                        <li>Avoid forcing expensive purchases when your team cannot afford them.</li>
+                        <li>Understand when to full buy, save, or force.</li>
+                        <li>Purchase shields and abilities based on your team's economy.</li>
+                        <li>Don't sacrifice the team's next-round economy for unnecessary equipment.</li>
+                    </ul>
+                    <p class="valorant-guide-note"><b>Tip:</b> Winning rounds matters, but managing your economy helps you stay competitive throughout the match.</p>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>08</span><strong>Communication &amp; Teamwork</strong><small>Clear callouts and coordinated play</small></summary>
+                <div class="valorant-guide-section-body">
+                    <ul>
+                        <li>Use short and accurate callouts.</li>
+                        <li>Share enemy locations and damage information.</li>
+                        <li>Communicate rotations and site pressure.</li>
+                        <li>Avoid unnecessary microphone noise.</li>
+                        <li>Don't blame teammates during the round.</li>
+                        <li>Play close enough to trade when the strategy requires it.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>09</span><strong>Competitive Climbing Guide</strong><small>Build consistency and avoid common mistakes</small></summary>
+                <div class="valorant-guide-section-body">
+                    <h3>To Improve Your Rank</h3>
+                    <ol>
+                        <li>Focus on consistency instead of chasing highlight plays.</li>
+                        <li>Master a small agent pool.</li>
+                        <li>Learn maps and common angles.</li>
+                        <li>Review your mistakes after every match.</li>
+                        <li>Avoid queuing when frustrated or tilted.</li>
+                        <li>Communicate and cooperate with your team.</li>
+                        <li>Focus on improving your decisions, not just your kill count.</li>
+                    </ol>
+                    <h3>Common Mistakes to Avoid</h3>
+                    <ul>
+                        <li>Constantly changing sensitivity.</li>
+                        <li>Taking unnecessary fights.</li>
+                        <li>Running and shooting.</li>
+                        <li>Ignoring the minimap.</li>
+                        <li>Playing too far away from teammates.</li>
+                        <li>Wasting abilities without a purpose.</li>
+                        <li>Blaming teammates instead of reviewing mistakes.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="valorant-guide-section">
+                <summary><span>10</span><strong>Daily Practice Routine</strong><small>A short, focused practice structure</small></summary>
+                <div class="valorant-guide-section-body">
+                    <div class="valorant-practice-table-wrap">
+                        <table class="valorant-practice-table">
+                            <thead><tr><th>Activity</th><th>Time</th></tr></thead>
+                            <tbody>
+                                <tr><td>Range warm-up</td><td>5 minutes</td></tr>
+                                <tr><td>Deathmatch</td><td>10 minutes</td></tr>
+                                <tr><td>Movement and counter-strafing practice</td><td>5 minutes</td></tr>
+                                <tr><td>Focused competitive matches</td><td>30–60 minutes</td></tr>
+                                <tr><td>Review mistakes</td><td>5 minutes</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="valorant-guide-note">Consistency is more valuable than spending hours practicing without a clear goal.</p>
+                </div>
+            </details>
+
+            <div class="valorant-guide-final">
+                <span>FINAL ADVICE</span>
+                <h3>Build the whole player, not just the aim.</h3>
+                <p>You don't need perfect aim to become a better VALORANT player. Positioning, communication, utility usage, decision-making, and consistency all matter.</p>
+                <p>Focus on improving one weakness at a time. Small improvements across multiple aspects of the game will make a noticeable difference.</p>
+            </div>
+            <div class="valorant-guide-footer"><span>VALORANT / PLAYER GUIDE</span><button type="button" data-valorant-guide-close>CLOSE GUIDE</button></div>
+        </div>
+    </section>
+</div>
+<div class="diagnostics-modal" id="diagnostics-modal" aria-hidden="true"><div class="diagnostics-backdrop"></div><div class="diagnostics-dialog"><div class="terminal-bar"><div class="terminal-lights"><i></i><i></i><i></i></div><span id="diagnostics-title">system://diagnostics</span><button id="diagnostics-close" type="button">ESC</button></div><div class="diagnostics-body" id="diagnostics-body"></div></div></div><div class="developer-mode-indicator" id="developer-mode-indicator">DEVELOPER MODE / ENABLED</div><div class="developer-panel" id="developer-panel" aria-hidden="true">
         <div class="developer-panel-inner">
             <div class="terminal-bar"><div class="terminal-lights"><i></i><i></i><i></i></div><span>dev://internal</span><button id="developer-panel-close" type="button">ESC</button></div>
             <div class="developer-panel-content">
@@ -175,4 +408,5 @@ access granted</pre>
 <script src="js/environment.js"></script>
 <script src="js/graphs.js"></script>
 <script src="js/data-systems.js"></script>
-<script src="js/activity.js"></script><script src="js/reveal.js"></script><script src="js/sidebar.js"></script><script src="js/portfolio-enhancements.js"></script></body></html>
+<script src="js/activity.js"></script><script src="js/reveal.js"></script><script src="js/sidebar.js"></script><script src="js/portfolio-enhancements.js"></script>
+<script src="js/valorant-guide.js"></script></body></html>
