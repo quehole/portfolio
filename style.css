@@ -3487,3 +3487,249 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 #tech-stack .stack-grid > .stack-card:first-child {
     grid-column: 1 / -1;
 }
+
+
+/* ------------------------------------------------------------------
+   Shared page rhythm: consistent section spacing across the portfolio
+------------------------------------------------------------------- */
+.page-main > .section {
+    padding-top: clamp(44px, 4.8vw, 62px);
+    padding-bottom: clamp(44px, 4.8vw, 62px);
+}
+.page-main > .section:first-child {
+    padding-top: clamp(34px, 3.8vw, 48px);
+}
+.page-main > .section:last-child {
+    padding-bottom: clamp(58px, 6vw, 78px);
+}
+.page-main > .section > .section-header {
+    margin-bottom: clamp(28px, 3vw, 38px);
+}
+.page-main .profile-grid {
+    gap: clamp(38px, 6vw, 78px);
+}
+.page-main .services-grid,
+.page-main .stack-grid,
+.page-main .lab-grid,
+.page-main .track-grid {
+    gap: 16px;
+}
+.page-main .service-card {
+    min-height: 0;
+    padding: 30px;
+}
+.page-main .service-card > p {
+    min-height: 0;
+    margin-bottom: 18px;
+}
+.page-main .stack-card {
+    padding: 26px;
+}
+.page-main .stack-card h3 {
+    margin: 15px 0 12px;
+    line-height: 1.25;
+}
+.page-main .stack-card p {
+    font-size: 12px;
+    line-height: 1.75;
+}
+.page-main .lab-card {
+    min-height: 210px;
+    padding: 24px;
+}
+.page-main .lab-card strong {
+    margin-top: 42px;
+}
+.page-main .github-recent {
+    padding: 28px;
+}
+.page-main .contribution-panel {
+    padding: 22px;
+}
+.page-main .activity-feed {
+    gap: 14px;
+}
+.page-main .contact-layout {
+    gap: clamp(36px, 6vw, 88px);
+}
+.page-main .esports-page-intro {
+    margin-bottom: 34px;
+}
+.page-main .esports-page-grid {
+    gap: 16px;
+}
+
+/* Work page: clearer introduction, balanced archive cards and filter controls. */
+.page-main > .section.work-page-intro:first-child {
+    padding-top: clamp(34px, 3.8vw, 48px);
+    padding-bottom: 28px;
+}
+.work-page-intro > .section-header {
+    margin-bottom: 22px;
+}
+.work-page-intro .featured-intro {
+    max-width: 760px;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(14px, 1.1vw, 15px);
+    line-height: 1.85;
+}
+body[data-page="work"] #projects-os {
+    padding-top: 42px;
+    padding-bottom: 58px;
+}
+body[data-page="work"] #projects-os > .section-header {
+    margin-bottom: 28px;
+}
+body[data-page="work"] .project-filter-panel {
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px;
+    border-radius: 14px;
+}
+body[data-page="work"] .project-filter-options {
+    gap: 8px;
+}
+body[data-page="work"] .project-filter-options button {
+    min-height: 40px;
+    padding-inline: 14px;
+}
+body[data-page="work"] .project-filter-status {
+    margin: 0;
+}
+body[data-page="work"] .project-explorer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+}
+body[data-page="work"] .project-group-label {
+    margin: 24px 0 0;
+    padding-bottom: 11px;
+    gap: 16px;
+}
+body[data-page="work"] .project-explorer-grid > .project-group-label:first-child {
+    margin-top: 2px;
+}
+body[data-page="work"] .project-os-card {
+    min-width: 0;
+    min-height: 318px;
+    padding: 24px;
+    border-radius: 16px;
+}
+body[data-page="work"] .project-os-card .project-brand-logo {
+    width: 48px;
+    height: 48px;
+    margin: 0 0 14px;
+    object-fit: contain;
+}
+body[data-page="work"] .project-os-card .project-os-status {
+    min-height: 2.7em;
+    line-height: 1.45;
+}
+body[data-page="work"] .project-os-card h3 {
+    margin-top: 15px;
+    font-size: clamp(17px, 1.35vw, 20px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+body[data-page="work"] .project-os-card p {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+body[data-page="work"] .project-os-card .project-os-stack {
+    gap: 6px;
+    padding-top: 18px;
+}
+body[data-page="work"] .project-os-card .project-os-stack span {
+    font-size: 8px;
+    line-height: 1.35;
+}
+body[data-page="work"] .project-os-actions {
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+}
+body[data-page="work"] .project-os-actions a,
+body[data-page="work"] .project-os-actions .project-unavailable {
+    max-width: 100%;
+    line-height: 1.4;
+}
+body[data-page="work"] .architecture-section {
+    padding-top: 52px;
+}
+body[data-page="work"] .architecture-section > .section-header {
+    margin-bottom: 28px;
+}
+body[data-page="work"] .project-graph-nodes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-inline: 20px;
+}
+body[data-page="work"] .project-graph-node {
+    min-width: 0;
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+    body[data-page="work"] .project-explorer-grid,
+    body[data-page="work"] .project-graph-nodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 680px) {
+    .page-main > .section {
+        padding-top: 42px;
+        padding-bottom: 42px;
+    }
+    .page-main > .section:first-child {
+        padding-top: 30px;
+    }
+    .page-main > .section:last-child {
+        padding-bottom: 60px;
+    }
+    .page-main > .section > .section-header {
+        margin-bottom: 28px;
+    }
+    .page-main .service-card {
+        padding: 24px;
+    }
+    .page-main .github-recent {
+        padding: 20px;
+    }
+    .page-main .contact-layout {
+        gap: 36px;
+    }
+    .page-main .esports-page-intro {
+        margin-bottom: 28px;
+    }
+    body[data-page="work"] .work-page-intro {
+        padding-bottom: 22px;
+    }
+    body[data-page="work"] #projects-os {
+        padding-top: 30px;
+        padding-bottom: 44px;
+    }
+    body[data-page="work"] .project-filter-panel {
+        gap: 14px;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    body[data-page="work"] .project-explorer-grid,
+    body[data-page="work"] .project-graph-nodes {
+        grid-template-columns: 1fr;
+    }
+    body[data-page="work"] .project-os-card {
+        min-height: 0;
+        padding: 22px;
+    }
+    body[data-page="work"] .project-os-card .project-os-status {
+        min-height: 0;
+    }
+    body[data-page="work"] .project-group-label {
+        margin-top: 18px;
+    }
+    body[data-page="work"] .project-graph-nodes {
+        padding-inline: 14px;
+    }
+}
