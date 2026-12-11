@@ -1,4 +1,6 @@
 (function initTerminal() {
+    const portfolioRoot = new URL("../", document.currentScript.src);
+    const pageUrl = (name, hash = "") => new URL(`html/${name}.html${hash}`, portfolioRoot).href;
     const form = document.getElementById("terminal-form");
     const input = document.getElementById("terminal-input");
     const output = document.getElementById("terminal-output");
@@ -43,17 +45,17 @@
         socials: () => ["GitHub   github.com/quehole", "Discord  discord.com/users/794143054117601310", "Instagram instagram.com/queholes", "YouTube  youtube.com/@quehole", "Twitch   twitch.tv/quehole", "Guns.lol guns.lol/quehole"],
         contact: () => ["quehole13@gmail.com"],
         clear: () => [],
-        logs: () => { location.href = "activity.html#activity"; return ["Opening the public development feed..."]; },
-        activity: () => { location.href = "activity.html"; return ["Opening GitHub activity..."]; },
-        lab: () => { location.href = "lab.html"; return ["Opening lab..."]; },
-        architecture: () => { location.href = "work.html#architecture"; return ["Opening project architecture..."]; },
+        logs: () => { location.href = pageUrl("activity", "#activity"); return ["Opening the public development feed..."]; },
+        activity: () => { location.href = pageUrl("activity"); return ["Opening GitHub activity..."]; },
+        lab: () => { location.href = pageUrl("lab"); return ["Opening lab..."]; },
+        architecture: () => { location.href = pageUrl("work", "#architecture"); return ["Opening project architecture..."]; },
         
         
-        contributions: () => { location.href = "activity.html#contributions"; return ["Opening GitHub contributions..."]; },
-        vault: () => { location.href = "lab.html#vault"; return ["Opening code vault..."]; },
+        contributions: () => { location.href = pageUrl("activity", "#contributions"); return ["Opening GitHub contributions..."]; },
+        vault: () => { location.href = pageUrl("lab", "#vault"); return ["Opening code vault..."]; },
         
         
-        playground: () => { location.href = "lab.html#playground"; return ["Opening code playground..."]; },
+        playground: () => { location.href = pageUrl("lab", "#playground"); return ["Opening code playground..."]; },
         
         focus: () => { window.dispatchEvent(new CustomEvent("portfolio:focus-toggle")); return [document.body.classList.contains("focus-mode") ? "Focus mode enabled." : "Focus mode disabled."]; },
         sound: () => { window.dispatchEvent(new CustomEvent("portfolio:sound-toggle")); return ["Ambient sound toggled."]; },
