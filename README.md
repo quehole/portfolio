@@ -19,7 +19,7 @@ See the Work section for the complete project index and individual case files.
 
 ## Architecture
 
-- `index.html`, `about.html`, `work.html`, `system.html`, `lab.html`, `contact.html`, `esports.html` — primary routes.
+- `index.html`, `about.html`, `work.html`, `system.html`, `lab.html`, `contact.html`, `gaming.html` — primary routes.
 - `projects/*/index.html` — individual project case files.
 - `style.css`, `project.css` — shared portfolio and case-study styling.
 - `data.js` — structured project and portfolio content.
