@@ -5051,3 +5051,17 @@ body.light-theme .focus-transition-label {
 @media (max-width: 850px) {
     .site-nav .nav-right > .focus-toggle { flex-basis: 34px; width: 34px; min-width: 34px; height: 34px; min-height: 34px; }
 }
+
+/* Control Panel close action: keep it in the drawer header and clear the floating toggle while open. */
+.sidebar-head .sidebar-close {
+    flex: 0 0 auto;
+}
+.sidebar-head .sidebar-close:hover {
+    border-color: rgba(var(--rgb-text),.32);
+    color: var(--text-bright);
+    background: rgba(var(--rgb-text),.045);
+}
+#sidebar-toggle.sidebar-toggle[aria-expanded="true"] {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
