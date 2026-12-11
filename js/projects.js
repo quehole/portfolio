@@ -41,7 +41,7 @@
         liquid: ["LAB / 001", "LIQUID INTERFACE", "The visual experiment behind the portfolio's organic glass object and motion language."],
         discord: ["LAB / 002", "DISCORD SYSTEMS", "Experiments around live presence, automation and event-driven interfaces."],
         terminal: ["LAB / 003", "TERMINAL UI", "The command interface connects project files, system actions, navigation and internal state."],
-        audio: ["LAB / 004", "AUDIO REACTIVITY", "Web Audio analysis drives the visualizer and subtly changes the liquid orb while ambient sound is playing."],
+        audio: ["INTERACTION", "INTERACTIVE MOTION", "The liquid orb responds to pointer movement and page scrolling, adding motion without taking attention away from the content."],
     };
     document.querySelectorAll(".lab-expand").forEach((button) => button.addEventListener("click", () => {
         const item = data[button.dataset.lab];
