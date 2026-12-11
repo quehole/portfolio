@@ -5015,3 +5015,39 @@ body.light-theme .focus-transition-label {
         word-break: normal;
     }
 }
+
+
+/* Focus Mode: a quiet reading preference, available on every page. */
+.site-nav .nav-right > .focus-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.site-nav .nav-right > .focus-toggle:hover,
+.site-nav .nav-right > .focus-toggle[aria-pressed="true"] {
+    color: var(--text);
+    border-color: rgba(var(--rgb-text),.3);
+    background: rgba(var(--rgb-text),.055);
+}
+.site-nav .nav-right > .focus-toggle[aria-pressed="true"] {
+    color: var(--surface-accent-solid);
+    border-color: rgba(var(--surface-accent),.55);
+    background: rgba(var(--surface-accent),.09);
+}
+.focus-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 850px) {
+    .site-nav .nav-right > .focus-toggle { flex-basis: 34px; width: 34px; min-width: 34px; height: 34px; min-height: 34px; }
+}
