@@ -100,7 +100,7 @@
         const execute = new AsyncFunction(
           "console", "fetch", "XMLHttpRequest", "WebSocket", "EventSource",
           "Worker", "SharedWorker", "importScripts", "indexedDB", "caches",
-          '"use strict";\n' + String(message.code || "")
+          '"use strict";\\n' + String(message.code || "")
         );
 
         const result = await execute(
