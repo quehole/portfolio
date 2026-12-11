@@ -4456,6 +4456,23 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
 }
 
 
+/* Keep the theme control aligned with the neighboring navigation buttons. */
+.site-nav .theme-toggle {
+    box-sizing: border-box;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+}
+@media (max-width: 850px) {
+    .site-nav .theme-toggle {
+        flex: 0 0 32px;
+        width: 32px;
+        min-width: 32px;
+        height: 34px;
+    }
+}
+
 /* Portfolio-wide gradient, outline and accent-glow treatment. */
 /* General portfolio surfaces use the site's pink accent; game sections retain their own colors. */
 :root {
