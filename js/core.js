@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }, { passive: true });
     }
 
-    const canAnimateOrb = () => Boolean(orb && !reducedMotion && !document.hidden && window.innerWidth > 850);
+    const canAnimateOrb = () => Boolean(orb && finePointer && !reducedMotion && !document.hidden && window.innerWidth > 850);
     const animateOrb = () => {
         orbFrame = 0;
         if (!canAnimateOrb()) return;
