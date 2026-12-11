@@ -1,4 +1,7 @@
 (function initCommandPalette() {
+    const portfolioRoot = new URL("../", document.currentScript.src);
+    const pageUrl = (name, hash = "") => new URL(`html/${name}.html${hash}`, portfolioRoot).href;
+    const rootUrl = (path) => new URL(path, portfolioRoot).href;
     const palette = document.getElementById("command-palette");
     const search = document.getElementById("palette-search");
     const list = document.getElementById("palette-list");
@@ -9,23 +12,23 @@
     if (!palette || !search || !list) return;
 
     const items = [
-        { title: "About", description: "View profile and background", key: "G A", action: () => location.href = "about.html" },
-        { title: "Gaming", description: "Open gaming profiles and achievements", key: "G E", action: () => location.href = "gaming.html" },
-        { title: "Work", description: "Browse projects and case studies", key: "G P", action: () => location.href = "work.html" },
-        { title: "Command Line", description: "Open the interactive terminal", key: "G T", action: () => { location.href = "lab.html#terminal"; } },
-        { title: "GitHub Activity", description: "View public repositories and contribution history", key: "G H", action: () => location.href = "activity.html#github" },
-        { title: "Lab / Experiments", description: "Open the experimental workbench", key: "G L", action: () => location.href = "lab.html" },
-        { title: "Now Building", description: "See the current active project", key: "G B", action: () => location.href = "index.html#building" },
+        { title: "About", description: "View profile and background", key: "G A", action: () => location.href = pageUrl("about") },
+        { title: "Gaming", description: "Open gaming profiles and achievements", key: "G E", action: () => location.href = pageUrl("gaming") },
+        { title: "Work", description: "Browse projects and case studies", key: "G P", action: () => location.href = pageUrl("work") },
+        { title: "Command Line", description: "Open the interactive terminal", key: "G T", action: () => { location.href = pageUrl("lab", "#terminal"); } },
+        { title: "GitHub Activity", description: "View public repositories and contribution history", key: "G H", action: () => location.href = pageUrl("activity", "#github") },
+        { title: "Lab / Experiments", description: "Open the experimental workbench", key: "G L", action: () => location.href = pageUrl("lab") },
+        { title: "Now Building", description: "See the current active project", key: "G B", action: () => location.href = rootUrl("index.html#building") },
         { title: "Developer Mode", description: "Open experimental interface controls", key: "CTRL + SHIFT + D", action: () => window.dispatchEvent(new CustomEvent("portfolio:developer-toggle")) },
         { title: "Focus Mode", description: "Reduce the interface to essentials", key: "F", action: () => window.dispatchEvent(new CustomEvent("portfolio:focus-toggle")) },
         { title: "Ambient Sound", description: "Toggle the optional background sound", key: "↗", action: () => window.dispatchEvent(new CustomEvent("portfolio:sound-toggle")) },
-        { title: "Technical Skills", description: "View the technologies and tools I use", key: "↗", action: () => location.href = "about.html#tech-stack" },
-        { title: "SZH", description: "Open the active project case file", key: "↗", action: () => location.href = "projects/szh/" },
-        { title: "Pretend", description: "Open the multifunctional Discord bot case file", key: "↗", action: () => location.href = "projects/pretend/" },
-        { title: "Development Feed", description: "View recent public GitHub events", key: "↗", action: () => location.href = "activity.html#activity" },
-        { title: "Architecture", description: "Explore project system graphs", key: "↗", action: () => location.href = "work.html#architecture" },
-        { title: "Code Playground", description: "Run a local JavaScript experiment", key: "↗", action: () => location.href = "lab.html#playground" },
-        { title: "Contact", description: "Send an email", key: "G C", action: () => location.href = "contact.html" },
+        { title: "Technical Skills", description: "View the technologies and tools I use", key: "↗", action: () => location.href = pageUrl("about", "#tech-stack") },
+        { title: "SZH", description: "Open the active project case file", key: "↗", action: () => location.href = rootUrl("projects/szh/") },
+        { title: "Pretend", description: "Open the multifunctional Discord bot case file", key: "↗", action: () => location.href = rootUrl("projects/pretend/") },
+        { title: "Development Feed", description: "View recent public GitHub events", key: "↗", action: () => location.href = pageUrl("activity", "#activity") },
+        { title: "Architecture", description: "Explore project system graphs", key: "↗", action: () => location.href = pageUrl("work", "#architecture") },
+        { title: "Code Playground", description: "Run a local JavaScript experiment", key: "↗", action: () => location.href = pageUrl("lab", "#playground") },
+        { title: "Contact", description: "Send an email", key: "G C", action: () => location.href = pageUrl("contact") },
         { title: "Open SZH", description: "Visit the active project", key: "↗", action: () => window.open("https://quehole.github.io/szh-website/", "_blank", "noopener,noreferrer") },
         { title: "GitHub", description: "Open github.com/quehole", key: "↗", action: () => window.open("https://github.com/quehole", "_blank", "noopener,noreferrer") },
         { title: "Discord", description: "Open Discord profile", key: "↗", action: () => window.open("https://discord.com/users/794143054117601310", "_blank", "noopener,noreferrer") },
