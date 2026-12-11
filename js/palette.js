@@ -32,6 +32,7 @@
         { title: "Open SZH", description: "Visit the active project", key: "↗", action: () => window.open("https://quehole.github.io/szh-website/", "_blank", "noopener,noreferrer") },
         { title: "GitHub", description: "Open github.com/quehole", key: "↗", action: () => window.open("https://github.com/quehole", "_blank", "noopener,noreferrer") },
         { title: "Discord", description: "Open Discord profile", key: "↗", action: () => window.open("https://discord.com/users/794143054117601310", "_blank", "noopener,noreferrer") },
+        { title: "Guns.lol", description: "Open guns.lol/quehole", key: "↗", action: () => window.open("https://guns.lol/quehole", "_blank", "noopener,noreferrer") },
         { title: "Email", description: "quehole13@gmail.com", key: "↗", action: () => window.location.href = "mailto:quehole13@gmail.com" }
     ];
 
