@@ -4417,6 +4417,78 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     font-size: 14px;
     font-weight: 400;
 }
+.roblox-game-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+    gap: 18px 28px;
+    margin-top: 16px;
+    padding: 25px;
+    border-color: rgba(var(--game-accent), .28);
+    background:
+        radial-gradient(circle at 88% 10%, rgba(var(--game-accent), .13), transparent 38%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+.roblox-game-feature-top,
+.roblox-game-feature-copy,
+.roblox-game-feature-note,
+.roblox-game-feature-link {
+    grid-column: 1 / -1;
+}
+.roblox-game-feature-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.roblox-game-project-status {
+    color: var(--game-accent-solid);
+    font: 8px var(--mono);
+    letter-spacing: .12em;
+}
+.roblox-game-feature-copy h3 {
+    margin-top: 9px;
+    color: var(--text-strong);
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: -.055em;
+}
+.roblox-game-feature-copy p,
+.roblox-game-feature-note {
+    max-width: 760px;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.75;
+}
+.roblox-game-feature-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    grid-column: 1 / -1;
+}
+.roblox-game-feature-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px;
+    border: 1px solid rgba(var(--game-accent), .16);
+    border-radius: 8px;
+    background: rgba(var(--rgb-text), .025);
+}
+.roblox-game-feature-stats strong {
+    color: var(--game-accent-solid);
+    font: 700 22px var(--mono);
+}
+.roblox-game-feature-stats span {
+    color: var(--muted);
+    font: 8px var(--mono);
+    letter-spacing: .09em;
+}
+.roblox-game-feature-note { margin-top: -6px; }
+.roblox-game-feature-link { margin-top: 0; }
+@media(max-width:620px) {
+    .roblox-game-feature { padding: 19px; }
+    .roblox-game-feature-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .esports-game-section#roblox .roblox-profile-card,
 .esports-game-section#roblox .roblox-community-card {
     border-color: rgba(var(--game-accent), .22);
