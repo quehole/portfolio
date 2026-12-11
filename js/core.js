@@ -94,38 +94,55 @@ document.addEventListener("DOMContentLoaded", () => {
     let mouseY = window.innerHeight / 2;
     let orbX = 0;
     let orbY = 0;
-    let scrollY = window.scrollY || 0;
     let orbScroll = 0;
-
-    window.addEventListener("scroll", () => {
-        scrollY = window.scrollY || 0;
-    }, { passive: true });
-
-    window.addEventListener("mousemove", (event) => {
-        mouseX = event.clientX;
-        mouseY = event.clientY;
-    }, { passive: true });
+    let orbFrame = 0;
 
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (orb && !reducedMotion && window.innerWidth > 850) {
-        const animateOrb = () => {
-            if (document.hidden || window.innerWidth <= 850) {
-                requestAnimationFrame(animateOrb);
-                return;
-            }
-            const targetX = (mouseX / window.innerWidth - 0.5) * 22;
-            const targetY = (mouseY / window.innerHeight - 0.5) * 18;
-            const targetScroll = Math.max(-170, Math.min(22, -scrollY * 0.22));
-            orbX += (targetX - orbX) * 0.035;
-            orbY += (targetY - orbY) * 0.035;
-            orbScroll += (targetScroll - orbScroll) * 0.045;
-            orb.style.setProperty("--orb-x", `${orbX}px`);
-            orb.style.setProperty("--orb-y", `${orbY}px`);
-            orb.style.setProperty("--orb-scroll-y", `${orbScroll}px`);
-            requestAnimationFrame(animateOrb);
-        };
-        requestAnimationFrame(animateOrb);
+    const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+
+    if (finePointer) {
+        window.addEventListener("mousemove", (event) => {
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+        }, { passive: true });
     }
+
+    const canAnimateOrb = () => Boolean(orb && !reducedMotion && !document.hidden && window.innerWidth > 850);
+    const animateOrb = () => {
+        orbFrame = 0;
+        if (!canAnimateOrb()) return;
+
+        const targetX = finePointer ? (mouseX / window.innerWidth - 0.5) * 22 : 0;
+        const targetY = finePointer ? (mouseY / window.innerHeight - 0.5) * 18 : 0;
+        const currentScrollY = window.scrollY || 0;
+        const targetScroll = Math.max(-170, Math.min(22, -currentScrollY * 0.22));
+        orbX += (targetX - orbX) * 0.035;
+        orbY += (targetY - orbY) * 0.035;
+        orbScroll += (targetScroll - orbScroll) * 0.045;
+        orb.style.setProperty("--orb-x", `${orbX}px`);
+        orb.style.setProperty("--orb-y", `${orbY}px`);
+        orb.style.setProperty("--orb-scroll-y", `${orbScroll}px`);
+        orbFrame = requestAnimationFrame(animateOrb);
+    };
+
+    const startOrbAnimation = () => {
+        if (canAnimateOrb() && !orbFrame) orbFrame = requestAnimationFrame(animateOrb);
+    };
+    const stopOrbAnimation = () => {
+        if (!orbFrame) return;
+        cancelAnimationFrame(orbFrame);
+        orbFrame = 0;
+    };
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 850) startOrbAnimation();
+        else stopOrbAnimation();
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopOrbAnimation();
+        else startOrbAnimation();
+    });
+    startOrbAnimation();
 
     /* ------------------------------
        Local clock
