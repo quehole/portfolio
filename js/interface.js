@@ -105,29 +105,7 @@
     }));
 })();
 
-/* ------------------------------
-   About terminal
------------------------------- */
-(function initAboutTerminal() {
-    const form = document.getElementById("about-terminal-form");
-    const input = document.getElementById("about-terminal-command");
-    const output = document.getElementById("about-terminal-output");
-    if (!form || !input || !output) return;
-    const responses = {
-        whoami: "Abdullah (@quehole)  /  Full-Stack Developer",
-        focus: "Web applications · APIs · image rendering · software utilities",
-        experience: "Project work across SvelteKit applications, Node.js image rendering, API integrations and Python utilities.",
-        stack: "JavaScript · TypeScript · Python · Node.js · SvelteKit · Tailwind CSS · Sharp · Resvg",
-        about: "I build software across web applications, APIs, automation and developer tools, learning through practical iteration."
-    };
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const command = input.value.trim().toLowerCase();
-        output.innerHTML = responses[command] ? `<strong>${command}</strong>  /  ${responses[command]}` : `Command not found. Try <strong>whoami</strong>, <strong>focus</strong>, <strong>experience</strong>, <strong>stack</strong> or <strong>about</strong>.`;
-        input.value = "";
-        window.dispatchEvent(new CustomEvent("portfolio:log", { detail:{ code:"ABOUT", message:`command: ${command || "empty"}` } }));
-    });
-})();
+
 
 /* ------------------------------
    Ambient sound / BGM selector + visualizer
