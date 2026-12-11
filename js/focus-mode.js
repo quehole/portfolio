@@ -1,8 +1,11 @@
 (() => {
+    "use strict";
+
     const button = document.getElementById("focus-toggle");
     if (!button) return;
 
     const storageKey = "quehole-focus-mode";
+
     const setFocusMode = (enabled) => {
         document.body.classList.toggle("focus-mode", enabled);
         button.setAttribute("aria-pressed", String(enabled));
@@ -11,7 +14,7 @@
     };
 
     try {
-        setFocusMode(sessionStorage.getItem(storageKey) === "on");
+        setFocusMode(localStorage.getItem(storageKey) === "on");
     } catch {
         setFocusMode(false);
     }
@@ -20,10 +23,16 @@
         const enabled = !document.body.classList.contains("focus-mode");
         setFocusMode(enabled);
         try {
-            if (enabled) sessionStorage.setItem(storageKey, "on");
-            else sessionStorage.removeItem(storageKey);
+            if (enabled) localStorage.setItem(storageKey, "on");
+            else localStorage.removeItem(storageKey);
         } catch {
-            // Focus Mode still works for the current page if storage is unavailable.
+            // Focus Mode remains available for the current page if storage is unavailable.
+        }
+    });
+
+    window.addEventListener("storage", (event) => {
+        if (event.key === storageKey || event.key === null) {
+            setFocusMode(event.newValue === "on");
         }
     });
 })();
