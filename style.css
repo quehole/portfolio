@@ -4115,3 +4115,19 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     color: var(--guide-accent-solid);
     background: rgba(var(--guide-accent), .07);
 }
+
+/* Fade the guide's terminal header away while reading, then restore it at scroll top. */
+.valorant-guide-bar {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .32s ease, transform .38s cubic-bezier(.2,.75,.25,1);
+    will-change: opacity, transform;
+}
+.valorant-guide-dialog.header-faded .valorant-guide-bar {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .valorant-guide-bar { transition: none; }
+}
