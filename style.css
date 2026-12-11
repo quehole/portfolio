@@ -759,7 +759,6 @@ body,
 .palette,
 .diagnostics-dialog,
 .shortcut-overlay,
-.unknown-overlay,
 .arch-node,
 .architecture-panel,
 .playground-editor,
@@ -1998,7 +1997,6 @@ body.light-theme .developer-panel-inner,
 body.light-theme .case-study-dialog,
 body.light-theme .diagnostics-dialog,
 body.light-theme .shortcut-dialog,
-body.light-theme .unknown-dialog,
 body.light-theme .playground,
 body.light-theme .architecture-wrap,
 body.light-theme .history-item {
@@ -2036,7 +2034,6 @@ body.light-theme .palette-backdrop,
 body.light-theme .project-terminal,
 body.light-theme .diagnostics-modal,
 body.light-theme .developer-panel,
-body.light-theme .unknown-overlay,
 body.light-theme .case-study-backdrop,
 body.light-theme .shortcut-overlay::before,
 body.light-theme .mobile-menu-backdrop {
@@ -2155,8 +2152,7 @@ body.light-theme .project-terminal-dialog,
 body.light-theme .developer-panel-inner,
 body.light-theme .case-study-dialog,
 body.light-theme .diagnostics-dialog,
-body.light-theme .shortcut-dialog,
-body.light-theme .unknown-dialog {
+body.light-theme .shortcut-dialog {
     background: var(--panel);
     color: var(--text);
 }
@@ -2165,8 +2161,7 @@ body.light-theme .terminal-input-row,
 body.light-theme .project-terminal-body,
 body.light-theme .developer-panel pre,
 body.light-theme .playground textarea,
-body.light-theme .playground pre,
-body.light-theme .unknown-body pre {
+body.light-theme .playground pre {
     background: var(--panel-deep);
 }
 body.light-theme .terminal-input-row input,
@@ -2176,7 +2171,6 @@ body.light-theme .palette-backdrop,
 body.light-theme .project-terminal,
 body.light-theme .diagnostics-modal,
 body.light-theme .developer-panel,
-body.light-theme .unknown-overlay,
 body.light-theme .case-study-backdrop,
 body.light-theme .shortcut-overlay::before,
 body.light-theme .mobile-menu-backdrop { background: rgba(20,20,18,.38); }
