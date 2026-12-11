@@ -55,30 +55,6 @@
 })();
 
 /* ------------------------------
-   Boot sequence (once per session)
------------------------------- */
-(function initBootSequence() {
-    const screen = document.getElementById("boot-screen");
-    const message = document.getElementById("boot-message");
-    const progress = document.getElementById("boot-progress-bar");
-    if (!screen || !message || !progress) return;
-    try {
-        if (sessionStorage.getItem("abdullah-boot-seen")) { screen.classList.add("done"); return; }
-        sessionStorage.setItem("abdullah-boot-seen", "1");
-    } catch { screen.classList.add("done"); return; }
-    const messages = ["INITIALIZING INTERFACE", "LOADING WORK", "READY"];
-    let index = 0;
-    const tick = () => {
-        message.textContent = messages[index];
-        progress.style.width = `${Math.min(100, (index + 1) * 34)}%`;
-        index += 1;
-        if (index < messages.length) setTimeout(tick, 150);
-        else setTimeout(() => screen.classList.add("done"), 220);
-    };
-    setTimeout(tick, 60);
-})();
-
-/* ------------------------------
    Project case file terminal
 ------------------------------ */
 (function initProjectTerminal() {
