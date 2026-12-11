@@ -238,68 +238,6 @@ window.PORTFOLIO_DATA = {
       "pinned": false
     }
   ],
-  "timeline": [
-    [
-      "01",
-      "UTA",
-      "A SvelteKit utility for YouTube video metadata and thumbnail workflows, alongside browser-based tools for user-selected local media. It does not extract YouTube video or audio streams."
-    ],
-    [
-      "02",
-      "GRAPHGARDEN",
-      "A Python CLI adaptation that generates synthetic, date-adjusted Git commits and pushes them to a selected remote repository."
-    ],
-    [
-      "03",
-      "SPOTIFY ACTIVITY CARD",
-      "A Vercel serverless image endpoint that reads Spotify activity through Lanyard and renders a PNG card using SVG, Sharp and Resvg."
-    ],
-    [
-      "04",
-      "FLUXBOX",
-      "A temporary-email utility project, previously known as SZH Mail. Its current source and working feature set have not been independently verified."
-    ],
-    [
-      "05",
-      "FINDA",
-      "A storefront project built around a distinctive orange, dark and beige visual identity. Current commerce functionality has not been independently verified."
-    ],
-    [
-      "06",
-      "SZH DEVELOPMENT",
-      "A development initiative associated with custom development, cybersecurity and social-growth services; current delivery details are not independently verified."
-    ],
-    [
-      "07",
-      "PRETEND",
-      "A multifunctional Discord bot project focused on server tools, automation and extensible workflows."
-    ],
-    [
-      "08",
-      "NAVITHINGY",
-      "A previously listed desktop client project for Navidrome and Subsonic music servers. Current implementation details have not been re-audited."
-    ],
-    [
-      "09",
-      "TIDAL SUBSONIC",
-      "A previously listed compatibility-layer project connecting Tidal and Subsonic workflows. Current implementation details have not been re-audited."
-    ],
-    [
-      "10",
-      "PEEKLESS",
-      "A previously listed privacy-focused search project. Current implementation details have not been re-audited."
-    ],
-    [
-      "11",
-      "HERCULEAN ESPORTS",
-      "An esports organization founded and owned by Abdullah; profile details are documented on the Esports page."
-    ],
-    [
-      "12",
-      "RELOADED 2.0",
-      "A Roblox multiplayer game project focused on 5v5 modes, player progression, modular game systems and cross-platform controls."
-    ]
-  ],
   "codeVault": [
     {
       "id": "theme",
@@ -329,40 +267,5 @@ window.PORTFOLIO_DATA = {
       "description": "The visual layer receives a normalized level from the audio analyser.",
       "code": "window.dispatchEvent(new CustomEvent(\"portfolio:audio-level\", {\n  detail: { level }\n}));"
     }
-  ],
-  "architecture": {
-    "portfolio": [
-      "PORTFOLIO",
-      "PROJECTS",
-      "GITHUB",
-      "LAB",
-      "TERMINAL"
-    ],
-    "projects": [
-      "UTA",
-      "SPOTIFY ACTIVITY CARD",
-      "GRAPHGARDEN",
-      "PRETEND",
-      "SZH",
-      "FINDA",
-      "FLUXBOX",
-      "NAVITHINGY",
-      "TIDAL SUBSONIC",
-      "PEEKLESS",
-      "RELOADED 2.0"
-    ],
-    "systems": [
-      "YOUTUBE DATA API",
-      "LANYARD",
-      "SVG / PNG",
-      "LOCAL MEDIA",
-      "DISCORD",
-      "GIT",
-      "STORE EXPERIENCE",
-      "TEMPORARY EMAIL",
-      "ROBLOX STUDIO",
-      "LUAU",
-      "MULTIPLAYER GAME SYSTEMS"
-    ]
-  }
+  ]
 };
