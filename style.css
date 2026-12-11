@@ -4823,3 +4823,100 @@ body.light-theme .focus-transition-label {
 .site-nav .nav-right > .sidebar-toggle span {
     display: none;
 }
+
+
+/* Performance and responsive consistency pass. */
+/* Keep reveal transitions lightweight: do not pin every animated section to a GPU layer. */
+.reveal,
+.reveal.active {
+    will-change: auto;
+}
+
+/* The decorative orb remains visible and interactive, but avoids continuous mobile animation. */
+@media (max-width: 850px), (pointer: coarse) {
+    .orb-wireframe,
+    .orb-rotation,
+    .orb-satellite,
+    .orb-signal {
+        animation: none !important;
+    }
+}
+
+/* Prevent grid and flex children from forcing page-width overflow on narrow screens. */
+@media (max-width: 850px) {
+    .page-main,
+    .page-main > *,
+    .page-main .section,
+    .page-main .section > *,
+    .page-main .hero-copy,
+    .page-main .hero-bottom,
+    .page-main .hero-bottom > div,
+    .page-main .home-featured-grid,
+    .page-main .services-grid,
+    .page-main .profile-grid,
+    .page-main .project-explorer-grid,
+    .page-main .activity-feed,
+    .page-main .lab-grid,
+    .page-main .stack-grid,
+    .page-main .setup-grid,
+    .page-main .history-grid,
+    .page-main .esports-page-grid,
+    .page-main .roblox-profile-layout,
+    .page-main .roblox-communities {
+        min-width: 0;
+    }
+
+    .page-main img,
+    .page-main video,
+    .page-main canvas,
+    .page-main svg {
+        max-width: 100%;
+    }
+
+    .page-main pre,
+    .page-main code,
+    .page-main .repo-item strong,
+    .page-main .activity-item,
+    .page-main .hardware-card,
+    .page-main .setup-card {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Keep narrow-phone card layouts readable instead of compressing two columns. */
+@media (max-width: 600px) {
+    .page-main .roblox-communities,
+    .page-main .esports-page-grid,
+    .page-main .history-grid,
+    .page-main .setup-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-main .esports-info-card,
+    .page-main .esports-team-card,
+    .page-main .roblox-community-card,
+    .page-main .service-card,
+    .page-main .stack-card,
+    .page-main .lab-card {
+        min-width: 0;
+    }
+
+    .page-main .esports-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-main .esports-detail-grid > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .page-main .section-header {
+        align-items: center;
+        min-width: 0;
+    }
+
+    .page-main .section-header h2 {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
