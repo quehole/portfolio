@@ -3984,10 +3984,10 @@ body.light-theme .minecraft-account-history { background:rgba(231,49,157,.055); 
     color: var(--game-accent-solid);
 }
 
-/* Dedicated blue accent for the VALORANT tips and guides resource. */
+/* Dedicated magenta accent for the VALORANT tips and guides resource. */
 .esports-valorant-guide {
-    --guide-accent: 96, 165, 250;
-    --guide-accent-solid: #60a5fa;
+    --guide-accent: 232, 121, 249;
+    --guide-accent-solid: #e879f9;
     border-color: rgba(var(--guide-accent), .24);
     background:
         radial-gradient(circle at 85% 12%, rgba(var(--guide-accent), .09), transparent 42%),
@@ -4190,7 +4190,7 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 14px 24px rgba(38, 190, 238, .2));
+    filter: drop-shadow(0 14px 24px rgba(232, 121, 249, .24));
 }
 @media(max-width:900px) {
     .esports-valorant-guide .esports-guide-mark {
@@ -4234,4 +4234,183 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     background:
         radial-gradient(circle at 90% 15%, rgba(var(--game-accent), .1), transparent 40%),
         linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+
+
+/* Roblox profile: blue identity, owned-community cards, and matching gradients. */
+.esports-game-section#roblox {
+    --game-accent: 0, 162, 255;
+    --game-accent-solid: #00a2ff;
+}
+.esports-hub-nav a[href="#roblox"]:hover {
+    border-color: rgba(0, 162, 255, .48);
+}
+.esports-hub-nav a[href="#roblox"] span {
+    color: #00a2ff;
+}
+.roblox-profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+.roblox-profile-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 3vw, 30px);
+}
+.roblox-profile-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 30px 0 25px;
+}
+.roblox-profile-mark {
+    width: 66px;
+    height: 66px;
+    flex: 0 0 66px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(var(--game-accent), .38);
+    border-radius: 16px 7px 14px 8px;
+    color: var(--game-accent-solid);
+    background: rgba(var(--game-accent), .075);
+    box-shadow: 0 0 28px rgba(var(--game-accent), .12);
+    transform: rotate(-4deg);
+}
+.roblox-profile-mark span {
+    font: 800 39px/.9 var(--mono);
+    letter-spacing: -.12em;
+    transform: rotate(4deg);
+}
+.roblox-profile-copy h3 {
+    color: var(--text-strong);
+    font-size: clamp(25px, 3.2vw, 38px);
+    line-height: 1;
+    letter-spacing: -.065em;
+    overflow-wrap: anywhere;
+}
+.roblox-profile-copy p {
+    margin-top: 9px;
+    color: var(--game-accent-solid);
+    font: 8px var(--mono);
+    letter-spacing: .13em;
+}
+.roblox-profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 17px 0 22px;
+    margin-bottom: 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+.roblox-profile-stats>div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+.roblox-profile-stats span,
+.roblox-community-meta span {
+    color: var(--dim);
+    font: 8px var(--mono);
+    letter-spacing: .12em;
+}
+.roblox-profile-stats strong {
+    color: var(--game-accent-solid);
+    font: 12px var(--mono);
+    overflow-wrap: anywhere;
+}
+.roblox-profile-card .esports-action-link {
+    border-color: rgba(var(--game-accent), .25);
+    background: rgba(var(--game-accent), .045);
+}
+.roblox-profile-card .esports-action-link:hover {
+    border-color: rgba(var(--game-accent), .58);
+    background: rgba(var(--game-accent), .085);
+}
+.roblox-profile-card .esports-action-link strong,
+.roblox-profile-card .esports-action-link b {
+    color: var(--game-accent-solid);
+}
+.roblox-communities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.roblox-communities-heading {
+    grid-column: 1 / -1;
+    padding: 2px 2px 4px;
+}
+.roblox-communities-heading>span,
+.roblox-community-index {
+    color: var(--game-accent-solid);
+    font: 8px var(--mono);
+    letter-spacing: .13em;
+}
+.roblox-communities-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+.roblox-community-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 22px;
+}
+.roblox-community-card h3 {
+    margin-top: 27px;
+    color: var(--text-strong);
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.25;
+    letter-spacing: -.045em;
+}
+.roblox-community-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 19px;
+}
+.roblox-community-meta strong {
+    color: var(--game-accent-solid);
+    font: 10px var(--mono);
+}
+.roblox-community-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(var(--game-accent), .18);
+    color: var(--game-accent-solid);
+    font: 8px var(--mono);
+    letter-spacing: .1em;
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease;
+}
+.roblox-community-link:hover {
+    color: var(--text-strong);
+    border-color: rgba(var(--game-accent), .5);
+}
+.roblox-community-link b {
+    font-size: 14px;
+    font-weight: 400;
+}
+.esports-game-section#roblox .roblox-profile-card,
+.esports-game-section#roblox .roblox-community-card {
+    border-color: rgba(var(--game-accent), .22);
+    background:
+        radial-gradient(circle at 90% 12%, rgba(var(--game-accent), .11), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+@media(max-width:900px) {
+    .roblox-profile-layout { grid-template-columns: 1fr; }
+}
+@media(max-width:620px) {
+    .roblox-communities { grid-template-columns: 1fr; }
+    .roblox-community-card { min-height: 190px; }
 }
