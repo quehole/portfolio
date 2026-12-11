@@ -3733,3 +3733,10 @@ body[data-page="work"] .project-graph-node {
         padding-inline: 14px;
     }
 }
+
+
+/* Keep the secondary Esports nav underline aligned with its label, not its separator padding. */
+.site-nav .nav-links .nav-link-secondary::after {
+    left: 16px;
+    right: 0;
+}
