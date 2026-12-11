@@ -16,26 +16,6 @@
 })();
 
 /* ------------------------------
-   Build mode + shortcut overlay
------------------------------- */
-(function initModes() {
-    const overlay = document.getElementById("shortcut-overlay");
-    const close = document.getElementById("shortcut-close");
-    const toggleBuild = () => {
-        const enabled = document.body.classList.toggle("build-mode");
-        window.dispatchEvent(new CustomEvent("portfolio:log", { detail:{ code:"BUILD", message:enabled ? "build mode enabled" : "build mode disabled" } }));
-    };
-    window.addEventListener("portfolio:build-toggle", toggleBuild);
-    close?.addEventListener("click", () => overlay?.classList.remove("open"));
-    window.addEventListener("keydown", (event) => {
-        if (event.key === "?") { overlay?.classList.toggle("open"); return; }
-        if (event.key === "Escape") overlay?.classList.remove("open");
-        if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "b") { event.preventDefault(); toggleBuild(); }
-    });
-})();
-
-
-/* ------------------------------
    Mobile navigation
 ------------------------------ */
 (function initMobileMenu() {
