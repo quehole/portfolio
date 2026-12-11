@@ -4037,3 +4037,81 @@ body.light-theme .minecraft-account-history { background:rgba(231,49,157,.055); 
 .esports-team-strip .esports-action-link b {
     color: var(--team-accent-solid);
 }
+
+/* Final Minecraft accent pass: remove the remaining inherited pink details. */
+.esports-game-section.minecraft-game-section .minecraft-status {
+    border-color: rgba(var(--game-accent), .32);
+    color: var(--game-accent-solid);
+}
+.esports-game-section.minecraft-game-section .minecraft-avatar-frame {
+    border-color: rgba(var(--game-accent), .48);
+    background: rgba(var(--game-accent), .045);
+    box-shadow: 0 0 0 6px rgba(var(--game-accent), .055), 0 20px 40px rgba(0,0,0,.18);
+}
+.esports-game-section.minecraft-game-section .minecraft-identity-kicker,
+.esports-game-section.minecraft-game-section .minecraft-identity-copy h3 em,
+.esports-game-section.minecraft-game-section .minecraft-account-history>span,
+.esports-game-section.minecraft-game-section .minecraft-achievement-number,
+.esports-game-section.minecraft-game-section .minecraft-achievement-word {
+    color: var(--game-accent-solid);
+}
+.esports-game-section.minecraft-game-section .minecraft-account-row>a:hover,
+.esports-game-section.minecraft-game-section .minecraft-inline-link:hover {
+    color: var(--game-accent-solid);
+}
+.esports-game-section.minecraft-game-section .minecraft-account-history {
+    border-color: rgba(var(--game-accent), .2);
+    background: rgba(var(--game-accent), .035);
+}
+.esports-game-section.minecraft-game-section .minecraft-achievement-feature {
+    background:
+        radial-gradient(circle at 90% 15%, rgba(var(--game-accent), .1), transparent 40%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .055), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+body.light-theme .esports-game-section.minecraft-game-section .minecraft-account-history {
+    background: rgba(var(--game-accent), .055);
+}
+
+/* Gold identity accent also carries through the full VALORANT Tips & Guides popup. */
+.valorant-guide-dialog {
+    --guide-accent: 212, 175, 55;
+    --guide-accent-solid: #D4AF37;
+    border-color: rgba(var(--guide-accent), .34);
+}
+.valorant-guide-bar {
+    border-bottom: 1px solid rgba(var(--guide-accent), .24);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.valorant-guide-close:hover {
+    border-color: rgba(var(--guide-accent), .58);
+    color: var(--guide-accent-solid);
+    background: rgba(var(--guide-accent), .07);
+}
+.valorant-guide-kicker,
+.valorant-guide-section summary>span,
+.valorant-guide-final>span {
+    color: var(--guide-accent-solid);
+}
+.valorant-guide-section[open] {
+    border-color: rgba(var(--guide-accent), .34);
+    background: rgba(var(--guide-accent), .025);
+}
+.valorant-guide-section[open] summary>span,
+.valorant-guide-section[open] summary:after {
+    color: var(--guide-accent-solid);
+}
+.valorant-guide-note {
+    border-left-color: rgba(var(--guide-accent), .72);
+    background: rgba(var(--guide-accent), .055);
+}
+.valorant-guide-final {
+    border-color: rgba(var(--guide-accent), .28);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(var(--guide-accent), .09), transparent 48%),
+        linear-gradient(140deg, rgba(var(--rgb-text), .06), rgba(var(--rgb-text), .012));
+}
+.valorant-guide-footer button:hover {
+    border-color: rgba(var(--guide-accent), .58);
+    color: var(--guide-accent-solid);
+    background: rgba(var(--guide-accent), .07);
+}
