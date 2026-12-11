@@ -3479,3 +3479,5 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 .nav-links .nav-link-secondary:hover, .nav-links .nav-link-secondary[aria-current="page"] { color:var(--text-bright); }
 .home-contact-section { border-top:1px solid var(--line); }
 .home-contact-section .hero-actions { margin-top:26px; }
+
+.sidebar-mobile-nav .sidebar-section-label:not(:first-child) { margin-top:16px; }
