@@ -19,6 +19,7 @@
             "  szh          /  open SZH",
             "  github       /  open GitHub",
             "  discord      /  open Discord",
+            "  guns         /  open Guns.lol",
             "  clear        /  clear terminal",
             "  sudo mode    /  toggle developer mode",
             "  logs         /  jump to the public development feed",
@@ -40,7 +41,7 @@
         skills: () => ["JavaScript · TypeScript · Python · Java · Node.js · Discord.js · HTML · CSS"],
         projects: () => ["Uta  /  YouTube metadata, thumbnails and local media tools", "Spotify Activity Card  /  Discord presence image generator", "GraphGarden  /  Python CLI adaptation", "FINDA  /  storefront project", "Fluxbox  /  temporary-email utility", "Pretend  /  Discord bot", "SZH, Navithingy, Tidal Subsonic and Peekless  /  previous projects"],
         status: () => ["ONLINE / BUILDING / EXPLORING IDEAS"],
-        socials: () => ["GitHub   github.com/quehole", "Discord  discord.com/users/794143054117601310", "Instagram instagram.com/queholes", "YouTube  youtube.com/@quehole", "Twitch   twitch.tv/quehole"],
+        socials: () => ["GitHub   github.com/quehole", "Discord  discord.com/users/794143054117601310", "Instagram instagram.com/queholes", "YouTube  youtube.com/@quehole", "Twitch   twitch.tv/quehole", "Guns.lol guns.lol/quehole"],
         contact: () => ["quehole13@gmail.com"],
         clear: () => [],
         logs: () => { location.href = "activity.html#activity"; return ["Opening the public development feed..."]; },
@@ -72,7 +73,8 @@
         szh: "https://quehole.github.io/szh-website/",
         pretend: "https://quehole.github.io/pretend/",
         github: "https://github.com/quehole",
-        discord: "https://discord.com/users/794143054117601310"
+        discord: "https://discord.com/users/794143054117601310",
+        guns: "https://guns.lol/quehole"
     };
 
     const appendLine = (text, className = "terminal-result") => {
@@ -132,7 +134,7 @@
 
     output.addEventListener("click", () => input.focus());
 
-    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","pretend","github","discord","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case pretend","case szh","architecture","contributions","vault","playground","unknown"];
+    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","pretend","github","discord","guns","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case pretend","case szh","architecture","contributions","vault","playground","unknown"];
     input.addEventListener("keydown", (event) => {
         if (event.key !== "Tab") return;
         event.preventDefault();
