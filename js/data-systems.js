@@ -15,14 +15,6 @@
         }).join('');
     }
 
-    const buildGrid = document.getElementById('build-plan-grid');
-    const projectLogos = Object.fromEntries(data.projects.filter(project => project.logo).map(project => [project.name.toLowerCase(), project.logo]));
-    const safeImage = (src, alt, className = 'project-brand-logo') => `<img class="${className}" src="${src}" alt="${alt}" loading="lazy" onerror="this.hidden=true">`;
-    if (buildGrid) buildGrid.innerHTML = data.buildPlan.map(([state,name,copy]) => { const logo = projectLogos[name.toLowerCase()]; return `<article class="build-plan-item">${logo ? safeImage(logo, `${name} logo`, 'build-plan-logo') : ''}<span>${state}</span><b>${name}</b><p>${copy}</p></article>`; }).join('');
-
-    const tracks = document.getElementById('experiment-tracks');
-    if (tracks) tracks.innerHTML = data.experimentTracks.map(([name,copy,id]) => `<article class="track-card"><span>${id}</span><strong>${name}</strong><p>${copy}</p></article>`).join('');
-
     const explorer = document.getElementById('project-explorer-grid');
     if (explorer) {
         const pinned = data.projects.filter(project => project.pinned);
@@ -40,9 +32,9 @@
                 ? `<a href="${project.repository}" target="_blank" rel="noopener noreferrer">SOURCE REPOSITORY ↗</a>`
                 : '';
             const role = project.role ? `<span class="project-os-role">ROLE / ${escapeHTML(project.role)}</span>` : '';
-            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}" data-project-type="${escapeHTML(project.type || '')}" data-project-status="${escapeHTML(project.status || '')}">${project.logo ? safeImage(project.logo, `${project.name} logo`) : ''}<span class="project-os-status">${project.pinned ? '★ PINNED / ' : ''}${project.status}</span><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>${role}<div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}${repositoryAction}</div></article>`;
+            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}" data-project-type="${escapeHTML(project.type || '')}" data-project-status="${escapeHTML(project.status || '')}">${project.logo ? safeImage(project.logo, `${project.name} logo`) : ''}<span class="project-os-status">${project.status}</span><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>${role}<div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}${repositoryAction}</div></article>`;
         };
-        explorer.innerHTML = `<div class="project-group-label">PINNED PROJECTS <span>04 / FEATURED</span></div>${pinned.map(renderProject).join('')}<div class="project-group-label">MORE PROJECTS <span>${String(others.length).padStart(2,'0')} / INDEXED</span></div>${others.map(renderProject).join('')}`;
+        explorer.innerHTML = `<div class="project-group-label">FEATURED PROJECTS</div>${pinned.map(renderProject).join('')}<div class="project-group-label">MORE PROJECTS <span>${String(others.length).padStart(2,'0')} / INDEXED</span></div>${others.map(renderProject).join('')}`;
     }
 
     const vault = document.getElementById('vault-grid');
@@ -218,19 +210,6 @@
       node.addEventListener('click',()=>{if(Math.abs(drag.x) < 3) window.dispatchEvent(new CustomEvent('portfolio:log',{detail:{code:'NETWORK',message:`selected ${node.dataset.networkNode}`}}));});
     });
     window.addEventListener('resize',draw); setTimeout(draw,50);
-})();
-
-/* ------------------------------
-   Evolving unknown system
------------------------------- */
-(function evolveUnknown(){
-    const body=document.querySelector('#unknown-overlay .unknown-body'); if(!body)return;
-    const key='portfolio-unknown-visits';
-    const visits=Number(localStorage.getItem(key)||0)+1; localStorage.setItem(key,String(Math.min(visits,9)));
-    if(visits>=3){
-      const pre=body.querySelector('pre');
-      if(pre) pre.textContent = '$ whoami\nvisitor\n\n$ status\nACTIVE\n\n$ layer\n'+(visits>=6?'DEEP ACCESS':'PARTIAL ACCESS')+'\n\n$ exit\nRoute remains open.';
-    }
 })();
 
 /* ------------------------------
