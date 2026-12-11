@@ -4010,3 +4010,30 @@ body.light-theme .minecraft-account-history { background:rgba(231,49,157,.055); 
     border-color: rgba(var(--guide-accent), .58);
     background: rgba(var(--guide-accent), .1);
 }
+
+/* Gold accent reserved for the Herculean Esports team identity. */
+.esports-team-strip {
+    --team-accent: 212, 175, 55;
+    --team-accent-solid: #D4AF37;
+    border-color: rgba(var(--team-accent), .3);
+    background:
+        radial-gradient(circle at 12% 50%, rgba(var(--team-accent), .085), transparent 38%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .04), rgba(var(--rgb-text), .012));
+}
+.esports-team-strip-copy > span {
+    color: var(--team-accent-solid);
+}
+.esports-team-strip > img {
+    filter: drop-shadow(0 0 18px rgba(var(--team-accent), .2));
+}
+.esports-team-strip .esports-action-link {
+    border-color: rgba(var(--team-accent), .26);
+}
+.esports-team-strip .esports-action-link:hover {
+    border-color: rgba(var(--team-accent), .58);
+    background: rgba(var(--team-accent), .075);
+}
+.esports-team-strip .esports-action-link strong,
+.esports-team-strip .esports-action-link b {
+    color: var(--team-accent-solid);
+}
