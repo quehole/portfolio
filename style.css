@@ -4696,3 +4696,99 @@ body.light-theme .contact-side {
     justify-content: center;
     border-radius: 9px;
 }
+
+/* Focus mode refinement: reduce chrome, never hide the actual page content. */
+body.focus-mode .nav-links,
+body.focus-mode .nav-status,
+body.focus-mode .nav-clock {
+    opacity: .24;
+    filter: saturate(.55);
+}
+body.focus-mode .liquid-orb {
+    opacity: .16;
+    filter: blur(2px) saturate(.65);
+    transform: scale(.96);
+}
+body.focus-mode main > section,
+body.focus-mode main > section:not(.hero),
+body.focus-mode main > section:hover {
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+body.focus-mode .hero {
+    min-height: 0;
+}
+body.focus-mode footer {
+    opacity: .32;
+    filter: none;
+}
+body.focus-mode .site-nav {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    border-bottom-color: rgba(var(--surface-accent), .18);
+}
+body.focus-mode main {
+    position: relative;
+}
+body.focus-mode main::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 18%, rgba(var(--surface-accent), .045), transparent 58%);
+}
+.site-nav .nav-control[aria-pressed="true"] {
+    color: var(--surface-accent-solid);
+    border-color: rgba(var(--surface-accent), .58);
+    background: rgba(var(--surface-accent), .10);
+    box-shadow: 0 0 0 1px rgba(var(--surface-accent), .08), 0 0 22px rgba(var(--surface-accent), .14);
+}
+.site-nav .nav-control[aria-pressed="true"] svg {
+    filter: drop-shadow(0 0 5px rgba(var(--surface-accent), .38));
+}
+.focus-transition::before {
+    background:
+        radial-gradient(ellipse at center, rgba(var(--surface-accent), .12), transparent 54%),
+        rgba(5, 5, 7, .30);
+    backdrop-filter: blur(3px);
+}
+.focus-transition::after {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--surface-accent), .7), transparent);
+    filter: drop-shadow(0 0 10px rgba(var(--surface-accent), .45));
+}
+.focus-transition-line {
+    height: 1px;
+    background: rgba(var(--surface-accent), .9);
+    box-shadow: 0 0 12px rgba(var(--surface-accent), .55), 0 0 34px rgba(var(--surface-accent), .24);
+}
+.focus-transition-label {
+    border-color: rgba(var(--surface-accent), .42);
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    color: var(--surface-accent-solid);
+    box-shadow: 0 12px 45px rgba(0,0,0,.35), 0 0 28px rgba(var(--surface-accent), .12);
+}
+body.light-theme .focus-transition::before {
+    background:
+        radial-gradient(ellipse at center, rgba(var(--surface-accent), .10), transparent 54%),
+        rgba(245, 245, 242, .34);
+}
+body.light-theme .focus-transition-label {
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color: var(--surface-accent-solid);
+}
+@media (prefers-reduced-motion: reduce) {
+    body.focus-mode .nav-links,
+    body.focus-mode .nav-status,
+    body.focus-mode .nav-clock,
+    body.focus-mode .liquid-orb,
+    body.focus-mode main > section,
+    body.focus-mode footer {
+        transition: none !important;
+    }
+}
