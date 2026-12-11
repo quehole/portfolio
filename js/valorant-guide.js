@@ -5,7 +5,15 @@
     if (!modal || !trigger || !dialog) return;
 
     let previousFocus = null;
+    const closeButton = modal.querySelector(".valorant-guide-close");
+    const syncHeader = () => {
+        const faded = dialog.scrollTop > 18;
+        dialog.classList.toggle("header-faded", faded);
+        closeButton?.setAttribute("tabindex", faded ? "-1" : "0");
+    };
     const isOpen = () => modal.classList.contains("open");
+
+    dialog.addEventListener("scroll", syncHeader, { passive: true });
     const focusable = () => [...dialog.querySelectorAll(
         'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
     )].filter(element => element.getClientRects().length > 0);
@@ -13,11 +21,13 @@
     const open = () => {
         if (isOpen()) return;
         previousFocus = document.activeElement;
+        dialog.scrollTop = 0;
+        dialog.classList.remove("header-faded");
+        closeButton?.setAttribute("tabindex", "0");
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
         trigger.setAttribute("aria-expanded", "true");
         document.body.classList.add("modal-open");
-        const closeButton = modal.querySelector(".valorant-guide-close");
         closeButton?.focus();
     };
 
