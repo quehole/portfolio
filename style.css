@@ -4170,3 +4170,40 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
         font-size: 10px;
     }
 }
+
+
+/* Custom Jett-inspired kunai artwork for the VALORANT tips card. */
+.esports-valorant-guide .esports-guide-mark {
+    top: 30px;
+    right: 2px;
+    width: min(78%, 310px);
+    height: 270px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: .88;
+    transform: rotate(3deg);
+}
+.esports-valorant-guide .esports-guide-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 24px rgba(38, 190, 238, .2));
+}
+@media(max-width:900px) {
+    .esports-valorant-guide .esports-guide-mark {
+        width: min(70%, 280px);
+        height: 230px;
+        top: 24px;
+    }
+}
+@media(max-width:620px) {
+    .esports-valorant-guide .esports-guide-mark {
+        width: min(76%, 250px);
+        height: 205px;
+        top: 22px;
+        right: -4px;
+    }
+}

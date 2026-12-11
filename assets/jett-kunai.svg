@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none" role="img" aria-label="Five cyan-accented kunai knives fanned in a Jett-inspired style">
+  <defs>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".38" stop-color="#d8f7ff"/>
+      <stop offset=".72" stop-color="#7bbbd2"/>
+      <stop offset="1" stop-color="#34546b"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#eaffff"/>
+      <stop offset=".55" stop-color="#66e5ff"/>
+      <stop offset="1" stop-color="#287aa4"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#33495b"/>
+      <stop offset=".5" stop-color="#101c2a"/>
+      <stop offset="1" stop-color="#536e83"/>
+    </linearGradient>
+    <linearGradient id="wind" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8df5ff" stop-opacity=".08"/>
+      <stop offset=".55" stop-color="#35d9ff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#1685e8" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="kunai">
+      <path d="M210 25 174 124 188 158 210 171 232 158 246 124Z" fill="url(#blade)" stroke="#c8f5ff" stroke-width="2"/>
+      <path d="M210 25 210 171 232 158 246 124Z" fill="#375d76" fill-opacity=".32"/>
+      <path d="m210 25-26 100 26 46" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+      <path d="m210 75 15 31-15 22-15-22Z" fill="#102839" stroke="#42dfff" stroke-width="2"/>
+      <path d="M187 163h46l-7 25h-32Z" fill="#263d50" stroke="#8adfff" stroke-width="2"/>
+      <path d="M196 184h28l-5 76h-18Z" fill="url(#handle)" stroke="#7abfd9" stroke-width="2"/>
+      <path d="m198 197 24 12m-25 5 24 12m-25 5 23 12m-24 5 22 11" stroke="#8eeaff" stroke-opacity=".65" stroke-width="3"/>
+      <circle cx="210" cy="276" r="23" fill="#172b3d" stroke="#9edff0" stroke-width="8"/>
+      <circle cx="210" cy="276" r="12" fill="#081824" stroke="#39dfff" stroke-width="3" filter="url(#glow)"/>
+    </g>
+  </defs>
+  <path d="M42 301c34-105 114-166 219-172 57-4 96 18 119 57-49-25-95-28-139-8-67 30-102 84-123 145-17 50-48 76-92 79 34-23 26-58 16-101Z" stroke="url(#wind)" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+  <path d="M54 346c67 30 142 25 217-22 56-36 91-90 104-160" stroke="#72eaff" stroke-opacity=".42" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <g opacity=".42"><use href="#kunai" transform="rotate(-48 210 276)"/></g>
+  <g opacity=".56"><use href="#kunai" transform="rotate(-24 210 276)"/></g>
+  <g opacity=".8"><use href="#kunai" transform="rotate(24 210 276)"/></g>
+  <g opacity=".92"><use href="#kunai" transform="rotate(48 210 276)"/></g>
+  <use href="#kunai"/>
+  <path d="M112 363c42 23 83 28 124 14" stroke="#79edff" stroke-opacity=".72" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+</svg>
