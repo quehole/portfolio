@@ -15,6 +15,8 @@
         }).join('');
     }
 
+    const safeImage = (src, alt, className = 'project-brand-logo') => `<img class="${className}" src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" loading="lazy" decoding="async" onerror="this.hidden=true">`;
+
     const explorer = document.getElementById('project-explorer-grid');
     if (explorer) {
         const pinned = data.projects.filter(project => project.pinned);
