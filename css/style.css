@@ -2578,6 +2578,10 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
 .home-featured-card span { color:var(--dim); font:10px/1.5 var(--mono); letter-spacing:.1em; }
 .home-featured-card strong { margin-top:10px; font-size:clamp(16px,2vw,21px); letter-spacing:-.035em; overflow-wrap:anywhere; }
 .home-featured-card p { max-width:520px; margin:10px 0 22px; color:var(--muted); font-size:13px; line-height:1.7; }
+.home-featured-card .home-project-stack { margin:0 0 20px; color:var(--dim); font:9px/1.7 var(--mono); letter-spacing:.045em; }
+.building-actions { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:20px; }
+.building-actions a { color:var(--silver); font:9px/1.7 var(--mono); letter-spacing:.08em; text-decoration:none; }
+.building-actions a:hover { color:var(--text-strong); }
 .home-featured-card b { margin-top:auto; color:var(--text-strong); font:10px var(--mono); letter-spacing:.1em; }
 .developer-mode-toggle { border:1px solid var(--line); background:transparent; color:var(--muted); padding:8px 10px; font:9px var(--mono); letter-spacing:.1em; cursor:pointer; }
 .developer-mode-toggle:hover,.developer-mode-toggle[aria-pressed="true"] { border-color:var(--text-strong); color:var(--text-strong); }
