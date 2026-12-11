@@ -3937,3 +3937,49 @@ body.light-theme .minecraft-account-history { background:rgba(231,49,157,.055); 
   .minecraft-account-avatars { gap:11px; }
   .minecraft-avatar-profile .minecraft-avatar-frame { width:96px; height:96px; }
 }
+
+/* Game-specific esports accents */
+.esports-game-section#valorant {
+    --game-accent: 239, 68, 68;
+    --game-accent-solid: #ef4444;
+}
+.esports-game-section.minecraft-game-section {
+    --game-accent: 74, 222, 128;
+    --game-accent-solid: #4ade80;
+}
+.esports-game-section .esports-section-index,
+.esports-game-section .esports-game-status {
+    color: var(--game-accent-solid);
+}
+.esports-game-section .esports-game-status {
+    border-color: rgba(var(--game-accent), .3);
+    background: rgba(var(--game-accent), .055);
+}
+.esports-game-section .esports-game-heading h2 {
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--game-accent), .55);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 9px;
+}
+.esports-game-section .esports-surface {
+    border-color: rgba(var(--game-accent), .18);
+}
+.esports-game-section .esports-surface-top,
+.esports-game-section .esports-valorant-stats strong,
+.esports-game-section .minecraft-achievement-word,
+.esports-game-section .minecraft-achievement-number {
+    color: var(--game-accent-solid);
+}
+.esports-game-section .esports-action-link:hover,
+.esports-game-section .valorant-guide-trigger:hover {
+    border-color: rgba(var(--game-accent), .48);
+}
+.esports-game-section .esports-valorant-mark,
+.esports-game-section .esports-guide-mark,
+.esports-game-section .minecraft-avatar-frame {
+    border-color: rgba(var(--game-accent), .38);
+    box-shadow: 0 0 24px rgba(var(--game-accent), .08);
+}
+.esports-game-section .minecraft-achievement-index {
+    color: var(--game-accent-solid);
+}
