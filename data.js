@@ -364,52 +364,5 @@ window.PORTFOLIO_DATA = {
       "LUAU",
       "MULTIPLAYER GAME SYSTEMS"
     ]
-  },
-  "buildPlan": [
-    [
-      "CORE PROJECT",
-      "UTA",
-      "YouTube metadata, thumbnails and local media utilities."
-    ],
-    [
-      "CLI EXPERIMENT",
-      "GRAPHGARDEN",
-      "Python and Git workflow adaptation with transparent synthetic-commit disclosure."
-    ],
-    [
-      "IMAGE SYSTEM",
-      "SPOTIFY ACTIVITY CARD",
-      "Discord presence data rendered into a shareable PNG card."
-    ],
-    [
-      "PINNED PROJECT",
-      "FLUXBOX",
-      "Temporary-email utility, previously known as SZH Mail."
-    ],
-    [
-      "PRODUCT PROJECTS",
-      "FINDA / FLUXBOX",
-      "Storefront and temporary-email projects; current feature sets need verification."
-    ],
-    [
-      "BOT / WEB",
-      "PRETEND / SZH",
-      "Discord tooling and previously featured web project work."
-    ],
-    [
-      "EARLIER WORK",
-      "NAVITHINGY / TIDAL SUBSONIC / PEEKLESS",
-      "Previous projects retained in the project index."
-    ],
-    [
-      "GAME PROJECT",
-      "RELOADED 2.0",
-      "Roblox game development across multiplayer modes, progression, UI and cross-platform input."
-    ],
-    [
-      "PROJECT INDEX",
-      "ALL PROJECTS",
-      "The complete project collection, including pinned work and earlier experiments, lives in Project Explorer."
-    ]
-  ]
+  }
 };
