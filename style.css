@@ -4442,3 +4442,220 @@ body.light-theme .esports-game-section.minecraft-game-section .minecraft-account
     border-color: rgba(0, 162, 255, .48);
     background: rgba(0, 162, 255, .055);
 }
+
+
+/* Portfolio-wide gradient, outline and accent-glow treatment. */
+/* General portfolio surfaces use the site's pink accent; game sections retain their own colors. */
+:root {
+    --surface-accent: 232, 121, 249;
+    --surface-accent-solid: #e879f9;
+}
+
+/* Shared surface treatment: layered gradient, defined edge, restrained ambient glow. */
+.home-featured-card,
+.service-card,
+.presence-card,
+.building-card,
+.stack-card,
+.hardware-card,
+.project-os-card,
+.architecture-wrap,
+.lab-card,
+.vault-card,
+.terminal-window,
+.contribution-panel,
+.activity-item,
+.github-stats,
+.github-recent,
+.contact-side {
+    border-color: rgba(var(--surface-accent), .2);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .075), transparent 38%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .045), rgba(var(--rgb-text), .012) 68%, transparent);
+    box-shadow:
+        0 12px 34px rgba(0, 0, 0, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+/* Home: make the primary project and capability surfaces feel connected. */
+.home-featured-card {
+    border-radius: 15px 7px 13px 8px;
+}
+.home-featured-card:hover {
+    border-color: rgba(var(--surface-accent), .48);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .13), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .065), rgba(var(--rgb-text), .018) 68%, transparent);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, .16), 0 0 24px rgba(var(--surface-accent), .075);
+}
+.service-card {
+    border-right-color: rgba(var(--surface-accent), .16);
+    background:
+        radial-gradient(circle at 90% 8%, rgba(var(--surface-accent), .065), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .035), rgba(var(--rgb-text), .008) 68%, transparent);
+    transition: border-color .28s ease, background .28s ease, box-shadow .28s ease;
+}
+.service-card:hover {
+    border-color: rgba(var(--surface-accent), .34);
+    background:
+        radial-gradient(circle at 90% 8%, rgba(var(--surface-accent), .11), transparent 44%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .05), rgba(var(--rgb-text), .012) 68%, transparent);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .12), 0 0 22px rgba(var(--surface-accent), .055);
+}
+.presence-card {
+    border-radius: 16px 8px 14px 9px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .12), 0 0 26px rgba(var(--surface-accent), .055), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.building-card {
+    border: 1px solid rgba(var(--surface-accent), .18);
+    border-radius: 14px 7px 13px 8px;
+    padding: 30px;
+}
+
+/* About: strengthen existing skill and hardware cards without changing their layout. */
+.stack-card,
+.hardware-card {
+    border-color: rgba(var(--surface-accent), .2);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .075), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .05), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+.stack-card:hover,
+.hardware-card:hover {
+    border-color: rgba(var(--surface-accent), .42);
+    box-shadow: 0 16px 38px rgba(0,0,0,.14), 0 0 24px rgba(var(--surface-accent), .07), inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+/* Work: accent the project cards and architecture frame; keep the graph readable. */
+.project-os-card {
+    border-color: rgba(var(--surface-accent), .2);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .075), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .05), rgba(var(--rgb-text), .012) 68%, transparent);
+}
+.project-os-card:hover {
+    border-color: rgba(var(--surface-accent), .46);
+    box-shadow: 0 18px 42px rgba(0,0,0,.17), 0 0 25px rgba(var(--surface-accent), .07);
+}
+.architecture-wrap {
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 18px 46px rgba(0,0,0,.14), 0 0 26px rgba(var(--surface-accent), .045);
+}
+.arch-center {
+    border-color: rgba(var(--surface-accent), .4);
+    box-shadow: 0 16px 45px rgba(0,0,0,.28), 0 0 28px rgba(var(--surface-accent), .09);
+}
+.arch-node:hover,
+.arch-node.selected {
+    border-color: rgba(var(--surface-accent), .48);
+    box-shadow: 0 12px 32px rgba(0,0,0,.18), 0 0 20px rgba(var(--surface-accent), .075);
+}
+
+/* Lab: accent experiment cards, code samples and the terminal shell. */
+.lab-card {
+    border: 1px solid rgba(var(--surface-accent), .18);
+    border-radius: 14px 7px 13px 8px;
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .065), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .04), rgba(var(--rgb-text), .01) 68%, transparent);
+    transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.lab-card:hover {
+    border-color: rgba(var(--surface-accent), .4);
+    box-shadow: 0 14px 34px rgba(0,0,0,.13), 0 0 22px rgba(var(--surface-accent), .06);
+}
+.vault-card {
+    border-color: rgba(var(--surface-accent), .2);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .07), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .045), rgba(var(--rgb-text), .012) 68%, transparent);
+    box-shadow: 0 12px 30px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.025);
+}
+.vault-card:hover {
+    border-color: rgba(var(--surface-accent), .42);
+    box-shadow: 0 18px 38px rgba(0,0,0,.16), 0 0 22px rgba(var(--surface-accent), .06);
+}
+.terminal-window {
+    border-color: rgba(var(--surface-accent), .24);
+    box-shadow: 0 30px 90px rgba(0,0,0,.24), 0 0 28px rgba(var(--surface-accent), .045), inset 0 1px rgba(255,255,255,.025);
+}
+
+/* Activity: treat the statistics, contribution map and feed as one visual family. */
+.github-stats,
+.github-recent {
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .055), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .035), rgba(var(--rgb-text), .008) 68%, transparent);
+}
+.github-stat strong {
+    text-shadow: 0 0 20px rgba(var(--surface-accent), .12);
+}
+.contribution-panel {
+    border-radius: 15px 7px 13px 8px;
+    box-shadow: 0 16px 38px rgba(0,0,0,.12), 0 0 24px rgba(var(--surface-accent), .05);
+}
+.activity-item {
+    border: 1px solid rgba(var(--surface-accent), .16);
+    border-radius: 13px 7px 12px 8px;
+    background:
+        radial-gradient(circle at 92% 8%, rgba(var(--surface-accent), .055), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .035), rgba(var(--rgb-text), .008) 68%, transparent);
+    transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.activity-item:hover {
+    border-color: rgba(var(--surface-accent), .36);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12), 0 0 20px rgba(var(--surface-accent), .05);
+}
+
+/* Contact: frame the social links while keeping the primary action prominent. */
+.contact-side {
+    padding: 0 20px 18px;
+    border: 1px solid rgba(var(--surface-accent), .2);
+    border-radius: 15px 7px 13px 8px;
+}
+.contact-side-label {
+    border-bottom: 1px solid rgba(var(--surface-accent), .14);
+}
+.contact-side a:hover {
+    color: var(--surface-accent-solid);
+}
+.contact-availability {
+    border-color: rgba(var(--surface-accent), .28);
+    background: linear-gradient(120deg, rgba(var(--surface-accent), .07), rgba(var(--surface-accent), .015));
+    box-shadow: 0 0 20px rgba(var(--surface-accent), .045);
+}
+
+/* Preserve contrast and reduce decorative motion in light theme. */
+body.light-theme .home-featured-card,
+body.light-theme .service-card,
+body.light-theme .presence-card,
+body.light-theme .building-card,
+body.light-theme .stack-card,
+body.light-theme .hardware-card,
+body.light-theme .project-os-card,
+body.light-theme .architecture-wrap,
+body.light-theme .lab-card,
+body.light-theme .vault-card,
+body.light-theme .contribution-panel,
+body.light-theme .activity-item,
+body.light-theme .github-stats,
+body.light-theme .github-recent,
+body.light-theme .contact-side {
+    box-shadow: 0 12px 30px rgba(30,30,25,.065), 0 0 20px rgba(var(--surface-accent), .035), inset 0 1px 0 rgba(255,255,255,.72);
+}
+@media(max-width:850px) {
+    .service-card { border-right: 0; }
+    .building-card { padding: 24px; }
+    .contact-side { padding-inline: 16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .service-card,
+    .lab-card,
+    .activity-item { transition: none; }
+    .home-featured-card:hover,
+    .project-os-card:hover,
+    .stack-card:hover,
+    .hardware-card:hover,
+    .vault-card:hover { transform: none; }
+}
