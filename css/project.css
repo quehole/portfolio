@@ -36,3 +36,151 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Matrix green case-file theme — shared visual language with the gaming page */
+:root {
+  --case-accent: #00ff41;
+  --case-accent-rgb: 0, 255, 65;
+  --case-accent-soft: rgba(0, 255, 65, .08);
+  --case-border: rgba(0, 255, 65, .22);
+}
+body {
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(0,255,65,.075), transparent 34%),
+    radial-gradient(ellipse at 4% 48%, rgba(0,255,65,.025), transparent 32%),
+    var(--bg);
+}
+.case-nav {
+  border-bottom: 1px solid rgba(0,255,65,.12);
+  background: linear-gradient(to bottom, rgba(7,7,7,.96), rgba(7,7,7,.72));
+}
+.case-logo { color: var(--text); }
+.case-logo::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 1px 0;
+  border-radius: 2px;
+  background: var(--case-accent);
+  box-shadow: 0 0 12px rgba(0,255,65,.65);
+}
+.case-nav-links a { transition: color .2s ease; }
+.case-nav-links a:hover,
+.case-nav-links a:focus-visible { color: var(--case-accent); }
+.case-kicker,
+.case-block>span { color: rgba(0,255,65,.72); }
+.case-hero h1 {
+  text-shadow: 0 0 34px rgba(0,255,65,.08);
+}
+.case-hero h1 span { color: var(--case-accent); }
+.case-summary { color: #a5aaa5; }
+.case-meta {
+  border-color: var(--case-border);
+  background: linear-gradient(110deg, rgba(0,255,65,.035), transparent 48%);
+}
+.case-meta div { border-color: rgba(0,255,65,.12); }
+.case-meta span { color: rgba(0,255,65,.58); }
+.case-meta strong { color: #e7eee7; }
+.case-grid { gap: 14px; }
+.case-block {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,255,65,.19);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0,255,65,.075), transparent 42%),
+    linear-gradient(145deg, rgba(0,255,65,.045), rgba(255,255,255,.012) 68%, transparent);
+  box-shadow: 0 16px 42px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.025);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.case-block:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0,255,65,.38);
+  box-shadow: 0 18px 46px rgba(0,0,0,.2), 0 0 24px rgba(0,255,65,.045), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.case-block h2 { color: #f1f5f1; }
+.case-block p,
+.case-block li { color: #a5aaa5; }
+.case-code {
+  border-color: rgba(0,255,65,.2);
+  background: rgba(0,12,4,.72);
+  color: #a8ffb9;
+}
+.case-brand-logo,
+.case-brand-fallback {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 25px;
+  padding: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(0,255,65,.38);
+  border-radius: 16px 7px 14px 8px;
+  background:
+    radial-gradient(circle at 75% 18%, rgba(0,255,65,.14), transparent 58%),
+    linear-gradient(145deg, rgba(0,255,65,.07), rgba(255,255,255,.015));
+  box-shadow: 0 0 0 5px rgba(0,255,65,.035), 0 12px 34px rgba(0,0,0,.24), 0 0 25px rgba(0,255,65,.07);
+  object-fit: contain;
+}
+.case-brand-fallback {
+  color: var(--case-accent);
+  font: 700 30px/.95 var(--mono);
+  letter-spacing: -.08em;
+  text-shadow: 0 0 22px rgba(0,255,65,.35);
+}
+.case-actions { flex-wrap: wrap; }
+.case-button {
+  border: 1px solid rgba(0,255,65,.25);
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(0,255,65,.055), rgba(255,255,255,.012));
+  color: #dfffe6;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+}
+.case-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0,255,65,.65);
+  background: rgba(0,255,65,.12);
+  color: var(--case-accent);
+}
+.case-footer {
+  border-top: 1px solid rgba(0,255,65,.12);
+  color: rgba(0,255,65,.48);
+}
+:focus-visible {
+  outline-color: var(--case-accent);
+}
+body.light-theme {
+  --bg: #f1f4f0;
+  --panel: #ffffff;
+  --text: #151a16;
+  --muted: #58635a;
+  --dim: #78837a;
+  --line: rgba(15,65,27,.16);
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(0,180,48,.09), transparent 34%),
+    #f1f4f0;
+  color: #151a16;
+}
+body.light-theme .case-nav {
+  background: linear-gradient(to bottom, rgba(241,244,240,.96), rgba(241,244,240,.76));
+  border-bottom-color: rgba(0,140,38,.16);
+}
+body.light-theme .case-meta strong,
+body.light-theme .case-block h2 { color: #182019; }
+body.light-theme .case-summary,
+body.light-theme .case-block p,
+body.light-theme .case-block li { color: #58635a; }
+body.light-theme .case-block {
+  background: linear-gradient(145deg, rgba(0,180,48,.055), rgba(255,255,255,.85) 68%);
+  box-shadow: 0 14px 34px rgba(30,50,32,.055), inset 0 1px 0 rgba(255,255,255,.9);
+}
+body.light-theme .case-code { background: #101a12; color: #a8ffb9; }
+body.light-theme .case-button { color: #174d25; }
+@media(max-width:640px) {
+  .case-brand-logo,
+  .case-brand-fallback { width: 70px; height: 70px; margin-bottom: 22px; }
+  .case-block:hover { transform: none; }
+}
