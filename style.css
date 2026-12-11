@@ -3983,3 +3983,30 @@ body.light-theme .minecraft-account-history { background:rgba(231,49,157,.055); 
 .esports-game-section .minecraft-achievement-index {
     color: var(--game-accent-solid);
 }
+
+/* Dedicated blue accent for the VALORANT tips and guides resource. */
+.esports-valorant-guide {
+    --guide-accent: 96, 165, 250;
+    --guide-accent-solid: #60a5fa;
+    border-color: rgba(var(--guide-accent), .24);
+    background:
+        radial-gradient(circle at 85% 12%, rgba(var(--guide-accent), .09), transparent 42%),
+        linear-gradient(145deg, rgba(var(--rgb-text), .04), rgba(var(--rgb-text), .012));
+}
+.esports-valorant-guide .esports-surface-kicker,
+.esports-valorant-guide .esports-guide-mark {
+    color: var(--guide-accent-solid);
+}
+.esports-valorant-guide .esports-guide-mark {
+    border-color: rgba(var(--guide-accent), .4);
+    background: rgba(var(--guide-accent), .07);
+    box-shadow: 0 0 26px rgba(var(--guide-accent), .1);
+}
+.esports-valorant-guide .valorant-guide-trigger {
+    border-color: rgba(var(--guide-accent), .3);
+    background: rgba(var(--guide-accent), .055);
+}
+.esports-valorant-guide .valorant-guide-trigger:hover {
+    border-color: rgba(var(--guide-accent), .58);
+    background: rgba(var(--guide-accent), .1);
+}
