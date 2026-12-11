@@ -10,7 +10,7 @@
 
     const items = [
         { title: "About", description: "View profile and background", key: "G A", action: () => location.href = "about.html" },
-        { title: "Esports", description: "Open the VALORANT player profile and team links", key: "G E", action: () => location.href = "esports.html" },
+        { title: "Gaming", description: "Open gaming profiles and achievements", key: "G E", action: () => location.href = "gaming.html" },
         { title: "Work", description: "Browse projects and case studies", key: "G P", action: () => location.href = "work.html" },
         { title: "Command Line", description: "Open the interactive terminal", key: "G T", action: () => { location.href = "lab.html#terminal"; } },
         { title: "GitHub Activity", description: "View public repositories and contribution history", key: "G H", action: () => location.href = "activity.html#github" },
