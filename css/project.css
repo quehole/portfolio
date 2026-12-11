@@ -184,3 +184,23 @@ body.light-theme .case-button { color: #174d25; }
   .case-brand-fallback { width: 70px; height: 70px; margin-bottom: 22px; }
   .case-block:hover { transform: none; }
 }
+
+
+/* Keep the small personal mark in case-file navigation aligned with the label */
+.case-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.case-logo img {
+  display: block;
+  width: 23px;
+  height: 23px;
+  margin: 0;
+  padding: 2px;
+  object-fit: contain;
+  border: 1px solid rgba(0,255,65,.28);
+  border-radius: 6px;
+  background: rgba(0,255,65,.045);
+}
