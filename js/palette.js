@@ -11,7 +11,7 @@
     const items = [
         { title: "About", description: "View profile and background", key: "G A", action: () => location.href = "about.html" },
         { title: "Esports", description: "Open the VALORANT player profile and team links", key: "G E", action: () => location.href = "esports.html" },
-        { title: "Selected Work", description: "Jump to projects and SZH", key: "G P", action: () => location.href = "work.html" },
+        { title: "Work", description: "Browse projects and case studies", key: "G P", action: () => location.href = "work.html" },
         { title: "Command Line", description: "Open the interactive terminal", key: "G T", action: () => { location.href = "lab.html#terminal"; } },
         { title: "GitHub Activity", description: "View public repositories and contribution history", key: "G H", action: () => location.href = "activity.html#github" },
         { title: "Lab / Experiments", description: "Open the experimental workbench", key: "G L", action: () => location.href = "lab.html" },
@@ -19,8 +19,7 @@
         { title: "Developer Mode", description: "Open experimental interface controls", key: "CTRL + SHIFT + D", action: () => window.dispatchEvent(new CustomEvent("portfolio:developer-toggle")) },
         { title: "Focus Mode", description: "Reduce the interface to essentials", key: "F", action: () => window.dispatchEvent(new CustomEvent("portfolio:focus-toggle")) },
         { title: "Ambient Sound", description: "Toggle the optional background sound", key: "↗", action: () => window.dispatchEvent(new CustomEvent("portfolio:sound-toggle")) },
-        { title: "JavaScript", description: "Find JavaScript in the technical stack", key: "↗", action: () => location.href = "about.html" },
-        { title: "TypeScript", description: "Find TypeScript in the technical stack", key: "↗", action: () => location.href = "about.html" },
+        { title: "Technical Skills", description: "View the technologies and tools I use", key: "↗", action: () => location.href = "about.html#tech-stack" },
         { title: "SZH", description: "Open the active project case file", key: "↗", action: () => location.href = "projects/szh/" },
         { title: "Pretend", description: "Open the multifunctional Discord bot case file", key: "↗", action: () => location.href = "projects/pretend/" },
         { title: "Development Feed", description: "View recent public GitHub events", key: "↗", action: () => location.href = "activity.html#activity" },
