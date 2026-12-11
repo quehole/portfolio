@@ -4684,3 +4684,15 @@ body.light-theme .contact-side {
     .hardware-card:hover,
     .vault-card:hover { transform: none; }
 }
+
+/* Match the navigation controls' shape and alignment to the Control Center toggle. */
+.site-nav .nav-right > .theme-toggle,
+.site-nav .nav-right > .nav-control,
+.site-nav .nav-right > .sound-control .sound-toggle,
+.site-nav .nav-right > .command-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+}
