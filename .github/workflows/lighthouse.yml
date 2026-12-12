@@ -1,6 +1,10 @@
 name: Lighthouse audits
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/lighthouse.yml"
   schedule:
     - cron: "30 3 * * 1"
   workflow_dispatch:
