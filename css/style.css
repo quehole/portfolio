@@ -5401,3 +5401,27 @@ body[data-page="work"] .project-os-stack .project-tech-filter:focus-visible {
         transform: none;
     }
 }
+
+/* Keep section titles together instead of splitting short headings across lines. */
+.page-main .section-header {
+    grid-template-columns: 30px max-content minmax(0, 1fr);
+}
+
+.page-main .section-header h2 {
+    width: max-content;
+    max-width: 100%;
+    min-width: max-content;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+@media (max-width: 850px) {
+    .page-main .section-header {
+        gap: clamp(7px, 2vw, 10px);
+    }
+
+    .page-main .section-header h2 {
+        font-size: clamp(13px, 4.8vw, 18px);
+    }
+}
