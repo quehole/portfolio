@@ -5,7 +5,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["apps"],
       "logo": "projects/uta/uta.png",
       "name": "UTA",
-      "status": "NOW BUILDING",
+      "status": "IN DEVELOPMENT",
       "type": "WEB APPLICATION",
       "role": "CREATOR & DEVELOPER",
       "stack": [
@@ -77,7 +77,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["apps","tools"],
       "logo": "projects/fluxbox/logo.svg",
       "name": "FLUXBOX",
-      "status": "DETAILS UNVERIFIED",
+      "status": "STATUS NOT CONFIRMED",
       "type": "TEMPORARY EMAIL UTILITY",
       "stack": [
         "WEB UTILITY",
@@ -97,7 +97,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["products"],
       "logo": "projects/finda/logo.svg",
       "name": "FINDA",
-      "status": "DETAILS UNVERIFIED",
+      "status": "STATUS NOT CONFIRMED",
       "type": "ONLINE STORE PROJECT",
       "role": "FOUNDER & OWNER",
       "stack": [
@@ -117,7 +117,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["apps"],
       "logo": "projects/szh/logo.webp",
       "name": "SZH DEVELOPMENT",
-      "status": "PROJECT / PREVIOUSLY FEATURED",
+      "status": "PREVIOUS PROJECT",
       "type": "WEB / DEVELOPMENT PROJECT",
       "stack": [
         "WEB",
@@ -138,7 +138,7 @@ window.PORTFOLIO_DATA = {
       "id": "pretend",
       "categories": ["community","integrations"],
       "name": "PRETEND",
-      "status": "ACTIVE DEVELOPMENT",
+      "status": "IN DEVELOPMENT",
       "type": "DISCORD BOT",
       "stack": [
         "DISCORD",
