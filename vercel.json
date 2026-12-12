@@ -1,4 +1,62 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/html/about",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/html/work",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/html/lab",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/html/activity",
+      "destination": "/activity",
+      "permanent": true
+    },
+    {
+      "source": "/html/contact",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/html/gaming",
+      "destination": "/gaming",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/html/about"
+    },
+    {
+      "source": "/work",
+      "destination": "/html/work"
+    },
+    {
+      "source": "/lab",
+      "destination": "/html/lab"
+    },
+    {
+      "source": "/activity",
+      "destination": "/html/activity"
+    },
+    {
+      "source": "/contact",
+      "destination": "/html/contact"
+    },
+    {
+      "source": "/gaming",
+      "destination": "/html/gaming"
+    }
+  ]
 }
