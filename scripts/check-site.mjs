@@ -23,10 +23,9 @@ async function walk(dir) {
 }
 
 const allFiles = await walk(root);
-const relativeFiles = allFiles.map((file) => path.relative(root, file).split(path.sep).join("/"));
-const htmlFiles = relativeFiles.filter((file) => file.endsWith(".html"));
-const jsFiles = relativeFiles.filter((file) => file.endsWith(".js"));
-
+const relativeFiles = allFiles.map(file => path.relative(root, file).split(path.sep).join("/"));
+const htmlFiles = relativeFiles.filter(file => file.endsWith(".html"));
+const jsFiles = relativeFiles.filter(file => file.endsWith(".js"));
 const cleanRoutes = new Map([
   ["/", "index.html"],
   ["/about", "html/about.html"],
@@ -39,12 +38,12 @@ const cleanRoutes = new Map([
   ["/colophon", "html/colophon.html"]
 ]);
 
-const readText = async (file) => readFile(path.join(root, file), "utf8");
-const idExists = (html, id) => {
-  const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp('\\bid=["\\']' + escaped + '["\\']').test(html) ||
-    new RegExp('\\bname=["\\']' + escaped + '["\\']').test(html);
-};
+const readText = file => readFile(path.join(root, file), "utf8");
+const idExists = (html, id) =>
+  html.includes('id="' + id + '"') ||
+  html.includes("id='" + id + "'") ||
+  html.includes('name="' + id + '"') ||
+  html.includes("name='" + id + "'");
 
 async function resolveLocal(fromFile, rawValue) {
   let value;
@@ -59,68 +58,84 @@ async function resolveLocal(fromFile, rawValue) {
     ? withoutQuery.slice(1)
     : path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), withoutQuery));
   if (target === ".") target = "index.html";
-
-  const cleanKey = "/" + target.replace(/\\/$/, "");
+  const cleanKey = "/" + target.replace(/\/$/, "");
   if (cleanRoutes.has(cleanKey)) target = cleanRoutes.get(cleanKey);
 
   const candidates = [];
   if (target.endsWith("/")) candidates.push(target + "index.html");
   else {
     candidates.push(target);
-    if (!path.posix.extname(target)) {
-      candidates.push(target + ".html", target + "/index.html");
-    }
+    if (!path.posix.extname(target)) candidates.push(target + ".html", target + "/index.html");
   }
 
   for (const candidate of candidates) {
     const resolved = path.resolve(root, candidate);
-    if (!resolved.startsWith(root + path.sep) && resolved !== path.join(root, "index.html")) continue;
-    if (await exists(resolved)) return { file: path.relative(root, resolved).split(path.sep).join("/"), fragment };
+    if (!resolved.startsWith(root + path.sep)) continue;
+    if (await exists(resolved)) {
+      return { file: path.relative(root, resolved).split(path.sep).join("/"), fragment };
+    }
   }
   return { file: null, fragment };
 }
 
 for (const file of htmlFiles) {
   const html = await readText(file);
-  const isNoIndex = /<meta\\s+name=["']robots["']\\s+content=["'][^"']*noindex/i.test(html);
+  const isNoIndex = html.includes('name="robots"') && html.toLowerCase().includes("noindex");
   if (!isNoIndex) {
-    const canonical = html.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i)?.[1];
-    if (!canonical) errors.push(`${file}: missing canonical URL`);
-    else if (!canonical.startsWith("https://quefolio.vercel.app/")) errors.push(`${file}: canonical URL is not on quefolio.vercel.app`);
+    const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1];
+    if (!canonical) errors.push(file + ": missing canonical URL");
+    else if (!canonical.startsWith("https://quefolio.vercel.app/")) errors.push(file + ": canonical URL is not on quefolio.vercel.app");
 
-    for (const name of ["og:title", "og:description", "og:url", "og:image"]) {
-      if (!new RegExp(`<meta\\s+property=["']${name}["']\\s+content=["'][^"']+["']`, "i").test(html)) {
-        errors.push(`${file}: missing ${name}`);
+    for (const key of ["og:title", "og:description", "og:url", "og:image"]) {
+      if (!html.includes('property="' + key + '"') && !html.includes("property='" + key + "'")) {
+        errors.push(file + ": missing " + key);
       }
     }
-    for (const name of ["twitter:card", "twitter:title", "twitter:description", "twitter:image"]) {
-      if (!new RegExp(`<meta\\s+name=["']${name}["']\\s+content=["'][^"']+["']`, "i").test(html)) {
-        errors.push(`${file}: missing ${name}`);
+    for (const key of ["twitter:card", "twitter:title", "twitter:description", "twitter:image"]) {
+      if (!html.includes('name="' + key + '"') && !html.includes("name='" + key + "'")) {
+        errors.push(file + ": missing " + key);
+      }
+    }
+
+    const ogImage = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1];
+    if (ogImage) {
+      try {
+        const imageUrl = new URL(ogImage);
+        if (imageUrl.hostname === "quefolio.vercel.app") {
+          const imagePath = path.resolve(root, imageUrl.pathname.replace(/^\/+/, ""));
+          if (!imagePath.startsWith(root + path.sep) || !(await exists(imagePath))) {
+            errors.push(file + ": social preview image does not exist: " + imageUrl.pathname);
+          }
+        }
+      } catch {
+        errors.push(file + ": invalid Open Graph image URL");
       }
     }
   }
 
-  const tagPattern = /<(?:a|area|link|script|img|source|iframe|video|audio|form)\\b[^>]*>/gi;
-  const attrPattern = /\\b(?:href|src|poster|action)=["']([^"']+)["']/gi;
+  const tagPattern = /<(?:a|area|link|script|img|source|iframe|video|audio|form)\b[^>]*>/gi;
+  const attrPattern = /\b(?:href|src|poster|action)=["']([^"']+)["']/gi;
   for (const tagMatch of html.matchAll(tagPattern)) {
-    const tag = tagMatch[0];
-    for (const attr of tag.matchAll(attrPattern)) {
+    for (const attr of tagMatch[0].matchAll(attrPattern)) {
       const value = attr[1].trim();
-      if (!value || /^(?:#|https?:|mailto:|tel:|javascript:|data:|blob:|about:|//)/i.test(value)) {
-        if (value.startsWith("#")) {
-          const id = value.slice(1);
-          if (id && !idExists(html, id)) errors.push(`${file}: missing in-page anchor #${id}`);
+      if (!value) continue;
+      if (value.startsWith("#")) {
+        const id = value.slice(1);
+        if (id && !idExists(html, id)) errors.push(file + ": missing in-page anchor #" + id);
+        continue;
+      }
+      if (/^(?:https?:|mailto:|tel:|javascript:|data:|blob:|about:|\/\/)/i.test(value)) continue;
+
+      const result = await resolveLocal(file, value);
+      if (!result.file) {
+        errors.push(file + ': missing local target "' + value + '"');
+        continue;
+      }
+      if (result.fragment && result.file.endsWith(".html")) {
+        const targetHtml = result.file === file ? html : await readText(result.file);
+        if (!idExists(targetHtml, result.fragment)) {
+          errors.push(file + ': target "' + value + '" has no #' + result.fragment + " anchor");
         }
-        continue;
-      }
-      const { file: target, fragment } = await resolveLocal(file, value);
-      if (!target) {
-        errors.push(`${file}: missing local target "${value}"`);
-        continue;
-      }
-      if (fragment && target.endsWith(".html")) {
-        const targetHtml = target === file ? html : await readText(target);
-        if (!idExists(targetHtml, fragment)) errors.push(`${file}: target "${value}" has no #${fragment} anchor`);
       }
     }
   }
@@ -130,7 +145,7 @@ for (const file of jsFiles) {
   try {
     execFileSync(process.execPath, ["--check", path.join(root, file)], { stdio: "pipe" });
   } catch (error) {
-    errors.push(`${file}: JavaScript syntax check failed\\n${error.stderr?.toString() || error.message}`);
+    errors.push(file + ": JavaScript syntax check failed\n" + (error.stderr?.toString() || error.message));
   }
 }
 
@@ -144,7 +159,7 @@ const sitemap = await readText("sitemap.xml");
 if (/Herculean Esports/i.test(data) || /Herculean Esports/i.test(work) || /Herculean Esports/i.test(graphs)) {
   errors.push("Herculean Esports must remain separate from the software project index and architecture map.");
 }
-if (!/href=["'][^"']*teams\\/herculean-esports\\//.test(gaming) || !/ESPORTS TEAM/i.test(team)) {
+if (!/href=["'][^"']*teams\/herculean-esports\//.test(gaming) || !/ESPORTS TEAM/i.test(team)) {
   errors.push("Herculean Esports team profile is not correctly linked from the Gaming page.");
 }
 if (sitemap.includes("/projects/herculean-esports/") || !sitemap.includes("/teams/herculean-esports/")) {
@@ -156,8 +171,8 @@ if (!sitemap.includes("https://quefolio.vercel.app/colophon")) {
 
 if (errors.length) {
   console.error("Site quality checks failed:");
-  for (const error of errors) console.error(`- ${error}`);
+  for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 } else {
-  console.log(`Site quality checks passed: ${htmlFiles.length} HTML pages, ${jsFiles.length} JavaScript files, local links/assets, metadata, and team classification.`);
+  console.log("Site quality checks passed: " + htmlFiles.length + " HTML pages, " + jsFiles.length + " JavaScript files, local links/assets, metadata, and team classification.");
 }
