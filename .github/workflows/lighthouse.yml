@@ -38,19 +38,36 @@ jobs:
       - name: Run mobile Lighthouse audits
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        shell: bash
         run: |
           mkdir -p lighthouse-reports
-          lighthouse --url-file=./lighthouse-urls.txt \
-            --only-categories=performance,accessibility,best-practices,seo \
-            --output=html --output=json \
-            --output-path=./lighthouse-reports \
-            --chrome-flags="--headless --no-sandbox" \
-            --quiet
+          failed=0
+          while IFS= read -r url; do
+            [[ -z "$url" ]] && continue
+            name=$(printf '%s' "$url" | sed -E 's#^https?://##; s#[^A-Za-z0-9]+#-#g; s#-+$##')
+            echo "::group::Lighthouse: $url"
+            if ! lighthouse "$url" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=html --output=json \
+              --output-path="./lighthouse-reports/$name" \
+              --chrome-flags="--headless --no-sandbox" \
+              --quiet; then
+              echo "::warning::Lighthouse could not complete for $url. Check the deployed route and HTTP response."
+              failed=1
+            fi
+            echo "::endgroup::"
+          done < ./lighthouse-urls.txt
+
+          if [ "$failed" -ne 0 ]; then
+            echo "One or more live pages were unavailable or could not be audited."
+            exit 1
+          fi
 
       - name: Upload Lighthouse reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-reports
           path: lighthouse-reports/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
