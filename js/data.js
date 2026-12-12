@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["tools","experiments"],
       "logo": "projects/graphgarden/graph-gardener.webp",
       "name": "GRAPHGARDEN",
-      "status": "PUBLIC REPOSITORY",
+      "status": "EXPERIMENTAL",
       "type": "PYTHON CLI UTILITY",
       "role": "DEVELOPER / CLI ADAPTATION",
       "linkLabel": "OPEN SOURCE REPOSITORY",
