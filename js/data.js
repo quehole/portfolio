@@ -77,7 +77,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["apps","tools"],
       "logo": "projects/fluxbox/logo.svg",
       "name": "FLUXBOX",
-      "status": "STATUS NOT CONFIRMED",
+      "status": "NOT CONFIRMED",
       "type": "TEMPORARY EMAIL UTILITY",
       "stack": [
         "WEB UTILITY",
@@ -97,7 +97,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["products"],
       "logo": "projects/finda/logo.svg",
       "name": "FINDA",
-      "status": "STATUS NOT CONFIRMED",
+      "status": "NOT CONFIRMED",
       "type": "ONLINE STORE PROJECT",
       "role": "FOUNDER & OWNER",
       "stack": [
