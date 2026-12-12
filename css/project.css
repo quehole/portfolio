@@ -204,3 +204,41 @@ body.light-theme .case-button { color: #174d25; }
   border-radius: 6px;
   background: rgba(0,255,65,.045);
 }
+
+
+/* Final responsive and accessibility safeguards for project case files. */
+.case-main,
+.case-hero,
+.case-meta,
+.case-grid,
+.case-block { min-width: 0; }
+.case-meta strong,
+.case-block p,
+.case-block li,
+.case-code { overflow-wrap: anywhere; }
+.case-meta strong { line-height: 1.55; }
+.case-block { scroll-margin-top: 110px; }
+.case-nav a:focus-visible,
+.case-button:focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 4px;
+}
+.case-brand-logo { max-width: 100%; }
+@media (max-width: 700px) {
+  .case-nav { padding: 16px 0; }
+  .case-nav-inner,
+  .case-main { width: min(100% - 30px, 1100px); }
+  .case-meta div { min-width: 0; }
+  .case-meta strong { font-size: 9px; }
+  .case-block { padding: 21px; }
+  .case-actions { gap: 8px; }
+  .case-button { min-height: 42px; display: inline-flex; align-items: center; }
+  .case-code { max-width: 100%; overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-block,
+  .case-button,
+  .case-nav-links a { transition: none !important; }
+  .case-block:hover,
+  .case-button:hover { transform: none; }
+}
