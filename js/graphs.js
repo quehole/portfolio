@@ -107,7 +107,7 @@
             flow: 'PROJECT INTERFACE → APPLICATION LOGIC → SUPPORTING SERVICES',
             detail: 'The available project record does not document deeper implementation boundaries.'
         };
-        const stages = note.flow.split(/\\s*→\\s*|\\s*↔\\s*/).filter(Boolean);
+        const stages = note.flow.split('→').flatMap(segment => segment.split('↔')).map(stage => stage.trim()).filter(Boolean);
         const stack = (project.stack || []).filter(Boolean);
         const implementation = project.build || note.detail;
         const limitations = project.limitations || '';
