@@ -3,6 +3,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/html/resume",
+      "destination": "/resume",
+      "permanent": true
+    },
+    {
       "source": "/html/about",
       "destination": "/about",
       "permanent": true
@@ -44,6 +49,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/resume",
+      "destination": "/html/resume.html"
+    },
     {
       "source": "/about",
       "destination": "/html/about"
