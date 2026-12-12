@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Resume of Abdullah Al Masud, known as quehole. Full-stack developer and student focused on web applications, APIs, automation and developer tools.">
+<title>Resume / Abdullah Al Masud</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.resume-page{width:min(900px,calc(100% - 48px));margin:0 auto;padding:118px 0 90px}
+.resume-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.resume-kicker,.resume-label{font:500 10px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.resume-name{font-size:clamp(36px,7vw,62px);line-height:.98;letter-spacing:-.065em;margin:12px 0}
+.resume-role{color:var(--muted);font-size:15px;margin:12px 0 0}
+.resume-contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:12px;color:var(--muted)}
+.resume-contact a{color:var(--text)}
+.resume-actions{display:flex;gap:8px;flex-shrink:0}
+.resume-action{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 15px;font:500 11px 'DM Mono',monospace;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.resume-action.primary{background:var(--text-bright);color:var(--panel);border-color:var(--text-bright)}
+.resume-section{padding:25px 0;border-bottom:1px solid var(--line)}
+.resume-section h2{font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin:0 0 17px;color:var(--muted)}
+.resume-summary{max-width:760px;font-size:15px;line-height:1.85;color:var(--text)}
+.resume-entry{display:grid;grid-template-columns:150px 1fr;gap:20px;margin:0 0 22px}
+.resume-entry:last-child{margin-bottom:0}
+.resume-date{font:11px 'DM Mono',monospace;color:var(--muted);padding-top:3px}
+.resume-entry h3{font-size:15px;margin:0 0 5px}
+.resume-entry .resume-sub{font-size:12px;color:var(--muted);margin:0 0 9px}
+.resume-entry p,.resume-entry li{font-size:13px;line-height:1.7;color:var(--muted)}
+.resume-entry p{margin:0}
+.resume-entry ul{margin:7px 0 0;padding-left:18px}
+.resume-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.resume-skill{padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.resume-skill h3{font:500 10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px;color:var(--muted)}
+.resume-skill p{font-size:12px;line-height:1.7;margin:0;color:var(--text)}
+.resume-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:18px}
+@media(max-width:650px){.resume-page{width:calc(100% - 32px);padding-top:96px}.resume-top{display:block}.resume-actions{margin-top:22px}.resume-entry{grid-template-columns:1fr;gap:5px}.resume-skills{grid-template-columns:1fr}}
+@media print{
+@page{size:A4;margin:14mm}
+:root{color-scheme:light}
+body,body.light-theme{background:#fff!important;color:#171717!important}
+.site-nav,footer,.resume-actions,.skip-link{display:none!important}
+.resume-page{width:100%;padding:0;margin:0}
+.resume-top,.resume-section{border-color:#d8d8d8!important}
+.resume-kicker,.resume-label,.resume-role,.resume-date,.resume-entry .resume-sub,.resume-entry p,.resume-entry li,.resume-skill h3,.resume-note,.resume-section h2{color:#555!important}
+.resume-name,.resume-entry h3,.resume-contact a,.resume-summary,.resume-skill p{color:#171717!important}
+.resume-skill{background:#fff!important;border-color:#ddd!important;break-inside:avoid}
+.resume-entry{break-inside:avoid}
+a{text-decoration:none!important}
+}
+</style>
+</head>
+<body data-page="resume">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="site-nav"><div class="nav-content"><div class="nav-left"><a class="logo" href="../index.html" aria-label="Abdullah home"><img src="../assets/logo.svg" alt="Abdullah logo"></a></div><div class="nav-links"><a href="../index.html">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="lab.html">Lab</a><a href="activity.html">Activity</a><a href="contact.html">Contact</a><a class="nav-link-secondary" href="gaming.html">Gaming</a></div><div class="nav-right"><a class="resume-action" href="../index.html">BACK HOME</a></div></div></nav>
+<main id="main-content" class="resume-page">
+<header class="resume-top">
+<div>
+<div class="resume-kicker">CURRICULUM VITAE / 2026</div>
+<h1 class="resume-name">Abdullah<br>Al Masud</h1>
+<p class="resume-role">Full-Stack Developer · Student</p>
+<div class="resume-contact">
+<a href="mailto:quehole13@gmail.com">quehole13@gmail.com</a>
+<a href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">github.com/quehole</a>
+<a href="https://quefolio.vercel.app" target="_blank" rel="noopener noreferrer">quefolio.vercel.app</a>
+<span>Bangladesh</span>
+</div>
+</div>
+<div class="resume-actions"><button class="resume-action primary" type="button" onclick="window.print()">DOWNLOAD PDF ↗</button></div>
+</header>
+<section class="resume-section">
+<h2>Profile</h2>
+<p class="resume-summary">Student developer with hands-on experience building web applications, API integrations, Discord systems, automation and developer utilities. I learn by designing, building and refining practical projects, with a particular interest in JavaScript-based full-stack development, software tooling and responsible cybersecurity.</p>
+</section>
+<section class="resume-section">
+<h2>Technical Skills</h2>
+<div class="resume-skills">
+<div class="resume-skill"><h3>Languages</h3><p>JavaScript · TypeScript · Python · HTML · CSS</p></div>
+<div class="resume-skill"><h3>Frameworks & Runtime</h3><p>Node.js · Svelte · SvelteKit · Tailwind CSS</p></div>
+<div class="resume-skill"><h3>APIs & Integrations</h3><p>REST APIs · YouTube Data API · oEmbed · Lanyard API · Discord.js</p></div>
+<div class="resume-skill"><h3>Tools & Workflow</h3><p>Git · GitHub · pnpm · npm · Vercel · GitHub Actions</p></div>
+<div class="resume-skill"><h3>Media & Rendering</h3><p>Sharp · Resvg · SVG · PNG · Browser-based media processing</p></div>
+<div class="resume-skill"><h3>Additional Areas</h3><p>Automation · Python CLI tools · Web security fundamentals · Responsive UI</p></div>
+</div>
+</section>
+<section class="resume-section">
+<h2>Selected Projects</h2>
+<article class="resume-entry">
+<div class="resume-date">WEB APPLICATION</div>
+<div><h3>UTA / YouTube Metadata & Media Utilities</h3><p class="resume-sub">SvelteKit · TypeScript · Tailwind CSS · Vercel</p><p>Built a web platform for YouTube URL parsing, metadata and thumbnail previews, alongside browser-based utilities for files selected locally. Focused on application structure, interface implementation and deployment.</p><ul><li>Implemented metadata and thumbnail workflows for supported YouTube URLs.</li><li>Developed browser-side utilities that work with user-selected local media files.</li></ul><p><a href="https://github.com/quehole/uta">Repository ↗</a> · <a href="https://utahelper.vercel.app">Live project ↗</a></p></div>
+</article>
+<article class="resume-entry">
+<div class="resume-date">IMAGE GENERATION</div>
+<div><h3>Spotify Activity Card</h3><p class="resume-sub">Node.js · Lanyard API · Sharp · Resvg</p><p>Created a dynamic activity card that reads Discord presence data through Lanyard, generates an SVG layout and renders the result as a PNG for GitHub profile use.</p><p><a href="https://github.com/quehole/spotify-activity">Repository ↗</a> · <a href="https://spotify-activity-mu.vercel.app">Live project ↗</a></p></div>
+</article>
+<article class="resume-entry">
+<div class="resume-date">DISCORD DEVELOPMENT</div>
+<div><h3>Ecchi Haven</h3><p class="resume-sub">JavaScript · Node.js · Discord API</p><p>Developed and deployed a Discord bot with 31 slash commands, working with application commands and bot-side functionality.</p></div>
+</article>
+<article class="resume-entry">
+<div class="resume-date">PERSONAL WEBSITE</div>
+<div><h3>quehole Portfolio</h3><p class="resume-sub">JavaScript · HTML · CSS · GitHub · Vercel</p><p>Built and maintain a multi-section personal website presenting software projects, technical interests, experiments, gaming and contact information. Implemented interactive navigation, theme controls, Focus Mode and project exploration features.</p><p><a href="https://github.com/quehole/portfolio">Repository ↗</a> · <a href="https://quefolio.vercel.app">Live website ↗</a></p></div>
+</article>
+</section>
+<section class="resume-section">
+<h2>Independent Initiatives</h2>
+<article class="resume-entry">
+<div class="resume-date">2017 – PRESENT</div>
+<div><h3>SZH Development</h3><p class="resume-sub">Independent development initiative</p><p>Started as a personal initiative exploring custom development, cybersecurity-related work and online growth projects.</p></div>
+</article>
+<article class="resume-entry">
+<div class="resume-date">2026</div>
+<div><h3>FINDA</h3><p class="resume-sub">Founder · Storefront project</p><p>Created a storefront concept with a distinct visual identity and product-focused presentation.</p></div>
+</article>
+</section>
+<section class="resume-section">
+<h2>Education</h2>
+<article class="resume-entry">
+<div class="resume-date">CURRENT</div>
+<div><h3>Hamdard Public College</h3><p class="resume-sub">Higher Secondary Certificate (HSC) · Business Studies</p><p>Currently enrolled in Class XI.</p></div>
+</article>
+</section>
+<p class="resume-note">This resume highlights project-based experience and independent learning. Technology lists describe tools used or explored, not formal proficiency certifications.</p>
+</main>
+<footer><div>ABDULLAH</div><div><a href="colophon.html">ABOUT THIS SITE ↗</a></div><div>© 2026</div></footer>
+</body>
+</html>
