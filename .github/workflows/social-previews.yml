@@ -1,0 +1,49 @@
+name: Social preview PNGs
+
+on:
+  push:
+    paths:
+      - "assets/social/**/*.svg"
+      - ".github/workflows/social-previews.yml"
+  pull_request:
+    paths:
+      - "assets/social/**/*.svg"
+      - ".github/workflows/social-previews.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-previews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install SVG renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Render 1200 by 630 PNG previews
+        shell: bash
+        run: |
+          while IFS= read -r -d '' svg; do
+            png="${svg%.svg}.png"
+            rsvg-convert --format=png --width=1200 --height=630 --output="$png" "$svg"
+            file "$png"
+          done < <(find assets/social -type f -name '*.svg' -print0)
+
+      - name: Commit rendered previews
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/social/
+          if git diff --cached --quiet; then
+            echo "Social previews are already up to date."
+            exit 0
+          fi
+          git commit -m "Generate social preview PNGs"
+          git push
