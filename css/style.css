@@ -5199,3 +5199,35 @@ body.focus-mode .site-nav .nav-right > .focus-toggle[aria-pressed="true"] {
         scroll-behavior: auto !important;
     }
 }
+
+/* Desktop header alignment: keep the Control Panel toggle in the nav control row. */
+@media (min-width: 851px) {
+    .site-nav .nav-right > #sidebar-toggle.sidebar-toggle {
+        position: static !important;
+        inset: auto !important;
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        z-index: auto !important;
+        box-shadow: none !important;
+    }
+    .site-nav .nav-right > #sidebar-toggle.sidebar-toggle span {
+        display: none !important;
+    }
+    .site-nav .nav-right > #sidebar-toggle.sidebar-toggle svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+}
+
+/* Areas of Work: keep the four cards in a balanced 2-by-2 desktop grid. */
+@media (min-width: 981px) {
+    #work-areas .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
