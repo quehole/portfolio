@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="How quefolio is built: its stack, live integrations, interface behaviour, accessibility and credits.">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<title>About This Site / quehole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="canonical" href="https://quefolio.vercel.app/colophon">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About This Site">
+<meta property="og:description" content="How quefolio is built: its stack, live integrations, interface behaviour, accessibility and credits.">
+<meta property="og:url" content="https://quefolio.vercel.app/colophon">
+<meta property="og:image" content="https://quefolio.vercel.app/assets/social/colophon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About This Site">
+<meta name="twitter:description" content="How quefolio is built: its stack, live integrations, interface behaviour, accessibility and credits.">
+<meta name="twitter:image" content="https://quefolio.vercel.app/assets/social/colophon.png">
+<script>try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.add("light-theme","light-theme-preload")}catch{}</script>
+</head>
+<body data-page="colophon">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="site-nav"><div class="nav-content">
+<div class="nav-left"><a class="logo" href="../index.html" aria-label="quehole home"><img src="../assets/logo.svg" alt="quehole logo"></a></div>
+<div class="nav-links">
+<a href="../index.html">Home</a><a href="../html/about.html">About</a><a href="../html/work.html">Work</a><a href="../html/lab.html">Lab</a><a href="../html/activity.html">Activity</a><a href="../html/contact.html">Contact</a><a href="../html/gaming.html">Gaming</a>
+</div>
+<div class="nav-right">
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun-core" cx="12" cy="12" r="3.5"></circle><g class="sun-rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6-1.6"></path></g><path class="moon-shape" d="M19 14.4A7.2 7.2 0 0 1 9.6 5a7.7 7.7 0 1 0 9.4 9.4Z"></path></svg></button>
+<button class="focus-toggle" id="focus-toggle" type="button" aria-label="Enable focus mode" aria-pressed="false" title="Focus mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+</div></div></nav>
+<main id="main-content" class="page-main">
+<h1 class="sr-only">About this site</h1>
+<section class="section">
+<div class="section-header reveal"><h2>About This Site</h2><div class="section-line"></div></div>
+<p class="featured-intro reveal">quehole is Abdullah's personal website: a place for development work, experiments, gaming, esports, interests and activity. It is designed and maintained as one connected space rather than a single-purpose CV.</p>
+<div class="profile-grid">
+<div class="profile-statement reveal"><p class="large-copy">Built to be browsed, explored and updated.</p><p class="muted-copy">The structure, visual system and interactions are part of the project. The site is maintained alongside the work and interests it documents.</p></div>
+<div class="profile-aside reveal">
+<div class="data-row"><span>OWNER</span><strong>Abdullah / quehole</strong></div>
+<div class="data-row"><span>HOSTING</span><strong>Vercel</strong></div>
+<div class="data-row"><span>SOURCE</span><a href="https://github.com/quehole/portfolio" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
+<div class="data-row"><span>TYPE</span><strong>Personal website</strong></div>
+</div></div>
+</section>
+<section class="section services-section">
+<div class="section-header reveal"><h2>Built With</h2><div class="section-line"></div></div>
+<div class="services-grid reveal">
+<article class="service-card"><h3>Structure &amp; styling</h3><p>Static page structure and a shared visual system.</p><ul><li>HTML</li><li>CSS</li><li>Responsive layouts</li><li>SVG assets</li></ul></article>
+<article class="service-card"><h3>Interface behaviour</h3><p>Small browser-side modules handle the site's interactive features.</p><ul><li>Vanilla JavaScript</li><li>Theme persistence</li><li>Command palette</li><li>Focus Mode and terminal</li></ul></article>
+<article class="service-card"><h3>Hosting &amp; source</h3><p>The site is versioned in Git and deployed as a static website.</p><ul><li>Git / GitHub</li><li>Vercel</li><li>Clean URL routing</li><li>GitHub Actions checks</li></ul></article>
+</div></section>
+<section class="section">
+<div class="section-header reveal"><h2>Live Integrations</h2><div class="section-line"></div></div>
+<div class="interests-grid reveal">
+<article class="interest-card"><h3>GitHub</h3><p>The Activity page reads public repositories and recent public events from the GitHub API. Availability and returned event detail depend on GitHub's public API.</p></article>
+<article class="interest-card"><h3>Discord presence</h3><p>Where enabled, live Discord presence and listening activity are displayed through Lanyard. The page falls back to an unavailable state when the service or presence is not available.</p></article>
+<article class="interest-card"><h3>Google Fonts</h3><p>Inter and DM Mono are loaded from Google Fonts for the site's sans-serif and monospaced typography.</p></article>
+</div></section>
+<section class="section services-section">
+<div class="section-header reveal"><h2>Privacy &amp; Accessibility</h2><div class="section-line"></div></div>
+<div class="services-grid reveal">
+<article class="service-card"><h3>Local preferences</h3><p>The theme preference is stored in browser local storage so the selected appearance can be restored on the next visit.</p></article>
+<article class="service-card"><h3>Keyboard support</h3><p>Navigation landmarks, skip links, visible focus states and keyboard-operable dialogs help make the interface usable without a mouse.</p></article>
+<article class="service-card"><h3>Reduced motion</h3><p>Motion-sensitive preferences are respected where animations and transitions can be reduced or removed.</p></article>
+</div></section>
+<section class="section">
+<div class="section-header reveal"><h2>Credits</h2><div class="section-line"></div></div>
+<p class="featured-intro reveal">Design, content, code and maintenance by Abdullah. External services are credited above; individual project pages link to public repositories where source is available.</p>
+<div class="hero-actions reveal"><a class="button button-primary" href="../index.html"><span>Back home</span><b>→</b></a><a class="button button-ghost" href="../html/activity.html#changelog"><span>Website updates</span><b>↗</b></a></div>
+</section>
+</main>
+<footer><div>ABDULLAH</div><div><a href="../html/activity.html#changelog">WEBSITE UPDATES</a></div><div>© 2026</div></footer>
+<script defer src="../js/core.js"></script>
+<script defer src="../js/reveal.js"></script>
+<script defer src="../js/focus-mode.js?v=focus-refine-1"></script>
+</body></html>
