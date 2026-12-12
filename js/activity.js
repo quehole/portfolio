@@ -3,48 +3,183 @@
     if (!feed) return;
 
     const labels = {
-        PushEvent:"PUSH", CreateEvent:"CREATE", ReleaseEvent:"RELEASE",
-        IssuesEvent:"ISSUE", PullRequestEvent:"PR", WatchEvent:"WATCH", ForkEvent:"FORK"
+        PushEvent: "PUSH",
+        CreateEvent: "CREATE",
+        ReleaseEvent: "RELEASE",
+        IssuesEvent: "ISSUE",
+        PullRequestEvent: "PULL REQUEST",
+        WatchEvent: "STAR",
+        ForkEvent: "FORK"
     };
+
     const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
-        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
     }[char]));
+
     const formatAge = value => {
         const timestamp = Date.parse(value);
         if (!Number.isFinite(timestamp)) return "DATE UNAVAILABLE";
         const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
-        if (minutes < 60) return `${minutes}M AGO`;
+        if (minutes < 60) return minutes < 1 ? "JUST NOW" : `${minutes}M AGO`;
         const hours = Math.floor(minutes / 60);
         if (hours < 24) return `${hours}H AGO`;
-        return `${Math.floor(hours / 24)}D AGO`;
+        const days = Math.floor(hours / 24);
+        return days < 7 ? `${days}D AGO` : new Date(timestamp).toLocaleDateString("en", {
+            day: "numeric",
+            month: "short"
+        }).toUpperCase();
     };
+
+    const githubURL = (candidate, fallback) => {
+        try {
+            const url = new URL(candidate);
+            return url.protocol === "https:" && url.hostname === "github.com" ? url.href : fallback;
+        } catch {
+            return fallback;
+        }
+    };
+
+    const repoURLFor = repo => {
+        const path = String(repo || "").split("/").filter(Boolean);
+        if (path.length !== 2 || path.some(part => !/^[a-zA-Z0-9._-]+$/.test(part))) {
+            return "https://github.com/quehole";
+        }
+        return `https://github.com/${path.map(encodeURIComponent).join("/")}`;
+    };
+
+    const firstLine = value => String(value || "").split(/\r?\n/, 1)[0].trim();
+
+    const describeEvent = event => {
+        const payload = event.payload || {};
+        const commits = Array.isArray(payload.commits) ? payload.commits : [];
+        const latestCommit = [...commits].reverse().find(commit => commit?.message);
+        const commitMessage = firstLine(latestCommit?.message);
+        const count = Number(payload.distinct_size || payload.size || commits.length) || commits.length;
+        const pr = payload.pull_request;
+        const issue = payload.issue;
+        const release = payload.release;
+
+        switch (event.type) {
+            case "PushEvent": {
+                const sha = /^[a-f0-9]{7,40}$/i.test(String(payload.head || "")) ? payload.head :
+                    (/^[a-f0-9]{7,40}$/i.test(String(latestCommit?.sha || "")) ? latestCommit.sha : "");
+                return {
+                    detail: commitMessage
+                        ? `Pushed: “${commitMessage}”`
+                        : `${count || 1} commit${count === 1 ? "" : "s"} pushed.`,
+                    url: sha ? `${repoURLFor(event.repo.name)}/commit/${sha}` : repoURLFor(event.repo.name),
+                    action: sha ? "VIEW COMMIT" : "OPEN REPOSITORY"
+                };
+            }
+            case "CreateEvent": {
+                const refType = String(payload.ref_type || "item").replace(/[^a-zA-Z ]/g, "").toLowerCase();
+                const ref = firstLine(payload.ref);
+                return {
+                    detail: ref ? `Created ${refType}: ${ref}.` : `Created a new ${refType}.`,
+                    url: repoURLFor(event.repo.name),
+                    action: "OPEN REPOSITORY"
+                };
+            }
+            case "ReleaseEvent":
+                return {
+                    detail: release?.name || release?.tag_name
+                        ? `Published release: ${firstLine(release.name || release.tag_name)}.`
+                        : "Published a repository release.",
+                    url: githubURL(release?.html_url, repoURLFor(event.repo.name)),
+                    action: "VIEW RELEASE"
+                };
+            case "PullRequestEvent":
+                return {
+                    detail: pr?.title
+                        ? `${String(payload.action || "updated")} pull request: ${firstLine(pr.title)}`
+                        : `A pull request was ${String(payload.action || "updated")}.`,
+                    url: githubURL(pr?.html_url, repoURLFor(event.repo.name)),
+                    action: pr?.html_url ? "VIEW PULL REQUEST" : "OPEN REPOSITORY"
+                };
+            case "IssuesEvent":
+                return {
+                    detail: issue?.title
+                        ? `${String(payload.action || "updated")} issue: ${firstLine(issue.title)}`
+                        : `An issue was ${String(payload.action || "updated")}.`,
+                    url: githubURL(issue?.html_url, repoURLFor(event.repo.name)),
+                    action: issue?.html_url ? "VIEW ISSUE" : "OPEN REPOSITORY"
+                };
+            case "ForkEvent":
+                return {
+                    detail: payload.forkee?.full_name
+                        ? `Forked to ${firstLine(payload.forkee.full_name)}.`
+                        : "Created a public repository fork.",
+                    url: githubURL(payload.forkee?.html_url, repoURLFor(event.repo.name)),
+                    action: "VIEW FORK"
+                };
+            case "WatchEvent":
+                return { detail: "Starred this repository.", url: repoURLFor(event.repo.name), action: "OPEN REPOSITORY" };
+            default:
+                return {
+                    detail: `Recorded a public ${String(labels[event.type] || "activity").toLowerCase()} event.`,
+                    url: repoURLFor(event.repo.name),
+                    action: "OPEN REPOSITORY"
+                };
+        }
+    };
+
+    const setFeedState = () => feed.setAttribute("aria-busy", "false");
+
     const renderUnavailable = () => {
-        feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>LIVE FEED UNAVAILABLE</strong><p>GitHub public events could not be loaded. Visit the profile for current activity.</p></div><a href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></article>';
+        feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>LIVE FEED UNAVAILABLE</strong><p>GitHub public events could not be loaded. The profile remains available for current activity.</p><a class="activity-event-link" href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">OPEN GITHUB PROFILE ↗</a></div><b>OFFLINE</b></article>';
+        setFeedState();
     };
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 9000);
-    fetch("https://api.github.com/users/quehole/events/public?per_page=12", {
-        headers:{ Accept:"application/vnd.github+json" }, signal:controller.signal
+
+    fetch("https://api.github.com/users/quehole/events/public?per_page=20", {
+        headers: { Accept: "application/vnd.github+json" },
+        signal: controller.signal
     })
-        .then(response => { if (!response.ok) throw new Error(`GitHub returned ${response.status}`); return response.json(); })
+        .then(response => {
+            if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+            return response.json();
+        })
         .then(events => {
             if (!Array.isArray(events)) throw new Error("Invalid GitHub event response");
             const usable = events.filter(event => event.repo?.name && event.created_at).slice(0, 8);
+
             if (!usable.length) {
-                feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>NO PUBLIC EVENTS</strong><p>GitHub has not returned recent public events for this account.</p></div><b>EMPTY</b></article>';
+                feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>NO RECENT PUBLIC EVENTS</strong><p>GitHub has not returned recent public events for this account.</p><a class="activity-event-link" href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">VIEW GITHUB PROFILE ↗</a></div><b>EMPTY</b></article>';
+                setFeedState();
                 return;
             }
-            feed.innerHTML = usable.map((event, index) => {
-                const repo = event.repo.name.split("/").pop();
-                const type = labels[event.type] || String(event.type || "EVENT").replace("Event", "").toUpperCase();
-                const detail = event.type === "PushEvent" ? "Public push activity recorded." :
-                    event.type === "CreateEvent" ? "Public repository or branch creation recorded." :
-                    event.type === "ReleaseEvent" ? "Public release activity recorded." :
-                    `Public ${type.toLowerCase()} activity recorded.`;
-                return `<article class="activity-item"><span>${index === 0 ? "LATEST" : formatAge(event.created_at)}</span><div><strong>${escapeHTML(repo).toUpperCase()}</strong><p>${detail}</p></div><b>${escapeHTML(type)}</b></article>`;
+
+            feed.innerHTML = usable.map(event => {
+                const repoName = String(event.repo.name);
+                const repoURL = repoURLFor(repoName);
+                const detail = describeEvent(event);
+                const eventURL = githubURL(detail.url, repoURL);
+                const timestamp = new Date(event.created_at);
+                const isoDate = Number.isNaN(timestamp.getTime()) ? "" : timestamp.toISOString();
+                const age = formatAge(event.created_at);
+                const type = labels[event.type] || String(event.type || "EVENT").replace(/Event$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase();
+
+                return `<article class="activity-item">
+                    <time datetime="${escapeHTML(isoDate)}" title="${escapeHTML(timestamp.toLocaleString())}">${escapeHTML(age)}</time>
+                    <div>
+                        <strong><a href="${escapeHTML(repoURL)}" target="_blank" rel="noopener noreferrer">${escapeHTML(repoName)}</a></strong>
+                        <p>${escapeHTML(detail.detail)}</p>
+                        <a class="activity-event-link" href="${escapeHTML(eventURL)}" target="_blank" rel="noopener noreferrer">${escapeHTML(detail.action)} ↗</a>
+                    </div>
+                    <b>${escapeHTML(type)}</b>
+                </article>`;
             }).join("");
-            window.dispatchEvent(new CustomEvent("portfolio:log", { detail:{ code:"GITHUB", message:"public events feed updated" } }));
+
+            setFeedState();
+            window.dispatchEvent(new CustomEvent("portfolio:log", {
+                detail: { code: "GITHUB", message: "public events feed updated" }
+            }));
         })
         .catch(renderUnavailable)
         .finally(() => clearTimeout(timeout));
