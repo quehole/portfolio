@@ -5949,3 +5949,50 @@ pre { max-width: 100%; overflow-x: auto; }
         transition: none !important;
     }
 }
+
+
+/* Featured resume action: purple gradient with a restrained animated glow. */
+.button-resume {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    border-color: rgba(196, 151, 255, .55);
+    background: linear-gradient(110deg, #6325c8 0%, #8738df 48%, #5724b8 100%);
+    background-size: 200% 100%;
+    box-shadow: 0 5px 20px rgba(119, 52, 214, .22), inset 0 1px rgba(255,255,255,.2);
+    animation: resumeGradient 6s ease-in-out infinite, resumeGlow 3.2s ease-in-out infinite;
+}
+.button-resume::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -70%;
+    left: -45%;
+    width: 32%;
+    height: 240%;
+    transform: rotate(24deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+    transition: left .65s cubic-bezier(.22,1,.36,1);
+}
+.button-resume:hover {
+    color: #fff;
+    border-color: rgba(220, 195, 255, .9);
+    background-position: 100% 50%;
+    box-shadow: 0 8px 28px rgba(132, 65, 230, .38), 0 0 18px rgba(157, 91, 255, .2), inset 0 1px rgba(255,255,255,.25);
+    transform: translateX(4px) translateY(-1px);
+}
+.button-resume:hover::after { left: 125%; }
+.button-resume b { color: rgba(255,255,255,.9); }
+@keyframes resumeGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@keyframes resumeGlow {
+    0%, 100% { box-shadow: 0 5px 20px rgba(119, 52, 214, .2), inset 0 1px rgba(255,255,255,.2); }
+    50% { box-shadow: 0 6px 25px rgba(145, 76, 235, .34), 0 0 14px rgba(145, 76, 235, .12), inset 0 1px rgba(255,255,255,.24); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .button-resume { animation: none; }
+    .button-resume::after { transition: none; }
+}
