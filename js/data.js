@@ -77,7 +77,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["apps","tools"],
       "logo": "projects/fluxbox/logo.svg",
       "name": "FLUXBOX",
-      "status": "NOT CONFIRMED",
+      "status": "UNVERIFIED",
       "type": "TEMPORARY EMAIL UTILITY",
       "stack": [
         "WEB UTILITY",
@@ -97,7 +97,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["products"],
       "logo": "projects/finda/logo.svg",
       "name": "FINDA",
-      "status": "NOT CONFIRMED",
+      "status": "UNVERIFIED",
       "type": "ONLINE STORE PROJECT",
       "role": "FOUNDER & OWNER",
       "stack": [
@@ -157,7 +157,7 @@ window.PORTFOLIO_DATA = {
       "id": "navithingy",
       "categories": ["previous"],
       "name": "NAVITHINGY",
-      "status": "PREVIOUS PROJECT",
+      "status": "ARCHIVED",
       "type": "DESKTOP CLIENT",
       "stack": [
         "DESKTOP",
@@ -175,7 +175,7 @@ window.PORTFOLIO_DATA = {
       "id": "tidal-subsonic",
       "categories": ["previous","integrations"],
       "name": "TIDAL SUBSONIC",
-      "status": "PREVIOUS PROJECT",
+      "status": "ARCHIVED",
       "type": "COMPATIBILITY PROJECT",
       "stack": [
         "BACKEND",
@@ -193,7 +193,7 @@ window.PORTFOLIO_DATA = {
       "id": "peekless",
       "categories": ["previous","apps"],
       "name": "PEEKLESS",
-      "status": "PREVIOUS PROJECT",
+      "status": "ARCHIVED",
       "type": "WEB PROJECT",
       "stack": [
         "WEB",
@@ -211,7 +211,7 @@ window.PORTFOLIO_DATA = {
       "id": "reloaded",
       "categories": ["games"],
       "name": "RELOADED 2.0",
-      "status": "PUBLIC ROBLOX EXPERIENCE",
+      "status": "PUBLIC EXPERIENCE",
       "type": "ROBLOX GAME",
       "role": "CREATOR & GAME DEVELOPER",
       "stack": [
