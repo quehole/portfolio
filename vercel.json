@@ -36,6 +36,11 @@
       "source": "/html/terminal",
       "destination": "/terminal",
       "permanent": true
+    },
+    {
+      "source": "/html/colophon",
+      "destination": "/colophon",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -66,6 +71,10 @@
     {
       "source": "/terminal",
       "destination": "/html/terminal"
+    },
+    {
+      "source": "/colophon",
+      "destination": "/html/colophon"
     }
   ]
 }
