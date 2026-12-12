@@ -57,7 +57,7 @@ async function resolveLocal(fromFile, rawValue) {
   let target = withoutQuery.startsWith("/")
     ? withoutQuery.slice(1)
     : path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), withoutQuery));
-  if (target === ".") target = "index.html";
+  if (target === "" || target === ".") target = "index.html";
   const cleanKey = "/" + target.replace(/\/$/, "");
   if (cleanRoutes.has(cleanKey)) target = cleanRoutes.get(cleanKey);
 
