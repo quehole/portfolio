@@ -36,7 +36,7 @@
         const pinned = data.projects.filter(project => project.pinned);
         const others = data.projects.filter(project => !project.pinned);
         const renderProject = (project, index) => {
-            const stack = project.stack.map(item => `<span>${item}</span>`).join('');
+            const stack = project.stack.map(item => `<button type="button" class="project-tech-filter" data-tech-filter="${escapeHTML(String(item).trim().toLowerCase())}" aria-pressed="false" aria-label="Filter projects using ${escapeHTML(item)}">${escapeHTML(item)}</button>`).join('');
             const hasExternalLink = project.link && /^https?:\/\//i.test(project.link);
             const caseAction = project.casePage
                 ? `<a class="project-case-link" href="${resolveProjectPage(project.casePage)}">VIEW PROJECT FILE →</a>`
