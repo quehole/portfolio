@@ -117,7 +117,7 @@ window.PORTFOLIO_DATA = {
       "categories": ["apps"],
       "logo": "projects/szh/logo.webp",
       "name": "SZH DEVELOPMENT",
-      "status": "PREVIOUS PROJECT",
+      "status": "ACTIVE",
       "type": "WEB / DEVELOPMENT PROJECT",
       "stack": [
         "WEB",
