@@ -12,6 +12,7 @@
     if (!palette || !search || !list) return;
 
     const items = [
+        { title: "About This Site", description: "Read about the website, stack and integrations", key: "↗", action: () => location.href = pageUrl("colophon") },
         { title: "About", description: "View profile and background", key: "G A", action: () => location.href = pageUrl("about") },
         { title: "Gaming", description: "Open gaming profiles and achievements", key: "G E", action: () => location.href = pageUrl("gaming") },
         { title: "Work", description: "Browse projects and case studies", key: "G P", action: () => location.href = pageUrl("work") },
