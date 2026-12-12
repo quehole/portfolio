@@ -59,7 +59,7 @@
     const projectCount = document.getElementById('os-project-count');
     const activeCount = document.getElementById('os-active-count');
     if (projectCount) projectCount.textContent = String(data.projects.length).padStart(2,'0');
-    if (activeCount) activeCount.textContent = String(data.projects.filter(p => /^(?:IN DEVELOPMENT|NOW BUILDING)$/.test(String(p.status || ''))).length).padStart(2,'0');
+    if (activeCount) activeCount.textContent = String(data.projects.filter(p => /^(?:IN DEVELOPMENT|NOW BUILDING|ACTIVE)$/.test(String(p.status || ''))).length).padStart(2,'0');
 
     function escapeHTML(value){return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));}
 
