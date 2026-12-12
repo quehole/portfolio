@@ -2,6 +2,7 @@ window.PORTFOLIO_DATA = {
   "projects": [
     {
       "id": "uta",
+      "categories": ["apps"],
       "logo": "projects/uta/uta.png",
       "name": "UTA",
       "status": "NOW BUILDING",
@@ -25,6 +26,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "graphgarden",
+      "categories": ["tools","experiments"],
       "logo": "projects/graphgarden/graph-gardener.webp",
       "name": "GRAPHGARDEN",
       "status": "PUBLIC REPOSITORY",
@@ -47,6 +49,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "spotify-activity",
+      "categories": ["integrations"],
       "logo": "projects/spotify-activity/spotify-activity-card.webp",
       "name": "SPOTIFY ACTIVITY CARD",
       "status": "PUBLIC REPOSITORY",
@@ -71,6 +74,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "fluxbox",
+      "categories": ["apps","tools"],
       "logo": "projects/fluxbox/logo.svg",
       "name": "FLUXBOX",
       "status": "DETAILS UNVERIFIED",
@@ -90,6 +94,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "finda",
+      "categories": ["products"],
       "logo": "projects/finda/logo.svg",
       "name": "FINDA",
       "status": "DETAILS UNVERIFIED",
@@ -109,6 +114,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "szh",
+      "categories": ["apps"],
       "logo": "projects/szh/logo.webp",
       "name": "SZH DEVELOPMENT",
       "status": "PROJECT / PREVIOUSLY FEATURED",
@@ -130,6 +136,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "pretend",
+      "categories": ["community","integrations"],
       "name": "PRETEND",
       "status": "ACTIVE DEVELOPMENT",
       "type": "DISCORD BOT",
@@ -148,6 +155,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "navithingy",
+      "categories": ["previous"],
       "name": "NAVITHINGY",
       "status": "PREVIOUS PROJECT",
       "type": "DESKTOP CLIENT",
@@ -165,6 +173,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "tidal-subsonic",
+      "categories": ["previous","integrations"],
       "name": "TIDAL SUBSONIC",
       "status": "PREVIOUS PROJECT",
       "type": "COMPATIBILITY PROJECT",
@@ -182,6 +191,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "peekless",
+      "categories": ["previous","apps"],
       "name": "PEEKLESS",
       "status": "PREVIOUS PROJECT",
       "type": "WEB PROJECT",
@@ -199,6 +209,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "reloaded",
+      "categories": ["games"],
       "name": "RELOADED 2.0",
       "status": "PUBLIC ROBLOX EXPERIENCE",
       "type": "ROBLOX GAME",
