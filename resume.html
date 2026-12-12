@@ -70,22 +70,54 @@
 @media(max-width:760px){.resume-layout{grid-template-columns:1fr;gap:8px}.resume-aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.resume-side-card{margin:0}.resume-hero{grid-template-columns:1fr}.resume-meta{border-left:0;border-top:1px solid var(--line);padding:15px 0 0;display:flex;gap:30px}.resume-meta div{min-width:0}}
 @media(max-width:520px){.resume-page{width:calc(100% - 32px);padding:92px 0 60px}.resume-toolbar{align-items:flex-start}.resume-breadcrumb{padding-top:10px}.resume-toolbar-actions{flex-direction:column}.resume-action{min-height:35px}.resume-hero{padding:25px 20px}.resume-name{font-size:clamp(42px,13vw,62px)}.resume-layout{margin-top:32px}.resume-entry{grid-template-columns:1fr;gap:5px}.resume-skills{grid-template-columns:1fr}.resume-aside{grid-template-columns:1fr}.resume-contact{flex-direction:column;gap:9px}}
 @media print{
-@page{size:A4;margin:13mm}
-:root{color-scheme:light}
-body,body.light-theme{background:#fff!important;color:#171717!important}
+@page{size:A4 portrait;margin:11mm 12mm}
+html,body{width:100%!important;min-width:0!important;background:#fff!important;color:#171717!important}
+body{font-family:Arial,Helvetica,sans-serif!important;font-size:9pt!important;line-height:1.45!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .site-nav,footer,.resume-toolbar,.skip-link{display:none!important}
-.resume-page{width:100%;padding:0;margin:0}
-.resume-hero{display:block;padding:0 0 18px;background:#fff!important;box-shadow:none;border:0;border-bottom:1px solid #ccc}
-.resume-hero::after{display:none}
-.resume-name,.resume-role,.resume-contact a,.resume-contact span,.resume-entry h3,.resume-skill p,.resume-side-item strong{color:#171717!important}
-.resume-kicker,.resume-meta span,.resume-meta strong,.resume-summary,.resume-date,.resume-entry p,.resume-entry li,.resume-skill h3,.resume-side-card h2,.resume-side-card p,.resume-side-item span,.resume-note,.resume-section h2{color:#444!important}
-.resume-name span{-webkit-text-stroke-color:#777}
-.resume-layout{grid-template-columns:minmax(0,1fr) 210px;gap:24px;margin-top:24px}
-.resume-section{break-inside:avoid;margin-bottom:20px;padding-bottom:20px}
-.resume-entry{break-inside:avoid;margin-bottom:16px}
-.resume-skill,.resume-side-card{background:#fff!important;border-color:#ddd!important;break-inside:avoid}
-.resume-sub,.resume-section-index{color:#6542a0!important}
-a{text-decoration:none!important}
+.resume-page{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.resume-hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:16px!important;align-items:end!important;padding:0 0 12px!important;margin:0 0 15px!important;background:#fff!important;border:0!important;border-bottom:1px solid #bdbdbd!important;box-shadow:none!important;overflow:visible!important}
+.resume-hero::after{display:none!important}
+.resume-kicker{font-size:7pt!important;color:#6542a0!important}
+.resume-name{font-size:31pt!important;line-height:.94!important;letter-spacing:-1.5pt!important;margin:8px 0 6px!important;color:#171717!important}
+.resume-name span{-webkit-text-stroke:0!important;color:#6542a0!important}
+.resume-role{font-size:9pt!important;color:#333!important}
+.resume-contact{gap:4px 12px!important;margin-top:10px!important}
+.resume-contact a,.resume-contact span{font-size:7pt!important;color:#333!important}
+.resume-meta{min-width:105px!important;padding-left:12px!important;border-left:1px solid #ccc!important}
+.resume-meta span{font-size:6.5pt!important;color:#666!important}
+.resume-meta strong{font-size:8pt!important;color:#171717!important}
+.resume-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 175px!important;gap:18px!important;margin:0!important;align-items:start!important}
+.resume-main,.resume-aside{min-width:0!important}
+.resume-section{padding:0 0 12px!important;margin:0 0 12px!important;border-bottom:1px solid #ddd!important;break-inside:auto!important;page-break-inside:auto!important}
+.resume-section:last-child{margin-bottom:0!important}
+.resume-section-head{gap:8px!important;margin:0 0 8px!important;break-after:avoid!important;page-break-after:avoid!important}
+.resume-section-index{font-size:7pt!important;color:#6542a0!important}
+.resume-section h2{font-size:7.5pt!important;letter-spacing:1pt!important;color:#222!important}
+.resume-section-head::after{background:#ddd!important}
+.resume-summary{font-size:8pt!important;line-height:1.55!important;color:#333!important;max-width:none!important}
+.resume-entry{grid-template-columns:82px minmax(0,1fr)!important;gap:10px!important;margin:0 0 11px!important;break-inside:avoid!important;page-break-inside:avoid!important}
+.resume-entry:last-child{margin-bottom:0!important}
+.resume-date{font-size:6pt!important;line-height:1.45!important;color:#666!important}
+.resume-entry h3{font-size:8.5pt!important;line-height:1.25!important;margin:0 0 3px!important;color:#171717!important}
+.resume-sub{font-size:6.5pt!important;line-height:1.4!important;margin:0 0 4px!important;color:#6542a0!important}
+.resume-entry p,.resume-entry li{font-size:7.2pt!important;line-height:1.45!important;color:#333!important}
+.resume-entry ul{margin:4px 0 0!important;padding-left:13px!important}
+.resume-entry li{margin:1px 0!important}
+.resume-project-links{margin-top:4px!important;font-size:6.2pt!important}
+.resume-entry a{color:#222!important;text-decoration:none!important}
+.resume-skills{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+.resume-skill{padding:7px 8px!important;background:#fff!important;border:1px solid #ddd!important;break-inside:avoid!important;page-break-inside:avoid!important}
+.resume-skill h3{font-size:6pt!important;margin:0 0 4px!important;color:#666!important}
+.resume-skill p{font-size:6.8pt!important;line-height:1.4!important;color:#222!important}
+.resume-aside{display:block!important}
+.resume-side-card{padding:10px!important;margin:0 0 8px!important;background:#fff!important;border:1px solid #ddd!important;break-inside:avoid!important;page-break-inside:avoid!important}
+.resume-side-card h2{font-size:6.5pt!important;margin:0 0 7px!important;color:#444!important}
+.resume-side-card p{font-size:7pt!important;line-height:1.5!important;margin:0!important;color:#333!important}
+.resume-side-item{padding:7px 0!important;border-top:1px solid #e5e5e5!important}
+.resume-side-item strong{font-size:7.2pt!important;color:#171717!important}
+.resume-side-item span{font-size:6.5pt!important;line-height:1.4!important;color:#444!important}
+.resume-note{font-size:6pt!important;line-height:1.4!important;color:#666!important;margin-top:10px!important}
+a,button{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
