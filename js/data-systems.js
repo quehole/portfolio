@@ -48,7 +48,7 @@
                 ? `<a href="${project.repository}" target="_blank" rel="noopener noreferrer">SOURCE REPOSITORY ↗</a>`
                 : '';
             const role = project.role ? `<span class="project-os-role">ROLE / ${escapeHTML(project.role)}</span>` : '';
-            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}" data-project-type="${escapeHTML(project.type || '')}" data-project-status="${escapeHTML(project.status || '')}">${project.logo ? safeImage(resolveSitePath(project.logo), `${project.name} logo`) : ''}<span class="project-os-status">${project.status}</span><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>${role}<div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}${repositoryAction}</div></article>`;
+            return `<article class="project-os-card ${project.pinned ? 'is-pinned' : ''}" data-project-type="${escapeHTML(project.type || '')}" data-project-status="${escapeHTML(project.status || '')}" data-project-categories="${escapeHTML((project.categories || []).join(' '))}">${project.logo ? safeImage(resolveSitePath(project.logo), `${project.name} logo`) : ''}<span class="project-os-status">${project.status}</span><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>${role}<div class="project-os-stack">${stack}</div><div class="project-os-actions">${caseAction}${externalAction}${repositoryAction}</div></article>`;
         };
         explorer.innerHTML = `<div class="project-group-label">FEATURED PROJECTS</div>${pinned.map(renderProject).join('')}<div class="project-group-label">OTHER PROJECTS</div>${others.map(renderProject).join('')}`;
     }
