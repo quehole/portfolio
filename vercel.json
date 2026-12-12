@@ -31,6 +31,11 @@
       "source": "/html/gaming",
       "destination": "/gaming",
       "permanent": true
+    },
+    {
+      "source": "/html/terminal",
+      "destination": "/terminal",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -57,6 +62,10 @@
     {
       "source": "/gaming",
       "destination": "/html/gaming"
+    },
+    {
+      "source": "/terminal",
+      "destination": "/html/terminal"
     }
   ]
 }
