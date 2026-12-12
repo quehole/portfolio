@@ -3,9 +3,9 @@
     if (!data) return;
 
     // Resolve project assets from the deployed site root, not the current page.
-    // This keeps the same data paths working on both /portfolio/ and /portfolio/html/*.
+    // This keeps the same data paths working from the site root and nested pages.
     const scriptURL = document.currentScript?.src || [...document.scripts].find(script => script.src.includes('/js/data-systems.js'))?.src;
-    const siteRoot = scriptURL ? new URL('../', scriptURL) : new URL('/portfolio/', window.location.origin);
+    const siteRoot = scriptURL ? new URL('../', scriptURL) : new URL('/', window.location.origin);
     const resolveSitePath = path => {
         if (!path || /^(?:[a-z]+:|\/\/|\/)/i.test(path)) return path || '#';
         return new URL(path, siteRoot).href;
