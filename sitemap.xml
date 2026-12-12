@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://quefolio.vercel.app/</loc></url>
-  <url><loc>https://quefolio.vercel.app/html/resume.html</loc></url>
+  <url><loc>https://quefolio.vercel.app/resume</loc></url>
   <url><loc>https://quefolio.vercel.app/about</loc></url>
   <url><loc>https://quefolio.vercel.app/work</loc></url>
   <url><loc>https://quefolio.vercel.app/lab</loc></url>
