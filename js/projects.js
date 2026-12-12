@@ -38,10 +38,10 @@
     const close = document.getElementById("lab-inspector-close");
     if (!inspector || !title || !copy) return;
     const data = {
-        liquid: ["LAB / 001", "LIQUID INTERFACE", "The visual experiment behind the portfolio's organic glass object and motion language."],
-        discord: ["LAB / 002", "DISCORD SYSTEMS", "Experiments around live presence, automation and event-driven interfaces."],
-        terminal: ["LAB / 003", "TERMINAL UI", "The command interface connects project files, system actions, navigation and internal state."],
-        audio: ["INTERACTION", "INTERACTIVE MOTION", "The liquid orb responds to pointer movement and page scrolling, adding motion without taking attention away from the content."],
+        liquid: ["LAB / 001", "LIQUID INTERFACE", "This experiment explores the portfolio's glass-like orb as part of the visual identity. Pointer movement and page scrolling drive subtle position changes, while layered gradients and wireframe details create depth without turning the page into a distraction."],
+        discord: ["LAB / 002", "DISCORD SYSTEMS", "A space for patterns used in Discord-connected tools: live presence, event-driven bot behavior, command interactions, and small automation flows. The goal is to connect activity and useful actions to a responsive interface."],
+        terminal: ["LAB / 003", "TERMINAL UI", "The embedded shell accepts commands such as help, projects, skills, status, lab, activity, playground, and cat. It provides a keyboard-first way to navigate portfolio content and inspect available project and system information, all within the browser."],
+        audio: ["LAB / 004", "AUDIO REACTIVITY", "The orb listens for a portfolio:audio-level event and stores the normalized level in a CSS custom property. This provides the visual endpoint for audio-reactive effects when an audio source supplies a level."],
     };
     document.querySelectorAll(".lab-expand").forEach((button) => button.addEventListener("click", () => {
         const item = data[button.dataset.lab];
