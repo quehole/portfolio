@@ -85,15 +85,19 @@
   const cards = [...explorer.querySelectorAll(".project-os-card[data-project-type]")];
   let activeFilter = "all";
 
-  const categoryOf = (card) => {
+  const categoriesOf = (card) => {
+    const explicit = (card.dataset.projectCategories || "").trim().toLowerCase();
+    if (explicit) return explicit.split(/\\s+/);
     const type = (card.dataset.projectType || "").toLowerCase();
     const projectStatus = (card.dataset.projectStatus || "").toLowerCase();
 
-    if (projectStatus.includes("previous project")) return "previous";
-    if (/utility|cli|desktop/.test(type)) return "tools";
-    if (/serverless|discord bot|compatibility/.test(type)) return "integrations";
-    if (/online store|email|esports organization/.test(type)) return "products";
-    return "apps";
+    if (projectStatus.includes("previous project")) return ["previous"];
+    if (/roblox game|game/.test(type)) return ["games"];
+    if (/discord bot/.test(type)) return ["community", "integrations"];
+    if (/serverless|compatibility/.test(type)) return ["integrations"];
+    if (/utility|cli|desktop/.test(type)) return ["tools"];
+    if (/online store|email|esports organization/.test(type)) return ["products"];
+    return ["apps"];
   };
 
   const updateGroupLabels = () => {
@@ -114,7 +118,7 @@
     let visible = 0;
 
     cards.forEach((card) => {
-      const matchesCategory = activeFilter === "all" || categoryOf(card) === activeFilter;
+      const matchesCategory = activeFilter === "all" || categoriesOf(card).includes(activeFilter);
       const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
       card.hidden = !(matchesCategory && matchesSearch);
       if (!card.hidden) visible += 1;
