@@ -1,0 +1,52 @@
+name: Lighthouse audits
+
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Install Lighthouse
+        run: npm install --global lighthouse@13.6.0
+
+      - name: Run mobile Lighthouse audits
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          mkdir -p lighthouse-reports
+          lighthouse --url-file=./lighthouse-urls.txt \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=html --output=json \
+            --output-path=./lighthouse-reports \
+            --chrome-flags="--headless --no-sandbox" \
+            --quiet
+
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: error
+          retention-days: 30
