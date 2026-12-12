@@ -5872,3 +5872,80 @@ body.light-theme .architecture-flow li {
         transition: none;
     }
 }
+
+
+/* Activity feed links and event timestamps. */
+.activity-item > time {
+    color: var(--dim);
+    font: 9px/1.5 var(--mono);
+    letter-spacing: .08em;
+}
+.activity-item > div { min-width: 0; }
+.activity-item strong a {
+    color: var(--text-strong);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.activity-item strong a:hover { color: var(--silver); }
+.activity-event-link {
+    display: inline-flex;
+    max-width: 100%;
+    margin-top: 9px;
+    color: var(--dim);
+    font: 8px/1.6 var(--mono);
+    letter-spacing: .08em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.activity-event-link:hover { color: var(--text-strong); }
+
+/* Responsive and accessibility guardrails for long content and embedded media. */
+html { overflow-x: clip; }
+body { min-width: 320px; }
+main, .page-main, .section, .section-header, .activity-feed,
+.activity-item, .project-os-card, .home-featured-card,
+.contact-layout, .contact-main, .contact-side {
+    min-width: 0;
+}
+img, picture, video, canvas, iframe { max-width: 100%; }
+.project-os-card p,
+.home-featured-card p,
+.activity-item p,
+.case-study-summary,
+.case-study-copy p,
+.setup-card dd,
+.changelog-item p,
+.contact-side a {
+    overflow-wrap: anywhere;
+}
+pre { max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 600px) {
+    .activity-feed { grid-template-columns: minmax(0, 1fr); }
+    .activity-item { grid-template-columns: 60px minmax(0, 1fr); }
+    .activity-item > b { grid-column: 2; text-align: left; }
+    .changelog-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+    .contribution-panel { max-width: 100%; overflow-x: auto; }
+    .project-terminal-dialog {
+        max-height: calc(100dvh - 20px);
+        overflow: auto;
+    }
+    .project-terminal-body {
+        min-height: 180px;
+        max-height: 45dvh;
+        overflow: auto;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.active {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
