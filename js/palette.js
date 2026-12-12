@@ -60,9 +60,17 @@
         });
     };
 
+    const launchers = [trigger, terminalTrigger].filter(Boolean);
+    launchers.forEach(button => {
+        button.setAttribute("aria-controls", "command-palette");
+        button.setAttribute("aria-expanded", "false");
+    });
+
     const open = () => {
+        if (palette.classList.contains("open")) return;
         lastFocused = document.activeElement;
         palette.classList.add("open");
+        launchers.forEach(button => button.setAttribute("aria-expanded", "true"));
         palette.setAttribute("aria-hidden", "false");
         document.body.classList.add("palette-open");
         search.value = "";
@@ -76,7 +84,9 @@
         palette.classList.remove("open");
         palette.setAttribute("aria-hidden", "true");
         document.body.classList.remove("palette-open");
-        lastFocused?.focus?.();
+        launchers.forEach(button => button.setAttribute("aria-expanded", "false"));
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+        lastFocused = null;
     };
 
     const execute = () => {
@@ -113,6 +123,24 @@
         if (event.key === "Escape") {
             event.preventDefault();
             close();
+        } else if (event.key === "Tab") {
+            const dialog = palette.querySelector(".palette-dialog");
+            const focusable = [...(dialog?.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])') || [])]
+                .filter(element => element.getClientRects().length > 0);
+            if (!focusable.length) {
+                event.preventDefault();
+                dialog?.focus();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+                event.preventDefault();
+                first.focus();
+            }
         } else if (event.key === "ArrowDown") {
             event.preventDefault();
             if (filtered.length) { selected = (selected + 1) % filtered.length; render(); }
