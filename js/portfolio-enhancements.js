@@ -78,16 +78,20 @@
   const status = document.getElementById("project-filter-status");
   const emptyState = document.getElementById("project-filter-empty");
   const reset = document.getElementById("project-filter-reset");
+  const techSelection = document.getElementById("project-tech-selection");
+  const techSelectionName = document.getElementById("project-tech-selection-name");
+  const clearTech = document.getElementById("project-tech-clear");
 
   if (!explorer || !search || !status) return;
 
   const filterButtons = [...document.querySelectorAll("[data-project-filter]")];
   const cards = [...explorer.querySelectorAll(".project-os-card[data-project-type]")];
   let activeFilter = "all";
+  let activeTechnology = "";
 
   const categoriesOf = (card) => {
     const explicit = (card.dataset.projectCategories || "").trim().toLowerCase();
-    if (explicit) return explicit.split(/\\s+/);
+    if (explicit) return explicit.split(/\s+/);
     const type = (card.dataset.projectType || "").toLowerCase();
     const projectStatus = (card.dataset.projectStatus || "").toLowerCase();
 
@@ -120,13 +124,21 @@
     cards.forEach((card) => {
       const matchesCategory = activeFilter === "all" || categoriesOf(card).includes(activeFilter);
       const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
-      card.hidden = !(matchesCategory && matchesSearch);
+      const matchesTechnology = !activeTechnology || [...card.querySelectorAll("[data-tech-filter]")]
+        .some((tag) => (tag.dataset.techFilter || "").trim().toLowerCase() === activeTechnology);
+      card.hidden = !(matchesCategory && matchesSearch && matchesTechnology);
       if (!card.hidden) visible += 1;
     });
 
     updateGroupLabels();
-    status.textContent = "Showing " + visible + " of " + cards.length + " projects.";
+    const technologyLabel = activeTechnology ? " using " + activeTechnology.toUpperCase() : "";
+    status.textContent = "Showing " + visible + " of " + cards.length + " projects" + technologyLabel + ".";
     if (emptyState) emptyState.hidden = visible !== 0;
+    if (techSelection) techSelection.hidden = !activeTechnology;
+    if (techSelectionName) techSelectionName.textContent = activeTechnology.toUpperCase();
+    explorer.querySelectorAll("[data-tech-filter]").forEach((tag) => {
+      tag.setAttribute("aria-pressed", String((tag.dataset.techFilter || "").trim().toLowerCase() === activeTechnology));
+    });
 
     filterButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.projectFilter === activeFilter));
@@ -140,10 +152,23 @@
     });
   });
 
+  explorer.addEventListener("click", (event) => {
+    const tag = event.target.closest("[data-tech-filter]");
+    if (!tag || !explorer.contains(tag)) return;
+    activeTechnology = (tag.dataset.techFilter || "").trim().toLowerCase();
+    applyFilters();
+  });
+
+  clearTech?.addEventListener("click", () => {
+    activeTechnology = "";
+    applyFilters();
+  });
+
   search.addEventListener("input", applyFilters);
   reset?.addEventListener("click", () => {
     search.value = "";
     activeFilter = "all";
+    activeTechnology = "";
     applyFilters();
     search.focus();
   });
