@@ -113,26 +113,6 @@ window.PORTFOLIO_DATA = {
       "pinned": true
     },
     {
-      "id": "herculean-esports",
-      "categories": ["community", "apps"],
-      "logo": "assets/herculean-esports-mark.webp",
-      "name": "HERCULEAN ESPORTS",
-      "status": "WEBSITE BUILT",
-      "type": "ESPORTS ORGANISATION WEBSITE",
-      "role": "FOUNDER & OWNER / WEBSITE DESIGN & DEVELOPMENT",
-      "repository": "https://github.com/quehole/herculean",
-      "stack": ["HTML", "CSS", "JAVASCRIPT", "SUPABASE", "VERCEL"],
-      "focus": "VALORANT-FIRST ORGANISATION / DIGITAL PRESENCE",
-      "description": "The official website for Herculean Esports, built around its premium black, gold and ivory identity.",
-      "link": "https://github.com/quehole/herculean",
-      "linkLabel": "WEBSITE SOURCE REPOSITORY",
-      "casePage": "projects/herculean-esports/",
-      "route": "casefile://herculean-esports",
-      "build": "Designed and built a responsive multi-page website for a VALORANT-first esports organisation. The site includes the organisation homepage, VALORANT division, news, about, recruitment and contact pages. The repository also includes a private management dashboard for roster entries, match records, news, recruitment applications and site settings, with Supabase authentication and database policies.",
-      "limitations": "The Supabase project still needs to be configured with the organisation's own project URL, public key and administrator account before dashboard data management and live public content sync can operate. No unconfirmed roster, match results or partnerships are presented as facts.",
-      "pinned": true
-    },
-    {
       "id": "szh",
       "categories": ["apps"],
       "logo": "projects/szh/logo.webp",
