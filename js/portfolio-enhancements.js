@@ -73,6 +73,69 @@
   });
   updateScrollUI();
 
+
+  /* Site-wide motion system: cursor feedback, page transitions and restrained parallax. */
+  if (!reducedMotion) {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (finePointer && !document.querySelector(".custom-cursor")) {
+      const cursor = document.createElement("span");
+      cursor.className = "custom-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      const cursorDot = document.createElement("span");
+      cursorDot.className = "custom-cursor-dot";
+      cursorDot.setAttribute("aria-hidden", "true");
+      document.body.append(cursor, cursorDot);
+
+      let x = window.innerWidth / 2, y = window.innerHeight / 2;
+      let targetX = x, targetY = y, frame = 0;
+      const move = (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        cursor.classList.add("is-visible");
+        cursorDot.classList.add("is-visible");
+        cursorDot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+        if (!frame) frame = requestAnimationFrame(render);
+      };
+      const render = () => {
+        x += (targetX - x) * .22;
+        y += (targetY - y) * .22;
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        if (Math.abs(targetX - x) + Math.abs(targetY - y) > .2) frame = requestAnimationFrame(render);
+        else frame = 0;
+      };
+      document.addEventListener("pointermove", move, { passive: true });
+      document.addEventListener("pointerover", (event) => {
+        const interactive = event.target.closest("a, button, input, textarea, select, summary, [role='button']");
+        cursor.classList.toggle("is-hovering", Boolean(interactive));
+      }, { passive: true });
+      document.addEventListener("pointerdown", () => cursor.classList.add("is-pressed"));
+      document.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
+      document.addEventListener("pointerleave", () => {
+        cursor.classList.remove("is-visible", "is-hovering", "is-pressed");
+        cursorDot.classList.remove("is-visible");
+      });
+    }
+
+    /* Keep the hero foreground and background moving at different, low amplitudes. */
+    const hero = document.querySelector(".hero");
+    const heroCopy = hero?.querySelector(".hero-copy");
+    const heroIndex = hero?.querySelector(".hero-index");
+    if (hero && (heroCopy || heroIndex)) {
+      let parallaxFrame = 0;
+      const updateParallax = () => {
+        parallaxFrame = 0;
+        const rect = hero.getBoundingClientRect();
+        const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(1, rect.height)));
+        if (heroCopy) heroCopy.style.setProperty("--hero-parallax-y", `${progress * 16}px`);
+        if (heroIndex) heroIndex.style.setProperty("--hero-parallax-y", `${progress * 28}px`);
+      };
+      window.addEventListener("scroll", () => {
+        if (!parallaxFrame) parallaxFrame = requestAnimationFrame(updateParallax);
+      }, { passive: true });
+      updateParallax();
+    }
+  }
+
   const explorer = document.getElementById("project-explorer-grid");
   const search = document.getElementById("project-search");
   const status = document.getElementById("project-filter-status");
