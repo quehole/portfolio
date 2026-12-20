@@ -260,7 +260,7 @@ const commandPalette = await readText("js/palette.js");
 if (/privacy-consent|data-analytics-choice/.test(coreInteractions)) {
   errors.push("Analytics consent must be managed only by site-extras.js to prevent duplicate or non-homepage prompts.");
 }
-if (/pageUrl\\(["']work["'],\\s*["']#architecture/.test(commandPalette)) {
+if (commandPalette.includes('pageUrl("work", "#architecture")')) {
   errors.push("Command palette must not link to the removed Work architecture section.");
 }
 if (/title: ["']Open SZH["']|active project case file/i.test(commandPalette)) {
