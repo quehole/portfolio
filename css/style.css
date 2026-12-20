@@ -7473,3 +7473,33 @@ body[data-page="work"] .project-gallery-navigation #project-gallery-reset {
 @media(prefers-reduced-motion:reduce) {
     .data-loading-skeleton .skeleton-line { animation:none; }
 }
+
+
+/* Homepage hero refinement: keep project previews in Selected Work, not the hero. */
+.page-main > .hero .hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1100px;
+}
+.page-main > .hero .hero-main-copy {
+    width: 100%;
+    max-width: 920px;
+}
+.page-main > .hero .hero-description {
+    max-width: 620px;
+}
+.page-main > .hero .hero-description .hero-name {
+    display: inline;
+    color: transparent;
+    -webkit-text-stroke: .8px rgba(var(--rgb-text), .72);
+    font-weight: 650;
+    letter-spacing: -.025em;
+    transition: color .2s ease, -webkit-text-stroke-color .2s ease;
+}
+.page-main > .hero .hero-description .hero-name:hover {
+    color: var(--text-strong);
+    -webkit-text-stroke-color: transparent;
+}
+@media (max-width: 760px) {
+    .page-main > .hero .hero-stage { grid-template-columns: minmax(0, 1fr); }
+    .page-main > .hero .hero-description { max-width: 100%; }
+}
