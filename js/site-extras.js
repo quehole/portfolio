@@ -29,8 +29,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let choice = null;
   try { choice = localStorage.getItem("quefolio-analytics-consent"); } catch {}
-  if (choice === "accepted") loadAnalytics();
+  if (choice === "accepted") {
+    loadAnalytics();
+    return;
+  }
   if (choice === "declined") return;
+
+  // Ask for analytics consent on the homepage only.
+  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const isHomePage = path === "/" || path === "/index.html";
+  if (!isHomePage) return;
 
   const notice = document.createElement("aside");
   notice.className = "privacy-consent";
