@@ -7074,7 +7074,11 @@ body.sidebar-open #main-content {
     min-width:min(360px, 100vw);
     transform:translateX(102%);
     transition:transform .58s var(--control-panel-ease),visibility .58s;
-    box-shadow:-28px 0 80px rgba(0,0,0,.28);
+    background:color-mix(in srgb,var(--panel) 78%,transparent);
+    -webkit-backdrop-filter:blur(22px) saturate(135%);
+    backdrop-filter:blur(22px) saturate(135%);
+    border-left:1px solid rgba(var(--rgb-text),.16);
+    box-shadow:-28px 0 80px rgba(0,0,0,.22);
 }
 .site-sidebar.is-open {
     transform:translateX(0);
