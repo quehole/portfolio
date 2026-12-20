@@ -8110,3 +8110,249 @@ canvas {
     transition: none !important;
   }
 }
+
+
+/* Final visual polish: restrained hierarchy, consistent surfaces and quieter motion. */
+:root {
+    --radius-card: 12px;
+    --radius-control: 9px;
+}
+
+.page-main > .section {
+    padding-block: clamp(72px, 8vw, 112px);
+}
+
+.page-main > .section:first-child {
+    padding-top: clamp(104px, 12vw, 144px);
+}
+
+.page-main .section-header {
+    gap: clamp(12px, 1.5vw, 18px);
+    margin-bottom: clamp(26px, 3.2vw, 38px);
+}
+
+.page-main .section-header h2 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.25;
+}
+
+.eyebrow,
+.section-number,
+.skill-label,
+.project-topline,
+.project-kicker,
+.presence-label,
+.contact-label,
+.work-note span,
+.setup-label,
+.stack-card > span,
+.lab-card > span,
+.project-group-label {
+    letter-spacing: .1em;
+}
+
+.page-main p {
+    text-wrap: pretty;
+}
+
+.page-main h2,
+.page-main h3 {
+    text-wrap: balance;
+}
+
+.service-card,
+.stack-card,
+.interest-card,
+.lab-card,
+.project-os-card,
+.github-stat,
+.setup-card,
+.building-card,
+.presence-card,
+.esports-surface,
+.minecraft-achievement,
+.roblox-community-card,
+.enquiry-option,
+.vault-card,
+.project-graph-node,
+.valorant-guide-trigger {
+    border-radius: var(--radius-card);
+    box-shadow: none;
+    transition:
+        border-color .2s ease,
+        background-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+.service-card,
+.stack-card,
+.interest-card,
+.lab-card,
+.project-os-card,
+.github-stat,
+.setup-card,
+.building-card,
+.presence-card,
+.esports-surface,
+.minecraft-achievement,
+.roblox-community-card,
+.enquiry-option,
+.vault-card,
+.project-graph-node {
+    border-color: var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .service-card:hover,
+    .stack-card:hover,
+    .interest-card:hover,
+    .lab-card:hover,
+    .project-os-card:hover,
+    .github-stat:hover,
+    .setup-card:hover,
+    .building-card:hover,
+    .presence-card:hover,
+    .esports-surface:hover,
+    .minecraft-achievement:hover,
+    .roblox-community-card:hover,
+    .enquiry-option:hover,
+    .vault-card:hover,
+    .project-graph-node:hover,
+    .valorant-guide-trigger:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.page-main .service-card h3,
+.page-main .stack-card h3,
+.page-main .interest-card h3,
+.page-main .lab-card strong,
+.page-main .project-os-card h3,
+.page-main .setup-card h3,
+.page-main .minecraft-achievement h3,
+.page-main .roblox-community-card h3 {
+    letter-spacing: -.025em;
+}
+
+.page-main .service-card p,
+.page-main .stack-card p,
+.page-main .interest-card p,
+.page-main .lab-card p,
+.page-main .project-os-card p,
+.page-main .setup-card dd {
+    line-height: 1.75;
+}
+
+.page-main .journey-list,
+.page-main .contact-faq-list {
+    border-color: var(--line);
+}
+
+.page-main .journey-item,
+.page-main .contact-faq-list details {
+    border-color: var(--line-soft);
+}
+
+.page-main .journey-item {
+    padding-block: 22px;
+}
+
+.page-main .contact-faq-list summary {
+    transition: color .18s ease;
+}
+
+.page-main .contact-faq-list summary:hover {
+    color: var(--accent);
+}
+
+.page-main .project-filter-panel {
+    border-radius: var(--radius-card);
+}
+
+.page-main .project-explorer-grid {
+    align-items: stretch;
+}
+
+.page-main .project-os-card {
+    min-width: 0;
+}
+
+.page-main .esports-page-section,
+.page-main .lab-section,
+.page-main .work-page-intro {
+    min-width: 0;
+}
+
+.page-main .esports-game-heading {
+    align-items: flex-end;
+}
+
+.page-main .footer-cta {
+    border-top: 1px solid var(--line-soft);
+}
+
+.page-main .footer-cta-copy p {
+    max-width: 58ch;
+    line-height: 1.75;
+}
+
+.site-footer {
+    border-top-color: var(--line-soft);
+}
+
+@media (max-width: 760px) {
+    .page-main > .section {
+        padding-block: 64px;
+    }
+
+    .page-main > .section:first-child {
+        padding-top: 96px;
+    }
+
+    .page-main .section-header {
+        margin-bottom: 24px;
+    }
+
+    .page-main .journey-item {
+        padding-block: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-main > .section {
+        padding-block: 56px;
+    }
+
+    .page-main > .section:first-child {
+        padding-top: 88px;
+    }
+
+    .page-main .section-header h2 {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .stack-card,
+    .interest-card,
+    .lab-card,
+    .project-os-card,
+    .github-stat,
+    .setup-card,
+    .building-card,
+    .presence-card,
+    .esports-surface,
+    .minecraft-achievement,
+    .roblox-community-card,
+    .enquiry-option,
+    .vault-card,
+    .project-graph-node,
+    .valorant-guide-trigger,
+    .contact-faq-list summary {
+        transition: none !important;
+    }
+}
