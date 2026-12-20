@@ -64,9 +64,11 @@
                     const url = /^https:\/\/github\.com\//.test(repo.html_url || "") ? repo.html_url : "https://github.com/quehole";
                     return `<a class="repo-item" href="${url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHTML(repo.name || "Repository")}</strong><span>${escapeHTML(repo.language || "SOURCE")} · ${formatAge(repo.updated_at)}</span></a>`;
                 }).join("") : '<span class="terminal-muted">No public repositories found.</span>';
+                repoList.setAttribute("aria-busy", "false");
             })
             .catch(() => {
                 repoList.innerHTML = '<div class="github-fallback"><span class="terminal-muted">Live repository data is unavailable right now.</span><a href="https://github.com/quehole?tab=repositories" target="_blank" rel="noopener noreferrer">BROWSE GITHUB REPOSITORIES ↗</a></div>';
+                repoList.setAttribute("aria-busy", "false");
             });
     }
     void profileRequest;
