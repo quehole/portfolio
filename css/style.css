@@ -7054,3 +7054,78 @@ body[data-page="work"] .project-gallery-navigation[hidden] {
     }
     .home-capabilities-section .service-card-action { opacity:1; }
 }
+
+
+/* Right-side Control Panel: push the site aside instead of covering it. */
+:root {
+    --control-panel-width: min(420px, 38vw);
+    --control-panel-ease: cubic-bezier(.22,1,.36,1);
+}
+.site-nav,
+#main-content,
+body > footer,
+body > .site-footer {
+    transition:transform .58s var(--control-panel-ease),filter .58s var(--control-panel-ease);
+    will-change:transform;
+}
+body.sidebar-open .site-nav,
+body.sidebar-open #main-content,
+body.sidebar-open > footer,
+body.sidebar-open > .site-footer {
+    transform:translateX(calc(-1 * var(--control-panel-width)));
+}
+body.sidebar-open #main-content {
+    filter:brightness(.88);
+}
+.site-sidebar {
+    width:var(--control-panel-width);
+    min-width:min(360px, 100vw);
+    transform:translateX(102%);
+    transition:transform .58s var(--control-panel-ease),visibility .58s;
+    box-shadow:-28px 0 80px rgba(0,0,0,.28);
+}
+.site-sidebar.is-open {
+    transform:translateX(0);
+}
+.sidebar-backdrop {
+    background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.38));
+    backdrop-filter:none;
+    transition:opacity .58s var(--control-panel-ease);
+}
+.sidebar-inner > * {
+    animation:control-panel-enter .42s var(--control-panel-ease) both;
+}
+.sidebar-inner > *:nth-child(1) { animation-delay:.08s; }
+.sidebar-inner > *:nth-child(2) { animation-delay:.13s; }
+.sidebar-inner > *:nth-child(3) { animation-delay:.18s; }
+.sidebar-inner > *:nth-child(4) { animation-delay:.23s; }
+@keyframes control-panel-enter {
+    from { opacity:.72; transform:translateX(12px); }
+    to { opacity:1; transform:translateX(0); }
+}
+@media (max-width:850px) {
+    :root { --control-panel-width:min(88vw, 390px); }
+    body.sidebar-open .site-nav,
+    body.sidebar-open #main-content,
+    body.sidebar-open > footer,
+    body.sidebar-open > .site-footer {
+        transform:translateX(calc(-1 * var(--control-panel-width)));
+    }
+    .site-sidebar {
+        width:var(--control-panel-width) !important;
+        min-width:0;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .site-nav,
+    #main-content,
+    body > footer,
+    body > .site-footer,
+    .site-sidebar,
+    .sidebar-backdrop,
+    .sidebar-inner > * {
+        transition:none !important;
+        animation:none !important;
+        filter:none !important;
+    }
+}
