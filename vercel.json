@@ -46,6 +46,21 @@
       "source": "/html/colophon",
       "destination": "/colophon",
       "permanent": true
+    },
+    {
+      "source": "/html/privacy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/html/terms",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/html/thank-you",
+      "destination": "/thank-you",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -80,6 +95,18 @@
     {
       "source": "/colophon",
       "destination": "/html/colophon.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/html/privacy"
+    },
+    {
+      "source": "/terms",
+      "destination": "/html/terms"
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/html/thank-you"
     }
   ]
 }
