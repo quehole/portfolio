@@ -7599,3 +7599,34 @@ body.light-theme #site-sidebar.site-sidebar {
     background: rgba(244, 237, 224, .76) !important;
     background-image: linear-gradient(135deg, rgba(20, 33, 61, .045), transparent 46%) !important;
 }
+
+
+/* Resume button: replace the legacy near-black fill with palette-aware surfaces. */
+.button-resume {
+    color: #F4EDE0 !important;
+    background:
+        linear-gradient(115deg, rgba(25, 41, 69, .96), rgba(32, 49, 79, .94)) padding-box,
+        linear-gradient(110deg, #8c55ed, #c18bff 48%, #6840d4) border-box !important;
+    box-shadow: 0 0 0 1px rgba(151,103,235,.10), 0 5px 20px rgba(8,18,38,.22) !important;
+}
+.button-resume:hover {
+    color: #FFF9EF !important;
+    background:
+        linear-gradient(115deg, rgba(32, 49, 79, .99), rgba(39, 57, 88, .98)) padding-box,
+        linear-gradient(110deg, #a879ff, #e0c5ff 48%, #8050ed) border-box !important;
+}
+body.light-theme .button-resume {
+    color: #14213D !important;
+    background:
+        linear-gradient(115deg, rgba(255,249,239,.98), rgba(244,237,224,.96)) padding-box,
+        linear-gradient(110deg, #8c55ed, #c18bff 48%, #6840d4) border-box !important;
+    box-shadow: 0 0 0 1px rgba(151,103,235,.08), 0 5px 18px rgba(20,33,61,.10) !important;
+}
+body.light-theme .button-resume:hover {
+    color: #14213D !important;
+    background:
+        linear-gradient(115deg, #FFF9EF, #F4EDE0) padding-box,
+        linear-gradient(110deg, #a879ff, #e0c5ff 48%, #8050ed) border-box !important;
+}
+.button-resume b { color: #c7a7ff; }
+body.light-theme .button-resume b { color: #8050ed; }
