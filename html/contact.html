@@ -56,7 +56,7 @@
       <p class="contact-intro">For project enquiries, collaboration, or a quick question, send me a message.</p>
 
       <form class="contact-form enquiry-wizard" id="contact-form" novalidate>
-        <div class="enquiry-progress" aria-label="Form progress"><div class="enquiry-progress-track"><span id="enquiry-progress-fill"></span></div><div class="enquiry-progress-meta"><span id="enquiry-step-label">STEP 01 / 04</span><span id="enquiry-progress-percent">25%</span></div></div>
+        <div class="enquiry-progress" aria-label="Form progress"><div class="enquiry-progress-track"><span id="enquiry-progress-fill"></span></div><div class="enquiry-progress-steps" aria-hidden="true"><span data-progress-step="0" class="is-current"></span><span data-progress-step="1"></span><span data-progress-step="2"></span><span data-progress-step="3"></span></div><div class="enquiry-progress-meta"><span id="enquiry-step-label">STEP 01 / 04</span><span id="enquiry-progress-percent">25%</span></div></div>
         <section class="enquiry-step is-active" data-enquiry-step="0" aria-labelledby="enquiry-question-1">
           <span class="enquiry-kicker">LET'S START WITH THE BASICS</span><h3 id="enquiry-question-1">What do you need?</h3><p>Choose the closest fit.</p>
           <div class="enquiry-options">
@@ -84,7 +84,7 @@
         <section class="enquiry-step" data-enquiry-step="3" aria-labelledby="enquiry-question-4" hidden>
           <span class="enquiry-kicker">LAST STEP</span><h3 id="enquiry-question-4">Where can I reach you?</h3><p>Just your email. I'll use it to reply.</p>
           <label class="enquiry-field"><span>EMAIL ADDRESS</span><input id="enquiry-email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></label>
-          <span class="field-error" id="enquiry-email-error"></span><div class="enquiry-review" id="enquiry-review"></div>
+          <span class="field-error" id="enquiry-email-error" aria-live="polite"></span><span class="enquiry-email-hint" id="enquiry-email-hint" aria-live="polite">Enter a valid email address to continue.</span><div class="enquiry-review" id="enquiry-review"></div>
           <div class="enquiry-actions"><button class="contact-primary-action" type="submit" id="contact-submit">PREPARE EMAIL <span>↗</span></button><button type="button" class="enquiry-back" data-enquiry-back>Back</button></div>
         </section>
         <div class="enquiry-footer"><button type="button" class="enquiry-back" id="enquiry-back" hidden>← BACK</button><span class="contact-form-note">No phone number or account required. Your email app opens with a draft for you to review and send.</span></div>
