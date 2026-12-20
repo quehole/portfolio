@@ -63,7 +63,7 @@
                 <div class="github-recent">
                     <div class="github-recent-head"><span>Repositories</span><a href="https://github.com/quehole" target="_blank" rel="noopener">OPEN GITHUB ↗</a></div>
                     <label class="repo-search"><span>SEARCH</span><input id="repo-search" type="search" placeholder="Search repositories..." autocomplete="off"></label>
-                    <div id="github-repo-list" class="repo-list"><span class="terminal-muted">Fetching public repositories...</span></div>
+                    <div id="github-repo-list" class="repo-list" aria-busy="true"><div class="data-loading-skeleton repo-loading-skeleton" role="status" aria-label="Loading repositories"><span class="skeleton-line"></span><span class="skeleton-line skeleton-medium"></span><span class="skeleton-line skeleton-short"></span></div></div>
                     <div class="github-development-note" id="github-development-note"></div>
                 </div>
             </div>
@@ -81,11 +81,10 @@
                 <div class="section-line"></div>
             </div>
             <div class="activity-feed reveal" id="activity-feed" aria-live="polite" aria-relevant="additions text" aria-busy="true">
-                <article class="activity-item">
-                    <span>STATUS</span>
-                    <div><strong>LOADING PUBLIC ACTIVITY</strong><p>Fetching recent events from GitHub.</p></div>
-                    <b>LIVE</b>
-                </article>
+                <div class="data-loading-skeleton" role="status" aria-label="Loading GitHub activity">
+                    <span class="skeleton-line skeleton-short"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-medium"></span>
+                    <span class="skeleton-line skeleton-short"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-medium"></span>
+                </div>
             </div>
         </section>
 
