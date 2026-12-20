@@ -203,8 +203,19 @@
   if (explorer && galleryView) {
     const canvasWorld = document.createElement("div");
     canvasWorld.className = "project-canvas-world";
-    while (explorer.firstChild) canvasWorld.appendChild(explorer.firstChild);
-    explorer.appendChild(canvasWorld);
+    let canvasWrapped = false;
+    const wrapCanvasContent = () => {
+      if (canvasWrapped) return;
+      while (explorer.firstChild) canvasWorld.appendChild(explorer.firstChild);
+      explorer.appendChild(canvasWorld);
+      canvasWrapped = true;
+    };
+    const unwrapCanvasContent = () => {
+      if (!canvasWrapped) return;
+      while (canvasWorld.firstChild) explorer.insertBefore(canvasWorld.firstChild, canvasWorld);
+      canvasWorld.remove();
+      canvasWrapped = false;
+    };
 
     const galleryCards = [...explorer.querySelectorAll(".project-os-card")];
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -286,12 +297,14 @@
     };
     const setMode = (active) => {
       canvasActive = false;
+      unwrapCanvasContent();
       carouselActive = active && !reducedMotion;
       explorer.classList.remove("is-infinite-gallery");
       explorer.classList.toggle("is-carousel", carouselActive);
       explorer.classList.toggle("is-flat-gallery", !carouselActive);
       explorer.removeAttribute("tabindex");
       explorer.removeAttribute("aria-label");
+      explorer.removeAttribute("role");
       galleryView.setAttribute("aria-pressed", String(carouselActive));
       galleryView.textContent = carouselActive ? "View as grid" : "View in 3D";
       galleryCanvas?.setAttribute("aria-pressed", "false");
@@ -305,6 +318,7 @@
     const setCanvasMode = () => {
       carouselActive = false;
       canvasActive = true;
+      wrapCanvasContent();
       clearCarouselStyles();
       explorer.classList.remove("is-carousel", "is-flat-gallery");
       explorer.classList.add("is-infinite-gallery");
