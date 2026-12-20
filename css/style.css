@@ -6006,3 +6006,47 @@ pre { max-width: 100%; overflow-x: auto; }
     .button-resume::before { animation: none; }
     .button-resume::after { transition: none; }
 }
+
+
+/* Contact form, policy pages, consent and mobile contact action. */
+.contact-form { display:grid; gap:18px; margin-top:34px; max-width:720px; }
+.contact-form label { display:grid; gap:8px; color:var(--silver); font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+.contact-form input,.contact-form textarea { width:100%; min-width:0; border:1px solid var(--line); border-radius:0; padding:13px 14px; background:var(--surface); color:var(--text-strong); font:13px/1.6 Inter,sans-serif; letter-spacing:normal; text-transform:none; resize:vertical; }
+.contact-form input:focus,.contact-form textarea:focus { outline:1px solid rgba(var(--rgb-text),.55); outline-offset:2px; }
+.contact-form [aria-invalid="true"] { border-color:#d66b75; }
+.contact-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.field-error { min-height:0; color:#e58b93; font:10px/1.5 var(--mono); letter-spacing:normal; text-transform:none; }
+.contact-form-note,.form-status { color:var(--muted); font-size:11px; line-height:1.7; }
+.contact-form-submit { display:flex; align-items:center; flex-wrap:wrap; gap:15px; }
+.contact-primary-action { display:inline-flex; align-items:center; justify-content:space-between; gap:28px; min-height:46px; padding:0 16px; border:1px solid var(--line); background:var(--text-bright); color:var(--panel); font:10px var(--mono); letter-spacing:.1em; cursor:pointer; }
+.contact-primary-action:disabled { opacity:.65; cursor:wait; }
+.policy-content { max-width:780px; }
+.policy-content h2 { margin:38px 0 12px; color:var(--text-strong); font-size:20px; letter-spacing:-.03em; }
+.policy-content p,.policy-content li { color:var(--muted); font-size:14px; line-height:1.85; }
+.policy-content ul { padding-left:22px; margin-top:12px; }
+.policy-content a { color:var(--silver); text-decoration:underline; text-underline-offset:3px; }
+.site-policy-links { display:flex; gap:18px; align-items:center; }
+.site-policy-links a { color:var(--muted); font:9px var(--mono); letter-spacing:.1em; }
+.site-policy-links a:hover { color:var(--text-strong); }
+.privacy-consent { position:fixed; z-index:1400; left:22px; right:22px; bottom:20px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 20px; border:1px solid var(--line); background:var(--panel); box-shadow:0 18px 70px rgba(0,0,0,.35); }
+.privacy-consent-copy { max-width:720px; }
+.privacy-consent-copy strong { color:var(--text-strong); font-size:13px; }
+.privacy-consent-copy p { margin-top:4px; color:var(--muted); font-size:11px; line-height:1.65; }
+.privacy-consent-copy a { color:var(--silver); text-decoration:underline; text-underline-offset:2px; }
+.privacy-consent-actions { display:flex; flex-shrink:0; gap:8px; }
+.privacy-consent-actions button { min-height:38px; padding:0 13px; border:1px solid var(--line); background:transparent; color:var(--text); font:9px var(--mono); letter-spacing:.07em; cursor:pointer; }
+.privacy-consent-actions .consent-primary { background:var(--text-bright); color:var(--panel); }
+.mobile-contact-cta { display:none; }
+@media (max-width:850px) {
+  .contact-form-grid { grid-template-columns:1fr; }
+  .privacy-consent { left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); display:block; padding:15px; }
+  .privacy-consent-actions { margin-top:12px; }
+  .privacy-consent-actions button { flex:1; }
+  .mobile-contact-cta { position:fixed; z-index:900; left:16px; right:16px; bottom:calc(12px + env(safe-area-inset-bottom)); min-height:46px; display:flex; align-items:center; justify-content:center; gap:10px; border:1px solid rgba(var(--rgb-text),.22); background:var(--text-bright); color:var(--panel); box-shadow:0 8px 30px rgba(0,0,0,.28); font:10px var(--mono); letter-spacing:.12em; }
+  body { padding-bottom:72px; }
+  body:has(.privacy-consent) .mobile-contact-cta { display:none; }
+}
+@media (max-width:520px) {
+  .contact-form-submit { align-items:flex-start; flex-direction:column; }
+  .privacy-consent-actions button { font-size:8px; padding:0 8px; }
+}
