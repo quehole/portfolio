@@ -7314,3 +7314,133 @@ body > footer a:hover{color:var(--text-strong)}
     will-change: auto;
   }
 }
+
+
+/* Draggable project canvas: a navigable archive, not an auto-scrolling wall. */
+body[data-page="work"] .project-gallery-view-options {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+}
+body[data-page="work"] .project-gallery-controls button[aria-pressed="true"] {
+    border-color:rgba(var(--surface-accent),.58);
+    background:rgba(var(--surface-accent),.11);
+    color:var(--text-strong);
+}
+body[data-page="work"] .project-gallery-controls button[hidden] {
+    display:none !important;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery {
+    position:relative;
+    display:block;
+    height:min(68vh,660px);
+    min-height:500px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background-color:var(--surface);
+    background-image:radial-gradient(rgba(var(--rgb-text),.16) .7px,transparent .7px);
+    background-size:22px 22px;
+    touch-action:none;
+    cursor:grab;
+    user-select:none;
+    outline:none;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery:focus-visible {
+    outline:2px solid var(--color-accent);
+    outline-offset:4px;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery.is-canvas-dragging {
+    cursor:grabbing;
+}
+body[data-page="work"] .project-canvas-world {
+    position:absolute;
+    inset:0 auto auto 0;
+    transform:translate(var(--canvas-pan-x,0px),var(--canvas-pan-y,0px));
+    transition:transform .16s ease-out;
+    will-change:transform;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery > .project-canvas-world > .project-group-label {
+    display:none;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery > .project-canvas-world > .project-os-card {
+    position:absolute;
+    top:var(--canvas-y,0px);
+    left:var(--canvas-x,0px);
+    width:var(--canvas-width,270px);
+    min-height:370px;
+    margin:0;
+    padding:20px;
+    transform:rotate(var(--canvas-tilt,0deg));
+    box-shadow:0 18px 42px rgba(var(--rgb-shadow),.18);
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery > .project-canvas-world > .project-os-card:hover,
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery > .project-canvas-world > .project-os-card:focus-within {
+    z-index:2;
+    transform:translateY(-5px) rotate(var(--canvas-tilt,0deg));
+    border-color:rgba(var(--surface-accent),.48);
+    box-shadow:0 26px 54px rgba(var(--rgb-shadow),.26);
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery > .project-canvas-world > .project-os-card[hidden] {
+    display:none !important;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery .project-os-card .project-brand-logo {
+    width:62px;
+    height:62px;
+    margin-bottom:12px;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery .project-os-card h3 {
+    margin-top:12px;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery .project-os-card p {
+    display:-webkit-box;
+    -webkit-line-clamp:4;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery .project-os-card .project-os-stack {
+    padding-top:13px;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery .project-os-card .project-os-actions {
+    gap:6px;
+    margin-top:12px;
+}
+body[data-page="work"] .project-explorer-grid.is-infinite-gallery .project-os-card .project-os-actions a {
+    font-size:8px;
+}
+body[data-page="work"] .project-gallery-navigation #project-gallery-reset {
+    min-width:92px;
+}
+@media(max-width:760px) {
+    body[data-page="work"] .project-explorer-grid.is-infinite-gallery {
+        height:590px;
+        min-height:590px;
+    }
+    body[data-page="work"] .project-gallery-controls {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    body[data-page="work"] .project-gallery-mode {
+        width:100%;
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    body[data-page="work"] .project-gallery-view-options {
+        width:100%;
+    }
+    body[data-page="work"] .project-gallery-view-options button {
+        flex:1;
+    }
+    body[data-page="work"] .project-gallery-navigation {
+        width:100%;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    body[data-page="work"] .project-canvas-world,
+    body[data-page="work"] .project-explorer-grid.is-infinite-gallery > .project-canvas-world > .project-os-card {
+        transition:none !important;
+        will-change:auto;
+    }
+}
