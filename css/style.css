@@ -6870,3 +6870,187 @@ body {
         transform: none !important;
     }
 }
+
+
+/* 3D carousel presentation for the Work project archive. */
+body[data-page="work"] .project-gallery-controls {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin:0 0 18px;
+}
+body[data-page="work"] .project-gallery-mode,
+body[data-page="work"] .project-gallery-navigation {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+body[data-page="work"] .project-gallery-hint {
+    color:var(--muted);
+    font-size:12px;
+}
+body[data-page="work"] .project-gallery-controls button {
+    min-height:38px;
+    padding:0 13px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--color-secondary);
+    color:var(--text);
+    cursor:pointer;
+    transition:background .25s ease,border-color .25s ease,color .25s ease,transform .35s cubic-bezier(.2,.8,.2,1);
+}
+body[data-page="work"] .project-gallery-controls button:hover {
+    border-color:rgba(var(--surface-accent),.5);
+    background:rgba(var(--surface-accent),.07);
+    transform:translateY(-2px);
+}
+body[data-page="work"] .project-gallery-navigation button {
+    width:38px;
+    padding:0;
+    font-size:18px;
+}
+body[data-page="work"] .project-explorer-grid.is-carousel {
+    position:relative;
+    display:block;
+    height:470px;
+    overflow:hidden;
+    perspective:1450px;
+    perspective-origin:50% 45%;
+    transform-style:preserve-3d;
+    touch-action:pan-y;
+}
+body[data-page="work"] .project-explorer-grid.is-carousel > .project-group-label {
+    display:none;
+}
+body[data-page="work"] .project-explorer-grid.is-carousel > .project-os-card {
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:min(330px,calc(100% - 36px));
+    min-height:315px;
+    margin:0;
+    transform:translate(-50%,-50%) rotateY(var(--carousel-angle,0deg)) translateZ(var(--carousel-radius,300px)) !important;
+    transform-style:preserve-3d;
+    transition:transform .72s cubic-bezier(.2,.75,.25,1),opacity .45s ease,border-color .3s ease,box-shadow .3s ease;
+    backface-visibility:hidden;
+    opacity:1;
+    cursor:grab;
+}
+body[data-page="work"] .project-explorer-grid.is-carousel > .project-os-card[hidden] {
+    display:none !important;
+}
+body[data-page="work"] .project-explorer-grid.is-carousel.is-gallery-dragging > .project-os-card {
+    transition:none;
+    cursor:grabbing;
+}
+body[data-page="work"] .project-explorer-grid.is-flat-gallery {
+    height:auto;
+    overflow:visible;
+    perspective:none;
+    transform-style:flat;
+}
+body[data-page="work"] .project-explorer-grid.is-flat-gallery > .project-os-card {
+    position:relative;
+    top:auto;
+    left:auto;
+    width:auto;
+    transform:none !important;
+}
+body[data-page="work"] .project-gallery-navigation[hidden] {
+    display:none;
+}
+@media (max-width:760px) {
+    body[data-page="work"] .project-explorer-grid.is-carousel {
+        height:430px;
+        perspective:1000px;
+    }
+    body[data-page="work"] .project-explorer-grid.is-carousel > .project-os-card {
+        width:min(300px,calc(100% - 28px));
+    }
+}
+@media (max-width:520px) {
+    body[data-page="work"] .project-gallery-controls {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    body[data-page="work"] .project-gallery-mode {
+        width:100%;
+        justify-content:space-between;
+    }
+    body[data-page="work"] .project-explorer-grid.is-carousel {
+        height:405px;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    body[data-page="work"] .project-gallery-controls button,
+    body[data-page="work"] .project-explorer-grid.is-carousel > .project-os-card {
+        transition:none !important;
+    }
+}
+
+/* Kaleida-inspired service cards: content shifts gently and the action reveals on intent. */
+.home-capabilities-section .service-card {
+    position:relative;
+    overflow:hidden;
+    transition:background .38s ease,border-color .38s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.home-capabilities-section .service-card h3,
+.home-capabilities-section .service-card > p,
+.home-capabilities-section .service-card ul {
+    transition:transform .55s cubic-bezier(.2,.8,.2,1),color .3s ease;
+}
+.home-capabilities-section .service-card-action {
+    display:inline-flex;
+    align-items:center;
+    width:max-content;
+    margin-top:22px;
+    padding-bottom:4px;
+    border-bottom:1px solid rgba(var(--surface-accent),.55);
+    color:var(--text-bright);
+    font-size:12px;
+    font-weight:600;
+    text-decoration:none;
+    opacity:0;
+    transform:translateY(9px);
+    transition:opacity .3s ease,transform .55s cubic-bezier(.2,.8,.2,1),color .25s ease,border-color .25s ease;
+}
+.home-capabilities-section .service-card:hover,
+.home-capabilities-section .service-card:focus-within {
+    background:rgba(var(--rgb-text),.035);
+    border-color:rgba(var(--surface-accent),.28);
+}
+.home-capabilities-section .service-card:hover h3,
+.home-capabilities-section .service-card:focus-within h3,
+.home-capabilities-section .service-card:hover > p,
+.home-capabilities-section .service-card:focus-within > p,
+.home-capabilities-section .service-card:hover ul,
+.home-capabilities-section .service-card:focus-within ul {
+    transform:translateY(-5px);
+}
+.home-capabilities-section .service-card:hover .service-card-action,
+.home-capabilities-section .service-card:focus-within .service-card-action {
+    opacity:1;
+    transform:translateY(0);
+}
+.home-capabilities-section .service-card-action:hover {
+    color:var(--color-accent);
+    border-color:var(--color-accent);
+}
+@media (hover:none), (pointer:coarse) {
+    .home-capabilities-section .service-card-action {
+        opacity:1;
+        transform:none;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .home-capabilities-section .service-card,
+    .home-capabilities-section .service-card h3,
+    .home-capabilities-section .service-card > p,
+    .home-capabilities-section .service-card ul,
+    .home-capabilities-section .service-card-action {
+        transition:none !important;
+        transform:none !important;
+    }
+    .home-capabilities-section .service-card-action { opacity:1; }
+}
