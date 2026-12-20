@@ -6050,3 +6050,37 @@ pre { max-width: 100%; overflow-x: auto; }
   .contact-form-submit { align-items:flex-start; flex-direction:column; }
   .privacy-consent-actions button { font-size:8px; padding:0 8px; }
 }
+
+
+/* Colophon page */
+.colophon-page{max-width:1120px;margin:0 auto;padding:clamp(58px,9vw,118px) clamp(22px,5vw,64px) 80px}
+.colophon-hero{padding:clamp(28px,5vw,58px) 0 clamp(56px,9vw,108px);border-bottom:1px solid var(--line)}
+.colophon-kicker,.colophon-section-heading>span,.colophon-hero-meta,.colophon-end>span{font:10px/1.5 var(--mono);letter-spacing:.13em;color:var(--muted)}
+.colophon-dot{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--text-bright);vertical-align:1px}
+.colophon-hero h1{margin:38px 0 24px;color:var(--text-strong);font-size:clamp(4rem,10vw,8.6rem);line-height:.88;letter-spacing:-.085em;font-weight:600}
+.colophon-hero h1 em{font-style:normal;color:var(--muted)}
+.colophon-lead{max-width:590px;color:var(--silver);font-size:clamp(16px,2vw,20px);line-height:1.7}
+.colophon-hero-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:54px;padding-top:18px;border-top:1px solid var(--line)}
+.colophon-hero-meta a,.colophon-end a{color:var(--text-strong);text-decoration:none}
+.colophon-section{display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,90px);padding:clamp(58px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+.colophon-section-heading h2{margin:22px 0 0;color:var(--text-strong);font-size:clamp(2rem,4vw,3.6rem);line-height:.98;letter-spacing:-.065em;font-weight:550}
+.colophon-overview{max-width:620px;padding-top:28px}
+.colophon-overview p{color:var(--silver);font-size:16px;line-height:1.85}
+.colophon-overview p+p{margin-top:18px}
+.colophon-stack{border-top:1px solid var(--line)}
+.colophon-stack article{display:grid;grid-template-columns:36px 1fr auto;gap:16px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.colophon-stack article>span{font:10px var(--mono);color:var(--muted);padding-top:4px}
+.colophon-stack h3,.colophon-integrations h3,.colophon-principles h3{color:var(--text-strong);font-size:16px;font-weight:550}
+.colophon-stack p,.colophon-integrations p,.colophon-principles p{margin-top:7px;color:var(--muted);font-size:13px;line-height:1.75}
+.colophon-stack article>b{padding-top:4px;color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
+.colophon-integrations{display:grid;gap:0}
+.colophon-integrations article{display:grid;grid-template-columns:42px 1fr 24px;gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.colophon-integrations article>span{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);color:var(--silver);font:10px var(--mono)}
+.colophon-integrations article>a{color:var(--muted);text-decoration:none}
+.colophon-principles{display:grid;grid-template-columns:1fr 1fr;gap:28px 34px}
+.colophon-principles a{color:var(--text-strong);text-underline-offset:3px}
+.colophon-end{padding:clamp(64px,9vw,110px) 0 25px}
+.colophon-end h2{margin:24px 0 32px;color:var(--text-strong);font-size:clamp(3rem,7vw,6rem);line-height:.92;letter-spacing:-.075em;font-weight:550}
+.colophon-end>div{display:flex;gap:26px;flex-wrap:wrap}
+.colophon-end a{font:10px var(--mono);letter-spacing:.1em}
+@media(max-width:700px){.colophon-page{padding-top:46px}.colophon-hero h1{font-size:clamp(3.7rem,16vw,6rem)}.colophon-section{grid-template-columns:1fr;gap:24px;padding:54px 0}.colophon-overview{padding-top:0}.colophon-stack article{grid-template-columns:28px 1fr}.colophon-stack article>b{grid-column:2}.colophon-principles{grid-template-columns:1fr;gap:22px}.colophon-hero-meta{margin-top:38px}}
