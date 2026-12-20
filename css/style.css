@@ -6534,3 +6534,9 @@ pre, .terminal-output, .case-code { max-width: 100%; overflow-x: auto; }
 
 /* Remove decorative window chrome that imitates a macOS title bar. */
 .terminal-lights { display: none !important; }
+
+
+/* Visual restraint pass: keep the interface focused on content. */
+.liquid-orb { display: none !important; }
+.architecture-graph,
+.network-canvas { background-image: none !important; }
