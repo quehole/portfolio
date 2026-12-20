@@ -1,8 +1,32 @@
 window.PORTFOLIO_DATA = {
   "projects": [
     {
+      "id": "finda",
+      "categories": [
+        "products"
+      ],
+      "logo": "projects/finda/logo.svg",
+      "name": "FINDA",
+      "status": "UNVERIFIED",
+      "type": "ONLINE STORE PROJECT",
+      "role": "FOUNDER & OWNER",
+      "stack": [
+        "STACK NOT PUBLICLY VERIFIED"
+      ],
+      "focus": "STORE EXPERIENCE / PRODUCT PRESENTATION",
+      "description": "A storefront concept with an orange, dark, and beige visual identity.",
+      "link": "https://finda-store.vercel.app",
+      "casePage": "projects/finda/",
+      "route": "casefile://finda",
+      "build": "The project has been discussed as an online store concept. The portfolio lists the project while avoiding claims about payment, checkout, inventory or admin functionality until those features are verified.",
+      "limitations": "Live implementation and feature completeness have not been independently checked.",
+      "pinned": true
+    },
+    {
       "id": "uta",
-      "categories": ["apps"],
+      "categories": [
+        "apps"
+      ],
       "logo": "projects/uta/uta.png",
       "name": "UTA",
       "status": "IN DEVELOPMENT",
@@ -26,7 +50,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "graphgarden",
-      "categories": ["tools","experiments"],
+      "categories": [
+        "tools",
+        "experiments"
+      ],
       "logo": "projects/graphgarden/graph-gardener.webp",
       "name": "GRAPHGARDEN",
       "status": "EXPERIMENTAL",
@@ -49,7 +76,9 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "spotify-activity",
-      "categories": ["integrations"],
+      "categories": [
+        "integrations"
+      ],
       "logo": "projects/spotify-activity/spotify-activity-card.webp",
       "name": "SPOTIFY ACTIVITY CARD",
       "status": "PUBLIC REPOSITORY",
@@ -74,7 +103,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "fluxbox",
-      "categories": ["apps","tools"],
+      "categories": [
+        "apps",
+        "tools"
+      ],
       "logo": "projects/fluxbox/logo.svg",
       "name": "FLUXBOX",
       "status": "UNVERIFIED",
@@ -93,28 +125,10 @@ window.PORTFOLIO_DATA = {
       "pinned": false
     },
     {
-      "id": "finda",
-      "categories": ["products"],
-      "logo": "projects/finda/logo.svg",
-      "name": "FINDA",
-      "status": "UNVERIFIED",
-      "type": "ONLINE STORE PROJECT",
-      "role": "FOUNDER & OWNER",
-      "stack": [
-        "STACK NOT PUBLICLY VERIFIED"
-      ],
-      "focus": "STORE EXPERIENCE / PRODUCT PRESENTATION",
-      "description": "A storefront concept with an orange, dark, and beige visual identity.",
-      "link": "https://finda-store.vercel.app",
-      "casePage": "projects/finda/",
-      "route": "casefile://finda",
-      "build": "The project has been discussed as an online store concept. The portfolio lists the project while avoiding claims about payment, checkout, inventory or admin functionality until those features are verified.",
-      "limitations": "Live implementation and feature completeness have not been independently checked.",
-      "pinned": true
-    },
-    {
       "id": "szh",
-      "categories": ["apps"],
+      "categories": [
+        "apps"
+      ],
       "logo": "projects/szh/logo.webp",
       "name": "SZH DEVELOPMENT",
       "status": "ACTIVE",
@@ -136,7 +150,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "pretend",
-      "categories": ["community","integrations"],
+      "categories": [
+        "community",
+        "integrations"
+      ],
       "name": "PRETEND",
       "status": "IN DEVELOPMENT",
       "type": "DISCORD BOT",
@@ -155,7 +172,9 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "navithingy",
-      "categories": ["previous"],
+      "categories": [
+        "previous"
+      ],
       "name": "NAVITHINGY",
       "status": "ARCHIVED",
       "type": "DESKTOP CLIENT",
@@ -173,7 +192,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "tidal-subsonic",
-      "categories": ["previous","integrations"],
+      "categories": [
+        "previous",
+        "integrations"
+      ],
       "name": "TIDAL SUBSONIC",
       "status": "ARCHIVED",
       "type": "COMPATIBILITY PROJECT",
@@ -191,7 +213,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "peekless",
-      "categories": ["previous","apps"],
+      "categories": [
+        "previous",
+        "apps"
+      ],
       "name": "PEEKLESS",
       "status": "ARCHIVED",
       "type": "WEB PROJECT",
@@ -209,7 +234,9 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "reloaded",
-      "categories": ["games"],
+      "categories": [
+        "games"
+      ],
       "name": "RELOADED 2.0",
       "status": "PUBLIC EXPERIENCE",
       "type": "ROBLOX GAME",
