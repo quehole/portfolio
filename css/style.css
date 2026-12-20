@@ -7822,3 +7822,58 @@ body.light-theme .palette-footer {
 @media (prefers-reduced-motion: reduce) {
     .palette-item, .palette-close { transition: none !important; }
 }
+
+
+/* Command palette close control: animated X, no visible ESC labels. */
+.palette-close {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 1px solid rgba(244, 237, 224, .18) !important;
+    border-radius: 10px !important;
+    background: rgba(244, 237, 224, .055) !important;
+    color: #F4EDE0 !important;
+    cursor: pointer;
+    transition: background .22s ease, border-color .22s ease, transform .22s ease !important;
+}
+.palette-close:hover {
+    border-color: rgba(255, 107, 91, .58) !important;
+    background: rgba(255, 107, 91, .12) !important;
+    transform: rotate(90deg);
+}
+.palette-close-icon {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+.palette-close-icon i {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 14px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .24s cubic-bezier(.22,1,.36,1), background .2s ease;
+}
+.palette-close-icon i:first-child { transform: rotate(45deg) scaleX(.82); }
+.palette-close-icon i:last-child { transform: rotate(-45deg) scaleX(.82); }
+.palette-close:hover .palette-close-icon i:first-child { transform: rotate(135deg) scaleX(1); }
+.palette-close:hover .palette-close-icon i:last-child { transform: rotate(45deg) scaleX(1); }
+body.light-theme .palette-close {
+    border-color: rgba(20, 33, 61, .16) !important;
+    background: rgba(20, 33, 61, .045) !important;
+    color: #14213D !important;
+}
+body.light-theme .palette-close:hover {
+    border-color: rgba(255, 107, 91, .58) !important;
+    background: rgba(255, 107, 91, .12) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .palette-close, .palette-close-icon i { transition: none !important; }
+}
