@@ -53,12 +53,32 @@
       <span class="contact-label">CONTACT</span>
       <div class="contact-availability"><span class="availability-dot" aria-hidden="true"></span><span>OPEN TO COLLABORATION</span></div>
       <h2>Have an idea?<br><em>Let's build it.</em></h2>
-      <p class="contact-intro">For project enquiries, collaboration, or a quick question, send me an email.</p>
-      <div class="contact-actions">
-        <a class="contact-primary-action" href="mailto:quehole13@gmail.com?subject=Project%20enquiry">EMAIL ME <span>↗</span></a>
-        
-      </div>
-      
+      <p class="contact-intro">For project enquiries, collaboration, or a quick question, send me a message.</p>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="contact-form-grid">
+          <label>Name
+            <input name="name" type="text" autocomplete="name" maxlength="80" required>
+            <span class="field-error" data-error-for="name"></span>
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" maxlength="160" required>
+            <span class="field-error" data-error-for="email"></span>
+          </label>
+        </div>
+        <label>Subject
+          <input name="subject" type="text" maxlength="120" required>
+          <span class="field-error" data-error-for="subject"></span>
+        </label>
+        <label>Message
+          <textarea name="message" rows="6" maxlength="5000" required></textarea>
+          <span class="field-error" data-error-for="message"></span>
+        </label>
+        <p class="contact-form-note">This form prepares a message in your email application. Nothing is stored or sent by this website.</p>
+        <div class="contact-form-submit">
+          <button class="contact-primary-action" type="submit" id="contact-submit">PREPARE EMAIL <span>↗</span></button>
+          <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
     <aside class="contact-side reveal" aria-label="Contact details">
       <span class="contact-side-label">SOCIALS</span>
