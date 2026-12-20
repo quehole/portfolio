@@ -255,6 +255,17 @@ if (!/@media\s+print/i.test(printResume)) errors.push("Primary resume must retai
 const notFound = await readText("404.html");
 if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custom 404 page must provide a route back to the site.");
 const siteExtras = await readText("js/site-extras.js");
+const coreInteractions = await readText("js/core.js");
+const commandPalette = await readText("js/palette.js");
+if (/privacy-consent|data-analytics-choice/.test(coreInteractions)) {
+  errors.push("Analytics consent must be managed only by site-extras.js to prevent duplicate or non-homepage prompts.");
+}
+if (/pageUrl\\(["']work["'],\\s*["']#architecture/.test(commandPalette)) {
+  errors.push("Command palette must not link to the removed Work architecture section.");
+}
+if (/title: ["']Open SZH["']|active project case file/i.test(commandPalette)) {
+  errors.push("SZH command palette labels must reflect its archived status.");
+}
 if (!/\.case-main, \.team-main/.test(siteExtras)) errors.push("Mobile contact CTA must stay scoped to case-study and team pages.");
 if (!/const isHomePage = document\.body\?\.dataset\?\.page === "home"/.test(siteExtras)) {
   errors.push("Analytics consent prompt must remain restricted to the homepage.");
