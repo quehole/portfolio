@@ -84,12 +84,12 @@ async function resolveLocal(fromFile, rawValue) {
 for (const file of htmlFiles) {
   const html = await readText(file);
   const isNoIndex = html.includes('name="robots"') && html.toLowerCase().includes("noindex");
-  if (!/<title>\\s*[^<]+\\s*<\\/title>/i.test(html)) errors.push(file + ": missing or empty page title");
-  if (!/<meta\\s+name=["']description["']\\s+content=["'][^"']+["']/i.test(html)) errors.push(file + ": missing meta description");
-  if (!/<meta\\s+name=["']viewport["']/i.test(html)) errors.push(file + ": missing viewport meta");
+  if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) errors.push(file + ": missing or empty page title");
+  if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) errors.push(file + ": missing meta description");
+  if (!/<meta\s+name=["']viewport["']/i.test(html)) errors.push(file + ": missing viewport meta");
   if (!/<link[^>]+rel=["'](?:icon|shortcut icon)["']/i.test(html)) errors.push(file + ": missing favicon");
-  const footer = html.match(/<footer[\\s\\S]*?<\\/footer>/i)?.[0];
-  if (footer && !/mailto:quehole13@gmail\\.com/i.test(footer)) errors.push(file + ": footer is missing the direct email link");
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/i)?.[0];
+  if (footer && !/mailto:quehole13@gmail\.com/i.test(footer)) errors.push(file + ": footer is missing the direct email link");
   if (footer && !/data-current-year/.test(footer)) errors.push(file + ": footer copyright year is not dynamic");
 
   if (!isNoIndex) {
