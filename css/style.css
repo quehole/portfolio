@@ -7291,3 +7291,26 @@ body > footer a:hover{color:var(--text-strong)}
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .button, .footer-cta-link, .project-link { translate: none !important; }
 }
+
+
+/* Homepage hero: gently contracts as the visitor moves into the page. */
+@supports (animation-timeline: scroll()) {
+  .page-main > .hero {
+    transform-origin: top center;
+    animation: home-hero-contract linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 460px;
+    will-change: transform, border-radius;
+  }
+  @keyframes home-hero-contract {
+    from { transform: scale(1); border-radius: 0; }
+    to { transform: scale(.965); border-radius: 12px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-main > .hero {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
