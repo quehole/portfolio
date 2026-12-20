@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (mobileThemeButton) mobileThemeButton.textContent = light ? "DARK THEME" : "LIGHT THEME";
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", light ? "#f3f3f0" : "#080808");
+        if (meta) meta.setAttribute("content", light ? "#F4EDE0" : "#14213D");
     };
 
     const applyTheme = (light, event) => {
@@ -375,36 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.append(mobileCta);
     }
 
-    const loadAnalytics = () => {
-        if (document.querySelector('script[data-quefolio-analytics]')) return;
-        const analytics = document.createElement("script");
-        analytics.defer = true;
-        analytics.src = "/_vercel/insights/script.js";
-        analytics.dataset.quefolioAnalytics = "true";
-        document.head.append(analytics);
-    };
-
-    let analyticsConsent = null;
-    try { analyticsConsent = localStorage.getItem("quefolio-analytics-consent"); } catch {}
-    if (analyticsConsent === "accepted") {
-        loadAnalytics();
-    } else if (analyticsConsent !== "declined" && !document.getElementById("privacy-consent")) {
-        const consent = document.createElement("aside");
-        consent.id = "privacy-consent";
-        consent.className = "privacy-consent";
-        consent.setAttribute("role", "dialog");
-        consent.setAttribute("aria-label", "Analytics preferences");
-        consent.innerHTML = '<div class="privacy-consent-copy"><strong>Privacy preferences</strong><p>Quefolio can use privacy-friendly Vercel Web Analytics to understand visits. Analytics is optional and will only load if you allow it. Theme preferences are stored locally. <a href="/privacy">Read the privacy policy</a>.</p></div><div class="privacy-consent-actions"><button type="button" data-analytics-choice="declined" class="consent-secondary">Decline</button><button type="button" data-analytics-choice="accepted" class="consent-primary">Allow analytics</button></div>';
-        document.body.append(consent);
-        consent.querySelectorAll("[data-analytics-choice]").forEach((button) => {
-            button.addEventListener("click", () => {
-                const choice = button.dataset.analyticsChoice;
-                try { localStorage.setItem("quefolio-analytics-consent", choice); } catch {}
-                consent.remove();
-                if (choice === "accepted") loadAnalytics();
-            });
-        });
-    }
+    // Analytics consent and loading are managed by site-extras.js.
 
     /* Conversational project enquiry and email-draft handoff. */
     const contactForm = document.getElementById("contact-form");
