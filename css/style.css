@@ -7281,3 +7281,13 @@ body > footer a:hover{color:var(--text-strong)}
 @keyframes frosted-footer-rise{from{transform:translateY(54px);opacity:.65}to{transform:translateY(0);opacity:1}}
 @media(max-width:640px){.footer-cta{width:calc(100% - 32px);margin-top:76px;padding:28px 22px;align-items:flex-start;flex-direction:column;gap:24px}.footer-cta h2{font-size:clamp(2.5rem,12vw,4rem)}body>footer{grid-template-columns:1fr 1fr;gap:18px 12px;min-height:150px;padding:28px 20px}}
 @media(prefers-reduced-motion:reduce){.footer-cta,body>footer{animation:none!important;transform:none!important;opacity:1!important;filter:none!important;will-change:auto}.footer-cta-link,body>footer a{transition:none!important}}
+
+
+/* Magnetic action response. Uses the independent translate property so existing hover transforms remain intact. */
+.button, .footer-cta-link, .project-link {
+  translate: var(--magnetic-x, 0px) var(--magnetic-y, 0px);
+  transition: translate .22s cubic-bezier(.2,.75,.2,1), background .25s ease, border-color .25s ease, transform .25s ease;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .button, .footer-cta-link, .project-link { translate: none !important; }
+}
