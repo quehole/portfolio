@@ -7951,3 +7951,162 @@ body.light-theme .sidebar-close:hover {
 @media (prefers-reduced-motion: reduce) {
     .sidebar-close, .sidebar-close-icon i { transition: none !important; }
 }
+
+
+/* Quefolio consistency pass: shared typography, surfaces and responsive rhythm */
+:root {
+  --color-primary: #14213D;
+  --color-secondary: #192945;
+  --color-accent: #FF6B5B;
+  --color-accent-rgb: 255, 107, 91;
+  --surface-accent: var(--color-accent-rgb);
+  --surface-accent-solid: var(--color-accent);
+  --radius-card: 12px;
+  --radius-control: 9px;
+}
+html.light-theme,
+body.light-theme {
+  --color-primary: #F4EDE0;
+  --color-secondary: #FFF9EF;
+  --color-accent: #D95348;
+  --color-accent-rgb: 217, 83, 72;
+  --surface-accent: var(--color-accent-rgb);
+  --surface-accent-solid: var(--color-accent);
+}
+body {
+  font-size: 15px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.page-main,
+.page-main > *,
+.section,
+.resume-page {
+  min-width: 0;
+}
+.section {
+  scroll-margin-top: 104px;
+}
+.section-header {
+  gap: 16px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+.section-header h2 {
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+.section-line {
+  opacity: .72;
+}
+.setup-label,
+.sidebar-section-label,
+.contact-side-label,
+.enquiry-kicker,
+.resume-kicker,
+.resume-label,
+.resume-date,
+.resume-tag {
+  letter-spacing: .09em;
+}
+.setup-card,
+.stack-card,
+.service-card,
+.interest-card,
+.lab-card,
+.project-os-card,
+.github-stat,
+.enquiry-option,
+.esports-surface,
+.minecraft-achievement,
+.roblox-community-card,
+.resume-side-card,
+.resume-skill {
+  border-radius: var(--radius-card);
+}
+.button,
+.resume-action,
+.enquiry-option,
+.project-case-link {
+  border-radius: var(--radius-control);
+}
+.setup-card,
+.stack-card,
+.service-card,
+.interest-card,
+.lab-card,
+.project-os-card,
+.github-stat,
+.enquiry-option,
+.esports-surface,
+.minecraft-achievement,
+.roblox-community-card {
+  transition:
+    background-color .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease,
+    transform .22s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .setup-card:hover,
+  .stack-card:hover,
+  .service-card:hover,
+  .interest-card:hover,
+  .lab-card:hover,
+  .project-os-card:hover,
+  .github-stat:hover,
+  .enquiry-option:hover,
+  .minecraft-achievement:hover,
+  .roblox-community-card:hover {
+    transform: translateY(-2px);
+  }
+}
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .section {
+    scroll-margin-top: 84px;
+  }
+  .section-header {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .setup-card,
+  .stack-card,
+  .service-card,
+  .interest-card,
+  .lab-card,
+  .project-os-card,
+  .github-stat,
+  .enquiry-option,
+  .esports-surface,
+  .minecraft-achievement,
+  .roblox-community-card {
+    min-width: 0;
+  }
+}
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  .section-header h2 { letter-spacing: -.02em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .setup-card,
+  .stack-card,
+  .service-card,
+  .interest-card,
+  .lab-card,
+  .project-os-card,
+  .github-stat,
+  .enquiry-option,
+  .esports-surface,
+  .minecraft-achievement,
+  .roblox-community-card {
+    transition: none !important;
+  }
+}
