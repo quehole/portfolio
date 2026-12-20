@@ -369,9 +369,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.querySelector(".mobile-contact-cta") && !["contact", "privacy", "terms", "thank-you"].includes(document.body.dataset.page)) {
         const mobileCta = document.createElement("a");
         mobileCta.className = "mobile-contact-cta";
-        mobileCta.href = "/contact";
-        mobileCta.innerHTML = 'GET IN TOUCH <span aria-hidden="true">↗</span>';
-        mobileCta.setAttribute("aria-label", "Get in touch");
+        mobileCta.href = "/contact#contact";
+        mobileCta.innerHTML = 'START A PROJECT <span aria-hidden="true">↗</span>';
+        mobileCta.setAttribute("aria-label", "Start a project enquiry");
         document.body.append(mobileCta);
     }
 
@@ -406,58 +406,69 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* Contact form validation and email-draft handoff. */
+    /* Conversational project enquiry and email-draft handoff. */
     const contactForm = document.getElementById("contact-form");
-    if (contactForm) {
+    if (contactForm && contactForm.classList.contains("enquiry-wizard")) {
+        const steps = [...contactForm.querySelectorAll("[data-enquiry-step]")];
+        const progressFill = document.getElementById("enquiry-progress-fill");
+        const stepLabel = document.getElementById("enquiry-step-label");
+        const progressPercent = document.getElementById("enquiry-progress-percent");
+        const backButton = document.getElementById("enquiry-back");
         const status = document.getElementById("contact-form-status");
-        const submit = document.getElementById("contact-submit");
-        const fields = [...contactForm.querySelectorAll("input, textarea")];
-        const setError = (field, message) => {
-            const error = contactForm.querySelector('[data-error-for="' + field.name + '"]');
-            field.setAttribute("aria-invalid", message ? "true" : "false");
-            if (error) error.textContent = message;
+        const email = document.getElementById("enquiry-email");
+        const emailError = document.getElementById("enquiry-email-error");
+        const details = document.getElementById("enquiry-details");
+        const answers = { need: "", size: "" };
+        let currentStep = 0;
+        const renderStep = (index) => {
+            currentStep = Math.max(0, Math.min(steps.length - 1, index));
+            steps.forEach((step, i) => { step.hidden = i !== currentStep; step.classList.toggle("is-active", i === currentStep); });
+            const percent = Math.round(((currentStep + 1) / steps.length) * 100);
+            progressFill.style.width = percent + "%";
+            stepLabel.textContent = "STEP " + String(currentStep + 1).padStart(2, "0") + " / " + String(steps.length).padStart(2, "0");
+            progressPercent.textContent = percent + "%";
+            backButton.hidden = currentStep === 0;
+            status.textContent = "";
+            if (currentStep === 3) {
+                document.getElementById("enquiry-review").textContent = answers.need + " · " + answers.size;
+                window.setTimeout(() => email.focus(), 80);
+            }
         };
-        fields.forEach((field) => {
-            field.addEventListener("input", () => {
-                if (field.validity.valid) setError(field, "");
-            });
-            field.addEventListener("blur", () => {
-                if (field.value.trim() && !field.validity.valid) setError(field, field.type === "email" ? "Enter a valid email address." : "Please check this field.");
+        contactForm.querySelectorAll("[data-enquiry-choice]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const value = button.dataset.enquiryChoice;
+                if (currentStep === 0) answers.need = value;
+                if (currentStep === 1) answers.size = value;
+                renderStep(currentStep + 1);
             });
         });
+        contactForm.querySelectorAll("[data-enquiry-next]").forEach((button) => button.addEventListener("click", () => renderStep(currentStep + 1)));
+        contactForm.querySelectorAll("[data-enquiry-back]").forEach((button) => button.addEventListener("click", () => renderStep(currentStep - 1)));
+        backButton.addEventListener("click", () => renderStep(currentStep - 1));
+        email.addEventListener("input", () => { email.setAttribute("aria-invalid", "false"); emailError.textContent = ""; });
         contactForm.addEventListener("submit", (event) => {
             event.preventDefault();
-            let firstInvalid = null;
-            fields.forEach((field) => {
-                let message = "";
-                if (!field.value.trim()) message = "This field is required.";
-                else if (!field.validity.valid) message = field.type === "email" ? "Enter a valid email address." : "Please check this field.";
-                setError(field, message);
-                if (message && !firstInvalid) firstInvalid = field;
-            });
-            if (firstInvalid) {
-                status.textContent = "Please correct the highlighted fields.";
-                firstInvalid.focus();
+            if (!email.value.trim() || !email.validity.valid) {
+                email.setAttribute("aria-invalid", "true");
+                emailError.textContent = email.value.trim() ? "Enter a valid email address." : "Please enter your email address.";
+                email.focus();
                 return;
             }
-            const values = new FormData(contactForm);
-            const subject = String(values.get("subject") || "").trim();
+            const subject = "Project enquiry: " + answers.need;
             const body = [
-                "Name: " + String(values.get("name") || "").trim(),
-                "Email: " + String(values.get("email") || "").trim(),
+                "Project type: " + answers.need,
+                "Project size: " + answers.size,
+                "Reply to: " + email.value.trim(),
                 "",
-                String(values.get("message") || "").trim()
+                "Project details:",
+                details.value.trim() || "Not provided"
             ].join("\n");
             const mailto = "mailto:quehole13@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-            submit.disabled = true;
-            submit.innerHTML = 'OPENING EMAIL… <span aria-hidden="true">↗</span>';
-            status.textContent = "Opening your email application. You still need to send the message there.";
+            status.textContent = "Opening your email application. Review the draft and press Send to contact me.";
             window.location.href = mailto;
-            window.setTimeout(() => { window.location.assign("/thank-you?draft=1"); }, 900);
         });
+        renderStep(0);
     }
-
-});
 
 /* ------------------------------
    Interactive terminal
