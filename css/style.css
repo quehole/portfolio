@@ -6318,3 +6318,43 @@ body { background-image:linear-gradient(135deg,rgba(255,255,255,.012),transparen
   .mobile-contact-cta:hover { transform:translateY(-3px); box-shadow:0 16px 42px rgba(0,0,0,.28); }
 }
 @media (prefers-reduced-motion:reduce) { .enquiry-progress-track span,.enquiry-option,.mobile-contact-cta { transition:none; } }
+
+
+/* Focused UI quality pass: hierarchy, numeric alignment and interaction feedback. */
+:root {
+    --radius-control: 4px;
+    --radius-card: 8px;
+    --radius-panel: 12px;
+}
+:where(h1,h2,h3,.hero-name,.section-header h2) {
+    text-wrap: balance;
+}
+:where(.button,.contact-primary-action,.enquiry-next,.enquiry-option) {
+    -webkit-tap-highlight-color: transparent;
+}
+:where(.button,.contact-primary-action,.enquiry-next,.enquiry-option):active {
+    transform: translateY(1px);
+}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible {
+    outline: 2px solid rgba(var(--rgb-text),.78);
+    outline-offset: 3px;
+}
+:where(.github-stat,.github-stats,.os-metrics,.esports-stats,.minecraft-achievement-number,.roblox-profile-stats,.roblox-game-feature-stats,.architecture-count,.sidebar-clock,.presence-value) {
+    font-variant-numeric: tabular-nums lining-nums;
+}
+:where(.button,.contact-primary-action,.enquiry-next,.enquiry-option):disabled,
+:where(.button,.contact-primary-action,.enquiry-next,.enquiry-option)[aria-disabled="true"] {
+    opacity: .58;
+    cursor: not-allowed;
+    transform: none;
+}
+:where(.button,.contact-primary-action,.enquiry-next,.enquiry-option):focus-visible {
+    position: relative;
+    z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    :where(.button,.contact-primary-action,.enquiry-next,.enquiry-option) {
+        transition: none !important;
+        scroll-behavior: auto;
+    }
+}
