@@ -27,3 +27,25 @@
 .team-kicker,
 .project-panel > span { display:none !important; }
 .project-panel h2 { margin-top:0; }
+
+
+/* Quefolio global palette: navy, cream and coral */
+:root{color-scheme:dark;--bg:#14213D;--panel:#192945;--text:#F4EDE0;--muted:#B8B4AC;--line:rgba(244,237,224,.16);--gold:#FF6B5B;--accent:#FF6B5B}
+body{background:radial-gradient(ellipse at 80% 8%,rgba(244,237,224,.055),transparent 34%),#14213D;color:#F4EDE0}
+.team-nav{border-color:rgba(244,237,224,.14)}
+.team-nav nav a:hover,.team-footer a:hover,.team-kicker,.team-story>span,.team-facts span,h1 span,.team-button span{color:#FF6B5B}
+.team-emblem{border-color:rgba(255,107,91,.35);background:linear-gradient(145deg,rgba(255,107,91,.10),rgba(244,237,224,.015));box-shadow:0 0 0 7px rgba(255,107,91,.035)}
+.team-facts,.team-facts div,.team-story,.team-footer{border-color:rgba(244,237,224,.16)}
+.team-story{background:linear-gradient(145deg,rgba(255,107,91,.055),rgba(244,237,224,.012))}
+.team-button{border-color:rgba(244,237,224,.2)}
+.team-button-primary{border-color:#FF6B5B;background:rgba(255,107,91,.12)}
+.team-button:hover{border-color:#FF6B5B;color:#FF6B5B}
+.project-panel{border-color:rgba(244,237,224,.16);background:rgba(244,237,224,.018)}
+.project-panel>span{color:#FF6B5B}
+.project-note{border-color:#FF6B5B;background:rgba(255,107,91,.055)}
+:focus-visible{outline-color:#FF6B5B}
+body.light-theme{color-scheme:light;background:#F4EDE0;color:#14213D;--bg:#F4EDE0;--panel:#FFF9EF;--text:#14213D;--muted:#5E6878;--line:rgba(20,33,61,.16)}
+body.light-theme .team-nav,body.light-theme .team-footer,body.light-theme .team-facts,body.light-theme .team-facts div,body.light-theme .team-story,body.light-theme .team-button,body.light-theme .project-panel{border-color:rgba(20,33,61,.16)}
+body.light-theme .team-story,body.light-theme .project-panel{background:rgba(255,255,255,.48)}
+body.light-theme .team-intro,body.light-theme .team-story p,body.light-theme .project-panel p,body.light-theme .project-panel li{color:#5E6878}
+body.light-theme h1,body.light-theme .team-story h2,body.light-theme .project-panel h2{color:#14213D}
