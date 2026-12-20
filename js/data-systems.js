@@ -18,7 +18,7 @@
 
     const featuredGrid = document.getElementById('home-featured-grid');
     if (featuredGrid) {
-        const featuredIds = ['uta', 'spotify-activity', 'graphgarden', 'finda'];
+        const featuredIds = ['finda', 'uta', 'spotify-activity', 'graphgarden'];
         const featured = featuredIds.map(id => data.projects.find(project => project.id === id)).filter(Boolean);
         featuredGrid.innerHTML = featured.map((project, index) => {
             const href = project.casePage ? resolveProjectPage(project.casePage) : '#';
