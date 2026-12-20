@@ -1,1 +1,13 @@
 .site-policy-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.site-policy-links a{color:inherit;font:9px/1.5 "DM Mono",monospace;letter-spacing:.1em;text-decoration:none;opacity:.7}.site-policy-links a:hover{opacity:1}.privacy-consent{position:fixed;z-index:1400;left:18px;right:18px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px;border:1px solid rgba(255,255,255,.18);background:#101113;color:#f4f4f1;box-shadow:0 18px 70px rgba(0,0,0,.4);font-family:"IBM Plex Sans",Arial,sans-serif}.privacy-consent strong{font-size:13px}.privacy-consent p{margin-top:4px;color:#b7b7b2;font-size:11px;line-height:1.6}.privacy-consent a{color:#eee;text-decoration:underline;text-underline-offset:2px}.privacy-consent-actions{display:flex;gap:8px;flex-shrink:0}.privacy-consent-actions button{min-height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#f4f4f1;font:9px "DM Mono",monospace;cursor:pointer}.privacy-consent-actions button[data-choice="accepted"]{background:#f4f4f1;color:#101113}.mobile-contact-cta{display:none}@media(max-width:850px){.privacy-consent{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:block;padding:14px}.privacy-consent-actions{margin-top:12px}.privacy-consent-actions button{flex:1}.mobile-contact-cta{position:fixed;z-index:900;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:46px;display:flex;align-items:center;justify-content:center;background:#f4f4f1;color:#101113;border:1px solid rgba(255,255,255,.2);font:10px "DM Mono",monospace;letter-spacing:.12em;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.3)}body:has(.privacy-consent) .mobile-contact-cta{display:none}}
+
+/* Quefolio palette: Navy / Cream / Coral */
+.privacy-consent { border-color:rgba(244,237,224,.18); background:#192945; color:#F4EDE0; }
+.privacy-consent p { color:#B8B4AC; }
+.privacy-consent a { color:#F4EDE0; }
+.privacy-consent-actions button { border-color:rgba(244,237,224,.22); color:#F4EDE0; }
+.privacy-consent-actions button[data-choice="accepted"],.mobile-contact-cta { background:#FF6B5B; border-color:#FF6B5B; color:#14213D; }
+.mobile-contact-cta { box-shadow:0 8px 30px rgba(4,12,28,.3); }
+body.light-theme .privacy-consent { background:#FFF9EF; color:#14213D; border-color:rgba(20,33,61,.16); }
+body.light-theme .privacy-consent p { color:#5E6878; }
+body.light-theme .privacy-consent a { color:#14213D; }
+body.light-theme .privacy-consent-actions button { color:#14213D; border-color:rgba(20,33,61,.2); }
