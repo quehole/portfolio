@@ -6744,3 +6744,64 @@ body[data-page="work"] .project-os-card .project-os-status {
         transition: none !important;
     }
 }
+
+
+/* Quefolio color system: 60 / 30 / 10.
+   60% canvas, 30% supporting surfaces, 10% focused brand accent. */
+:root {
+    --color-primary: #070707;
+    --color-secondary: #111111;
+    --color-accent: #e879f9;
+    --color-accent-rgb: 232, 121, 249;
+    --surface-accent: var(--color-accent-rgb);
+    --surface-accent-solid: var(--color-accent);
+}
+.light-theme {
+    --color-primary: #f3f3f0;
+    --color-secondary: #e5e5e0;
+    --color-accent: #a83fc0;
+    --color-accent-rgb: 168, 63, 192;
+    --surface-accent: var(--color-accent-rgb);
+    --surface-accent-solid: var(--color-accent);
+}
+
+/* Keep the 60% canvas visually dominant and reserve surfaces for structure. */
+html,
+body {
+    background-color: var(--color-primary);
+}
+.site-nav,
+.site-sidebar,
+.project-filter-panel,
+.architecture-wrap,
+.case-study-dialog,
+.palette-dialog {
+    background-color: var(--color-secondary);
+}
+
+/* Brand color is concentrated on actions and active interaction states. */
+:where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+::selection {
+    background: rgba(var(--surface-accent), .28);
+}
+.site-nav .nav-links a[aria-current="page"],
+.project-filter-options button[aria-pressed="true"],
+.project-tech-selection,
+.project-os-card [data-tech-filter][aria-pressed="true"] {
+    color: var(--color-accent);
+}
+.site-nav .nav-links a[aria-current="page"]::after {
+    background: var(--color-accent);
+}
+.button-primary,
+.contact-primary-action {
+    border-color: rgba(var(--surface-accent), .62);
+}
+@media (prefers-reduced-motion: reduce) {
+    :where(a, button, input, textarea, select):focus-visible {
+        transition: none;
+    }
+}
