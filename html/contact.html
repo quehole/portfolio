@@ -54,30 +54,41 @@
       <div class="contact-availability"><span class="availability-dot" aria-hidden="true"></span><span>OPEN TO COLLABORATION</span></div>
       <h2>Have an idea?<br><em>Let's build it.</em></h2>
       <p class="contact-intro">For project enquiries, collaboration, or a quick question, send me a message.</p>
-      <form class="contact-form" id="contact-form" novalidate>
-        <div class="contact-form-grid">
-          <label>Name
-            <input name="name" type="text" autocomplete="name" maxlength="80" required>
-            <span class="field-error" data-error-for="name"></span>
-          </label>
-          <label>Email
-            <input name="email" type="email" autocomplete="email" maxlength="160" required>
-            <span class="field-error" data-error-for="email"></span>
-          </label>
-        </div>
-        <label>Subject
-          <input name="subject" type="text" maxlength="120" required>
-          <span class="field-error" data-error-for="subject"></span>
-        </label>
-        <label>Message
-          <textarea name="message" rows="6" maxlength="5000" required></textarea>
-          <span class="field-error" data-error-for="message"></span>
-        </label>
-        <p class="contact-form-note">This form prepares a message in your email application. Nothing is stored or sent by this website.</p>
-        <div class="contact-form-submit">
-          <button class="contact-primary-action" type="submit" id="contact-submit">PREPARE EMAIL <span>↗</span></button>
-          <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
-        </div>
+
+      <form class="contact-form enquiry-wizard" id="contact-form" novalidate>
+        <div class="enquiry-progress" aria-label="Form progress"><div class="enquiry-progress-track"><span id="enquiry-progress-fill"></span></div><div class="enquiry-progress-meta"><span id="enquiry-step-label">STEP 01 / 04</span><span id="enquiry-progress-percent">25%</span></div></div>
+        <section class="enquiry-step is-active" data-enquiry-step="0" aria-labelledby="enquiry-question-1">
+          <span class="enquiry-kicker">LET'S START WITH THE BASICS</span><h3 id="enquiry-question-1">What do you need?</h3><p>Choose the closest fit.</p>
+          <div class="enquiry-options">
+            <button type="button" class="enquiry-option" data-enquiry-choice="Website development">Website development <span>↗</span></button>
+            <button type="button" class="enquiry-option" data-enquiry-choice="Web application">Web application <span>↗</span></button>
+            <button type="button" class="enquiry-option" data-enquiry-choice="Redesign or UI/UX">Redesign or UI/UX <span>↗</span></button>
+            <button type="button" class="enquiry-option" data-enquiry-choice="API, automation or integration">API, automation or integration <span>↗</span></button>
+            <button type="button" class="enquiry-option" data-enquiry-choice="Something else">Something else <span>↗</span></button>
+          </div>
+        </section>
+        <section class="enquiry-step" data-enquiry-step="1" aria-labelledby="enquiry-question-2" hidden>
+          <span class="enquiry-kicker">SCOPE</span><h3 id="enquiry-question-2">How big is the project?</h3><p>A rough estimate is enough.</p>
+          <div class="enquiry-options">
+            <button type="button" class="enquiry-option" data-enquiry-choice="Small task">Small task <span>↗</span></button>
+            <button type="button" class="enquiry-option" data-enquiry-choice="Medium project">Medium project <span>↗</span></button>
+            <button type="button" class="enquiry-option" data-enquiry-choice="Large project">Large project <span>↗</span></button>
+            <button type="button" class="enquiry-option" data-enquiry-choice="Not sure yet">Not sure yet <span>↗</span></button>
+          </div>
+        </section>
+        <section class="enquiry-step" data-enquiry-step="2" aria-labelledby="enquiry-question-3" hidden>
+          <span class="enquiry-kicker">A LITTLE MORE CONTEXT</span><h3 id="enquiry-question-3">Tell me a bit about it.</h3><p>What are you trying to build, improve, or solve? This is optional.</p>
+          <label class="enquiry-field"><span>PROJECT DETAILS</span><textarea id="enquiry-details" rows="5" maxlength="2500" placeholder="A short description, goals, timeline, or anything useful..."></textarea></label>
+          <div class="enquiry-actions"><button type="button" class="enquiry-next" data-enquiry-next>Continue <span>→</span></button><button type="button" class="enquiry-skip" data-enquiry-next>Skip this step</button></div>
+        </section>
+        <section class="enquiry-step" data-enquiry-step="3" aria-labelledby="enquiry-question-4" hidden>
+          <span class="enquiry-kicker">LAST STEP</span><h3 id="enquiry-question-4">Where can I reach you?</h3><p>Just your email. I'll use it to reply.</p>
+          <label class="enquiry-field"><span>EMAIL ADDRESS</span><input id="enquiry-email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></label>
+          <span class="field-error" id="enquiry-email-error"></span><div class="enquiry-review" id="enquiry-review"></div>
+          <div class="enquiry-actions"><button class="contact-primary-action" type="submit" id="contact-submit">PREPARE EMAIL <span>↗</span></button><button type="button" class="enquiry-back" data-enquiry-back>Back</button></div>
+        </section>
+        <div class="enquiry-footer"><button type="button" class="enquiry-back" id="enquiry-back" hidden>← BACK</button><span class="contact-form-note">No phone number or account required. Your email app opens with a draft for you to review and send.</span></div>
+        <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
     <aside class="contact-side reveal" aria-label="Contact details">
