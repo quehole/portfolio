@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap");
+
  :root {
     --bg: #070707;
     --surface: #0d0d0d;
@@ -6551,4 +6553,41 @@ pre, .terminal-output, .case-code { max-width: 100%; overflow-x: auto; }
     transition: none !important;
     animation: none !important;
     will-change: auto !important;
+}
+
+
+/* Editorial display typography */
+:root {
+    --editorial: "Newsreader", Georgia, serif;
+}
+
+.hero h1,
+.page-main > .hero h1,
+.section-header h2,
+.page-main .section-header h2,
+.contact h2,
+.services-intro h2,
+.case-study-body h2,
+.policy-content h2,
+.colophon-hero h1,
+.colophon-section-heading h2,
+.colophon-end h2 {
+    font-family: var(--editorial);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    text-transform: none;
+}
+
+.hero h1,
+.page-main > .hero h1,
+.colophon-hero h1 {
+    line-height: .92;
+    letter-spacing: -.055em;
+}
+
+.hero h1 span,
+.page-main > .hero h1 span,
+.colophon-hero h1 span {
+    font-family: inherit;
+    font-weight: 400;
 }
