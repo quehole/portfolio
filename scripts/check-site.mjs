@@ -192,6 +192,70 @@ if (!sitemap.includes("https://quefolio.vercel.app/colophon")) {
   errors.push("Sitemap is missing the colophon route.");
 }
 
+
+/*
+ * Feature applicability audit:
+ * - The full Developer OS controls belong on the seven primary content pages.
+ * - Case studies and the team profile use their own compact navigation.
+ * - Legal, print, confirmation, and terminal pages keep focused layouts.
+ * - Autosave, bulk editing, tiers, onboarding capture, affiliate flows, and
+ *   destructive confirmations are not required without matching user workflows.
+ */
+const consentExemptions = new Set(["404.html", "html/system.html"]);
+for (const file of htmlFiles) {
+  if (consentExemptions.has(file)) continue;
+  const html = await readText(file);
+  if (!html.includes("site-extras.js")) errors.push(file + ": missing shared privacy-preferences and site-extras script");
+  if (!html.includes("site-extras.css")) errors.push(file + ": missing shared privacy-preferences styling");
+}
+
+const primaryPages = [
+  "index.html",
+  "html/about.html",
+  "html/work.html",
+  "html/lab.html",
+  "html/activity.html",
+  "html/contact.html",
+  "html/gaming.html"
+];
+for (const file of primaryPages) {
+  const html = await readText(file);
+  for (const script of ["core.js", "palette.js", "sidebar.js", "portfolio-enhancements.js"]) {
+    if (!html.includes(script)) errors.push(file + ": missing shared interaction script " + script);
+  }
+  if (!html.includes('id="command-palette"')) errors.push(file + ": command palette markup is missing");
+  if (!html.includes('id="site-sidebar"')) errors.push(file + ": Control Panel markup is missing");
+}
+
+const workPage = await readText("html/work.html");
+if (!/<input[^>]+type=["']search["']/i.test(workPage) || !/filter/i.test(workPage)) {
+  errors.push("Work archive must retain searchable, filterable project discovery.");
+}
+const activityPage = await readText("html/activity.html");
+if (!/skeleton/i.test(activityPage) || !/aria-busy/i.test(activityPage)) {
+  errors.push("Activity page must expose loading placeholders and busy state for remote data.");
+}
+const globalStyles = await readText("css/style.css");
+if (!/prefers-reduced-motion/i.test(globalStyles) || !/@media\s*\([^)]*(?:max-width|min-width)/i.test(globalStyles)) {
+  errors.push("Global styles must retain reduced-motion and responsive breakpoints.");
+}
+const projectStyles = await readText("css/project.css");
+if (!/overflow-x\s*:\s*auto/i.test(projectStyles) || !/case-nav-links/i.test(projectStyles)) {
+  errors.push("Project case studies must retain narrow-screen navigation support.");
+}
+for (const file of htmlFiles.filter(file => file.startsWith("projects/") && file.endsWith("/index.html"))) {
+  const html = await readText(file);
+  if (!html.includes('class="case-nav-links"') || !html.includes('class="skip-link"')) {
+    errors.push(file + ": case-study navigation or skip link is missing.");
+  }
+}
+const printResume = await readText("resume.html");
+if (!/@media\s+print/i.test(printResume)) errors.push("Primary resume must retain print-specific styling.");
+const notFound = await readText("404.html");
+if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custom 404 page must provide a route back to the site.");
+const siteExtras = await readText("js/site-extras.js");
+if (!/\.case-main, \.team-main/.test(siteExtras)) errors.push("Mobile contact CTA must stay scoped to case-study and team pages.");
+
 if (errors.length) {
   console.error("Site quality checks failed:");
   for (const error of errors) console.error("- " + error);
