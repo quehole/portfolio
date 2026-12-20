@@ -533,3 +533,39 @@ body.light-theme .case-button { color: #174d25; }
 .case-related-head > span { display:none !important; }
 .case-block h2 { margin-top:0; }
 .case-related-card strong { margin-top:0; }
+
+
+/* Quefolio palette: Navy / Cream / Coral */
+:root { color-scheme: dark; --bg:#14213D; --panel:#192945; --text:#F4EDE0; --muted:#B8B4AC; --dim:#9299A6; --line:rgba(244,237,224,.16); --accent:#FF6B5B; --case-accent:#FF6B5B; --case-accent-rgb:255,107,91; --case-accent-soft:rgba(255,107,91,.08); --case-border:rgba(255,107,91,.22); }
+body { background:radial-gradient(ellipse at 82% 8%,rgba(244,237,224,.055),transparent 34%),var(--bg); color:var(--text); }
+.case-nav { border-bottom:1px solid rgba(244,237,224,.12); background:linear-gradient(to bottom,rgba(20,33,61,.97),rgba(20,33,61,.78)); }
+.case-logo img { border-color:rgba(244,237,224,.24); background:rgba(244,237,224,.05); }
+.case-nav-links a:hover,.case-nav-links a:focus-visible { color:var(--accent); }
+.case-kicker,.case-block>span,.case-related-head>span,.case-evidence>summary { color:rgba(255,107,91,.9); }
+.case-hero h1 span { color:var(--accent); }
+.case-meta { border-color:var(--case-border); background:linear-gradient(110deg,rgba(255,107,91,.045),transparent 55%); }
+.case-meta div { border-color:rgba(244,237,224,.11); }
+.case-meta span { color:rgba(244,237,224,.62); }
+.case-meta strong,.case-block h2 { color:#FFF9EF; }
+.case-block { border-color:rgba(244,237,224,.15); background:linear-gradient(145deg,rgba(255,107,91,.045),rgba(244,237,224,.018) 68%,transparent); }
+.case-block:hover { border-color:rgba(255,107,91,.42); box-shadow:0 18px 46px rgba(4,12,28,.24),0 0 24px rgba(255,107,91,.05); }
+.case-code { border-color:rgba(244,237,224,.16); background:#101C34; color:#F4EDE0; }
+.case-brand-logo,.case-brand-fallback { border-color:rgba(255,107,91,.38); background:radial-gradient(circle at 75% 18%,rgba(255,107,91,.13),transparent 58%),linear-gradient(145deg,rgba(255,107,91,.07),rgba(244,237,224,.02)); box-shadow:0 0 0 5px rgba(255,107,91,.035),0 12px 34px rgba(4,12,28,.24); }
+.case-brand-fallback { color:var(--case-accent); text-shadow:0 0 22px rgba(255,107,91,.25); }
+.case-button { border-color:rgba(255,107,91,.32); background:linear-gradient(135deg,rgba(255,107,91,.10),rgba(244,237,224,.02)); color:#F4EDE0; }
+.case-button:hover { border-color:var(--accent); background:rgba(255,107,91,.14); color:#FF9B90; }
+.case-footer { border-color:rgba(244,237,224,.14); background:linear-gradient(125deg,rgba(244,237,224,.045),rgba(244,237,224,.012)); color:rgba(244,237,224,.62); }
+.case-footer a,.case-related-card>b,.case-related-card>span,.case-evidence a { color:var(--accent); }
+.case-related-card { border-color:var(--case-border); background:linear-gradient(145deg,rgba(255,107,91,.05),rgba(244,237,224,.012)); }
+.case-related-card:hover { border-color:rgba(255,107,91,.55); background:rgba(255,107,91,.07); }
+.case-evidence { border-color:var(--case-border); background:rgba(4,12,28,.18); }
+.case-evidence-body { border-color:var(--case-border); }
+.case-evidence pre { border-color:var(--case-border); background:#101C34; color:#F4EDE0; }
+:focus-visible { outline-color:var(--accent); }
+body.light-theme { color-scheme:light; --bg:#F4EDE0; --panel:#FFF9EF; --text:#14213D; --muted:#5E6878; --dim:#778092; --line:rgba(20,33,61,.16); --case-border:rgba(255,107,91,.28); background:radial-gradient(ellipse at 82% 8%,rgba(20,33,61,.055),transparent 34%),#F4EDE0; color:#14213D; }
+body.light-theme .case-nav { background:linear-gradient(to bottom,rgba(244,237,224,.97),rgba(244,237,224,.82)); border-bottom-color:rgba(20,33,61,.12); }
+body.light-theme .case-meta strong,body.light-theme .case-block h2 { color:#14213D; }
+body.light-theme .case-summary,body.light-theme .case-block p,body.light-theme .case-block li { color:#5E6878; }
+body.light-theme .case-block { background:linear-gradient(145deg,rgba(255,107,91,.055),rgba(255,255,255,.72) 68%); }
+body.light-theme .case-code,body.light-theme .case-evidence pre { background:#14213D; color:#F4EDE0; }
+body.light-theme .case-button { color:#14213D; }
