@@ -8,7 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
     footer.append(links);
   }
 
-  if (!document.querySelector(".mobile-contact-cta")) {
+  const isCasePage = document.querySelector(".case-main, .team-main");
+  if (isCasePage && !document.querySelector(".mobile-contact-cta")) {
     const cta = document.createElement("a");
     cta.className = "mobile-contact-cta";
     cta.href = "/contact";
