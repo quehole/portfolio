@@ -256,6 +256,18 @@ const notFound = await readText("404.html");
 if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custom 404 page must provide a route back to the site.");
 const siteExtras = await readText("js/site-extras.js");
 if (!/\.case-main, \.team-main/.test(siteExtras)) errors.push("Mobile contact CTA must stay scoped to case-study and team pages.");
+if (!/const isHomePage = document\.body\?\.dataset\?\.page === "home"/.test(siteExtras)) {
+  errors.push("Analytics consent prompt must remain restricted to the homepage.");
+}
+if (!/--color-accent:\s*#FF6B5B/i.test(globalStyles) || !/--color-accent-rgb:\s*255,\s*107,\s*91/i.test(globalStyles)) {
+  errors.push("Shared palette accent tokens must resolve to coral.");
+}
+for (const file of htmlFiles) {
+  const html = await readText(file);
+  if (html.includes('">><meta name="twitter:card"')) {
+    errors.push(file + ": malformed extra closing angle bracket in social metadata.");
+  }
+}
 
 
 const homePage = await readText("index.html");
