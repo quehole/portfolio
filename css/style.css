@@ -7495,3 +7495,62 @@ body[data-page="work"] .project-gallery-navigation #project-gallery-reset {
     .page-main > .hero .hero-stage { grid-template-columns: minmax(0, 1fr); }
     .page-main > .hero .hero-description { max-width: 100%; }
 }
+
+
+/* Quefolio palette: Navy / Cream / Coral */
+:root {
+  color-scheme: dark;
+  --bg: #14213D;
+  --surface: #192945;
+  --surface-2: #20314F;
+  --panel: #172642;
+  --panel-deep: #101C34;
+  --panel-alt: #1B2B48;
+  --text: #F4EDE0;
+  --text-strong: #FFF9EF;
+  --text-bright: #F4EDE0;
+  --silver: #E5DCCB;
+  --muted: #B8B4AC;
+  --dim: #9299A6;
+  --line: rgba(244,237,224,.16);
+  --line-soft: rgba(244,237,224,.09);
+  --accent: #FF6B5B;
+  --green: #FF6B5B;
+  --rgb-text: 244,237,224;
+  --rgb-shadow: 4,12,28;
+}
+body {
+  background: radial-gradient(ellipse at 76% 8%, rgba(244,237,224,.055), transparent 34%), var(--bg);
+  color: var(--text);
+}
+.site-nav { background: linear-gradient(to bottom, rgba(20,33,61,.94), rgba(20,33,61,.68), transparent); }
+.nav-status i, .live i { background: var(--accent); box-shadow: 0 0 12px rgba(255,107,91,.45); }
+.button-primary { background: var(--accent); border-color: var(--accent); color: #14213D; }
+.button-primary:hover { background: #FF8275; border-color: #FF8275; }
+.button-ghost:hover { border-color: rgba(255,107,91,.55); color: var(--text-strong); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline-color: var(--accent); }
+::selection { background: rgba(255,107,91,.28); color: var(--text-strong); }
+body.light-theme {
+  color-scheme: light;
+  --bg: #F4EDE0;
+  --surface: #FFF9EF;
+  --surface-2: #EAE1D3;
+  --panel: #FFF9EF;
+  --panel-deep: #E8DFD0;
+  --panel-alt: #F0E7D9;
+  --text: #14213D;
+  --text-strong: #14213D;
+  --text-bright: #14213D;
+  --silver: #253653;
+  --muted: #5E6878;
+  --dim: #778092;
+  --line: rgba(20,33,61,.16);
+  --line-soft: rgba(20,33,61,.09);
+  --rgb-text: 20,33,61;
+  --rgb-shadow: 20,33,61;
+  background: radial-gradient(ellipse at 76% 8%, rgba(20,33,61,.055), transparent 34%), var(--bg);
+  color: var(--text);
+}
+body.light-theme .site-nav { background: linear-gradient(to bottom, rgba(244,237,224,.96), rgba(244,237,224,.76), transparent); }
+body.light-theme .button-primary { background: var(--accent); border-color: var(--accent); color: #14213D; }
+body.light-theme .button-ghost { color: var(--muted); }
