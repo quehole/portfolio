@@ -136,6 +136,38 @@
     }
   }
 
+/* Cursor-driven 3D depth for the hero, kept deliberately subtle. */
+  const depthHero = document.querySelector(".hero");
+  const depthCopy = depthHero?.querySelector(".hero-copy");
+  const depthPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (depthHero && depthCopy && depthPointer && !reducedMotion) {
+    let depthFrame = 0, pointerX = 0, pointerY = 0;
+    const updateDepth = () => {
+      depthFrame = 0;
+      const bounds = depthHero.getBoundingClientRect();
+      const nx = Math.max(-1,Math.min(1,(pointerX-bounds.left)/Math.max(1,bounds.width)*2-1));
+      const ny = Math.max(-1,Math.min(1,(pointerY-bounds.top)/Math.max(1,bounds.height)*2-1));
+      depthCopy.style.setProperty("--hero-rotate-y", `${nx*2.1}deg`);
+      depthCopy.style.setProperty("--hero-rotate-x", `${-ny*1.35}deg`);
+    };
+    depthHero.addEventListener("pointermove",(event)=>{ pointerX=event.clientX; pointerY=event.clientY; if(!depthFrame) depthFrame=requestAnimationFrame(updateDepth); },{passive:true});
+    depthHero.addEventListener("pointerleave",()=>{ depthCopy.style.setProperty("--hero-rotate-x","0deg"); depthCopy.style.setProperty("--hero-rotate-y","0deg"); });
+  }
+  const countValues = document.querySelectorAll("[data-count]");
+  if (countValues.length && !reducedMotion) {
+    const countObserver = new IntersectionObserver((entries,observer)=>{
+      entries.forEach((entry)=>{
+        if(!entry.isIntersecting) return;
+        const node=entry.target,target=Number(node.dataset.count);
+        if(!Number.isFinite(target)){observer.unobserve(node);return;}
+        const decimals=Math.max(0,Math.min(3,Number(node.dataset.decimals)||0)),suffix=node.dataset.suffix||"",start=performance.now(),duration=900;
+        const tick=(now)=>{const p=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-p,3);node.textContent=(target*eased).toFixed(decimals)+suffix;if(p<1)requestAnimationFrame(tick);};
+        requestAnimationFrame(tick);observer.unobserve(node);
+      });
+    },{threshold:.55});
+    countValues.forEach((node)=>countObserver.observe(node));
+  }
+
   const explorer = document.getElementById("project-explorer-grid");
   const search = document.getElementById("project-search");
   const status = document.getElementById("project-filter-status");
