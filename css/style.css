@@ -6805,3 +6805,69 @@ body {
         transition: none;
     }
 }
+
+
+
+/* Anti-template refinement: use monospace only where information is technical. */
+:root {
+    --editorial: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.hero h1,
+.page-main > .hero h1,
+.section-header h2,
+.page-main .section-header h2,
+.contact h2,
+.services-intro h2,
+.case-study-body h2,
+.policy-content h2,
+.colophon-hero h1,
+.colophon-section-heading h2,
+.colophon-end h2 {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: -.055em;
+}
+.hero h1 span,
+.page-main > .hero h1 span,
+.colophon-hero h1 span {
+    font-weight: 600;
+}
+.sidebar-section-label,
+.sidebar-kicker,
+.contact-label,
+.contact-side-label,
+.enquiry-kicker,
+.enquiry-progress-meta,
+.presence-label,
+.project-group-label,
+.project-os-status,
+.project-tech-selection > span,
+.lab-card > span,
+.colophon-kicker,
+.colophon-hero-meta,
+.colophon-section-heading > span {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .045em;
+    text-transform: none;
+}
+.sidebar-status-dot,
+.colophon-dot {
+    display: none !important;
+}
+.building-live i {
+    display: none !important;
+}
+.hero-copy.active .hero-name,
+.hero-copy.active .role,
+.hero-copy.active .hero-tech,
+.hero-copy.active .hero-description,
+.hero-copy.active .hero-actions {
+    animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy.active {
+        transform: none !important;
+    }
+}
