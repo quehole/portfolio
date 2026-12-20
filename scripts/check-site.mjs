@@ -84,6 +84,14 @@ async function resolveLocal(fromFile, rawValue) {
 for (const file of htmlFiles) {
   const html = await readText(file);
   const isNoIndex = html.includes('name="robots"') && html.toLowerCase().includes("noindex");
+  if (!/<title>\\s*[^<]+\\s*<\\/title>/i.test(html)) errors.push(file + ": missing or empty page title");
+  if (!/<meta\\s+name=["']description["']\\s+content=["'][^"']+["']/i.test(html)) errors.push(file + ": missing meta description");
+  if (!/<meta\\s+name=["']viewport["']/i.test(html)) errors.push(file + ": missing viewport meta");
+  if (!/<link[^>]+rel=["'](?:icon|shortcut icon)["']/i.test(html)) errors.push(file + ": missing favicon");
+  const footer = html.match(/<footer[\\s\\S]*?<\\/footer>/i)?.[0];
+  if (footer && !/mailto:quehole13@gmail\\.com/i.test(footer)) errors.push(file + ": footer is missing the direct email link");
+  if (footer && !/data-current-year/.test(footer)) errors.push(file + ": footer copyright year is not dynamic");
+
   if (!isNoIndex) {
     const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1];
     if (!canonical) errors.push(file + ": missing canonical URL");
@@ -152,6 +160,18 @@ for (const file of jsFiles) {
   }
 }
 
+const contactPage = await readText("html/contact.html");
+if (!contactPage.includes('id="contact-form-status"') || !contactPage.includes('id="enquiry-email-error"')) {
+  errors.push("Contact wizard must provide both success/status and validation error messages.");
+}
+const globalCss = await readText("css/style.css");
+if (!globalCss.includes("overflow-x: clip") || !globalCss.includes(".sidebar-mobile-nav")) {
+  errors.push("Global layout must guard against horizontal overflow and retain mobile navigation.");
+}
+const caseCss = await readText("css/project.css");
+if (!caseCss.includes("overflow-x:auto") || !caseCss.includes("case-nav-links")) {
+  errors.push("Project case-study navigation must remain accessible on narrow screens.");
+}
 const data = await readText("js/data.js");
 const work = await readText("html/work.html");
 const graphs = await readText("js/graphs.js");
