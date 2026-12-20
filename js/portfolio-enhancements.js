@@ -168,6 +168,55 @@
     countValues.forEach((node)=>countObserver.observe(node));
   }
 
+
+  /* Lightweight draggable 3D treatment for project cards on the Work page. */
+  const galleryCards = document.querySelectorAll('body[data-page="work"] .project-os-card');
+  const galleryPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (galleryPointer && !reducedMotion) {
+    galleryCards.forEach((card) => {
+      let startX = 0, startY = 0, dragging = false;
+      const resetTilt = () => {
+        card.classList.remove("is-gallery-dragging");
+        card.style.setProperty("--gallery-rotate-x", "0deg");
+        card.style.setProperty("--gallery-rotate-y", "0deg");
+      };
+      card.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || event.target.closest("a, button, input, [data-tech-filter]")) return;
+        startX = event.clientX;
+        startY = event.clientY;
+        dragging = true;
+        card.classList.add("is-gallery-dragging");
+        card.setPointerCapture(event.pointerId);
+      });
+      card.addEventListener("pointermove", (event) => {
+        const bounds = card.getBoundingClientRect();
+        if (dragging) {
+          const dx = event.clientX - startX;
+          const dy = event.clientY - startY;
+          card.style.setProperty("--gallery-rotate-y", `${Math.max(-13, Math.min(13, dx * .16))}deg`);
+          card.style.setProperty("--gallery-rotate-x", `${Math.max(-10, Math.min(10, -dy * .14))}deg`);
+          return;
+        }
+        if (event.buttons) return;
+        const x = (event.clientX - bounds.left) / Math.max(1, bounds.width) - .5;
+        const y = (event.clientY - bounds.top) / Math.max(1, bounds.height) - .5;
+        card.style.setProperty("--gallery-rotate-y", `${x * 5}deg`);
+        card.style.setProperty("--gallery-rotate-x", `${-y * 4}deg`);
+      });
+      const release = () => {
+        if (!dragging) return;
+        dragging = false;
+        resetTilt();
+      };
+      card.addEventListener("pointerup", release);
+      card.addEventListener("pointercancel", release);
+      card.addEventListener("lostpointercapture", release);
+      card.addEventListener("pointerleave", () => {
+        if (!dragging) resetTilt();
+      });
+    });
+  }
+
   const explorer = document.getElementById("project-explorer-grid");
   const search = document.getElementById("project-search");
   const status = document.getElementById("project-filter-status");
