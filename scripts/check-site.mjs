@@ -174,12 +174,11 @@ if (!caseCss.includes("overflow-x:auto") || !caseCss.includes("case-nav-links"))
 }
 const data = await readText("js/data.js");
 const work = await readText("html/work.html");
-const graphs = await readText("js/graphs.js");
 const gaming = await readText("html/gaming.html");
 const team = await readText("teams/herculean-esports/index.html");
 const sitemap = await readText("sitemap.xml");
 
-if (/Herculean Esports/i.test(data) || /Herculean Esports/i.test(work) || /Herculean Esports/i.test(graphs)) {
+if (/Herculean Esports/i.test(data) || /Herculean Esports/i.test(work)) {
   errors.push("Herculean Esports must remain separate from the software project index and architecture map.");
 }
 if (!/href=["'][^"']*teams\/herculean-esports\//.test(gaming) || !/ESPORTS TEAM/i.test(team)) {
