@@ -355,6 +355,108 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /* ------------------------------
+       Site-wide contact, privacy and analytics controls
+    ------------------------------ */
+    const footer = document.querySelector("footer");
+    if (footer && !footer.querySelector(".site-policy-links")) {
+        const policyLinks = document.createElement("div");
+        policyLinks.className = "site-policy-links";
+        policyLinks.innerHTML = '<a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a>';
+        footer.append(policyLinks);
+    }
+
+    if (!document.querySelector(".mobile-contact-cta") && !["contact", "privacy", "terms", "thank-you"].includes(document.body.dataset.page)) {
+        const mobileCta = document.createElement("a");
+        mobileCta.className = "mobile-contact-cta";
+        mobileCta.href = "/contact";
+        mobileCta.innerHTML = 'GET IN TOUCH <span aria-hidden="true">↗</span>';
+        mobileCta.setAttribute("aria-label", "Get in touch");
+        document.body.append(mobileCta);
+    }
+
+    const loadAnalytics = () => {
+        if (document.querySelector('script[data-quefolio-analytics]')) return;
+        const analytics = document.createElement("script");
+        analytics.defer = true;
+        analytics.src = "/_vercel/insights/script.js";
+        analytics.dataset.quefolioAnalytics = "true";
+        document.head.append(analytics);
+    };
+
+    let analyticsConsent = null;
+    try { analyticsConsent = localStorage.getItem("quefolio-analytics-consent"); } catch {}
+    if (analyticsConsent === "accepted") {
+        loadAnalytics();
+    } else if (analyticsConsent !== "declined" && !document.getElementById("privacy-consent")) {
+        const consent = document.createElement("aside");
+        consent.id = "privacy-consent";
+        consent.className = "privacy-consent";
+        consent.setAttribute("role", "dialog");
+        consent.setAttribute("aria-label", "Analytics preferences");
+        consent.innerHTML = '<div class="privacy-consent-copy"><strong>Privacy preferences</strong><p>Quefolio can use privacy-friendly Vercel Web Analytics to understand visits. Analytics is optional and will only load if you allow it. Theme preferences are stored locally. <a href="/privacy">Read the privacy policy</a>.</p></div><div class="privacy-consent-actions"><button type="button" data-analytics-choice="declined" class="consent-secondary">Decline</button><button type="button" data-analytics-choice="accepted" class="consent-primary">Allow analytics</button></div>';
+        document.body.append(consent);
+        consent.querySelectorAll("[data-analytics-choice]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const choice = button.dataset.analyticsChoice;
+                try { localStorage.setItem("quefolio-analytics-consent", choice); } catch {}
+                consent.remove();
+                if (choice === "accepted") loadAnalytics();
+            });
+        });
+    }
+
+    /* Contact form validation and email-draft handoff. */
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+        const status = document.getElementById("contact-form-status");
+        const submit = document.getElementById("contact-submit");
+        const fields = [...contactForm.querySelectorAll("input, textarea")];
+        const setError = (field, message) => {
+            const error = contactForm.querySelector('[data-error-for="' + field.name + '"]');
+            field.setAttribute("aria-invalid", message ? "true" : "false");
+            if (error) error.textContent = message;
+        };
+        fields.forEach((field) => {
+            field.addEventListener("input", () => {
+                if (field.validity.valid) setError(field, "");
+            });
+            field.addEventListener("blur", () => {
+                if (field.value.trim() && !field.validity.valid) setError(field, field.type === "email" ? "Enter a valid email address." : "Please check this field.");
+            });
+        });
+        contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            let firstInvalid = null;
+            fields.forEach((field) => {
+                let message = "";
+                if (!field.value.trim()) message = "This field is required.";
+                else if (!field.validity.valid) message = field.type === "email" ? "Enter a valid email address." : "Please check this field.";
+                setError(field, message);
+                if (message && !firstInvalid) firstInvalid = field;
+            });
+            if (firstInvalid) {
+                status.textContent = "Please correct the highlighted fields.";
+                firstInvalid.focus();
+                return;
+            }
+            const values = new FormData(contactForm);
+            const subject = String(values.get("subject") || "").trim();
+            const body = [
+                "Name: " + String(values.get("name") || "").trim(),
+                "Email: " + String(values.get("email") || "").trim(),
+                "",
+                String(values.get("message") || "").trim()
+            ].join("\n");
+            const mailto = "mailto:quehole13@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+            submit.disabled = true;
+            submit.innerHTML = 'OPENING EMAIL… <span aria-hidden="true">↗</span>';
+            status.textContent = "Opening your email application. You still need to send the message there.";
+            window.location.href = mailto;
+            window.setTimeout(() => { window.location.assign("/thank-you?draft=1"); }, 900);
+        });
+    }
+
 });
 
 /* ------------------------------
