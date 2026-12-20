@@ -33,7 +33,6 @@
             "  cat <file>   /  read project and system files",
             "  tree         /  inspect the portfolio filesystem",
             "  dev          /  open developer controls",
-            "  architecture /  open project architecture",
             
             "  playground   /  open code playground",
         ],
@@ -48,7 +47,6 @@
         logs: () => { location.href = pageUrl("activity", "#activity"); return ["Opening the public development feed..."]; },
         activity: () => { location.href = pageUrl("activity"); return ["Opening GitHub activity..."]; },
         lab: () => { location.href = pageUrl("lab"); return ["Opening lab..."]; },
-        architecture: () => { location.href = pageUrl("work", "#architecture"); return ["Opening project architecture..."]; },
         
         
         contributions: () => { location.href = pageUrl("activity", "#contributions"); return ["Opening GitHub contributions..."]; },
@@ -134,7 +132,7 @@
 
     output.addEventListener("click", () => input.focus());
 
-    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","pretend","github","discord","guns","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case pretend","case szh","architecture","contributions","vault","playground"];
+    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","pretend","github","discord","guns","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case pretend","case szh","contributions","vault","playground"];
     input.addEventListener("keydown", (event) => {
         if (event.key !== "Tab") return;
         event.preventDefault();
