@@ -38,46 +38,47 @@
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun-core" cx="12" cy="12" r="3.5"></circle><g class="sun-rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6-1.6"></path></g><path class="moon-shape" d="M19 14.4A7.2 7.2 0 0 1 9.6 5a7.7 7.7 0 1 0 9.4 9.4Z"></path></svg></button>
 <button class="focus-toggle" id="focus-toggle" type="button" aria-label="Enable focus mode" aria-pressed="false" title="Focus mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
 </div></div></nav>
-<main id="main-content" class="page-main">
-<h1 class="sr-only">About this site</h1>
-<section class="section">
-<div class="section-header reveal"><h2>About This Site</h2><div class="section-line"></div></div>
-<p class="featured-intro reveal">quehole is Abdullah's personal website: a place for development work, experiments, gaming, esports, interests and activity. It is designed and maintained as one connected space rather than a single-purpose CV.</p>
-<div class="profile-grid">
-<div class="profile-statement reveal"><p class="large-copy">Built to be browsed, explored and updated.</p><p class="muted-copy">The structure, visual system and interactions are part of the project. The site is maintained alongside the work and interests it documents.</p></div>
-<div class="profile-aside reveal">
-<div class="data-row"><span>OWNER</span><strong>Abdullah / quehole</strong></div>
-<div class="data-row"><span>HOSTING</span><strong>Vercel</strong></div>
-<div class="data-row"><span>SOURCE</span><a href="https://github.com/quehole/portfolio" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
-<div class="data-row"><span>TYPE</span><strong>Personal website</strong></div>
-</div></div>
-</section>
-<section class="section services-section">
-<div class="section-header reveal"><h2>Built With</h2><div class="section-line"></div></div>
-<div class="services-grid reveal">
-<article class="service-card"><h3>Structure &amp; styling</h3><p>Static page structure and a shared visual system.</p><ul><li>HTML</li><li>CSS</li><li>Responsive layouts</li><li>SVG assets</li></ul></article>
-<article class="service-card"><h3>Interface behaviour</h3><p>Small browser-side modules handle the site's interactive features.</p><ul><li>Vanilla JavaScript</li><li>Theme persistence</li><li>Command palette</li><li>Focus Mode and terminal</li></ul></article>
-<article class="service-card"><h3>Hosting &amp; source</h3><p>The site is versioned in Git and deployed as a static website.</p><ul><li>Git / GitHub</li><li>Vercel</li><li>Clean URL routing</li><li>GitHub Actions checks</li></ul></article>
-</div></section>
-<section class="section">
-<div class="section-header reveal"><h2>Live Integrations</h2><div class="section-line"></div></div>
-<div class="interests-grid reveal">
-<article class="interest-card"><h3>GitHub</h3><p>The Activity page reads public repositories and recent public events from the GitHub API. Availability and returned event detail depend on GitHub's public API.</p></article>
-<article class="interest-card"><h3>Discord presence</h3><p>Where enabled, live Discord presence and listening activity are displayed through Lanyard. The page falls back to an unavailable state when the service or presence is not available.</p></article>
-<article class="interest-card"><h3>Google Fonts</h3><p>Inter and DM Mono are loaded from Google Fonts for the site's sans-serif and monospaced typography.</p></article>
-</div></section>
-<section class="section services-section">
-<div class="section-header reveal"><h2>Privacy &amp; Accessibility</h2><div class="section-line"></div></div>
-<div class="services-grid reveal">
-<article class="service-card"><h3>Local preferences</h3><p>The theme preference is stored in browser local storage so the selected appearance can be restored on the next visit.</p></article>
-<article class="service-card"><h3>Keyboard support</h3><p>Navigation landmarks, skip links, visible focus states and keyboard-operable dialogs help make the interface usable without a mouse.</p></article>
-<article class="service-card"><h3>Reduced motion</h3><p>Motion-sensitive preferences are respected where animations and transitions can be reduced or removed.</p></article>
-</div></section>
-<section class="section">
-<div class="section-header reveal"><h2>Credits</h2><div class="section-line"></div></div>
-<p class="featured-intro reveal">Design, content, code and maintenance by Abdullah. External services are credited above; individual project pages link to public repositories where source is available.</p>
-<div class="hero-actions reveal"><a class="button button-primary" href="../index.html"><span>Back home</span><b>→</b></a><a class="button button-ghost" href="../html/activity.html#changelog"><span>Website updates</span><b>↗</b></a></div>
-</section>
+<main id="main-content" class="page-main colophon-page">
+  <section class="colophon-hero">
+    <div class="colophon-kicker"><span class="colophon-dot"></span> THE MAKING OF QUEFOLIO <span> / 2026</span></div>
+    <h1>More than a<br><em>portfolio.</em></h1>
+    <p class="colophon-lead">A personal corner of the internet, built to bring development, projects, gaming, esports and everything in between into one place.</p>
+    <div class="colophon-hero-meta"><span>DESIGNED & BUILT BY ABDULLAH</span><a href="https://github.com/quehole/portfolio" target="_blank" rel="noopener noreferrer">EXPLORE THE SOURCE ↗</a></div>
+  </section>
+  <section class="colophon-section">
+    <div class="colophon-section-heading"><span>01 / OVERVIEW</span><h2>A site with<br>different sides.</h2></div>
+    <div class="colophon-overview"><p>Quefolio isn't intended to be a conventional CV. It's a living website that connects the work I build with the things I spend time exploring.</p><p>Its pages cover development, experiments, activity, gaming, esports and personal interests. The interface is designed as one system, with shared navigation and controls throughout.</p></div>
+  </section>
+  <section class="colophon-section colophon-built">
+    <div class="colophon-section-heading"><span>02 / FOUNDATION</span><h2>What it's<br>built with.</h2></div>
+    <div class="colophon-stack">
+      <article><span>01</span><div><h3>Frontend</h3><p>HTML, CSS and vanilla JavaScript. Responsive layouts, SVG assets and browser-side interactions.</p></div><b>HTML / CSS / JS</b></article>
+      <article><span>02</span><div><h3>Interface</h3><p>A shared design system with theme persistence, Focus Mode, command palette and interactive page elements.</p></div><b>BROWSER NATIVE</b></article>
+      <article><span>03</span><div><h3>Delivery</h3><p>Source-controlled with Git and GitHub, deployed as a static website through Vercel.</p></div><b>GIT / VERCEL</b></article>
+      <article><span>04</span><div><h3>Quality</h3><p>Automated checks cover local links, metadata, assets and JavaScript syntax through GitHub Actions.</p></div><b>GITHUB ACTIONS</b></article>
+    </div>
+  </section>
+  <section class="colophon-section">
+    <div class="colophon-section-heading"><span>03 / CONNECTIONS</span><h2>Connected<br>services.</h2></div>
+    <div class="colophon-integrations">
+      <article><span>GH</span><div><h3>GitHub API</h3><p>Public repositories and recent public activity can appear on the Activity page, subject to API availability.</p></div><a href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">↗</a></article>
+      <article><span>DC</span><div><h3>Lanyard / Discord</h3><p>Publicly shared Discord presence and listening activity may be displayed when available.</p></div><a href="https://lanyard.rest/" target="_blank" rel="noopener noreferrer">↗</a></article>
+      <article><span>GF</span><div><h3>Google Fonts</h3><p>Inter and DM Mono provide the site's primary and monospaced typography.</p></div><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">↗</a></article>
+    </div>
+  </section>
+  <section class="colophon-section colophon-last">
+    <div class="colophon-section-heading"><span>04 / PRINCIPLES</span><h2>Details<br>that matter.</h2></div>
+    <div class="colophon-principles">
+      <article><h3>Preferences stay local</h3><p>Display preferences are stored in the browser so the site can restore your chosen appearance.</p></article>
+      <article><h3>Keyboard considered</h3><p>Navigation landmarks, skip links and visible focus states support keyboard navigation.</p></article>
+      <article><h3>Motion with restraint</h3><p>The interface respects reduced-motion preferences where animations can be limited.</p></article>
+      <article><h3>Privacy choices</h3><p>Optional analytics require consent. Read the <a href="/privacy">privacy policy</a> for details.</p></article>
+    </div>
+  </section>
+  <section class="colophon-end">
+    <span>THAT'S THE SHORT VERSION.</span><h2>Thanks for<br>looking around.</h2>
+    <div><a href="../index.html">BACK TO HOME ↗</a><a href="../html/activity.html#changelog">VIEW UPDATES ↗</a></div>
+  </section>
 </main>
 <footer><div>ABDULLAH</div><div><a href="../html/activity.html#changelog">WEBSITE UPDATES</a></div><div>© 2026</div></footer>
 <script defer src="../js/core.js"></script>
