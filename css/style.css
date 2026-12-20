@@ -6398,3 +6398,22 @@ body { background-image:linear-gradient(135deg,rgba(255,255,255,.012),transparen
         transition: none !important;
     }
 }
+
+
+/* Keep status indicators factual and quiet, not decorative or animated. */
+.nav-status i,
+.live i,
+.status-dot,
+.status-led,
+.status-led.online,
+.building-live i,
+.colophon-dot {
+    animation: none !important;
+    box-shadow: none !important;
+}
+
+/* Emphasis is typographic only; no italic-serif accent treatment. */
+em {
+    font-family: inherit;
+    font-style: normal;
+}
