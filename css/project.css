@@ -363,3 +363,89 @@ body.light-theme .case-button { color: #174d25; }
   .case-related-card { transition: none !important; }
   .case-related-card:hover { transform: none; }
 }
+
+
+/* Current Quefolio case-study finish. Keep the project-file identity, remove dated spacing. */
+.case-nav {
+  padding: 19px 0;
+  border-bottom: 1px solid rgba(0,255,65,.12);
+}
+.case-nav-inner { min-height: 28px; }
+.case-main { padding-top: 156px; }
+.case-hero { max-width: 900px; }
+.case-hero h1 {
+  max-width: 100%;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.case-summary {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.case-meta {
+  grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.case-meta div { min-width: 0; padding: 17px 16px; }
+.case-meta div:first-child { padding-left: 16px; }
+.case-meta strong { overflow-wrap: anywhere; }
+.case-grid { align-items: stretch; }
+.case-block {
+  min-height: 0;
+  padding: clamp(22px,3vw,30px);
+  border-radius: 12px;
+}
+.case-block h2 {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+}
+.case-block p,
+.case-block li { font-size: 13px; line-height: 1.8; }
+.case-actions { align-items: center; }
+.case-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 8px;
+}
+.case-button:focus-visible,
+.case-related-card:focus-visible { outline-offset: 4px; }
+.case-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 76px;
+  padding: 22px 24px;
+  border: 1px solid rgba(0,255,65,.17);
+  border-radius: 14px;
+  background: linear-gradient(125deg,rgba(0,255,65,.045),rgba(255,255,255,.012));
+  box-shadow: 0 18px 55px rgba(0,0,0,.14);
+  backdrop-filter: blur(18px);
+  line-height: 1.7;
+}
+.case-footer a {
+  color: #c8ffd2;
+  transition: color .2s ease;
+}
+.case-footer a:hover { color: var(--case-accent); }
+.case-footer span { min-width: 0; }
+@media(max-width:700px) {
+  .case-main { padding-top: 126px; }
+  .case-meta { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .case-meta div { padding: 14px; }
+  .case-meta div:first-child { padding-left: 14px; }
+  .case-footer { align-items: flex-start; flex-direction: column; margin-top: 58px; padding: 20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .case-button,
+  .case-related-card,
+  .case-footer a { transition: none !important; }
+}
