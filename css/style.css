@@ -6084,3 +6084,16 @@ pre { max-width: 100%; overflow-x: auto; }
 .colophon-end>div{display:flex;gap:26px;flex-wrap:wrap}
 .colophon-end a{font:10px var(--mono);letter-spacing:.1em}
 @media(max-width:700px){.colophon-page{padding-top:46px}.colophon-hero h1{font-size:clamp(3.7rem,16vw,6rem)}.colophon-section{grid-template-columns:1fr;gap:24px;padding:54px 0}.colophon-overview{padding-top:0}.colophon-stack article{grid-template-columns:28px 1fr}.colophon-stack article>b{grid-column:2}.colophon-principles{grid-template-columns:1fr;gap:22px}.colophon-hero-meta{margin-top:38px}}
+
+
+/* Contact page FAQ */
+.contact-faq{padding-top:clamp(54px,8vw,96px)}
+.contact-faq-intro{max-width:620px;margin:0 0 26px;color:var(--muted);font-size:14px;line-height:1.8}
+.contact-faq-list{max-width:900px;border-top:1px solid var(--line)}
+.contact-faq-list details{border-bottom:1px solid var(--line);padding:0}
+.contact-faq-list summary{position:relative;list-style:none;cursor:pointer;padding:22px 42px 22px 0;color:var(--text-strong);font-size:clamp(15px,2vw,18px);font-weight:550}
+.contact-faq-list summary::-webkit-details-marker{display:none}
+.contact-faq-list summary::after{content:"+";position:absolute;right:4px;top:18px;color:var(--muted);font:22px var(--mono)}
+.contact-faq-list details[open] summary::after{content:"−"}
+.contact-faq-list details p{max-width:720px;padding:0 34px 22px 0;color:var(--muted);font-size:14px;line-height:1.8}
+.contact-faq-list a{color:var(--text-strong);text-underline-offset:3px}
