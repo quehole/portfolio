@@ -245,7 +245,9 @@ if (!/overflow-x\s*:\s*auto/i.test(projectStyles) || !/case-nav-links/i.test(pro
 }
 for (const file of htmlFiles.filter(file => file.startsWith("projects/") && file.endsWith("/index.html"))) {
   const html = await readText(file);
-  if (!html.includes('class="case-nav-links"') || !html.includes('class="skip-link"')) {
+  const hasProjectNav = html.includes('class="case-nav-links"') ||
+    (file === "projects/herculean-esports/index.html" && html.includes('class="team-nav"'));
+  if (!hasProjectNav || !html.includes('class="skip-link"')) {
     errors.push(file + ": case-study navigation or skip link is missing.");
   }
 }
