@@ -9,7 +9,7 @@
     --line: rgba(255,255,255,.10);
     --line-soft: rgba(255,255,255,.055);
     --silver: #d9d9d4;
-    --green: #79f2a4;
+    --green: var(--color-accent);
     --max: 1180px;
     --mono: "DM Mono", monospace;
     --panel: #080808;
