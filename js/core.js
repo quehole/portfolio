@@ -413,6 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const progressFill = document.getElementById("enquiry-progress-fill");
         const stepLabel = document.getElementById("enquiry-step-label");
         const progressPercent = document.getElementById("enquiry-progress-percent");
+        const progressSteps = [...contactForm.querySelectorAll("[data-progress-step]")];
         const backButton = document.getElementById("enquiry-back");
         const status = document.getElementById("contact-form-status");
         const email = document.getElementById("enquiry-email");
@@ -422,7 +423,18 @@ document.addEventListener("DOMContentLoaded", () => {
         let currentStep = 0;
         const renderStep = (index) => {
             currentStep = Math.max(0, Math.min(steps.length - 1, index));
-            steps.forEach((step, i) => { step.hidden = i !== currentStep; step.classList.toggle("is-active", i === currentStep); });
+            steps.forEach((step, i) => {
+                step.hidden = i !== currentStep;
+                step.classList.remove("is-active");
+                if (i === currentStep) {
+                    void step.offsetWidth;
+                    step.classList.add("is-active");
+                }
+            });
+            progressSteps.forEach((step, i) => {
+                step.classList.toggle("is-complete", i < currentStep);
+                step.classList.toggle("is-current", i === currentStep);
+            });
             const percent = Math.round(((currentStep + 1) / steps.length) * 100);
             progressFill.style.width = percent + "%";
             stepLabel.textContent = "STEP " + String(currentStep + 1).padStart(2, "0") + " / " + String(steps.length).padStart(2, "0");
@@ -445,12 +457,26 @@ document.addEventListener("DOMContentLoaded", () => {
         contactForm.querySelectorAll("[data-enquiry-next]").forEach((button) => button.addEventListener("click", () => renderStep(currentStep + 1)));
         contactForm.querySelectorAll("[data-enquiry-back]").forEach((button) => button.addEventListener("click", () => renderStep(currentStep - 1)));
         backButton.addEventListener("click", () => renderStep(currentStep - 1));
-        email.addEventListener("input", () => { email.setAttribute("aria-invalid", "false"); emailError.textContent = ""; });
+        const emailHint = document.getElementById("enquiry-email-hint");
+        const validateEmail = (showEmpty = false) => {
+            const value = email.value.trim();
+            const valid = value.length > 0 && email.validity.valid;
+            const invalid = value.length > 0 && !email.validity.valid;
+            email.classList.toggle("is-valid", valid);
+            email.classList.toggle("is-invalid", invalid || (showEmpty && !value));
+            email.setAttribute("aria-invalid", String(invalid || (showEmpty && !value)));
+            emailError.textContent = showEmpty && !value ? "Please enter your email address." : "";
+            if (emailHint) emailHint.textContent = valid
+                ? "Email looks good."
+                : invalid ? "Check the address format, then try again."
+                : "Enter a valid email address to continue.";
+            return valid;
+        };
+        email.addEventListener("input", () => validateEmail(false));
+        email.addEventListener("blur", () => validateEmail(false));
         contactForm.addEventListener("submit", (event) => {
             event.preventDefault();
-            if (!email.value.trim() || !email.validity.valid) {
-                email.setAttribute("aria-invalid", "true");
-                emailError.textContent = email.value.trim() ? "Enter a valid email address." : "Please enter your email address.";
+            if (!validateEmail(true)) {
                 email.focus();
                 return;
             }
