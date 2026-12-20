@@ -473,3 +473,5 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ------------------------------
    Interactive terminal
 ------------------------------ */
+
+});
