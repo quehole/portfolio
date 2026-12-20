@@ -70,7 +70,17 @@
                 <div class="project-tech-selection" id="project-tech-selection" hidden aria-live="polite"><span>TECH FILTER</span><strong id="project-tech-selection-name"></strong><button type="button" id="project-tech-clear">CLEAR</button></div>
                 <p class="project-filter-empty" id="project-filter-empty" hidden>No projects match this search. Try another term or reset the filters.</p>
             </div>
-            <div class="project-explorer-grid reveal" id="project-explorer-grid">
+            <div class="project-gallery-controls" aria-label="Project gallery controls">
+                <div class="project-gallery-mode">
+                    <span class="project-gallery-hint">Drag to rotate</span>
+                    <button type="button" class="project-gallery-view" id="project-gallery-view" aria-pressed="true">View as grid</button>
+                </div>
+                <div class="project-gallery-navigation">
+                    <button type="button" id="project-gallery-prev" aria-label="Previous projects">←</button>
+                    <button type="button" id="project-gallery-next" aria-label="Next projects">→</button>
+                </div>
+            </div>
+            <div class="project-explorer-grid reveal is-carousel" id="project-explorer-grid">
                 <div class="project-group-label">Featured projects</div>
                 <article class="project-os-card is-pinned" data-project-type="WEB APPLICATION" data-project-status="NOW BUILDING">
                     <img class="project-brand-logo" src="../projects/uta/uta.png" alt="UTA logo" width="52" height="52" loading="lazy" decoding="async">
