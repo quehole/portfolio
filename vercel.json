@@ -94,7 +94,7 @@
     },
     {
       "source": "/colophon",
-      "destination": "/html/colophon.html"
+      "destination": "/html/colophon"
     },
     {
       "source": "/privacy",
