@@ -4,6 +4,13 @@
   const backdrop = document.getElementById("sidebar-backdrop");
   if (!sidebar || !toggle || !backdrop || toggle.dataset.bound === "true") return;
   toggle.dataset.bound = "true";
+  const closeButton = sidebar.querySelector("#sidebar-close");
+  if (closeButton) {
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", "Close Control Panel");
+    closeButton.setAttribute("title", "Close");
+    closeButton.innerHTML = '<span class="sidebar-close-icon" aria-hidden="true"><i></i><i></i></span>';
+  }
   const toolsDisclosure = sidebar.querySelector(".sidebar-tools-disclosure");
   const mobileLayout = window.matchMedia("(max-width: 850px)");
   const syncSidebarLayout = () => {
