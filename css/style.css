@@ -6540,3 +6540,15 @@ pre, .terminal-output, .case-code { max-width: 100%; overflow-x: auto; }
 .liquid-orb { display: none !important; }
 .architecture-graph,
 .network-canvas { background-image: none !important; }
+
+
+/* Scroll content is present immediately; no staged fade-in. */
+.reveal,
+.reveal.active {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+}
