@@ -21,3 +21,9 @@
   .team-button { transition: none !important; }
   .team-button:hover { transform: none; }
 }
+
+
+/* Keep the Herculean project page free of template-style eyebrow labels. */
+.team-kicker,
+.project-panel > span { display:none !important; }
+.project-panel h2 { margin-top:0; }
