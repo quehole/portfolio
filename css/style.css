@@ -6705,3 +6705,42 @@ pre, .terminal-output, .case-code { max-width: 100%; overflow-x: auto; }
         opacity: 1 !important;
     }
 }
+
+
+/* Work gallery: lightweight pointer-driven 3D cards, no WebGL dependency. */
+body[data-page="work"] .project-explorer-grid {
+    perspective: 1100px;
+    transform-style: preserve-3d;
+}
+body[data-page="work"] .project-os-card {
+    transform: perspective(900px) rotateX(var(--gallery-rotate-x, 0deg)) rotateY(var(--gallery-rotate-y, 0deg)) translateZ(var(--gallery-depth, 0px));
+    transform-style: preserve-3d;
+    transition: transform .34s cubic-bezier(.2,.75,.25,1), border-color .25s ease, box-shadow .25s ease;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+body[data-page="work"] .project-os-card.is-gallery-dragging {
+    transition: none;
+    cursor: grabbing;
+    --gallery-depth: 10px;
+}
+body[data-page="work"] .project-os-card:not(.is-gallery-dragging) {
+    cursor: grab;
+}
+body[data-page="work"] .project-os-card img,
+body[data-page="work"] .project-os-card h3,
+body[data-page="work"] .project-os-card .project-os-status {
+    transform: translateZ(12px);
+}
+@media (hover: none), (pointer: coarse) {
+    body[data-page="work"] .project-os-card {
+        transform: none;
+        will-change: auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="work"] .project-os-card {
+        transform: none !important;
+        transition: none !important;
+    }
+}
