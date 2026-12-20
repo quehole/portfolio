@@ -3178,34 +3178,26 @@ button:not(:disabled):active,.contact-actions a:active { transform:translateY(1p
 }
 
 
-/* Homepage name treatment mirrors the outlined second line in the contact heading. */
-.page-main > .hero > .hero-copy { width:min(920px,100%); }
-.page-main > .hero .hero-name {
+/* Inline name treatment in the homepage introduction. Keep it at body-copy scale. */
+.page-main > .hero .hero-description .hero-name {
+    display:inline;
     margin:0;
-    text-align:left;
+    padding:0;
+    text-align:inherit;
     text-transform:none;
-    font-size:clamp(4rem,9vw,8rem);
-    line-height:.84;
-    letter-spacing:-.08em;
-    font-weight:800;
-}
-.page-main > .hero .hero-name span {
-    display:block;
+    font:inherit;
+    font-weight:650;
+    font-size:inherit;
+    line-height:inherit;
+    letter-spacing:-.015em;
     color:transparent;
-    -webkit-text-stroke:1px rgba(var(--rgb-text),.55);
+    -webkit-text-stroke:.75px rgba(var(--rgb-text),.78);
+    vertical-align:baseline;
 }
-.page-main > .hero .hero-bottom { max-width:880px; margin-top:48px; }
-@media(max-width:850px) {
-    .page-main > .hero > .hero-copy { width:100%; }
-    .page-main > .hero .hero-name { font-size:clamp(4rem,12vw,7rem); }
-    .page-main > .hero .hero-bottom { margin-top:42px; }
+.page-main > .hero .hero-description .hero-name:hover {
+    color:var(--text-strong);
+    -webkit-text-stroke-color:transparent;
 }
-@media(max-width:520px) {
-    .page-main > .hero .hero-name { font-size:clamp(3.55rem,17.5vw,5.8rem); line-height:.88; }
-    .page-main > .hero .hero-bottom { margin-top:34px; }
-}
-
-
 /* Navigation hover: animated underline and an explicit link cursor. */
 .site-nav .nav-links a {
     position: relative;
