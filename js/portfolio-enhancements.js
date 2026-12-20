@@ -3,6 +3,29 @@
 
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
+  // Restrained magnetic response for primary actions on fine-pointer devices.
+  if (!reducedMotion && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".button, .footer-cta-link, .project-link").forEach((control) => {
+      const strength = control.matches(".footer-cta-link") ? 0.16 : 0.12;
+      control.addEventListener("pointermove", (event) => {
+        const rect = control.getBoundingClientRect();
+        const dx = event.clientX - (rect.left + rect.width / 2);
+        const dy = event.clientY - (rect.top + rect.height / 2);
+        control.style.setProperty("--magnetic-x", (dx * strength).toFixed(2) + "px");
+        control.style.setProperty("--magnetic-y", (dy * strength).toFixed(2) + "px");
+      });
+      control.addEventListener("pointerleave", () => {
+        control.style.setProperty("--magnetic-x", "0px");
+        control.style.setProperty("--magnetic-y", "0px");
+      });
+      control.addEventListener("pointercancel", () => {
+        control.style.setProperty("--magnetic-x", "0px");
+        control.style.setProperty("--magnetic-y", "0px");
+      });
+    });
+  }
+
+
   const page = document.body.dataset.page;
   if (page) {
     const currentFile = page === "home" ? "index.html" : (location.pathname.includes("/html/") ? `../html/${page}.html` : `html/${page}.html`);
