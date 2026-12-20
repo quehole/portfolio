@@ -6178,3 +6178,85 @@ footer {
         transition: none !important;
     }
 }
+
+/* Complete interaction and transition layer. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: quefolio-page-out .22s ease both;
+}
+
+::view-transition-new(root) {
+    animation: quefolio-page-in .42s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes quefolio-page-out {
+    to { opacity: 0; transform: translateY(-7px); }
+}
+
+@keyframes quefolio-page-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom cursor is enabled only for fine pointers by the site-wide script. */
+@media (hover: hover) and (pointer: fine) and (min-width: 851px) {
+    body, a, button, input, textarea, select, summary { cursor: none; }
+    .custom-cursor {
+        display: block !important;
+        position: fixed;
+        z-index: 2000;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(var(--rgb-text),.62);
+        border-radius: 50%;
+        opacity: 0;
+        pointer-events: none;
+        mix-blend-mode: difference;
+        transition: width .2s ease, height .2s ease, opacity .2s ease, background .2s ease, border-color .2s ease;
+        will-change: transform;
+    }
+    .custom-cursor.is-visible { opacity: 1; }
+    .custom-cursor.is-hovering {
+        width: 46px;
+        height: 46px;
+        background: rgba(var(--rgb-text),.12);
+        border-color: var(--text-strong);
+    }
+    .custom-cursor.is-pressed { width: 22px; height: 22px; }
+    .custom-cursor-dot {
+        display: block !important;
+        position: fixed;
+        z-index: 2001;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--text-strong);
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform;
+    }
+    .custom-cursor-dot.is-visible { opacity: 1; }
+}
+
+.hero-copy,
+.hero-index {
+    transform: translate3d(0, var(--hero-parallax-y, 0px), 0);
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation: none !important; }
+    .custom-cursor,
+    .custom-cursor-dot { display: none !important; }
+    .hero-copy,
+    .hero-index { transform: none !important; }
+}
