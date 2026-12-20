@@ -258,6 +258,33 @@ if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custo
 const siteExtras = await readText("js/site-extras.js");
 if (!/\.case-main, \.team-main/.test(siteExtras)) errors.push("Mobile contact CTA must stay scoped to case-study and team pages.");
 
+
+const homePage = await readText("index.html");
+if (homePage.includes("hero-artifact") || !homePage.includes('class="hero-name"')) {
+  errors.push("Homepage hero must not contain a featured project and must emphasize Abdullah Al Masud.");
+}
+if (workPage.includes("architecture-section") || workPage.includes("architecture-graph") || workPage.includes("graphs.js")) {
+  errors.push("Work page must not contain the removed project architecture graph.");
+}
+const terminalSource = await readText("js/terminal.js");
+if (/architecture:.*pageUrl\(["']work["']/.test(terminalSource)) {
+  errors.push("Terminal must not link to the removed project architecture section.");
+}
+for (const file of htmlFiles.filter(file => file.startsWith("projects/") && file.endsWith("/index.html"))) {
+  const html = await readText(file);
+  if (html.includes("family=Inter") || !html.includes("site-extras.js")) {
+    errors.push(file + ": project page has outdated typography or is missing shared site extras.");
+  }
+}
+const pretendPage = await readText("projects/pretend/index.html");
+if (pretendPage.includes('id="architecture"') || pretendPage.includes('href="#architecture"')) {
+  errors.push("Pretend case study must not retain the removed architecture diagram.");
+}
+const szhPage = await readText("projects/szh/index.html");
+if (!szhPage.includes("SHUT DOWN OCTOBER 2023") || /<strong>ACTIVE<\/strong>/.test(szhPage)) {
+  errors.push("SZH case study must reflect its archived status.");
+}
+
 if (errors.length) {
   console.error("Site quality checks failed:");
   for (const error of errors) console.error("- " + error);
