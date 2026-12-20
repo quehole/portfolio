@@ -7877,3 +7877,77 @@ body.light-theme .palette-close:hover {
 @media (prefers-reduced-motion: reduce) {
     .palette-close, .palette-close-icon i { transition: none !important; }
 }
+
+
+/* Control Panel close button and shortcut labels */
+.sidebar-close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 1px solid rgba(244, 237, 224, .18);
+    border-radius: 10px;
+    background: rgba(244, 237, 224, .055);
+    color: #F4EDE0;
+    cursor: pointer;
+    transition: background .22s ease, border-color .22s ease, transform .22s ease;
+}
+.sidebar-close:hover {
+    border-color: rgba(255, 107, 91, .58);
+    background: rgba(255, 107, 91, .12);
+    transform: rotate(90deg);
+}
+.sidebar-close-icon {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+.sidebar-close-icon i {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 14px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .24s cubic-bezier(.22,1,.36,1);
+}
+.sidebar-close-icon i:first-child { transform: rotate(45deg) scaleX(.82); }
+.sidebar-close-icon i:last-child { transform: rotate(-45deg) scaleX(.82); }
+.sidebar-close:hover .sidebar-close-icon i:first-child { transform: rotate(135deg) scaleX(1); }
+.sidebar-close:hover .sidebar-close-icon i:last-child { transform: rotate(45deg) scaleX(1); }
+body.light-theme .sidebar-close {
+    border-color: rgba(20, 33, 61, .16);
+    background: rgba(20, 33, 61, .045);
+    color: #14213D;
+}
+body.light-theme .sidebar-close:hover {
+    border-color: rgba(255, 107, 91, .58);
+    background: rgba(255, 107, 91, .12);
+}
+.sidebar-quick-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: 9px;
+    letter-spacing: .045em;
+}
+.sidebar-quick-links a b {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+@media (max-width: 380px) {
+    .sidebar-quick-links a { font-size: 8px; letter-spacing: .025em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-close, .sidebar-close-icon i { transition: none !important; }
+}
