@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#14213D">
 <meta name="description" content="Resume of Abdullah Al Masud, known as quehole. Full-stack developer and student focused on web applications, APIs, automation and developer tools.">
 <link rel="canonical" href="https://quefolio.vercel.app/resume">
 <meta property="og:type" content="profile">
@@ -98,6 +98,24 @@ a{text-decoration:none!important}
 }
 </style>
   <link rel="stylesheet" href="../css/site-extras.css">
+
+<style>
+/* Quefolio palette overrides for the standalone resume */
+.resume-action:hover{border-color:rgba(255,107,91,.65)}
+.resume-action.primary{border-color:#FF6B5B;background:rgba(255,107,91,.12);box-shadow:inset 0 0 18px rgba(255,107,91,.06)}
+.resume-hero::after{background:radial-gradient(circle,rgba(255,107,91,.16),transparent 68%)}
+.resume-kicker{color:#FF6B5B}
+.resume-kicker::before{background:#FF6B5B}
+.resume-name span,.resume-project-links a,.resume-side-item a{color:#FF6B5B}
+.resume-section,.resume-entry,.resume-side-card,.resume-skill{border-color:rgba(244,237,224,.16)}
+.resume-tag{border-color:rgba(255,107,91,.3);color:#FF6B5B}
+.resume-action.primary:hover{background:rgba(255,107,91,.2)}
+@media print{.resume-hero::after{display:none}}
+body.light-theme .resume-section,body.light-theme .resume-entry,body.light-theme .resume-side-card,body.light-theme .resume-skill{border-color:rgba(20,33,61,.16)}
+body.light-theme .resume-hero{background:#FFF9EF}
+body.light-theme .resume-name,body.light-theme .resume-section h2,body.light-theme .resume-entry h3,body.light-theme .resume-side-card h2{color:#14213D}
+body.light-theme .resume-summary,body.light-theme .resume-entry p,body.light-theme .resume-side-card p{color:#5E6878}
+</style>
 </head>
 <body data-page="resume">
 <a class="skip-link" href="#main-content">Skip to main content</a>
