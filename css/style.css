@@ -49,7 +49,7 @@ html {
 
 body {
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     background:
         radial-gradient(circle at 72% 14%, rgba(var(--rgb-text),.045), transparent 28%),
         radial-gradient(circle at 15% 72%, rgba(var(--rgb-text),.025), transparent 24%),
@@ -6498,4 +6498,17 @@ body {
     .home-featured-card,
     .service-card { transition: none !important; }
     .home-featured-card:hover { transform: none; }
+}
+
+
+/* Shared responsive safeguards: prevent child content from widening the viewport. */
+img, video, canvas, iframe { max-width: 100%; }
+main, section, article, aside, header, footer, nav, form, fieldset,
+.grid, [class*="grid"], [class*="card"], [class*="row"] { min-width: 0; }
+input, textarea, select, button { max-width: 100%; }
+p, li, a, strong, span { overflow-wrap: anywhere; }
+pre, .terminal-output, .case-code { max-width: 100%; overflow-x: auto; }
+@media (max-width: 520px) {
+  .page-main, .main-content, .resume-page { width: calc(100% - 32px); }
+  .nav-content { max-width: 100%; }
 }
