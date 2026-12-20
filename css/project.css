@@ -525,3 +525,11 @@ body.light-theme .case-button { color: #174d25; }
 .case-kicker::after { content:none !important; display:none !important; }
 .case-kicker { display:none !important; }
 .case-related-head > span { display:none !important; }
+
+
+/* Strip template-like eyebrow copy from project case files. */
+.case-block > span,
+.case-related-card > span,
+.case-related-head > span { display:none !important; }
+.case-block h2 { margin-top:0; }
+.case-related-card strong { margin-top:0; }
