@@ -169,55 +169,96 @@
   }
 
 
-  /* Lightweight draggable 3D treatment for project cards on the Work page. */
-  const galleryCards = document.querySelectorAll('body[data-page="work"] .project-os-card');
-  const galleryPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (galleryPointer && !reducedMotion) {
-    galleryCards.forEach((card) => {
-      let startX = 0, startY = 0, dragging = false;
-      const resetTilt = () => {
-        card.classList.remove("is-gallery-dragging");
-        card.style.setProperty("--gallery-rotate-x", "0deg");
-        card.style.setProperty("--gallery-rotate-y", "0deg");
-      };
-      card.addEventListener("pointerdown", (event) => {
-        if (event.button !== 0 || event.target.closest("a, button, input, [data-tech-filter]")) return;
-        startX = event.clientX;
-        startY = event.clientY;
-        dragging = true;
-        card.classList.add("is-gallery-dragging");
-        card.setPointerCapture(event.pointerId);
+  /* Interactive 3D project carousel with a flat-grid fallback. */
+  const explorer = document.getElementById("project-explorer-grid");
+  const galleryView = document.getElementById("project-gallery-view");
+  const galleryPrev = document.getElementById("project-gallery-prev");
+  const galleryNext = document.getElementById("project-gallery-next");
+  if (explorer && galleryView) {
+    const galleryCards = [...explorer.querySelectorAll(".project-os-card")];
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let carouselActive = finePointer && !reducedMotion;
+    let rotation = 0;
+    let pointerStart = null;
+    let dragStartRotation = 0;
+    let dragging = false;
+
+    const visibleCards = () => galleryCards.filter((card) => !card.hidden);
+    const layoutCarousel = () => {
+      const cards = visibleCards();
+      const count = cards.length;
+      const radius = Math.min(430, Math.max(250, 190 + count * 25));
+      cards.forEach((card, index) => {
+        const angle = (360 / Math.max(1, count)) * index + rotation;
+        card.style.setProperty("--carousel-angle", angle + "deg");
+        card.style.setProperty("--carousel-radius", radius + "px");
+        card.style.setProperty("--carousel-index", String(index));
+        card.setAttribute("aria-roledescription", "project in 3D carousel");
       });
-      card.addEventListener("pointermove", (event) => {
-        const bounds = card.getBoundingClientRect();
-        if (dragging) {
-          const dx = event.clientX - startX;
-          const dy = event.clientY - startY;
-          card.style.setProperty("--gallery-rotate-y", `${Math.max(-13, Math.min(13, dx * .16))}deg`);
-          card.style.setProperty("--gallery-rotate-x", `${Math.max(-10, Math.min(10, -dy * .14))}deg`);
-          return;
-        }
-        if (event.buttons) return;
-        const x = (event.clientX - bounds.left) / Math.max(1, bounds.width) - .5;
-        const y = (event.clientY - bounds.top) / Math.max(1, bounds.height) - .5;
-        card.style.setProperty("--gallery-rotate-y", `${x * 5}deg`);
-        card.style.setProperty("--gallery-rotate-x", `${-y * 4}deg`);
+      galleryCards.filter((card) => card.hidden).forEach((card) => {
+        card.style.removeProperty("--carousel-angle");
+        card.style.removeProperty("--carousel-radius");
+        card.removeAttribute("aria-roledescription");
       });
-      const release = () => {
-        if (!dragging) return;
-        dragging = false;
-        resetTilt();
-      };
-      card.addEventListener("pointerup", release);
-      card.addEventListener("pointercancel", release);
-      card.addEventListener("lostpointercapture", release);
-      card.addEventListener("pointerleave", () => {
-        if (!dragging) resetTilt();
-      });
+      explorer.style.setProperty("--carousel-count", String(count));
+    };
+    const setMode = (active) => {
+      carouselActive = active && !reducedMotion;
+      explorer.classList.toggle("is-carousel", carouselActive);
+      explorer.classList.toggle("is-flat-gallery", !carouselActive);
+      galleryView.setAttribute("aria-pressed", String(carouselActive));
+      galleryView.textContent = carouselActive ? "View as grid" : "View in 3D";
+      const nav = document.querySelector(".project-gallery-navigation");
+      if (nav) nav.hidden = !carouselActive;
+      if (carouselActive) layoutCarousel();
+      else {
+        galleryCards.forEach((card) => {
+          card.style.removeProperty("--carousel-angle");
+          card.style.removeProperty("--carousel-radius");
+          card.style.removeProperty("--carousel-index");
+          card.removeAttribute("aria-roledescription");
+        });
+      }
+    };
+    const rotate = (direction) => {
+      rotation += direction * (360 / Math.max(1, visibleCards().length));
+      layoutCarousel();
+    };
+    galleryView.addEventListener("click", () => setMode(!carouselActive));
+    galleryPrev?.addEventListener("click", () => rotate(1));
+    galleryNext?.addEventListener("click", () => rotate(-1));
+
+    explorer.addEventListener("pointerdown", (event) => {
+      if (!carouselActive || event.button !== 0 || event.target.closest("a, button, input, [data-tech-filter]")) return;
+      pointerStart = event.clientX;
+      dragStartRotation = rotation;
+      dragging = true;
+      explorer.classList.add("is-gallery-dragging");
+      explorer.setPointerCapture(event.pointerId);
     });
+    explorer.addEventListener("pointermove", (event) => {
+      if (!dragging || pointerStart === null) return;
+      const delta = event.clientX - pointerStart;
+      rotation = dragStartRotation + delta * .22;
+      layoutCarousel();
+    });
+    const endDrag = () => {
+      dragging = false;
+      pointerStart = null;
+      explorer.classList.remove("is-gallery-dragging");
+    };
+    explorer.addEventListener("pointerup", endDrag);
+    explorer.addEventListener("pointercancel", endDrag);
+    explorer.addEventListener("lostpointercapture", endDrag);
+
+    const filterObserver = new MutationObserver(() => {
+      if (carouselActive) layoutCarousel();
+    });
+    filterObserver.observe(explorer, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    setMode(carouselActive);
   }
 
-  const explorer = document.getElementById("project-explorer-grid");
+
   const search = document.getElementById("project-search");
   const status = document.getElementById("project-filter-status");
   const emptyState = document.getElementById("project-filter-empty");
