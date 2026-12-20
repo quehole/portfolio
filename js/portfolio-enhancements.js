@@ -503,7 +503,11 @@
     applyFilters();
   });
 
-  search.addEventListener("input", applyFilters);
+  let searchDebounce = 0;
+  search.addEventListener("input", () => {
+    window.clearTimeout(searchDebounce);
+    searchDebounce = window.setTimeout(applyFilters, 140);
+  });
   reset?.addEventListener("click", () => {
     search.value = "";
     activeFilter = "all";
