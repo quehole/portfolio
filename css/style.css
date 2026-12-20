@@ -6591,3 +6591,70 @@ pre, .terminal-output, .case-code { max-width: 100%; overflow-x: auto; }
     font-family: inherit;
     font-weight: 400;
 }
+
+
+/* Viewfinder interaction for primary calls to action */
+.button-primary,
+.contact-primary-action {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color .24s ease, background-color .24s ease, border-color .24s ease;
+}
+
+.button-primary::before,
+.contact-primary-action::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        linear-gradient(currentColor,currentColor) left top / 9px 1px no-repeat,
+        linear-gradient(currentColor,currentColor) left top / 1px 9px no-repeat,
+        linear-gradient(currentColor,currentColor) right top / 9px 1px no-repeat,
+        linear-gradient(currentColor,currentColor) right top / 1px 9px no-repeat,
+        linear-gradient(currentColor,currentColor) left bottom / 9px 1px no-repeat,
+        linear-gradient(currentColor,currentColor) left bottom / 1px 9px no-repeat,
+        linear-gradient(currentColor,currentColor) right bottom / 9px 1px no-repeat,
+        linear-gradient(currentColor,currentColor) right bottom / 1px 9px no-repeat;
+    transition: inset .28s cubic-bezier(.2,.8,.2,1), opacity .18s ease;
+}
+
+.button-primary:hover,
+.contact-primary-action:hover {
+    color: var(--bg) !important;
+    background: var(--text-strong);
+    border-color: var(--text-strong);
+    opacity: 1;
+    box-shadow: none;
+    transform: none;
+}
+
+.button-primary:hover::before,
+.contact-primary-action:hover::before {
+    inset: 3px;
+    opacity: .72;
+}
+
+.button-primary > span,
+.contact-primary-action > span {
+    transition: transform .28s cubic-bezier(.2,.8,.2,1);
+}
+
+.button-primary:hover > span,
+.contact-primary-action:hover > span {
+    transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button-primary,
+    .contact-primary-action,
+    .button-primary::before,
+    .contact-primary-action::before,
+    .button-primary > span,
+    .contact-primary-action > span {
+        transition: none !important;
+    }
+}
