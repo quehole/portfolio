@@ -11,6 +11,15 @@
 
     if (!palette || !search || !list) return;
 
+    // Keep the search field clean and use an animated icon for dismissal.
+    palette.querySelector(".palette-search-wrap kbd")?.remove();
+    if (closeButton) {
+        closeButton.type = "button";
+        closeButton.setAttribute("aria-label", "Close command palette");
+        closeButton.setAttribute("title", "Close");
+        closeButton.innerHTML = '<span class="palette-close-icon" aria-hidden="true"><i></i><i></i></span>';
+    }
+
     const items = [
         { title: "About This Site", description: "Read about the website, stack and integrations", key: "↗", action: () => location.href = pageUrl("colophon") },
         { title: "About", description: "View profile and background", key: "G A", action: () => location.href = pageUrl("about") },
