@@ -2298,10 +2298,10 @@ html.theme-transition, html.theme-transition *, body.theme-transition, body.them
     transition-duration: .72s !important;
     transition-timing-function: cubic-bezier(.22,1,.36,1) !important;
 }
-::view-transition-old(root) { animation: portfolio-theme-out .32s ease both; }
-::view-transition-new(root) { animation: portfolio-theme-in .68s cubic-bezier(.22,1,.36,1) both; }
-@keyframes portfolio-theme-out { to { opacity: 0; filter: blur(2px); } }
-@keyframes portfolio-theme-in { from { opacity: 0; filter: blur(5px); transform: scale(1.012); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+::view-transition-old(root) { animation: portfolio-theme-out .24s ease both; }
+::view-transition-new(root) { animation: portfolio-theme-ripple .72s cubic-bezier(.22,1,.36,1) both; }
+@keyframes portfolio-theme-out { to { opacity: .92; } }
+@keyframes portfolio-theme-ripple { from { clip-path: circle(0 at var(--theme-x, 50vw) var(--theme-y, 28px)); } to { clip-path: circle(150vmax at var(--theme-x, 50vw) var(--theme-y, 28px)); } }
 .contribution-panel { overflow-x:auto; }
 .contribution-grid { grid-template-columns:repeat(53, 11px); grid-template-rows:repeat(7, 11px); grid-auto-flow:column; width:max-content; min-width:100%; min-height:0; gap:4px; }
 .contribution-cell { width:11px; height:11px; }
@@ -6511,4 +6511,22 @@ pre, .terminal-output, .case-code { max-width: 100%; overflow-x: auto; }
 @media (max-width: 520px) {
   .page-main, .main-content, .resume-page { width: calc(100% - 32px); }
   .nav-content { max-width: 100%; }
+}
+
+
+/* Small interaction details for the enquiry flow. */
+.enquiry-progress-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:2px; }
+.enquiry-progress-steps span { height:3px; background:var(--line); transform-origin:left center; transition:background .28s ease,transform .28s cubic-bezier(.22,1,.36,1); }
+.enquiry-progress-steps span.is-complete,
+.enquiry-progress-steps span.is-current { background:var(--text-strong); }
+.enquiry-progress-steps span.is-current { transform:scaleY(1.65); }
+.enquiry-step.is-active { animation: enquiry-step-in .32s cubic-bezier(.22,1,.36,1) both; }
+@keyframes enquiry-step-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.enquiry-field input.is-valid { border-color:rgba(121,242,164,.55); }
+.enquiry-field input.is-invalid { border-color:#d66b75; }
+.enquiry-email-hint { min-height:15px; color:var(--muted); font:10px/1.5 var(--mono); letter-spacing:normal; }
+@media (prefers-reduced-motion:reduce) {
+  .enquiry-step.is-active { animation:none; }
+  .enquiry-progress-steps span { transition:none; }
+  ::view-transition-old(root),::view-transition-new(root) { animation:none!important; }
 }
