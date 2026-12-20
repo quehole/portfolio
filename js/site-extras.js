@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (choice === "declined") return;
 
   // Ask for analytics consent on the homepage only.
-  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const isHomePage = path === "/" || path === "/index.html";
   if (!isHomePage) return;
 
