@@ -6097,3 +6097,84 @@ pre { max-width: 100%; overflow-x: auto; }
 .contact-faq-list details[open] summary::after{content:"−"}
 .contact-faq-list details p{max-width:720px;padding:0 34px 22px 0;color:var(--muted);font-size:14px;line-height:1.8}
 .contact-faq-list a{color:var(--text-strong);text-underline-offset:3px}
+
+/* Design polish: improve readability and keep motion inexpensive. */
+html {
+    overflow-x: clip;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: clip;
+}
+
+.hero,
+body.focus-mode .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* Keep technical numerals distinct in code-oriented UI. */
+code,
+pre,
+kbd,
+[class*="terminal"],
+[class*="architecture"] {
+    font-variant-numeric: slashed-zero;
+}
+
+/* The reveal already groups related content in shared wrappers.
+   Keep the entrance subtle and avoid animating an expensive blur filter. */
+.reveal {
+    filter: none;
+    transform: translate3d(0, 22px, 0);
+    transition:
+        opacity .65s ease var(--reveal-delay, 0ms),
+        transform .75s cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms);
+}
+
+.reveal.active {
+    filter: none;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Improve the legibility of frequently repeated interface labels. */
+.eyebrow,
+.section-number,
+.skill-label,
+.project-topline,
+.project-kicker,
+.presence-label,
+.contact-label,
+.work-note span,
+.nav-meta,
+.nav-links,
+.button,
+.project-link,
+.social-links a,
+footer {
+    font-size: 11px;
+}
+
+.data-row span,
+.project-stack span,
+.milestone > span {
+    font-size: 10px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--text-strong);
+    outline-offset: 3px;
+}
+
+/* Preserve reduced-motion preferences after the design overrides. */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.active {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+    }
+}
