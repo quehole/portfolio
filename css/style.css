@@ -2236,16 +2236,7 @@ body.light-theme .network-node{box-shadow:0 14px 40px rgba(20,20,18,.09)}
 @media(max-width:760px){.github-fallback{align-items:flex-start;flex-direction:column}}
 
 
-/* Portfolio refresh: smooth theme interpolation, reversible scroll reveals and expanded project systems */
-html.theme-transition, html.theme-transition *, body.theme-transition, body.theme-transition * {
-    transition-property: color, background-color, border-color, box-shadow, fill, stroke !important;
-    transition-duration: .72s !important;
-    transition-timing-function: cubic-bezier(.22,1,.36,1) !important;
-}
-::view-transition-old(root) { animation: portfolio-theme-out .24s ease both; }
-::view-transition-new(root) { animation: portfolio-theme-ripple .72s cubic-bezier(.22,1,.36,1) both; }
-@keyframes portfolio-theme-out { to { opacity: .92; } }
-@keyframes portfolio-theme-ripple { from { clip-path: circle(0 at var(--theme-x, 50vw) var(--theme-y, 28px)); } to { clip-path: circle(150vmax at var(--theme-x, 50vw) var(--theme-y, 28px)); } }
+/* Reversible scroll reveals and expanded project systems */
 .contribution-panel { overflow-x:auto; }
 .contribution-grid { grid-template-columns:repeat(53, 11px); grid-template-rows:repeat(7, 11px); grid-auto-flow:column; width:max-content; min-width:100%; min-height:0; gap:4px; }
 .contribution-cell { width:11px; height:11px; }
@@ -2327,7 +2318,7 @@ body.light-theme .esports-info-card { background:rgba(248,248,245,.76); }
 .contribution-live-fallback a:hover { color:var(--text-strong); }
 @media(max-width:900px){.esports-page-grid{grid-template-columns:1fr}.esports-info-card,.esports-team-card{min-height:0}.esports-team-art{min-height:150px}}
 @media(max-width:650px){.esports-page-section{padding-top:115px}.esports-page-foot{flex-direction:column}.esports-detail-grid{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none;will-change:auto}html.theme-transition,html.theme-transition *,body.theme-transition,body.theme-transition *{transition-duration:0s!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}
 
 
 /* Reliable scroll reveal: animate on entry and reverse on exit. */
@@ -6137,50 +6128,6 @@ footer {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Custom cursor is enabled only for fine pointers by the site-wide script. */
-@media (hover: hover) and (pointer: fine) and (min-width: 851px) {
-    body, a, button, input, textarea, select, summary { cursor: none; }
-    .custom-cursor {
-        display: block !important;
-        position: fixed;
-        z-index: 2000;
-        top: 0;
-        left: 0;
-        width: 30px;
-        height: 30px;
-        border: 1px solid rgba(var(--rgb-text),.62);
-        border-radius: 50%;
-        opacity: 0;
-        pointer-events: none;
-        mix-blend-mode: difference;
-        transition: width .2s ease, height .2s ease, opacity .2s ease, background .2s ease, border-color .2s ease;
-        will-change: transform;
-    }
-    .custom-cursor.is-visible { opacity: 1; }
-    .custom-cursor.is-hovering {
-        width: 46px;
-        height: 46px;
-        background: rgba(var(--rgb-text),.12);
-        border-color: var(--text-strong);
-    }
-    .custom-cursor.is-pressed { width: 22px; height: 22px; }
-    .custom-cursor-dot {
-        display: block !important;
-        position: fixed;
-        z-index: 2001;
-        top: 0;
-        left: 0;
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: var(--text-strong);
-        opacity: 0;
-        pointer-events: none;
-        will-change: transform;
-    }
-    .custom-cursor-dot.is-visible { opacity: 1; }
-}
-
 .hero-copy,
 .hero-index {
     transform: translate3d(0, var(--hero-parallax-y, 0px), 0);
@@ -6191,8 +6138,6 @@ footer {
     @view-transition { navigation: none; }
     ::view-transition-old(root),
     ::view-transition-new(root) { animation: none !important; }
-    .custom-cursor,
-    .custom-cursor-dot { display: none !important; }
     .hero-copy,
     .hero-index { transform: none !important; }
 }
