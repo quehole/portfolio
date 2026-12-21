@@ -38,7 +38,8 @@ const cleanRoutes = new Map([
   ["/colophon", "html/colophon.html"],
   ["/privacy", "html/privacy.html"],
   ["/terms", "html/terms.html"],
-  ["/thank-you", "html/thank-you.html"]
+  ["/thank-you", "html/thank-you.html"],
+  ["/resume", "html/resume.html"]
 ]);
 
 const readText = file => readFile(path.join(root, file), "utf8");
