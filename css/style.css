@@ -8697,6 +8697,8 @@ body.error-page {
 }
 .error-minimal-header,.error-minimal-footer { width:100%;max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3; }
 .error-minimal-header { height:82px;border-bottom:1px solid var(--line); }
+.error-minimal-footer a { transition:color .2s ease; }
+.error-minimal-footer a:hover { color:var(--text-strong); }
 .error-minimal-brand { display:flex;align-items:center;gap:10px;color:var(--text-strong);font:600 14px var(--mono);letter-spacing:-.04em; }
 .error-minimal-brand img { width:26px;height:26px;object-fit:contain; }
 .error-minimal-brand span span { color:var(--stair-purple); }
