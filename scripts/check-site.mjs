@@ -34,6 +34,7 @@ const cleanRoutes = new Map([
   ["/activity", "html/activity.html"],
   ["/contact", "html/contact.html"],
   ["/gaming", "html/gaming.html"],
+  ["/arcade", "html/arcade.html"],
   ["/terminal", "html/terminal.html"],
   ["/colophon", "html/colophon.html"],
   ["/privacy", "html/privacy.html"],
