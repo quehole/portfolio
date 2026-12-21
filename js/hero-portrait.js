@@ -1,6 +1,6 @@
 (() => {
     const portrait = document.querySelector("[data-helmet-reveal]");
-    if (!portrait || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!portrait) return;
 
     const baseImage = portrait.querySelector(".hero-portrait-base");
     const cutoutCanvas = portrait.querySelector(".hero-portrait-cutout");
@@ -30,6 +30,9 @@
     let currentPixelWidth = 0;
     let currentPixelHeight = 0;
     let helmetReady = false;
+    const mobileQuery = window.matchMedia("(max-width: 760px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let isMobile = mobileQuery.matches;
 
     const removeWhiteBackground = (context, w, h) => {
         if (!w || !h) return;
@@ -121,22 +124,25 @@
         removeWhiteBackground(helmetCtx, w, h);
 
         // Preserve the real face through the helmet's open visor.
-        helmetCtx.globalCompositeOperation = "destination-out";
-        helmetCtx.beginPath();
-        helmetCtx.moveTo(w * 0.29, h * 0.33);
-        helmetCtx.lineTo(w * 0.36, h * 0.29);
-        helmetCtx.lineTo(w * 0.64, h * 0.29);
-        helmetCtx.lineTo(w * 0.72, h * 0.34);
-        helmetCtx.lineTo(w * 0.74, h * 0.55);
-        helmetCtx.lineTo(w * 0.68, h * 0.68);
-        helmetCtx.lineTo(w * 0.50, h * 0.72);
-        helmetCtx.lineTo(w * 0.32, h * 0.68);
-        helmetCtx.lineTo(w * 0.26, h * 0.55);
-        helmetCtx.closePath();
-        helmetCtx.fill();
-        helmetCtx.globalCompositeOperation = "source-over";
+        if (!isMobile) {
+            helmetCtx.globalCompositeOperation = "destination-out";
+            helmetCtx.beginPath();
+            helmetCtx.moveTo(w * 0.29, h * 0.33);
+            helmetCtx.lineTo(w * 0.36, h * 0.29);
+            helmetCtx.lineTo(w * 0.64, h * 0.29);
+            helmetCtx.lineTo(w * 0.72, h * 0.34);
+            helmetCtx.lineTo(w * 0.74, h * 0.55);
+            helmetCtx.lineTo(w * 0.68, h * 0.68);
+            helmetCtx.lineTo(w * 0.50, h * 0.72);
+            helmetCtx.lineTo(w * 0.32, h * 0.68);
+            helmetCtx.lineTo(w * 0.26, h * 0.55);
+            helmetCtx.closePath();
+            helmetCtx.fill();
+            helmetCtx.globalCompositeOperation = "source-over";
+        }
         helmetReady = true;
-        if (points.length) requestRender();
+        portrait.classList.toggle("is-mobile-helmet", isMobile);
+        requestRender();
     };
 
     const resize = () => {
@@ -249,14 +255,22 @@
         }
 
         ctx.clearRect(0, 0, revealCanvas.width, revealCanvas.height);
-        if (points.length) {
+        if (isMobile) {
+            ctx.globalCompositeOperation = "source-over";
+            ctx.drawImage(helmetCanvas, 0, 0);
+            if (points.length) {
+                ctx.globalCompositeOperation = "destination-out";
+                ctx.drawImage(mask, 0, 0);
+                ctx.globalCompositeOperation = "source-over";
+            }
+        } else if (points.length) {
             ctx.globalCompositeOperation = "source-over";
             ctx.drawImage(helmetCanvas, 0, 0);
             ctx.globalCompositeOperation = "destination-in";
             ctx.drawImage(mask, 0, 0);
             ctx.globalCompositeOperation = "source-over";
         }
-        if (points.length) requestRender();
+        if (points.length && !reducedMotionQuery.matches) requestRender();
     };
 
     function requestRender() {
@@ -272,12 +286,14 @@
     };
 
     portrait.addEventListener("pointermove", (event) => {
+        if (reducedMotionQuery.matches) return;
         if (event.pointerType === "touch" && touchPointer !== event.pointerId) return;
         const p = localPoint(event);
         paintSegment(p.x, p.y);
     }, { passive: true });
 
     portrait.addEventListener("pointerdown", (event) => {
+        if (reducedMotionQuery.matches) return;
         if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
         touchPointer = event.pointerId;
         lastPoint = null;
@@ -301,6 +317,17 @@
     });
     if (baseImage.complete && baseImage.naturalWidth) onImageReady();
     if (helmet.complete && helmet.naturalWidth) prepareHelmet();
+
+    const onViewportModeChange = () => {
+        const nextMobile = mobileQuery.matches;
+        if (nextMobile === isMobile) return;
+        isMobile = nextMobile;
+        points.length = 0;
+        lastPoint = null;
+        portrait.classList.toggle("is-mobile-helmet", isMobile);
+        if (helmetReady) prepareHelmet();
+    };
+    mobileQuery.addEventListener?.("change", onViewportModeChange);
 
     if ("ResizeObserver" in window) {
         new ResizeObserver(resize).observe(portrait);

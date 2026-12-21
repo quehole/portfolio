@@ -66,6 +66,9 @@
         max-width: 470px;
     }
     .hero-main-copy { order: 1; }
+    .hero-portrait.is-mobile-helmet .hero-portrait-base { opacity: 0; }
+    .hero-portrait.is-mobile-helmet .hero-portrait-cutout { opacity: 1; }
+    .hero-portrait.is-mobile-helmet .hero-portrait-reveal { z-index: 2; }
 }
 @media (max-width: 520px) {
     .page-main > .hero .hero-stage { gap: 8px; }
