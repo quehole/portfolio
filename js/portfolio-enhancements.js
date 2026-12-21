@@ -242,7 +242,7 @@
 
     const setGridMode = () => {
       canvasActive = false;
-      explorer.classList.remove("is-infinite-gallery", "is-canvas-dragging");
+      explorer.classList.remove("is-infinite-gallery", "is-canvas-dragging", "is-carousel", "is-flat-gallery");
       unwrapCanvasContent();
       explorer.removeAttribute("tabindex");
       explorer.removeAttribute("aria-label");
