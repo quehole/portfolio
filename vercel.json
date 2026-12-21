@@ -3,11 +3,6 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/html/resume",
-      "destination": "/resume",
-      "permanent": true
-    },
-    {
       "source": "/html/about",
       "destination": "/about",
       "permanent": true
@@ -38,6 +33,11 @@
       "permanent": true
     },
     {
+      "source": "/html/arcade",
+      "destination": "/arcade",
+      "permanent": true
+    },
+    {
       "source": "/html/terminal",
       "destination": "/terminal",
       "permanent": true
@@ -60,6 +60,11 @@
     {
       "source": "/html/thank-you",
       "destination": "/thank-you",
+      "permanent": true
+    },
+    {
+      "source": "/html/resume",
+      "destination": "/resume",
       "permanent": true
     }
   ],
@@ -87,6 +92,10 @@
     {
       "source": "/gaming",
       "destination": "/html/gaming"
+    },
+    {
+      "source": "/arcade",
+      "destination": "/html/arcade"
     },
     {
       "source": "/terminal",
