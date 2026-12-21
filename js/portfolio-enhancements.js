@@ -114,6 +114,7 @@
       const move = (event) => {
         targetX = event.clientX;
         targetY = event.clientY;
+        document.documentElement.classList.add("has-custom-cursor");
         cursor.classList.add("is-visible");
         cursorDot.classList.add("is-visible");
         cursorDot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
@@ -122,7 +123,7 @@
       const render = () => {
         x += (targetX - x) * .22;
         y += (targetY - y) * .22;
-        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
         if (Math.abs(targetX - x) + Math.abs(targetY - y) > .2) frame = requestAnimationFrame(render);
         else frame = 0;
       };
@@ -134,6 +135,7 @@
       document.addEventListener("pointerdown", () => cursor.classList.add("is-pressed"));
       document.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
       document.addEventListener("pointerleave", () => {
+        document.documentElement.classList.remove("has-custom-cursor");
         cursor.classList.remove("is-visible", "is-hovering", "is-pressed");
         cursorDot.classList.remove("is-visible");
       });
