@@ -25,7 +25,7 @@ async function walk(dir) {
 const allFiles = await walk(root);
 const relativeFiles = allFiles.map(file => path.relative(root, file).split(path.sep).join("/"));
 const htmlFiles = relativeFiles.filter(file => file.endsWith(".html"));
-const jsFiles = relativeFiles.filter(file => file.endsWith(".js"));
+const jsFiles = relativeFiles.filter(file => /\.(?:js|mjs|cjs)$/i.test(file));
 const cleanRoutes = new Map([
   ["/", "index.html"],
   ["/about", "html/about.html"],
@@ -306,6 +306,97 @@ if (pretendPage.includes('id="architecture"') || pretendPage.includes('href="#ar
 const szhPage = await readText("projects/szh/index.html");
 if (!szhPage.includes("SHUT DOWN OCTOBER 2023") || /<strong>ACTIVE<\/strong>/.test(szhPage)) {
   errors.push("SZH case study must reflect its archived status.");
+}
+
+/* Vercel deployment and clean-route configuration audit */
+const vercelConfigFiles = ["vercel.json", "vercel.toml", "vercel.ts"]
+  .filter(file => relativeFiles.includes(file));
+if (!relativeFiles.includes("vercel.json")) {
+  errors.push("Missing root vercel.json deployment configuration.");
+}
+if (vercelConfigFiles.length !== 1 || vercelConfigFiles[0] !== "vercel.json") {
+  errors.push("Use exactly one Vercel project configuration file: vercel.json.");
+}
+
+let vercelConfig;
+try {
+  vercelConfig = JSON.parse(await readText("vercel.json"));
+} catch (error) {
+  errors.push("vercel.json must contain valid JSON: " + error.message);
+}
+
+if (vercelConfig) {
+  if (vercelConfig.$schema !== "https://openapi.vercel.sh/vercel.json") {
+    errors.push("vercel.json must reference the official Vercel configuration schema.");
+  }
+  if (vercelConfig.cleanUrls !== true) {
+    errors.push("Vercel cleanUrls must remain enabled for extensionless page routes.");
+  }
+
+  const redirects = Array.isArray(vercelConfig.redirects) ? vercelConfig.redirects : [];
+  const rewrites = Array.isArray(vercelConfig.rewrites) ? vercelConfig.rewrites : [];
+  if (!Array.isArray(vercelConfig.redirects)) errors.push("vercel.json redirects must be an array.");
+  if (!Array.isArray(vercelConfig.rewrites)) errors.push("vercel.json rewrites must be an array.");
+
+  const duplicateSources = rules => {
+    const sources = rules.map(rule => rule?.source).filter(Boolean);
+    return sources.filter((source, index) => sources.indexOf(source) !== index);
+  };
+  if (duplicateSources(redirects).length) {
+    errors.push("vercel.json contains duplicate redirect source paths.");
+  }
+  if (duplicateSources(rewrites).length) {
+    errors.push("vercel.json contains duplicate rewrite source paths.");
+  }
+
+  const redirectBySource = new Map(redirects.map(rule => [rule?.source, rule]));
+  const rewriteBySource = new Map(rewrites.map(rule => [rule?.source, rule]));
+  const expectedCleanRoutes = [...cleanRoutes.entries()].filter(([route]) => route !== "/");
+  for (const [route, file] of expectedCleanRoutes) {
+    const internalPath = "/" + file.replace(/\\.html$/i, "");
+    const legacyPath = internalPath;
+    const redirect = redirectBySource.get(legacyPath);
+    const rewrite = rewriteBySource.get(route);
+
+    if (!relativeFiles.includes(file)) {
+      errors.push("Vercel route " + route + " points to a missing page: " + file);
+    }
+    if (!redirect) {
+      errors.push("Vercel is missing the legacy URL redirect from " + legacyPath + " to " + route + ".");
+    } else {
+      if (redirect.destination !== route || redirect.permanent !== true) {
+        errors.push("Vercel legacy redirect " + legacyPath + " must permanently redirect to " + route + ".");
+      }
+      if (/\\.html(?:$|[?#])/i.test(redirect.source) || /\\.html(?:$|[?#])/i.test(redirect.destination || "")) {
+        errors.push("Vercel clean-URL redirects must not include .html extensions: " + legacyPath);
+      }
+    }
+
+    if (!rewrite) {
+      errors.push("Vercel is missing the clean-route rewrite for " + route + ".");
+    } else {
+      if (rewrite.destination !== internalPath) {
+        errors.push("Vercel route " + route + " must rewrite internally to " + internalPath + ".");
+      }
+      if (/\\.html(?:$|[?#])/i.test(rewrite.source) || /\\.html(?:$|[?#])/i.test(rewrite.destination || "")) {
+        errors.push("Vercel clean-URL rewrites must not include .html extensions: " + route);
+      }
+    }
+  }
+
+  if (redirects.length !== expectedCleanRoutes.length) {
+    errors.push("Vercel redirects must match the " + expectedCleanRoutes.length + " registered legacy page routes.");
+  }
+  if (rewrites.length !== expectedCleanRoutes.length) {
+    errors.push("Vercel rewrites must match the " + expectedCleanRoutes.length + " registered clean page routes.");
+  }
+
+  for (const rule of [...redirects, ...rewrites]) {
+    if (!rule || typeof rule.source !== "string" || !rule.source.startsWith("/")) {
+      errors.push("Every Vercel redirect and rewrite must have an absolute local source path.");
+      break;
+    }
+  }
 }
 
 if (errors.length) {
