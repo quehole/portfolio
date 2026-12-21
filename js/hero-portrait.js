@@ -11,7 +11,9 @@
 
     const mask = document.createElement("canvas");
     const maskCtx = mask.getContext("2d", { alpha: true });
-    if (!maskCtx) return;
+    const helmetCanvas = document.createElement("canvas");
+    const helmetCtx = helmetCanvas.getContext("2d", { alpha: true });
+    if (!maskCtx || !helmetCtx) return;
 
     const helmet = new Image();
     helmet.decoding = "async";
@@ -27,39 +29,34 @@
     let touchPointer = null;
     let currentPixelWidth = 0;
     let currentPixelHeight = 0;
+    let helmetReady = false;
 
-    const buildPortraitCutout = () => {
-        if (!baseImage.complete || !baseImage.naturalWidth || !cutoutCanvas.width) return;
-
-        const w = cutoutCanvas.width;
-        const h = cutoutCanvas.height;
-        cutoutCtx.clearRect(0, 0, w, h);
-        cutoutCtx.drawImage(baseImage, 0, 0, w, h);
-
+    const removeWhiteBackground = (context, w, h) => {
+        if (!w || !h) return;
         let imageData;
         try {
-            imageData = cutoutCtx.getImageData(0, 0, w, h);
+            imageData = context.getImageData(0, 0, w, h);
         } catch {
             return;
         }
 
         const pixels = imageData.data;
         const total = w * h;
-        const backgroundCandidate = new Uint8Array(total);
+        const candidate = new Uint8Array(total);
         const background = new Uint8Array(total);
         const queue = new Uint32Array(total);
 
         for (let i = 0, p = 0; i < total; i++, p += 4) {
             const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
-            const luminance = (r + g + b) / 3;
-            const spread = Math.max(r, g, b) - Math.min(r, g, b);
-            if (luminance > 210 && spread < 38) backgroundCandidate[i] = 1;
+            if ((r + g + b) / 3 > 210 && Math.max(r, g, b) - Math.min(r, g, b) < 38) {
+                candidate[i] = 1;
+            }
         }
 
         let read = 0;
         let write = 0;
         const enqueue = (index) => {
-            if (backgroundCandidate[index] && !background[index]) {
+            if (candidate[index] && !background[index]) {
                 background[index] = 1;
                 queue[write++] = index;
             }
@@ -71,7 +68,7 @@
         }
         for (let y = 0; y < h; y++) {
             enqueue(y * w);
-            enqueue(y * w + (w - 1));
+            enqueue(y * w + w - 1);
         }
 
         while (read < write) {
@@ -96,15 +93,50 @@
                 (x + 1 < w && background[i + 1]) ||
                 (y > 0 && background[i - w]) ||
                 (y + 1 < h && background[i + w]);
-            if (touchesBackground) {
-                const luminance = (pixels[p] + pixels[p + 1] + pixels[p + 2]) / 3;
-                if (luminance > 205) pixels[p + 3] = Math.min(pixels[p + 3], 175);
+            if (touchesBackground && (pixels[p] + pixels[p + 1] + pixels[p + 2]) / 3 > 205) {
+                pixels[p + 3] = Math.min(pixels[p + 3], 175);
             }
         }
 
-        cutoutCtx.putImageData(imageData, 0, 0);
+        context.putImageData(imageData, 0, 0);
+    };
+
+    const buildPortraitCutout = () => {
+        if (!baseImage.complete || !baseImage.naturalWidth || !cutoutCanvas.width) return;
+        const w = cutoutCanvas.width;
+        const h = cutoutCanvas.height;
+        cutoutCtx.clearRect(0, 0, w, h);
+        cutoutCtx.drawImage(baseImage, 0, 0, w, h);
+        removeWhiteBackground(cutoutCtx, w, h);
         portrait.classList.add("is-cutout");
         cutoutCanvas.classList.add("is-ready");
+    };
+
+    const prepareHelmet = () => {
+        if (!helmet.complete || !helmet.naturalWidth || !helmetCanvas.width) return;
+        const w = helmetCanvas.width;
+        const h = helmetCanvas.height;
+        helmetCtx.clearRect(0, 0, w, h);
+        helmetCtx.drawImage(helmet, 0, 0, w, h);
+        removeWhiteBackground(helmetCtx, w, h);
+
+        // Preserve the real face through the helmet's open visor.
+        helmetCtx.globalCompositeOperation = "destination-out";
+        helmetCtx.beginPath();
+        helmetCtx.moveTo(w * 0.29, h * 0.33);
+        helmetCtx.lineTo(w * 0.36, h * 0.29);
+        helmetCtx.lineTo(w * 0.64, h * 0.29);
+        helmetCtx.lineTo(w * 0.72, h * 0.34);
+        helmetCtx.lineTo(w * 0.74, h * 0.55);
+        helmetCtx.lineTo(w * 0.68, h * 0.68);
+        helmetCtx.lineTo(w * 0.50, h * 0.72);
+        helmetCtx.lineTo(w * 0.32, h * 0.68);
+        helmetCtx.lineTo(w * 0.26, h * 0.55);
+        helmetCtx.closePath();
+        helmetCtx.fill();
+        helmetCtx.globalCompositeOperation = "source-over";
+        helmetReady = true;
+        if (points.length) requestRender();
     };
 
     const resize = () => {
@@ -123,9 +155,14 @@
         cutoutCanvas.height = pixelHeight;
         revealCanvas.width = pixelWidth;
         revealCanvas.height = pixelHeight;
+        helmetCanvas.width = pixelWidth;
+        helmetCanvas.height = pixelHeight;
         mask.width = pixelWidth;
         mask.height = pixelHeight;
+
         buildPortraitCutout();
+        helmetReady = false;
+        prepareHelmet();
         ctx.clearRect(0, 0, revealCanvas.width, revealCanvas.height);
     };
 
@@ -198,7 +235,7 @@
 
     const render = (now) => {
         frame = 0;
-        if (!width || !height || !helmet.complete || !helmet.naturalWidth) return;
+        if (!width || !height || !helmetReady) return;
 
         maskCtx.clearRect(0, 0, mask.width, mask.height);
         for (let i = points.length - 1; i >= 0; i--) {
@@ -214,7 +251,7 @@
         ctx.clearRect(0, 0, revealCanvas.width, revealCanvas.height);
         if (points.length) {
             ctx.globalCompositeOperation = "source-over";
-            ctx.drawImage(helmet, 0, 0, revealCanvas.width, revealCanvas.height);
+            ctx.drawImage(helmetCanvas, 0, 0);
             ctx.globalCompositeOperation = "destination-in";
             ctx.drawImage(mask, 0, 0);
             ctx.globalCompositeOperation = "source-over";
@@ -256,15 +293,14 @@
     portrait.addEventListener("pointercancel", stopPointer, { passive: true });
     portrait.addEventListener("pointerleave", () => { lastPoint = null; }, { passive: true });
 
-    const onImageReady = () => {
-        resize();
-        buildPortraitCutout();
-    };
+    const onImageReady = () => resize();
     baseImage.addEventListener("load", onImageReady);
     helmet.addEventListener("load", () => {
-        if (points.length) requestRender();
+        helmetReady = false;
+        prepareHelmet();
     });
     if (baseImage.complete && baseImage.naturalWidth) onImageReady();
+    if (helmet.complete && helmet.naturalWidth) prepareHelmet();
 
     if ("ResizeObserver" in window) {
         new ResizeObserver(resize).observe(portrait);
