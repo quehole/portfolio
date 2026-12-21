@@ -8440,3 +8440,149 @@ body.light-theme .page-main > .hero::before {
 @media (prefers-reduced-motion: reduce) {
     .error-number-rain span { animation: none; transform: none; }
 }
+
+
+/* 404 page: complete standalone layout and visual treatment. */
+.error-page {
+    --error-accent: #a78bfa;
+    --error-accent-rgb: 167, 139, 250;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 28px 28px;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(var(--error-accent-rgb), .105), transparent 42%),
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+        var(--bg);
+    background-size: auto, 56px 56px, 56px 56px, auto;
+}
+.error-page main {
+    width: min(100%, 760px);
+    margin: auto;
+    padding: clamp(30px, 6vw, 64px);
+    border: 1px solid rgba(var(--rgb-text), .12);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+    box-shadow: 0 28px 100px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.045);
+    text-align: center;
+    overflow: hidden;
+}
+.error-page main::before {
+    content: "QUEFOLIO / ROUTE NOT FOUND";
+    display: block;
+    margin-bottom: clamp(26px, 4vw, 42px);
+    color: var(--muted);
+    font: 10px var(--mono);
+    letter-spacing: .16em;
+}
+.error-code {
+    margin: 0;
+    color: var(--text-strong);
+    font-size: clamp(7rem, 22vw, 13.5rem);
+    font-weight: 800;
+    line-height: .78;
+    letter-spacing: -.105em;
+    text-shadow: 0 0 65px rgba(var(--error-accent-rgb), .16);
+}
+.error-label {
+    margin-top: 24px;
+    color: var(--error-accent);
+    font: 500 11px var(--mono);
+    letter-spacing: .22em;
+}
+.error-terminal {
+    width: min(100%, 430px);
+    margin: 38px auto 30px;
+    padding: 20px 22px;
+    border: 1px solid rgba(var(--rgb-text), .12);
+    border-radius: 10px;
+    background: rgba(0,0,0,.28);
+    color: var(--text);
+    text-align: left;
+    font: 11px/1.9 var(--mono);
+}
+.error-terminal > div:first-child { color: var(--error-accent); }
+.error-terminal .muted { color: var(--muted); }
+.error-terminal .bar {
+    margin: 4px 0;
+    color: var(--error-accent);
+    letter-spacing: .045em;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.error-terminal .commands { color: var(--silver); }
+.error-terminal .cursor-line { margin-top: 7px; color: var(--error-accent); }
+.error-page .button-primary {
+    width: min(100%, 210px);
+    min-height: 46px;
+    margin: 0 auto;
+    justify-content: center;
+    gap: 20px;
+    border: 1px solid rgba(var(--error-accent-rgb), .55);
+    background: var(--error-accent);
+    color: #09070f;
+    font-weight: 500;
+}
+.error-page .button-primary:hover {
+    border-color: #c4b5fd;
+    background: #c4b5fd;
+    box-shadow: 0 8px 30px rgba(var(--error-accent-rgb), .2);
+}
+.error-footer {
+    width: min(100%, 1180px);
+    margin: 42px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    color: var(--dim);
+    font: 9px var(--mono);
+    letter-spacing: .12em;
+}
+.error-footer a { transition: color .2s ease; }
+.error-footer a:hover { color: var(--error-accent); }
+.error-number-rain {
+    opacity: .12;
+    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+}
+.error-number-rain span { color: var(--error-accent); }
+.error-page .skip-link {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+html.light-theme .error-page,
+body.light-theme.error-page {
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(124, 91, 220, .10), transparent 42%),
+        linear-gradient(rgba(20,33,61,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20,33,61,.035) 1px, transparent 1px),
+        var(--bg);
+    background-size: auto, 56px 56px, 56px 56px, auto;
+}
+body.light-theme .error-page main {
+    border-color: rgba(20,33,61,.13);
+    background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.36));
+    box-shadow: 0 24px 70px rgba(20,33,61,.09), inset 0 1px 0 rgba(255,255,255,.8);
+}
+body.light-theme .error-terminal {
+    border-color: rgba(20,33,61,.14);
+    background: rgba(20,33,61,.045);
+}
+body.light-theme .error-page .button-primary { color: #100b1c; }
+@media (max-width: 600px) {
+    .error-page { padding: 64px 16px 20px; }
+    .error-page main { padding: 34px 20px; border-radius: 13px; }
+    .error-page main::before { font-size: 8px; letter-spacing: .12em; }
+    .error-code { font-size: clamp(6.5rem, 31vw, 9rem); }
+    .error-label { margin-top: 19px; font-size: 10px; }
+    .error-terminal { margin: 30px auto 24px; padding: 16px; font-size: 10px; }
+    .error-footer { gap: 16px; margin-top: 26px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .error-page .button-primary,
+    .error-footer a { transition: none; }
+}
