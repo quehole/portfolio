@@ -100,10 +100,20 @@ input:focus-visible {
     display: none;
 }
 
-/* The portfolio uses the browser pointer rather than a decorative custom cursor. */
-.custom-cursor,
-.custom-cursor-dot {
-    display: none !important;
+/* Show the minimal custom pointer on desktop, while retaining the native cursor as a fallback. */
+@media (hover: hover) and (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+        cursor: none !important;
+    }
+
+    html.has-custom-cursor .custom-cursor {
+        display: block;
+    }
+
+    html.has-custom-cursor .custom-cursor.is-visible {
+        opacity: 1;
+    }
 }
 
 @media (pointer: coarse), (max-width: 850px) {
