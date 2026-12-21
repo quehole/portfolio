@@ -37,6 +37,7 @@
 .hero-portrait-reveal {
     z-index: 1;
     pointer-events: none;
+    mix-blend-mode: multiply;
 }
 @media (max-width: 980px) {
     .page-main > .hero .hero-stage {
