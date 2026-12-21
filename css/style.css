@@ -8877,3 +8877,9 @@ html.preloader-active body > :not(.site-preloader) {
   html.preloader-active body > :not(.site-preloader) { opacity:1;animation:none; }
   .site-preloader { display:none;animation:none; }
 }
+
+
+/* Use slashed zero glyphs consistently across the site. */
+:root {
+    font-variant-numeric: slashed-zero;
+}
