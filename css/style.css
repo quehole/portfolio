@@ -8884,4 +8884,5 @@ html.preloader-active body > :not(.site-preloader) {
 *::before,
 *::after {
     font-variant-numeric: slashed-zero;
+    font-feature-settings: "zero" 1;
 }
