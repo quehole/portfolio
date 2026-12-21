@@ -8879,7 +8879,9 @@ html.preloader-active body > :not(.site-preloader) {
 }
 
 
-/* Use slashed zero glyphs consistently across the site. */
-:root {
+/* Use slashed zero glyphs consistently, including elements with their own font rules. */
+*,
+*::before,
+*::after {
     font-variant-numeric: slashed-zero;
 }
