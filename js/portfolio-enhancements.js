@@ -139,20 +139,27 @@
       });
     }
 
-    /* Keep the hero foreground and background moving at different, low amplitudes. */
-    const hero = document.querySelector(".hero");
+    /* Subtle hero parallax: the text and its background move at different rates. */
+    const hero = document.querySelector(".page-main > .hero");
     const heroCopy = hero?.querySelector(".hero-copy");
     const heroIndex = hero?.querySelector(".hero-index");
-    if (hero && (heroCopy || heroIndex)) {
+    if (hero) {
       let parallaxFrame = 0;
+      const coarsePointer = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+      const foregroundTravel = coarsePointer ? 10 : 22;
+      const backgroundTravel = coarsePointer ? 5 : 12;
       const updateParallax = () => {
         parallaxFrame = 0;
         const rect = hero.getBoundingClientRect();
         const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(1, rect.height)));
-        if (heroCopy) heroCopy.style.setProperty("--hero-parallax-y", `${progress * 16}px`);
+        hero.style.setProperty("--hero-backdrop-y", `${progress * -backgroundTravel}px`);
+        if (heroCopy) heroCopy.style.setProperty("--hero-parallax-y", `${progress * foregroundTravel}px`);
         if (heroIndex) heroIndex.style.setProperty("--hero-parallax-y", `${progress * 28}px`);
       };
       window.addEventListener("scroll", () => {
+        if (!parallaxFrame) parallaxFrame = requestAnimationFrame(updateParallax);
+      }, { passive: true });
+      window.addEventListener("resize", () => {
         if (!parallaxFrame) parallaxFrame = requestAnimationFrame(updateParallax);
       }, { passive: true });
       updateParallax();
