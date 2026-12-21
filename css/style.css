@@ -8356,3 +8356,39 @@ canvas {
         transition: none !important;
     }
 }
+
+
+/* Restrained layered parallax backdrop for the homepage hero. */
+.page-main > .hero {
+  overflow: clip;
+}
+.page-main > .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4% 0;
+  pointer-events: none;
+  opacity: .34;
+  background-image:
+    linear-gradient(to right, rgba(var(--rgb-text), .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--rgb-text), .045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  transform: translate3d(0, var(--hero-backdrop-y, 0px), 0);
+  will-change: transform;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 78%, transparent);
+}
+body.light-theme .page-main > .hero::before {
+  opacity: .22;
+}
+@media (max-width: 760px) {
+  .page-main > .hero::before {
+    background-size: 56px 56px;
+    opacity: .2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-main > .hero::before {
+    transform: none !important;
+    will-change: auto;
+  }
+}
