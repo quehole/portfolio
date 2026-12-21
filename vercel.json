@@ -2,115 +2,34 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
-    {
-      "source": "/html/resume",
-      "destination": "/resume",
-      "permanent": true
-    },
-    {
-      "source": "/html/about",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/html/work",
-      "destination": "/work",
-      "permanent": true
-    },
-    {
-      "source": "/html/lab",
-      "destination": "/lab",
-      "permanent": true
-    },
-    {
-      "source": "/html/activity",
-      "destination": "/activity",
-      "permanent": true
-    },
-    {
-      "source": "/html/contact",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
-      "source": "/html/gaming",
-      "destination": "/gaming",
-      "permanent": true
-    },
-    {
-      "source": "/html/terminal",
-      "destination": "/terminal",
-      "permanent": true
-    },
-    {
-      "source": "/html/colophon",
-      "destination": "/colophon",
-      "permanent": true
-    },
-    {
-      "source": "/html/privacy",
-      "destination": "/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/html/terms",
-      "destination": "/terms",
-      "permanent": true
-    },
-    {
-      "source": "/html/thank-you",
-      "destination": "/thank-you",
-      "permanent": true
-    }
+    {"source":"/html/arcade","destination":"/arcade","permanent":true},
+    {"source":"/html/resume","destination":"/resume","permanent":true},
+    {"source":"/html/about","destination":"/about","permanent":true},
+    {"source":"/html/work","destination":"/work","permanent":true},
+    {"source":"/html/lab","destination":"/lab","permanent":true},
+    {"source":"/html/activity","destination":"/activity","permanent":true},
+    {"source":"/html/contact","destination":"/contact","permanent":true},
+    {"source":"/html/gaming","destination":"/gaming","permanent":true},
+    {"source":"/html/terminal","destination":"/terminal","permanent":true},
+    {"source":"/html/colophon","destination":"/colophon","permanent":true},
+    {"source":"/html/privacy","destination":"/privacy","permanent":true},
+    {"source":"/html/terms","destination":"/terms","permanent":true},
+    {"source":"/html/thank-you","destination":"/thank-you","permanent":true}
   ],
   "rewrites": [
-    {
-      "source": "/about",
-      "destination": "/html/about"
-    },
-    {
-      "source": "/work",
-      "destination": "/html/work"
-    },
-    {
-      "source": "/lab",
-      "destination": "/html/lab"
-    },
-    {
-      "source": "/activity",
-      "destination": "/html/activity"
-    },
-    {
-      "source": "/contact",
-      "destination": "/html/contact"
-    },
-    {
-      "source": "/gaming",
-      "destination": "/html/gaming"
-    },
-    {
-      "source": "/terminal",
-      "destination": "/html/terminal"
-    },
-    {
-      "source": "/colophon",
-      "destination": "/html/colophon"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/html/privacy"
-    },
-    {
-      "source": "/terms",
-      "destination": "/html/terms"
-    },
-    {
-      "source": "/thank-you",
-      "destination": "/html/thank-you"
-    },
-    {
-      "source": "/resume",
-      "destination": "/html/resume"
-    }
+    {"source":":path*","destination":"/index.html"},
+    {"source":"/arcade","destination":"/html/arcade"},
+    {"source":"/about","destination":"/html/about"},
+    {"source":"/work","destination":"/html/work"},
+    {"source":"/lab","destination":"/html/lab"},
+    {"source":"/activity","destination":"/html/activity"},
+    {"source":"/contact","destination":"/html/contact"},
+    {"source":"/gaming","destination":"/html/gaming"},
+    {"source":"/terminal","destination":"/html/terminal"},
+    {"source":"/colophon","destination":"/html/colophon"},
+    {"source":"/privacy","destination":"/html/privacy"},
+    {"source":"/terms","destination":"/html/terms"},
+    {"source":"/thank-you","destination":"/html/thank-you"},
+    {"source":"/resume","destination":"/html/resume"}
   ]
 }
