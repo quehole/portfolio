@@ -8392,3 +8392,51 @@ body.light-theme .page-main > .hero::before {
     will-change: auto;
   }
 }
+
+
+/* 404 falling-number backdrop: decorative, low-contrast and non-interactive. */
+.error-page {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.error-page main,
+.error-page .error-footer {
+    position: relative;
+    z-index: 1;
+}
+.error-number-rain {
+    position: fixed;
+    z-index: 0;
+    inset: -110vh 0 -110vh;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    opacity: .18;
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.error-number-rain span {
+    display: block;
+    color: var(--color-accent);
+    font: 500 clamp(22px, 4vw, 54px)/1.8 var(--mono);
+    letter-spacing: .12em;
+    text-align: center;
+    transform: translateY(-8%);
+    animation: error-number-fall 18s linear infinite;
+}
+.error-number-rain span:nth-child(2) { animation-duration: 23s; animation-delay: -11s; opacity: .7; }
+.error-number-rain span:nth-child(3) { animation-duration: 20s; animation-delay: -6s; opacity: .55; }
+.error-number-rain span:nth-child(4) { animation-duration: 25s; animation-delay: -17s; opacity: .8; }
+@keyframes error-number-fall {
+    from { transform: translateY(-12%); }
+    to { transform: translateY(22%); }
+}
+@media (max-width: 600px) {
+    .error-number-rain { grid-template-columns: repeat(3, minmax(0, 1fr)); opacity: .12; }
+    .error-number-rain span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .error-number-rain span { animation: none; transform: none; }
+}
