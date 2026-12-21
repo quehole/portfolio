@@ -2,9 +2,12 @@
     const portrait = document.querySelector("[data-helmet-reveal]");
     if (!portrait || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const canvas = portrait.querySelector(".hero-portrait-reveal");
-    const ctx = canvas?.getContext("2d", { alpha: true });
-    if (!canvas || !ctx) return;
+    const baseImage = portrait.querySelector(".hero-portrait-base");
+    const cutoutCanvas = portrait.querySelector(".hero-portrait-cutout");
+    const revealCanvas = portrait.querySelector(".hero-portrait-reveal");
+    const cutoutCtx = cutoutCanvas?.getContext("2d", { alpha: true });
+    const ctx = revealCanvas?.getContext("2d", { alpha: true });
+    if (!baseImage || !cutoutCanvas || !revealCanvas || !cutoutCtx || !ctx) return;
 
     const mask = document.createElement("canvas");
     const maskCtx = mask.getContext("2d", { alpha: true });
@@ -22,22 +25,108 @@
     let frame = 0;
     let lastPoint = null;
     let touchPointer = null;
+    let currentPixelWidth = 0;
+    let currentPixelHeight = 0;
+
+    const buildPortraitCutout = () => {
+        if (!baseImage.complete || !baseImage.naturalWidth || !cutoutCanvas.width) return;
+
+        const w = cutoutCanvas.width;
+        const h = cutoutCanvas.height;
+        cutoutCtx.clearRect(0, 0, w, h);
+        cutoutCtx.drawImage(baseImage, 0, 0, w, h);
+
+        let imageData;
+        try {
+            imageData = cutoutCtx.getImageData(0, 0, w, h);
+        } catch {
+            return;
+        }
+
+        const pixels = imageData.data;
+        const total = w * h;
+        const backgroundCandidate = new Uint8Array(total);
+        const background = new Uint8Array(total);
+        const queue = new Uint32Array(total);
+
+        for (let i = 0, p = 0; i < total; i++, p += 4) {
+            const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
+            const luminance = (r + g + b) / 3;
+            const spread = Math.max(r, g, b) - Math.min(r, g, b);
+            if (luminance > 210 && spread < 38) backgroundCandidate[i] = 1;
+        }
+
+        let read = 0;
+        let write = 0;
+        const enqueue = (index) => {
+            if (backgroundCandidate[index] && !background[index]) {
+                background[index] = 1;
+                queue[write++] = index;
+            }
+        };
+
+        for (let x = 0; x < w; x++) {
+            enqueue(x);
+            enqueue((h - 1) * w + x);
+        }
+        for (let y = 0; y < h; y++) {
+            enqueue(y * w);
+            enqueue(y * w + (w - 1));
+        }
+
+        while (read < write) {
+            const index = queue[read++];
+            const x = index % w;
+            const y = (index - x) / w;
+            if (x > 0) enqueue(index - 1);
+            if (x + 1 < w) enqueue(index + 1);
+            if (y > 0) enqueue(index - w);
+            if (y + 1 < h) enqueue(index + w);
+        }
+
+        for (let i = 0, p = 0; i < total; i++, p += 4) {
+            if (background[i]) {
+                pixels[p + 3] = 0;
+                continue;
+            }
+            const x = i % w;
+            const y = (i - x) / w;
+            const touchesBackground =
+                (x > 0 && background[i - 1]) ||
+                (x + 1 < w && background[i + 1]) ||
+                (y > 0 && background[i - w]) ||
+                (y + 1 < h && background[i + w]);
+            if (touchesBackground) {
+                const luminance = (pixels[p] + pixels[p + 1] + pixels[p + 2]) / 3;
+                if (luminance > 205) pixels[p + 3] = Math.min(pixels[p + 3], 175);
+            }
+        }
+
+        cutoutCtx.putImageData(imageData, 0, 0);
+        portrait.classList.add("is-cutout");
+        cutoutCanvas.classList.add("is-ready");
+    };
 
     const resize = () => {
         const rect = portrait.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         width = rect.width;
         height = rect.height;
-        dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const pixelWidth = Math.round(width * dpr);
         const pixelHeight = Math.round(height * dpr);
-        if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-            canvas.width = pixelWidth;
-            canvas.height = pixelHeight;
-            mask.width = pixelWidth;
-            mask.height = pixelHeight;
-        }
-        if (!points.length) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (pixelWidth === currentPixelWidth && pixelHeight === currentPixelHeight) return;
+
+        currentPixelWidth = pixelWidth;
+        currentPixelHeight = pixelHeight;
+        cutoutCanvas.width = pixelWidth;
+        cutoutCanvas.height = pixelHeight;
+        revealCanvas.width = pixelWidth;
+        revealCanvas.height = pixelHeight;
+        mask.width = pixelWidth;
+        mask.height = pixelHeight;
+        buildPortraitCutout();
+        ctx.clearRect(0, 0, revealCanvas.width, revealCanvas.height);
     };
 
     const addPoint = (x, y, radius = 45) => {
@@ -122,10 +211,10 @@
             drawPatch(point, Math.pow(1 - age / life, 1.35));
         }
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, revealCanvas.width, revealCanvas.height);
         if (points.length) {
             ctx.globalCompositeOperation = "source-over";
-            ctx.drawImage(helmet, 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(helmet, 0, 0, revealCanvas.width, revealCanvas.height);
             ctx.globalCompositeOperation = "destination-in";
             ctx.drawImage(mask, 0, 0);
             ctx.globalCompositeOperation = "source-over";
@@ -167,12 +256,15 @@
     portrait.addEventListener("pointercancel", stopPointer, { passive: true });
     portrait.addEventListener("pointerleave", () => { lastPoint = null; }, { passive: true });
 
-    const onHelmetReady = () => {
+    const onImageReady = () => {
         resize();
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        buildPortraitCutout();
     };
-    helmet.addEventListener("load", onHelmetReady);
-    if (helmet.complete && helmet.naturalWidth) onHelmetReady();
+    baseImage.addEventListener("load", onImageReady);
+    helmet.addEventListener("load", () => {
+        if (points.length) requestRender();
+    });
+    if (baseImage.complete && baseImage.naturalWidth) onImageReady();
 
     if ("ResizeObserver" in window) {
         new ResizeObserver(resize).observe(portrait);

@@ -13,7 +13,7 @@
     justify-self: end;
     align-self: center;
     overflow: hidden;
-    background: #ededed;
+    background: transparent;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -22,6 +22,7 @@
     touch-action: pan-y;
 }
 .hero-portrait-base,
+.hero-portrait-cutout,
 .hero-portrait-reveal {
     position: absolute;
     inset: 0;
@@ -33,7 +34,15 @@
     z-index: 0;
     object-fit: cover;
     object-position: center 43%;
+    transition: opacity .12s linear;
 }
+.hero-portrait-cutout {
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+.hero-portrait.is-cutout .hero-portrait-base { opacity: 0; }
+.hero-portrait-cutout.is-ready { opacity: 1; }
 .hero-portrait-reveal {
     z-index: 1;
     pointer-events: none;
