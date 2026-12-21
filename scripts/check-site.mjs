@@ -353,7 +353,7 @@ if (vercelConfig) {
   const rewriteBySource = new Map(rewrites.map(rule => [rule?.source, rule]));
   const expectedCleanRoutes = [...cleanRoutes.entries()].filter(([route]) => route !== "/");
   for (const [route, file] of expectedCleanRoutes) {
-    const internalPath = "/" + file.replace(/\\.html$/i, "");
+    const internalPath = "/" + file.replace(/\.html$/i, "");
     const legacyPath = internalPath;
     const redirect = redirectBySource.get(legacyPath);
     const rewrite = rewriteBySource.get(route);
@@ -367,7 +367,7 @@ if (vercelConfig) {
       if (redirect.destination !== route || redirect.permanent !== true) {
         errors.push("Vercel legacy redirect " + legacyPath + " must permanently redirect to " + route + ".");
       }
-      if (/\\.html(?:$|[?#])/i.test(redirect.source) || /\\.html(?:$|[?#])/i.test(redirect.destination || "")) {
+      if (/\.html(?:$|[?#])/i.test(redirect.source) || /\.html(?:$|[?#])/i.test(redirect.destination || "")) {
         errors.push("Vercel clean-URL redirects must not include .html extensions: " + legacyPath);
       }
     }
@@ -378,7 +378,7 @@ if (vercelConfig) {
       if (rewrite.destination !== internalPath) {
         errors.push("Vercel route " + route + " must rewrite internally to " + internalPath + ".");
       }
-      if (/\\.html(?:$|[?#])/i.test(rewrite.source) || /\\.html(?:$|[?#])/i.test(rewrite.destination || "")) {
+      if (/\.html(?:$|[?#])/i.test(rewrite.source) || /\.html(?:$|[?#])/i.test(rewrite.destination || "")) {
         errors.push("Vercel clean-URL rewrites must not include .html extensions: " + route);
       }
     }
