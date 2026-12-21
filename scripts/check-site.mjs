@@ -251,8 +251,13 @@ for (const file of htmlFiles.filter(file => file.startsWith("projects/") && file
     errors.push(file + ": case-study navigation or skip link is missing.");
   }
 }
-const printResume = await readText("html/resume.html");
-if (!/@media\s+print/i.test(printResume)) errors.push("Primary resume must retain print-specific styling.");
+const resumeRouteFile = cleanRoutes.get("/resume");
+if (!resumeRouteFile || !relativeFiles.includes(resumeRouteFile)) {
+  errors.push("Resume clean URL must map to an existing page inside the html directory.");
+} else {
+  const printResume = await readText(resumeRouteFile);
+  if (!/@media\s+print/i.test(printResume)) errors.push("Primary resume must retain print-specific styling.");
+}
 const notFound = await readText("404.html");
 if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custom 404 page must provide a route back to the site.");
 const siteExtras = await readText("js/site-extras.js");
