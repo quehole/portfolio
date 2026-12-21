@@ -289,7 +289,8 @@ for (const file of htmlFiles) {
 
 
 const homePage = await readText("index.html");
-if (homePage.includes("hero-artifact") || !homePage.includes('class="hero-name"')) {
+const homeHero = homePage.split('<section class="section home-featured-section"')[0];
+if (homeHero.includes("data-showcase-project") || !homeHero.includes('class="hero-name"')) {
   errors.push("Homepage hero must not contain a featured project and must emphasize Abdullah Al Masud.");
 }
 if (workPage.includes("architecture-section") || workPage.includes("architecture-graph") || workPage.includes("graphs.js")) {
