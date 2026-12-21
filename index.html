@@ -66,18 +66,10 @@
                 </div>
                 <p class="hero-signature"><span>Abdullah Al Masud</span><span>@quehole</span></p>
             </div>
-            <button class="hero-artifact hero-portrait" id="hero-portrait" type="button" data-helmet-toggle aria-label="Reveal helmet portrait" aria-pressed="false">
-                <div class="hero-artifact-top"><span>PROFILE / 001</span><i>HOVER / TAP TO REVEAL</i></div>
-                <div class="hero-artifact-screen hero-portrait-screen">
-                    <img class="hero-portrait-image hero-portrait-base" src="assets/quehole-portrait.webp" alt="Abdullah Al Masud wearing dark sunglasses and a high-collar black jacket." fetchpriority="high" decoding="async">
-                    <img class="hero-portrait-image hero-portrait-helmet" src="assets/quehole-portrait-helmet.webp" alt="" aria-hidden="true" decoding="async">
-                    <span class="hero-portrait-overlay" aria-hidden="true"><span>HELMET MODE</span><i></i></span>
-                </div>
-                <div class="hero-artifact-base">
-                    <div><strong>Abdullah Al Masud</strong><span>@quehole</span></div>
-                    <span class="hero-artifact-link">PORTRAIT <b>↗</b></span>
-                </div>
-            </button>
+            <div class="hero-portrait" data-helmet-reveal data-helmet-src="assets/quehole-portrait-helmet.webp" role="img" aria-label="Portrait of Abdullah Al Masud. Move the pointer or drag across the portrait to reveal helmet details.">
+                <img class="hero-portrait-base" src="assets/quehole-portrait.webp" alt="" fetchpriority="high" decoding="async">
+                <canvas class="hero-portrait-reveal" aria-hidden="true"></canvas>
+            </div>
         </div>
     </div>
 </section><section class="section home-featured-section" id="featured-work">

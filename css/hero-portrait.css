@@ -1,118 +1,66 @@
-/* Homepage portrait and helmet reveal. */
+/* Cursor-painted helmet reveal on the homepage portrait. */
+.page-main > .hero .hero-stage {
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+}
 .hero-portrait {
-    color: var(--text-strong);
-    cursor: pointer;
-    display: block;
-    font: inherit;
-    text-align: left;
-    appearance: none;
-    -webkit-appearance: none;
-    border-radius: 2px;
-}
-.hero-portrait:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 6px;
-}
-.hero-portrait-screen {
     position: relative;
     isolation: isolate;
-    min-height: 0;
+    width: min(100%, 590px);
+    max-width: 590px;
     aspect-ratio: 3 / 4;
-    max-height: 610px;
-    background: #f0f0f0;
+    justify-self: end;
+    align-self: center;
     overflow: hidden;
+    background: #ededed;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    touch-action: pan-y;
 }
-.hero-portrait-screen .hero-portrait-image {
+.hero-portrait-base,
+.hero-portrait-reveal {
     position: absolute;
     inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-    max-height: none;
-    object-fit: cover;
-    object-position: 50% 43%;
-    transition: opacity .48s cubic-bezier(.22,1,.36,1), transform .72s cubic-bezier(.22,1,.36,1);
 }
 .hero-portrait-base {
-    opacity: 1;
-    transform: scale(1);
+    z-index: 0;
+    object-fit: cover;
+    object-position: center 43%;
 }
-.hero-portrait-helmet {
-    opacity: 0;
-    transform: scale(1.035);
-}
-.hero-portrait-screen::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: -18%;
-    bottom: -18%;
-    left: -34%;
-    width: 24%;
+.hero-portrait-reveal {
+    z-index: 1;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
-    transform: translateX(-230%) skewX(-18deg);
-    transition: transform .9s cubic-bezier(.22,1,.36,1);
 }
-.hero-portrait-overlay {
-    position: absolute;
-    z-index: 3;
-    right: 13px;
-    bottom: 13px;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 9px;
-    border: 1px solid rgba(255,255,255,.24);
-    background: rgba(10,10,10,.78);
-    color: #fff;
-    font: 9px/1.2 "DM Mono", monospace;
-    letter-spacing: .1em;
-    opacity: 0;
-    transform: translateY(5px);
-    transition: opacity .3s ease, transform .3s ease;
-}
-.hero-portrait-overlay i {
-    display: block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #d6d6d6;
-    box-shadow: 0 0 10px rgba(255,255,255,.7);
-}
-.hero-portrait:is(:hover, :focus-visible, .is-helmet) .hero-portrait-base {
-    opacity: 0;
-    transform: scale(1.025);
-}
-.hero-portrait:is(:hover, :focus-visible, .is-helmet) .hero-portrait-helmet {
-    opacity: 1;
-    transform: scale(1);
-}
-.hero-portrait:is(:hover, :focus-visible, .is-helmet) .hero-portrait-screen::after {
-    transform: translateX(650%) skewX(-18deg);
-}
-.hero-portrait:is(:hover, :focus-visible, .is-helmet) .hero-portrait-overlay {
-    opacity: 1;
-    transform: translateY(0);
-}
-.hero-portrait .hero-artifact-top i {
-    white-space: nowrap;
+@media (max-width: 980px) {
+    .page-main > .hero .hero-stage {
+        grid-template-columns: minmax(0, 1fr) minmax(260px, .82fr);
+        gap: 26px;
+    }
 }
 @media (max-width: 760px) {
+    .page-main > .hero .hero-stage {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
     .hero-portrait {
         order: -1;
         justify-self: center;
-        width: min(100%, 460px);
+        width: min(100%, 470px);
+        max-width: 470px;
     }
     .hero-main-copy { order: 1; }
 }
 @media (max-width: 520px) {
-    .hero-portrait { padding: 9px; }
-    .hero-portrait-screen { max-height: none; }
-    .hero-portrait-overlay { right: 9px; bottom: 9px; }
+    .page-main > .hero .hero-stage { gap: 8px; }
+    .hero-portrait { width: min(100%, 420px); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .hero-portrait-screen .hero-portrait-image,
-    .hero-portrait-screen::after,
-    .hero-portrait-overlay { transition: none !important; }
+    .hero-portrait-reveal { display: none; }
 }
