@@ -28,49 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (meta) meta.setAttribute("content", light ? "#F4EDE0" : "#14213D");
     };
 
-    const applyTheme = (light, event) => {
-        const x = event?.clientX ?? window.innerWidth / 2;
-        const y = event?.clientY ?? 28;
-        root.style.setProperty("--theme-x", `${x}px`);
-        root.style.setProperty("--theme-y", `${y}px`);
-
-        const commitTheme = () => {
-            root.classList.toggle("light-theme", light);
-            document.body.classList.toggle("light-theme", light);
-            try { localStorage.setItem("portfolio-theme", light ? "light" : "dark"); } catch {}
-            syncThemeUI();
-        };
-
-        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        if (!reduceMotion && typeof document.startViewTransition === "function") {
-            root.classList.add("theme-transition");
-            document.body.classList.add("theme-transition");
-            const transition = document.startViewTransition(commitTheme);
-            const clearTransitionClass = () => {
-                root.classList.remove("theme-transition");
-                document.body.classList.remove("theme-transition");
-            };
-            transition.finished.then(clearTransitionClass, clearTransitionClass);
-        } else if (!reduceMotion) {
-            root.classList.add("theme-transition");
-            document.body.classList.add("theme-transition");
-            void root.offsetWidth;
-            commitTheme();
-            setTimeout(() => {
-                root.classList.remove("theme-transition");
-                document.body.classList.remove("theme-transition");
-            }, 850);
-        } else {
-            commitTheme();
-        }
-
-        [themeButton, mobileThemeButton].forEach((button) => {
-            if (!button) return;
-            button.classList.remove("is-animating");
-            void button.offsetWidth;
-            button.classList.add("is-animating");
-            setTimeout(() => button.classList.remove("is-animating"), 600);
-        });
+    const applyTheme = (light) => {
+        if (light === getTheme()) return;
+        root.classList.toggle("light-theme", light);
+        document.body.classList.toggle("light-theme", light);
+        try { localStorage.setItem("portfolio-theme", light ? "light" : "dark"); } catch {}
+        syncThemeUI();
         window.dispatchEvent(new CustomEvent("portfolio:log", { detail: { code:"THEME", message: `${light ? "light" : "dark"} theme enabled` } }));
     };
 
@@ -84,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileThemeButton?.addEventListener("click", (event) => applyTheme(!getTheme(), event));
 
     /* ------------------------------
-       Cursor + liquid interaction
+       Liquid interaction
     ------------------------------ */
     const orb = document.querySelector(".liquid-orb");
     window.addEventListener("portfolio:audio-level", (event) => {
