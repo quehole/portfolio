@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://quefolio.vercel.app/assets/social/home.png">
   <link rel="stylesheet" href="../css/site-extras.css">
 </head>
-<body data-page="thank-you">
+<body class="thank-you-page" data-page="thank-you">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="site-nav">
     <div class="nav-content">
@@ -35,14 +35,25 @@
     </div>
   </nav>
   <main id="main-content" class="page-main">
-    <section class="section">
-      <div class="section-header"><h1 style="font-size:clamp(2.8rem,7vw,5.5rem);line-height:1">Email draft prepared</h1><div class="section-line"></div></div>
-      <div class="policy-content">
-<p>Your email application should have opened with your message details filled in.</p>
-<p><strong>The message has not been sent yet.</strong> Review the draft and press Send in your email application to complete your enquiry.</p>
-<p><a class="contact-primary-action" href="mailto:quehole13@gmail.com?subject=Project%20enquiry">OPEN EMAIL ↗</a></p>
-<p><a href="../index.html">Return to the homepage</a> or <a href="../html/contact.html">go back to Contact</a>.</p>
-</div>
+    <section class="thank-you-section" aria-labelledby="thank-you-title">
+      <div class="thank-you-panel">
+        <div class="thank-you-topline"><span class="thank-you-indicator" aria-hidden="true"></span><span>QUEFOLIO / CONTACT</span></div>
+        <div class="thank-you-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.2L19 7.5"/></svg>
+        </div>
+        <p class="thank-you-eyebrow">EMAIL DRAFT PREPARED</p>
+        <h1 id="thank-you-title">Your message is ready.</h1>
+        <p class="thank-you-lead">Your email app should have opened with your enquiry filled in. There is just one step left before it reaches me.</p>
+        <div class="thank-you-next-step">
+          <span>ONE LAST STEP</span>
+          <p>Review the draft and press <strong>Send</strong> in your email app. Nothing has been sent from this website.</p>
+        </div>
+        <div class="thank-you-actions">
+          <a class="thank-you-primary" href="mailto:quehole13@gmail.com?subject=Project%20enquiry">Open email app <span aria-hidden="true">↗</span></a>
+          <a class="thank-you-secondary" href="../html/contact.html">Return to contact</a>
+        </div>
+        <a class="thank-you-home" href="../index.html">← Back to quehole home</a>
+      </div>
     </section>
   </main>
   <footer><div>ABDULLAH</div><div><a href="../html/colophon.html">ABOUT THIS SITE ↗</a></div><div class="site-policy-links"><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></div><div><a href="mailto:quehole13@gmail.com">EMAIL ↗</a></div><div>© <span data-current-year>2026</span></div></footer><script>document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new Date().getFullYear());</script>
