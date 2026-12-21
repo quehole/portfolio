@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213D">
+<meta name="description" content="Take a break and play a few browser games on Quefolio Arcade.">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<script>try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.add("light-theme","light-theme-preload")}catch{}</script>
+<title>Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=stable-ui-3">
+<link rel="stylesheet" href="../css/arcade.css">
+<link rel="canonical" href="https://quefolio.vercel.app/arcade">
+</head>
+<body data-page="arcade">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="site-nav"><div class="nav-content"><div class="nav-left"><a class="logo" href="../index.html" aria-label="quehole home"><img src="../assets/logo.svg" alt="quehole logo"></a></div><div class="nav-links"><a href="../index.html">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/lab">Lab</a><a href="/activity">Activity</a><a href="/contact">Contact</a><a href="/gaming">Gaming</a><a class="arcade-nav-active" href="/arcade" aria-current="page">Arcade</a></div><div class="nav-right"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg></button><button class="command-trigger" id="command-trigger" type="button" aria-label="Open command palette" title="Open command palette">⌘</button></div></div></nav>
+<main id="main-content" class="page-main arcade-page">
+<section class="arcade-hero"><div class="arcade-kicker">QUEFOLIO / PLAY</div><h1>Take a <span>break.</span></h1><p>A small collection of games for a quick reset. Pick one, chase a high score, and come back whenever.</p><div class="arcade-stats"><div><strong id="arcade-game-count">06</strong><span>GAMES</span></div><div><strong id="arcade-best-score">0</strong><span>BEST SCORE</span></div><div><strong>LOCAL</strong><span>NO ACCOUNT</span></div></div></section>
+<section class="arcade-layout" aria-label="Arcade games">
+<aside class="arcade-library"><div class="arcade-section-heading"><span>GAME LIBRARY</span><span>SELECT A GAME</span></div>
+<button class="arcade-game-card is-selected" data-game="snake"><span class="arcade-game-number">01</span><span class="arcade-game-icon">↝</span><span class="arcade-game-info"><strong>Snake</strong><small>Arcade · Survival</small></span><span class="arcade-card-arrow">↗</span></button>
+<button class="arcade-game-card" data-game="2048"><span class="arcade-game-number">02</span><span class="arcade-game-icon">▦</span><span class="arcade-game-info"><strong>2048</strong><small>Puzzle · Numbers</small></span><span class="arcade-card-arrow">↗</span></button>
+<button class="arcade-game-card" data-game="minesweeper"><span class="arcade-game-number">03</span><span class="arcade-game-icon">✳</span><span class="arcade-game-info"><strong>Minesweeper</strong><small>Logic · Strategy</small></span><span class="arcade-card-arrow">↗</span></button>
+<button class="arcade-game-card" data-game="flappy"><span class="arcade-game-number">04</span><span class="arcade-game-icon">⌁</span><span class="arcade-game-info"><strong>Flappy Bird</strong><small>Arcade · Reflex</small></span><span class="arcade-card-arrow">↗</span></button>
+<button class="arcade-game-card" data-game="tictactoe"><span class="arcade-game-number">05</span><span class="arcade-game-icon">×</span><span class="arcade-game-info"><strong>Tic-Tac-Toe</strong><small>Board · Strategy</small></span><span class="arcade-card-arrow">↗</span></button>
+<button class="arcade-game-card" data-game="invaders"><span class="arcade-game-number">06</span><span class="arcade-game-icon">⌖</span><span class="arcade-game-info"><strong>Space Invaders</strong><small>Arcade · Shooter</small></span><span class="arcade-card-arrow">↗</span></button>
+</aside>
+<section class="arcade-stage"><div class="arcade-stage-top"><div><span class="arcade-stage-label">NOW PLAYING</span><h2 id="arcade-title">Snake</h2></div><div class="arcade-stage-actions"><span id="arcade-score">SCORE 0</span><button id="arcade-restart" type="button">RESTART ↻</button></div></div><div class="arcade-board-wrap"><div id="arcade-board" class="arcade-board" aria-live="polite"><div class="arcade-welcome"><span>↝</span><strong>Ready when you are.</strong><small>Choose a game from the library.</small></div></div></div><div class="arcade-controls"><p id="arcade-instructions">Use the arrow keys or WASD to move. On mobile, use the directional pad.</p><div id="arcade-touch-controls" class="arcade-touch-controls" aria-label="Touch controls"><button data-direction="up" aria-label="Move up">↑</button><div><button data-direction="left" aria-label="Move left">←</button><button data-direction="down" aria-label="Move down">↓</button><button data-direction="right" aria-label="Move right">→</button></div></div></div><div class="arcade-stage-bottom"><span>PERSONAL BEST <strong id="arcade-personal-best">0</strong></span><span>PROGRESS SAVED IN THIS BROWSER</span></div></section>
+</section>
+</main>
+<footer class="site-footer"><div>QUEFOLIO ARCADE</div><div><a href="/">BACK TO QUEFOLIO</a></div><div>© <span data-current-year>2026</span></div></footer>
+<script>document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new Date().getFullYear())</script>
+<script defer src="../js/core.js?v=stable-ui-3"></script><script defer src="../js/palette.js?v=command-fix-1"></script><script defer src="../js/arcade.js"></script>
+</body></html>
