@@ -250,7 +250,7 @@ for (const file of htmlFiles.filter(file => file.startsWith("projects/") && file
     errors.push(file + ": case-study navigation or skip link is missing.");
   }
 }
-const printResume = await readText("resume.html");
+const printResume = await readText("html/resume.html");
 if (!/@media\s+print/i.test(printResume)) errors.push("Primary resume must retain print-specific styling.");
 const notFound = await readText("404.html");
 if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custom 404 page must provide a route back to the site.");
