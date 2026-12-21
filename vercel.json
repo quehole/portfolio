@@ -107,6 +107,10 @@
     {
       "source": "/thank-you",
       "destination": "/html/thank-you"
+    },
+    {
+      "source": "/resume",
+      "destination": "/html/resume"
     }
   ]
 }
