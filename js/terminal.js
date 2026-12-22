@@ -29,7 +29,6 @@
             "  activity     /  open GitHub activity",
             "  focus        /  toggle focus mode",
             "  sound        /  toggle ambient sound",
-            "  case pretend /  open Pretend case file",
             "  cat <file>   /  read project and system files",
             "  tree         /  inspect the portfolio filesystem",
             "  dev          /  open developer controls",
@@ -39,7 +38,7 @@
         whoami: () => ["Abdullah  /  Full-Stack Developer"],
         about: () => ["Web applications, Discord systems, automation and custom tools."],
         skills: () => ["JavaScript · TypeScript · Python · Java · Node.js · Discord.js · HTML · CSS"],
-        projects: () => ["Uta  /  YouTube metadata, thumbnails and local media tools", "Spotify Activity Card  /  Discord presence image generator", "GraphGarden  /  Python CLI adaptation", "FINDA  /  storefront project", "Fluxbox  /  temporary-email utility", "Pretend  /  Discord bot", "SZH, Navithingy, Tidal Subsonic and Peekless  /  previous projects"],
+        projects: () => ["Uta  /  YouTube metadata, thumbnails and local media tools", "Spotify Activity Card  /  Discord presence image generator", "GraphGarden  /  Python CLI adaptation", "FINDA  /  storefront project", "Fluxbox  /  temporary-email utility", "SZH, Navithingy, Tidal Subsonic and Peekless  /  previous projects"],
         status: () => ["ONLINE / BUILDING / EXPLORING IDEAS"],
         socials: () => ["GitHub   github.com/quehole", "Discord  discord.com/users/794143054117601310", "Instagram instagram.com/queholes", "YouTube  youtube.com/@quehole", "Twitch   twitch.tv/quehole", "Guns.lol guns.lol/quehole"],
         contact: () => ["quehole13@gmail.com"],
@@ -57,19 +56,18 @@
         
         focus: () => { window.dispatchEvent(new CustomEvent("portfolio:focus-toggle")); return [document.body.classList.contains("focus-mode") ? "Focus mode enabled." : "Focus mode disabled."]; },
         sound: () => { window.dispatchEvent(new CustomEvent("portfolio:sound-toggle")); return ["Ambient sound toggled."]; },
-        "case": (args) => { const name = (args[0] || "").toLowerCase(); if (name === "pretend" || name === "szh") { document.querySelector(`.project-terminal-link[data-project="${name}"]`)?.click(); return [`Opening ${name} case file...`]; } return ["Usage: case pretend or case szh"]; },
+        "case": (args) => { const name = (args[0] || "").toLowerCase(); if (name === "szh") { document.querySelector('.project-terminal-link[data-project="szh"]')?.click(); return ["Opening archived SZH case file..."]; } return ["Usage: case szh"]; },
         ls: () => ["about/", "projects/", "stack/", "github/", "lab/", "music/", "activity/", "contact/"],
-        tree: () => [".", "├── about/", "├── projects/", "│   ├── uta/", "│   ├── spotify-activity/", "│   ├── graphgarden/", "│   ├── finda/", "│   ├── fluxbox/", "│   ├── pretend/", "│   ├── szh/", "│   ├── navithingy/", "│   ├── tidal-subsonic/", "│   └── peekless/", "├── stack/", "├── github/", "├── lab/", "├── music/", "├── activity/", "└── contact/"],
+        tree: () => [".", "├── about/", "├── projects/", "│   ├── uta/", "│   ├── spotify-activity/", "│   ├── graphgarden/", "│   ├── finda/", "│   ├── fluxbox/", "│   ├── szh/", "│   ├── navithingy/", "│   ├── tidal-subsonic/", "│   └── peekless/", "├── stack/", "├── github/", "├── lab/", "├── music/", "├── activity/", "└── contact/"],
         dev: () => { window.dispatchEvent(new CustomEvent("portfolio:developer-toggle")); return ["Developer Mode toggled."]; },
-        cd: (args) => { const dir = args[0] || "~"; const map = { about:["profile", "experience", "stack"], projects:["szh/", "pretend/", "navithingy/", "tidal-subsonic/", "peekless/"], stack:["javascript", "typescript", "python", "nodejs", "discordjs"], github:["activity", "repositories"], lab:["liquid-interface", "discord-systems", "terminal-ui", "audio-reactivity"], music:["brown-noise", "rain", "deep-space", "night-drive", "low-frequency"], contact:["email"] }; return map[dir] ? [`/${dir}`, ...map[dir]] : [`cd: no such directory: ${dir}`]; },
-        cat: (args) => { const file = (args[0] || "").toLowerCase(); const docs = { "szh/info":["SZH  /  web and systems project space.","Focus: interactive web work and experimentation."], "pretend/info":["Pretend  /  multifunctional Discord bot.","Focus: Discord systems, automation and community tooling."], "activity/status":["Portfolio systems  /  online.","GitHub API, Discord presence, audio and interface modules are available."], "about/profile":["Abdullah  /  Full-Stack Developer.","Web applications, Discord systems, automation and custom tools."], "stack/javascript":["JavaScript  /  language / web runtime."], "contact/email":["quehole13@gmail.com"] }; return docs[file] || ["cat: file not found. Try cat szh/info, cat pretend/info or cat about/profile"]; },
+        cd: (args) => { const dir = args[0] || "~"; const map = { about:["profile", "experience", "stack"], projects:["szh/", "navithingy/", "tidal-subsonic/", "peekless/"], stack:["javascript", "typescript", "python", "nodejs", "discordjs"], github:["activity", "repositories"], lab:["liquid-interface", "discord-systems", "terminal-ui", "audio-reactivity"], music:["brown-noise", "rain", "deep-space", "night-drive", "low-frequency"], contact:["email"] }; return map[dir] ? [`/${dir}`, ...map[dir]] : [`cd: no such directory: ${dir}`]; },
+        cat: (args) => { const file = (args[0] || "").toLowerCase(); const docs = { "szh/info":["SZH  /  web and systems project space.","Focus: interactive web work and experimentation."],  "activity/status":["Portfolio systems  /  online.","GitHub API, Discord presence, audio and interface modules are available."], "about/profile":["Abdullah  /  Full-Stack Developer.","Web applications, Discord systems, automation and custom tools."], "stack/javascript":["JavaScript  /  language / web runtime."], "contact/email":["quehole13@gmail.com"] }; return docs[file] || ["cat: file not found. Try cat szh/info or cat about/profile"]; },
         build: () => { window.dispatchEvent(new CustomEvent("portfolio:build-toggle")); return [document.body.classList.contains("build-mode") ? "Build mode enabled." : "Build mode disabled."]; },
         "sudo": (args) => { if (args[0] === "mode") { window.dispatchEvent(new CustomEvent("portfolio:developer-toggle")); return ["Developer Mode toggled."]; } return ["Usage: sudo mode"]; }
     };
 
     const links = {
         szh: "https://quehole.github.io/szh-website/",
-        pretend: "https://quehole.github.io/pretend/",
         github: "https://github.com/quehole",
         discord: "https://discord.com/users/794143054117601310",
         guns: "https://guns.lol/quehole"
@@ -132,7 +130,7 @@
 
     output.addEventListener("click", () => input.focus());
 
-    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","pretend","github","discord","guns","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case pretend","case szh","contributions","vault","playground"];
+    const completions = ["help","whoami","about","skills","projects","status","socials","contact","szh","github","discord","guns","clear","sudo mode","logs","activity","lab","focus","sound","ls","cd","cat","build","case szh","contributions","vault","playground"];
     input.addEventListener("keydown", (event) => {
         if (event.key !== "Tab") return;
         event.preventDefault();
