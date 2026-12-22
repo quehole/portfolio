@@ -309,14 +309,14 @@
       });
     };
     const toggleFlag = index => {
-      if (isOver || opened.has(index)) return;
+      if (token !== runToken || isOver || opened.has(index)) return;
       if (flags.has(index)) flags.delete(index);
       else if (flags.size < mineCount) flags.add(index);
       draw(false);
       announce(flags.size + " of " + mineCount + " flags placed.");
     };
     const reveal = index => {
-      if (isOver || flags.has(index) || opened.has(index)) return;
+      if (token !== runToken || isOver || flags.has(index) || opened.has(index)) return;
       if (!placed) placeMines(index);
       if (mines.has(index)) {
         draw(true);
@@ -619,6 +619,12 @@
   function startGame(id) {
     if (!Object.prototype.hasOwnProperty.call(gameNames, id)) return;
     stopLoops();
+    window.arcadeDirection = null;
+    window.arcadeSnakeTick = null;
+    window.arcadeMove2048 = null;
+    window.arcadeFlap = null;
+    window.arcadeMovePlayer = null;
+    window.arcadeFire = null;
     isOver = false;
     currentGame = id;
     setScore(0);
