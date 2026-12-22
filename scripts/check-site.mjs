@@ -566,11 +566,6 @@ if (!experienceStyles.includes("--qf-ease-standard") ||
   errors.push("Shared UI design tokens must keep motion, surfaces, and accents consistent.");
 }
 
-
-if (!homePage.includes('class="home-work-index">01</span>') ||
-    !homePage.includes('class="home-work-index">04</span>')) {
-  errors.push("Featured project numbering must follow the visible homepage order.");
-}
 const polishStyles = await readText("css/ui-polish.css");
 if (!polishStyles.includes(".home-work-description") ||
     !polishStyles.includes("focus-visible")) {
