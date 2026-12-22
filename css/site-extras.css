@@ -40,3 +40,10 @@ body.light-theme .activity-now-status{border-color:rgba(20,33,61,.14)}
 body.light-theme .activity-now-status strong,body.light-theme .activity-now-track strong{color:#14213D}
 body.light-theme .activity-now-status p,body.light-theme .activity-now-track p{color:#5E6878}
 @media(max-width:620px){.activity-now-card{grid-template-columns:1fr}.activity-now-status{padding-bottom:14px;border-right:0;border-bottom:1px solid rgba(244,237,224,.12)}.activity-now-spotify{align-items:flex-start;padding:10px 0}.activity-feed-home .activity-item{grid-template-columns:1fr}.activity-feed-home .activity-item>b{display:none}}
+
+
+/* Project constellation */
+body[data-page="work"] .project-constellation-lines{position:absolute;inset:0;z-index:0;display:block;overflow:visible;pointer-events:none}
+body[data-page="work"] .project-constellation-edge{fill:none;stroke:rgba(255,107,91,.24);stroke-width:1.5;stroke-dasharray:3 8;vector-effect:non-scaling-stroke}
+body[data-page="work"] .project-canvas-world>.project-os-card{z-index:2}
+body[data-page="work"] .project-canvas-world>.project-group-label{position:relative;z-index:3}

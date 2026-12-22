@@ -151,6 +151,86 @@
 
   /* Project archive views: a reliable grid by default, with an optional draggable canvas. */
   const explorer = document.getElementById("project-explorer-grid");
+  const projectRecords = Array.isArray(window.PORTFOLIO_DATA?.projects) ? window.PORTFOLIO_DATA.projects : [];
+
+  if (explorer && projectRecords.length) {
+    const existingCards = [...explorer.querySelectorAll(".project-os-card")];
+    const usedIds = new Set();
+    existingCards.forEach(card => {
+      const title = card.querySelector("h3")?.textContent?.trim().toLowerCase();
+      const record = projectRecords.find(project => String(project.name).toLowerCase() === title);
+      if (!record) return;
+      card.dataset.projectId = record.id;
+      card.dataset.projectCategories = (record.categories || []).join(" ");
+      usedIds.add(record.id);
+    });
+
+    const missingProjects = projectRecords.filter(project => !usedIds.has(project.id) && project.casePage);
+    if (missingProjects.length) {
+      const label = document.createElement("div");
+      label.className = "project-group-label";
+      label.textContent = "More project case files";
+      explorer.append(label);
+
+      missingProjects.forEach(project => {
+        const card = document.createElement("article");
+        card.className = "project-os-card";
+        card.dataset.projectId = project.id;
+        card.dataset.projectType = project.type || "PROJECT";
+        card.dataset.projectStatus = project.status || "STATUS NOT SET";
+        card.dataset.projectCategories = (project.categories || []).join(" ");
+
+        if (project.logo) {
+          const logo = document.createElement("img");
+          logo.className = "project-brand-logo";
+          logo.src = "../" + String(project.logo).replace(/^\/+/, "");
+          logo.alt = project.name + " logo";
+          logo.width = 52;
+          logo.height = 52;
+          logo.loading = "lazy";
+          logo.decoding = "async";
+          card.append(logo);
+        }
+
+        const status = document.createElement("span");
+        status.className = "project-os-status";
+        status.textContent = project.status || "PROJECT";
+        const heading = document.createElement("h3");
+        heading.textContent = project.name;
+        const description = document.createElement("p");
+        description.textContent = project.description || "Project case file.";
+        const stack = document.createElement("div");
+        stack.className = "project-os-stack";
+        (project.stack || []).slice(0, 4).forEach(item => {
+          const tag = document.createElement("span");
+          tag.textContent = item;
+          stack.append(tag);
+        });
+        const actions = document.createElement("div");
+        actions.className = "project-os-actions";
+        const caseLink = document.createElement("a");
+        caseLink.className = "project-case-link";
+        const casePath = String(project.casePage).replace(/^\/+/, "");
+        caseLink.href = "../" + (casePath.endsWith("/") ? casePath + "index.html" : casePath);
+        caseLink.textContent = "VIEW PROJECT FILE";
+        actions.append(caseLink);
+
+        const externalUrl = project.repository || project.link;
+        if (externalUrl && /^https:\/\//.test(externalUrl)) {
+          const externalLink = document.createElement("a");
+          externalLink.href = externalUrl;
+          externalLink.target = "_blank";
+          externalLink.rel = "noopener noreferrer";
+          externalLink.textContent = project.linkLabel || "OPEN PROJECT ↗";
+          actions.append(externalLink);
+        }
+
+        card.append(status, heading, description, stack, actions);
+        explorer.append(card);
+      });
+    }
+  }
+
   const galleryView = document.getElementById("project-gallery-view");
   const galleryCanvas = document.getElementById("project-gallery-canvas");
   const galleryReset = document.getElementById("project-gallery-reset");
@@ -162,6 +242,9 @@
     const canvasWorld = document.createElement("div");
     canvasWorld.className = "project-canvas-world";
     const galleryCards = [...explorer.querySelectorAll(".project-os-card")];
+    const connectorSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    connectorSvg.classList.add("project-constellation-lines");
+    connectorSvg.setAttribute("aria-hidden", "true");
     let canvasWrapped = false;
     let canvasActive = false;
     let canvasDragStart = null;
@@ -173,12 +256,14 @@
     const wrapCanvasContent = () => {
       if (canvasWrapped) return;
       while (explorer.firstChild) canvasWorld.appendChild(explorer.firstChild);
+      canvasWorld.prepend(connectorSvg);
       explorer.appendChild(canvasWorld);
       canvasWrapped = true;
     };
 
     const unwrapCanvasContent = () => {
       if (!canvasWrapped) return;
+      connectorSvg.remove();
       while (canvasWorld.firstChild) explorer.insertBefore(canvasWorld.firstChild, canvasWorld);
       canvasWorld.remove();
       canvasWrapped = false;
@@ -193,6 +278,52 @@
       };
       explorer.style.setProperty("--canvas-pan-x", canvasPan.x + "px");
       explorer.style.setProperty("--canvas-pan-y", canvasPan.y + "px");
+    };
+
+    const renderConnections = (cards, width, height) => {
+      connectorSvg.replaceChildren();
+      connectorSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      connectorSvg.setAttribute("width", String(width));
+      connectorSvg.setAttribute("height", String(height));
+      const groups = new Map();
+      cards.forEach(card => {
+        const categories = (card.dataset.projectCategories || "").toLowerCase().split(/\s+/).filter(Boolean);
+        categories.forEach(category => {
+          if (!groups.has(category)) groups.set(category, []);
+          groups.get(category).push(card);
+        });
+      });
+
+      const renderedEdges = new Set();
+      groups.forEach((members, category) => {
+        if (members.length < 2) return;
+        const ordered = [...members].sort((a, b) => {
+          const ay = Number.parseFloat(a.style.getPropertyValue("--canvas-y")) || 0;
+          const by = Number.parseFloat(b.style.getPropertyValue("--canvas-y")) || 0;
+          const ax = Number.parseFloat(a.style.getPropertyValue("--canvas-x")) || 0;
+          const bx = Number.parseFloat(b.style.getPropertyValue("--canvas-x")) || 0;
+          return ay - by || ax - bx;
+        });
+        for (let index = 1; index < ordered.length; index += 1) {
+          const first = ordered[index - 1], second = ordered[index];
+          const ids = [first.dataset.projectId || "", second.dataset.projectId || ""].sort();
+          const key = ids.join("::");
+          if (!ids[0] || !ids[1] || renderedEdges.has(key)) continue;
+          renderedEdges.add(key);
+          const x1 = (Number.parseFloat(first.style.getPropertyValue("--canvas-x")) || 0) + first.offsetWidth / 2;
+          const y1 = (Number.parseFloat(first.style.getPropertyValue("--canvas-y")) || 0) + first.offsetHeight / 2;
+          const x2 = (Number.parseFloat(second.style.getPropertyValue("--canvas-x")) || 0) + second.offsetWidth / 2;
+          const y2 = (Number.parseFloat(second.style.getPropertyValue("--canvas-y")) || 0) + second.offsetHeight / 2;
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", String(x1));
+          line.setAttribute("y1", String(y1));
+          line.setAttribute("x2", String(x2));
+          line.setAttribute("y2", String(y2));
+          line.setAttribute("data-category", category);
+          line.classList.add("project-constellation-edge");
+          connectorSvg.append(line);
+        }
+      });
     };
 
     const layoutCanvas = () => {
@@ -227,6 +358,7 @@
         card.removeAttribute("aria-roledescription");
       });
 
+      renderConnections(cards, width, height);
       setPan(canvasPan.x, canvasPan.y);
     };
 
@@ -255,12 +387,12 @@
       explorer.classList.add("is-infinite-gallery");
       explorer.setAttribute("tabindex", "0");
       explorer.setAttribute("role", "region");
-      explorer.setAttribute("aria-label", "Draggable project gallery. Use arrow keys to pan and Home to reset.");
+      explorer.setAttribute("aria-label", "Project constellation. Cards are connected by shared project categories. Drag to explore, or use arrow keys to pan and Home to reset.");
       galleryView.setAttribute("aria-pressed", "false");
       galleryView.textContent = "View as grid";
       galleryCanvas?.setAttribute("aria-pressed", "true");
       if (galleryReset) galleryReset.hidden = false;
-      if (galleryHint) galleryHint.textContent = "Drag to explore";
+      if (galleryHint) galleryHint.textContent = "Drag to explore · lines show shared categories";
       const navigation = document.querySelector(".project-gallery-navigation");
       if (navigation) navigation.hidden = false;
       layoutCanvas();
