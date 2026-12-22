@@ -359,3 +359,30 @@
   .arcade-stage-actions button,
   .arcade-touch-controls button { transition: none; }
 }
+
+
+/* Daily pick and locally stored progression */
+.arcade-daily-pick{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:20px 22px;border:1px solid var(--arcade-line);border-radius:13px;background:linear-gradient(110deg,rgba(255,107,91,.09),rgba(244,237,224,.025))}
+.arcade-daily-pick h2{margin:7px 0 3px;color:var(--arcade-text,var(--text));font-size:23px;letter-spacing:-.04em}
+.arcade-daily-pick p{margin:0;color:var(--arcade-muted,var(--muted));font-size:11px;line-height:1.6}
+.arcade-daily-pick button{min-height:42px;padding:0 15px;border:1px solid var(--arcade-accent);border-radius:7px;background:var(--arcade-accent);color:#14213D;font:9px "DM Mono",monospace;letter-spacing:.08em;cursor:pointer}
+.arcade-records{margin:58px 0 22px;padding-top:30px;border-top:1px solid var(--arcade-line)}
+.arcade-records-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.arcade-records-heading h2{margin:8px 0 0;color:var(--text);font-size:clamp(24px,4vw,36px);letter-spacing:-.05em}
+.arcade-records-heading>p{max-width:370px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.arcade-records-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.arcade-records-columns>section{min-width:0;padding:18px;border:1px solid var(--arcade-line);border-radius:12px;background:rgba(244,237,224,.018)}
+.arcade-records-columns h3{margin:0 0 12px;color:var(--text);font-size:15px}
+.arcade-record-list,.arcade-achievement-list{display:grid;gap:0}
+.arcade-record-row,.arcade-achievement-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--arcade-line);color:var(--muted);font-size:11px}
+.arcade-record-row strong{color:var(--text);font:12px "DM Mono",monospace}
+.arcade-achievement-row{justify-content:flex-start}
+.arcade-achievement-row>span{display:grid;width:22px;height:22px;flex:0 0 22px;place-items:center;border:1px solid var(--arcade-line);border-radius:50%;color:var(--muted)}
+.arcade-achievement-row.is-unlocked>span{border-color:var(--arcade-accent);background:rgba(255,107,91,.12);color:var(--arcade-accent)}
+.arcade-achievement-row strong,.arcade-achievement-row small{display:block}
+.arcade-achievement-row strong{color:var(--text);font-size:11px}
+.arcade-achievement-row small{margin-top:3px;color:var(--muted);font-size:9px;line-height:1.5}
+.arcade-record-note{margin:14px 0 0;color:var(--muted);font-size:10px}
+.arcade-record-note strong{color:var(--arcade-accent);font-family:"DM Mono",monospace}
+@media(max-width:700px){.arcade-daily-pick,.arcade-records-heading{align-items:flex-start;flex-direction:column}.arcade-records-columns{grid-template-columns:1fr}.arcade-daily-pick button{width:100%}}
+@media(prefers-reduced-motion:reduce){.arcade-records *{transition:none!important}}

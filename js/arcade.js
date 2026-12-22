@@ -10,6 +10,12 @@
   const touchControls = document.getElementById("arcade-touch-controls");
   const feedback = document.getElementById("arcade-feedback");
   const restartButton = document.getElementById("arcade-restart");
+  const recordsElement = document.getElementById("arcade-records");
+  const achievementsElement = document.getElementById("arcade-achievements");
+  const dailyGameElement = document.getElementById("arcade-daily-game");
+  const dailyDateElement = document.getElementById("arcade-daily-date");
+  const dailyStreakElement = document.getElementById("arcade-daily-streak");
+  const dailyPlayButton = document.getElementById("arcade-daily-play");
 
   if (!board || !title || !scoreElement || !personalBestElement || !bestOverallElement || !instructions || !touchControls || !restartButton) return;
 
@@ -21,6 +27,47 @@
     tictactoe: "Tic-Tac-Toe",
     invaders: "Space Invaders"
   };
+  const statsKey = "quefolio-arcade-stats-v1";
+  const readStats = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(statsKey) || "{}");
+      return {
+        plays: Math.max(0, Math.floor(Number(saved.plays) || 0)),
+        games: Array.isArray(saved.games) ? [...new Set(saved.games.filter(id => Object.prototype.hasOwnProperty.call(gameNames, id)))] : [],
+        dailyDate: typeof saved.dailyDate === "string" ? saved.dailyDate : "",
+        dailyStreak: Math.max(0, Math.floor(Number(saved.dailyStreak) || 0))
+      };
+    } catch {
+      return { plays: 0, games: [], dailyDate: "", dailyStreak: 0 };
+    }
+  };
+  const writeStats = stats => {
+    try { localStorage.setItem(statsKey, JSON.stringify(stats)); } catch {}
+  };
+  const dateKey = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+  const today = new Date();
+  const todayKey = dateKey(today);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayKey = dateKey(yesterday);
+  const dayNumber = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+  const gameIds = Object.keys(gameNames);
+  const dailyGame = gameIds[dayNumber % gameIds.length];
+
+  const recordRun = (id, isDaily = false) => {
+    const stats = readStats();
+    stats.plays += 1;
+    if (!stats.games.includes(id)) stats.games.push(id);
+    if (isDaily && stats.dailyDate !== todayKey) {
+      stats.dailyStreak = stats.dailyDate === yesterdayKey ? stats.dailyStreak + 1 : 1;
+      stats.dailyDate = todayKey;
+    }
+    writeStats(stats);
+  };
+
+  if (dailyGameElement) dailyGameElement.textContent = gameNames[dailyGame];
+  if (dailyDateElement) dailyDateElement.textContent = today.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) + " · a different game is featured each day.";
+
   const storageKey = id => "quefolio-arcade-best-" + id;
   const readBest = id => {
     try {
@@ -48,6 +95,47 @@
   const renderBest = () => {
     personalBestElement.textContent = String(readBest(currentGame));
     bestOverallElement.textContent = String(bestTotal());
+
+    const stats = readStats();
+    if (dailyStreakElement) dailyStreakElement.textContent = String(stats.dailyStreak);
+
+    if (recordsElement) {
+      recordsElement.replaceChildren();
+      gameIds.forEach(id => {
+        const row = document.createElement("div");
+        row.className = "arcade-record-row";
+        const name = document.createElement("span");
+        name.textContent = gameNames[id];
+        const score = document.createElement("strong");
+        score.textContent = String(readBest(id));
+        row.append(name, score);
+        recordsElement.append(row);
+      });
+    }
+
+    if (achievementsElement) {
+      const achievements = [
+        { title: "First run", detail: stats.plays ? "You have started a game." : "Start any game to unlock this.", unlocked: stats.plays > 0 },
+        { title: "Full collection", detail: stats.games.length + " of " + gameIds.length + " games played.", unlocked: stats.games.length === gameIds.length },
+        { title: "Personal best", detail: bestTotal() ? "A record score has been saved." : "Set a score to unlock this.", unlocked: bestTotal() > 0 },
+        { title: "Daily regular", detail: stats.dailyStreak + " consecutive daily picks.", unlocked: stats.dailyStreak >= 3 }
+      ];
+      achievementsElement.replaceChildren();
+      achievements.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "arcade-achievement-row" + (item.unlocked ? " is-unlocked" : "");
+        const mark = document.createElement("span");
+        mark.textContent = item.unlocked ? "✓" : "·";
+        const copy = document.createElement("div");
+        const heading = document.createElement("strong");
+        heading.textContent = item.title;
+        const detail = document.createElement("small");
+        detail.textContent = item.detail;
+        copy.append(heading, detail);
+        row.append(mark, copy);
+        achievementsElement.append(row);
+      });
+    }
   };
   const setScore = value => {
     currentScore = Math.max(0, Math.floor(Number(value) || 0));
@@ -85,7 +173,7 @@
     replay.type = "button";
     replay.className = "arcade-action";
     replay.textContent = "PLAY AGAIN";
-    replay.addEventListener("click", () => startGame(currentGame));
+    replay.addEventListener("click", () => startGame(currentGame, "replay"));
     board.append(result, replay);
     replay.focus({ preventScroll: true });
   };
@@ -616,8 +704,9 @@
     scheduleFrame(frame, token);
   }
 
-  function startGame(id) {
+  function startGame(id, source = "selection") {
     if (!Object.prototype.hasOwnProperty.call(gameNames, id)) return;
+    if (source !== "initial") recordRun(id, source === "daily");
     stopLoops();
     window.arcadeDirection = null;
     window.arcadeSnakeTick = null;
@@ -652,9 +741,10 @@
 
   document.querySelectorAll("[data-game]").forEach(button => {
     button.type = "button";
-    button.addEventListener("click", () => startGame(button.dataset.game));
+    button.addEventListener("click", () => startGame(button.dataset.game, "selection"));
   });
-  restartButton.addEventListener("click", () => startGame(currentGame));
+  restartButton.addEventListener("click", () => startGame(currentGame, "restart"));
+  dailyPlayButton?.addEventListener("click", () => startGame(dailyGame, "daily"));
 
   document.addEventListener("keydown", event => {
     if (event.target.closest("input, textarea, select, [contenteditable='true']")) return;
@@ -741,5 +831,5 @@
 
   document.getElementById("arcade-game-count")?.replaceChildren(document.createTextNode(String(Object.keys(gameNames).length).padStart(2, "0")));
   announce("Choose a game to begin.");
-  startGame("snake");
+  startGame("snake", "initial");
 })();

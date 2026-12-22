@@ -118,6 +118,10 @@
       </div>
     </section>
 
+    <section class="arcade-daily-pick" aria-label="Daily featured game">
+      <div><span class="arcade-stage-label">TODAY'S PICK</span><h2 id="arcade-daily-game">Snake</h2><p id="arcade-daily-date">A rotating daily game, selected locally.</p></div>
+      <button id="arcade-daily-play" type="button">PLAY TODAY'S PICK ↗</button>
+    </section>
     <section class="arcade-layout" aria-label="Arcade games">
       <aside class="arcade-library" aria-label="Game library">
         <div class="arcade-section-heading"><span>GAME LIBRARY</span><span>SELECT A GAME</span></div>
@@ -165,6 +169,14 @@
         <div class="arcade-feedback" id="arcade-feedback" role="status" aria-live="polite">Choose a game to begin.</div>
         <div class="arcade-stage-bottom"><span>PERSONAL BEST <strong id="arcade-personal-best">0</strong></span><span>PROGRESS SAVED IN THIS BROWSER</span></div>
       </section>
+    </section>
+    <section class="arcade-records" aria-labelledby="arcade-records-title">
+      <div class="arcade-records-heading"><div><span class="arcade-stage-label">LOCAL PROGRESSION</span><h2 id="arcade-records-title">Your arcade records</h2></div><p>Scores and achievements stay in this browser. Nothing is uploaded to an account or public leaderboard.</p></div>
+      <div class="arcade-records-columns">
+        <section aria-labelledby="arcade-record-list-title"><h3 id="arcade-record-list-title">Personal bests</h3><div class="arcade-record-list" id="arcade-records"></div></section>
+        <section aria-labelledby="arcade-achievements-title"><h3 id="arcade-achievements-title">Achievements</h3><div class="arcade-achievement-list" id="arcade-achievements"></div></section>
+      </div>
+      <p class="arcade-record-note">Daily pick streak: <strong id="arcade-daily-streak">0</strong> days.</p>
     </section>
   </main>
 
