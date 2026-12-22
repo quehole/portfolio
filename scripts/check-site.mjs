@@ -229,6 +229,17 @@ for (const file of primaryPages) {
   if (!html.includes('id="site-sidebar"')) errors.push(file + ": Control Panel markup is missing");
 }
 
+const commandPalettePages = [...primaryPages, "html/archive.html", "html/arcade.html"];
+for (const file of commandPalettePages) {
+  const html = await readText(file);
+  for (const control of ['id="command-trigger"', 'id="command-palette"', 'class="palette-dialog"', 'id="palette-search"', 'id="palette-list"', 'id="palette-close"']) {
+    if (!html.includes(control)) errors.push(file + ": command palette is missing " + control + ".");
+  }
+  if (!html.includes("palette.js?v=command-fix-3")) {
+    errors.push(file + ": command palette script must use the current cache version.");
+  }
+}
+
 const workPage = await readText("html/work.html");
 if (!/<input[^>]+type=["']search["']/i.test(workPage) || !/filter/i.test(workPage)) {
   errors.push("Work archive must retain searchable, filterable project discovery.");
@@ -268,6 +279,31 @@ const commandPalette = await readText("js/palette.js");
 if (/privacy-consent|data-analytics-choice/.test(coreInteractions)) {
   errors.push("Analytics consent must be managed only by site-extras.js to prevent duplicate or non-homepage prompts.");
 }
+if (!commandPalette.includes('button.addEventListener("click", () => execute(index));')) {
+  errors.push("Command palette buttons must execute the exact item that was clicked.");
+}
+if (!commandPalette.includes('button.addEventListener("pointerenter"') ||
+    commandPalette.includes('button.addEventListener("mouseenter"')) {
+  errors.push("Command palette must use stable pointer handling rather than touch-triggered hover re-renders.");
+}
+if (!globalStyles.includes("body.palette-open { overflow: hidden; }") ||
+    !globalStyles.includes("touch-action: manipulation") ||
+    !globalStyles.includes("max-height: min(54dvh, 460px)")) {
+  errors.push("Command palette must retain scroll-safe, touch-sized mobile controls.");
+}
+if (!coreInteractions.includes('const footerClock = document.getElementById("footer-clock")')) {
+  errors.push("Shared footer clock is not connected to the local clock updater.");
+}
+for (const file of commandPalettePages) {
+  const html = await readText(file);
+  const footerStart = html.indexOf('<footer class="site-footer">');
+  const footerEnd = html.indexOf("</footer>", footerStart);
+  const footer = footerStart >= 0 && footerEnd >= 0 ? html.slice(footerStart, footerEnd + 9) : "";
+  for (const marker of ['class="footer-main"', 'class="footer-social-links"', 'class="footer-contact"', 'class="footer-bottom"', 'id="footer-clock"']) {
+    if (!footer.includes(marker)) errors.push(file + ": expanded footer is missing " + marker + ".");
+  }
+}
+
 if (commandPalette.includes('pageUrl("work", "#architecture")')) {
   errors.push("Command palette must not link to the removed Work architecture section.");
 }

@@ -46,9 +46,26 @@
         { title: "Email", description: "quehole13@gmail.com", key: "↗", action: () => window.location.href = "mailto:quehole13@gmail.com" }
     ];
 
+    const dialog = palette.querySelector(".palette-dialog");
+    if (!dialog) return;
+    dialog.setAttribute("tabindex", "-1");
+    palette.inert = true;
+
     let filtered = [...items];
     let selected = 0;
     let lastFocused = null;
+
+    const syncSelection = (index) => {
+        if (!Number.isInteger(index) || index < 0 || index >= filtered.length) return;
+        selected = index;
+        [...list.children].forEach((button, buttonIndex) => {
+            const active = buttonIndex === selected;
+            button.classList.toggle("selected", active);
+            button.setAttribute("aria-selected", String(active));
+            const icon = button.querySelector(".palette-icon");
+            if (icon) icon.textContent = active ? "→" : "·";
+        });
+    };
 
     const render = () => {
         list.innerHTML = "";
@@ -64,8 +81,11 @@
             button.setAttribute("role", "option");
             button.setAttribute("aria-selected", index === selected ? "true" : "false");
             button.innerHTML = `<span class="palette-icon">${index === selected ? "→" : "·"}</span><span><strong>${item.title}</strong><small>${item.description}</small></span><kbd>${item.key}</kbd>`;
-            button.addEventListener("mouseenter", () => { selected = index; render(); });
-            button.addEventListener("click", () => execute());
+            button.addEventListener("pointerenter", (event) => {
+                if (event.pointerType !== "touch") syncSelection(index);
+            });
+            button.addEventListener("focus", () => syncSelection(index));
+            button.addEventListener("click", () => execute(index));
             list.appendChild(button);
         });
     };
@@ -79,6 +99,7 @@
     const open = () => {
         if (palette.classList.contains("open")) return;
         lastFocused = document.activeElement;
+        palette.inert = false;
         palette.classList.add("open");
         launchers.forEach(button => button.setAttribute("aria-expanded", "true"));
         palette.setAttribute("aria-hidden", "false");
@@ -87,20 +108,24 @@
         filtered = [...items];
         selected = 0;
         render();
-        requestAnimationFrame(() => search.focus());
+        const coarsePointer = window.matchMedia?.("(hover: none), (pointer: coarse)").matches;
+        requestAnimationFrame(() => {
+            (coarsePointer ? dialog : search).focus({ preventScroll: true });
+        });
     };
 
     const close = () => {
         palette.classList.remove("open");
         palette.setAttribute("aria-hidden", "true");
+        palette.inert = true;
         document.body.classList.remove("palette-open");
         launchers.forEach(button => button.setAttribute("aria-expanded", "false"));
         if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
         lastFocused = null;
     };
 
-    const execute = () => {
-        const item = filtered[selected];
+    const execute = (index = selected) => {
+        const item = filtered[index];
         if (!item) return;
         close();
         item.action();
