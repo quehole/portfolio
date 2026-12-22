@@ -24,6 +24,161 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.append(cta);
   }
 
+
+  /* Consistent page navigation and project artwork viewing. */
+  const initSectionIndex = () => {
+    const main = document.querySelector(".case-main, .team-main, main#main-content, main.page-main, main.archive-page");
+    if (!main || main.querySelector(":scope > .qf-section-index")) return;
+
+    const caseBlocks = [...main.querySelectorAll(".case-grid > .case-block")];
+    const candidates = caseBlocks.length
+      ? caseBlocks
+      : [...main.querySelectorAll("section, .archive-section")].filter(section =>
+          !section.parentElement?.closest("section") &&
+          section.closest("main") === main &&
+          section.querySelector("h2")
+        );
+
+    const entries = candidates.map((section, index) => {
+      const heading = section.querySelector("h2");
+      const label = heading?.textContent?.replace(/\s+/g, " ").trim();
+      if (!label) return null;
+
+      if (!section.id) {
+        const base = label.toLowerCase()
+          .normalize("NFKD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "section";
+        let id = base;
+        let suffix = 2;
+        while (document.getElementById(id)) id = base + "-" + suffix++;
+        section.id = id;
+      }
+      section.style.scrollMarginTop = "132px";
+      return { section, id: section.id, label, index };
+    }).filter(Boolean);
+
+    const minimum = caseBlocks.length ? 3 : 4;
+    if (entries.length < minimum) return;
+
+    const nav = document.createElement("nav");
+    nav.className = "qf-section-index";
+    nav.setAttribute("aria-label", "On this page");
+    const label = document.createElement("span");
+    label.className = "qf-section-index-label";
+    label.textContent = "On this page";
+    const links = document.createElement("div");
+    links.className = "qf-section-index-links";
+    const linkById = new Map();
+
+    const setActive = id => {
+      linkById.forEach((link, key) => {
+        if (key === id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    entries.forEach(entry => {
+      const link = document.createElement("a");
+      link.href = "#" + entry.id;
+      link.textContent = entry.label;
+      link.addEventListener("click", () => setActive(entry.id));
+      links.append(link);
+      linkById.set(entry.id, link);
+    });
+
+    nav.append(label, links);
+    const insertionPoint = main.querySelector(":scope > .hero, :scope > .archive-hero, :scope > .case-meta");
+    if (insertionPoint) insertionPoint.after(nav);
+    else entries[0].section.before(nav);
+
+    const initialId = location.hash.slice(1);
+    setActive(linkById.has(initialId) ? initialId : entries[0].id);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(observed => {
+        const visible = observed
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      }, { rootMargin: "-22% 0px -66% 0px", threshold: 0 });
+      entries.forEach(entry => observer.observe(entry.section));
+    }
+
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.slice(1);
+      if (linkById.has(id)) setActive(id);
+    });
+  };
+
+  const initCaseArtworkViewer = () => {
+    const main = document.querySelector(".case-main[data-project-file]");
+    const artwork = main?.querySelector(".case-hero .case-brand-logo");
+    if (!main || !artwork) return;
+
+    const syncArtwork = () => {
+      if (artwork.hidden || !artwork.naturalWidth) return;
+      artwork.tabIndex = 0;
+      artwork.setAttribute("role", "button");
+      artwork.setAttribute("aria-haspopup", "dialog");
+      artwork.setAttribute("aria-label", "View full-size image: " + (artwork.alt || "Project artwork"));
+      if (
+        artwork.naturalWidth >= 520 &&
+        artwork.naturalHeight >= 220 &&
+        artwork.naturalWidth / artwork.naturalHeight >= 1.25
+      ) {
+        artwork.classList.add("qf-case-artwork-wide");
+      }
+    };
+    artwork.addEventListener("load", syncArtwork);
+    if (artwork.complete) syncArtwork();
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "qf-image-viewer";
+    dialog.setAttribute("aria-label", "Project artwork preview");
+
+    const close = document.createElement("button");
+    close.className = "qf-image-viewer-close";
+    close.type = "button";
+    close.setAttribute("aria-label", "Close image preview");
+    close.innerHTML = '<span aria-hidden="true">×</span>';
+
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.alt = artwork.alt || "Project artwork";
+    image.decoding = "async";
+    const caption = document.createElement("figcaption");
+    caption.textContent = artwork.alt || "Project artwork";
+    figure.append(image, caption);
+    dialog.append(close, figure);
+    document.body.append(dialog);
+
+    const open = () => {
+      if (artwork.hidden || (!artwork.currentSrc && !artwork.src) || typeof dialog.showModal !== "function") return;
+      image.src = artwork.currentSrc || artwork.src;
+      image.alt = artwork.alt || "Project artwork";
+      caption.textContent = artwork.alt || "Project artwork";
+      dialog.showModal();
+      close.focus({ preventScroll: true });
+    };
+
+    artwork.addEventListener("click", open);
+    artwork.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      open();
+    });
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => artwork.focus({ preventScroll: true }));
+  };
+
+  initSectionIndex();
+  initCaseArtworkViewer();
+
   const loadAnalytics = () => {
     if (document.querySelector('script[data-quefolio-analytics]')) return;
     const script = document.createElement("script");

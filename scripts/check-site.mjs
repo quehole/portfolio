@@ -536,6 +536,25 @@ try {
 } catch (error) {
   errors.push("PWA manifest must be valid JSON: " + error.message);
 }
+
+const experienceStyles = await readText("css/site-extras.css");
+if (!experienceStyles.includes("@view-transition") ||
+    !experienceStyles.includes(".qf-section-index") ||
+    !experienceStyles.includes(".qf-image-viewer") ||
+    !experienceStyles.includes("prefers-reduced-motion")) {
+  errors.push("Shared transition, section navigation, image viewer, and reduced-motion styles must be present.");
+}
+if (!siteExtras.includes("initSectionIndex") ||
+    !siteExtras.includes("initCaseArtworkViewer") ||
+    !siteExtras.includes('setAttribute("aria-haspopup", "dialog")')) {
+  errors.push("Shared transition and section navigation system must include accessible page and project interactions.");
+}
+if (!experienceStyles.includes("--qf-ease-standard") ||
+    !experienceStyles.includes("--qf-radius-panel") ||
+    !experienceStyles.includes("var(--color-accent, #e879f9)")) {
+  errors.push("Shared UI design tokens must keep motion, surfaces, and accents consistent.");
+}
+
 const serviceWorker = await readText("sw.js");
 if (!serviceWorker.includes("offline.html") || !serviceWorker.includes('addEventListener("fetch"') || !serviceWorker.includes("quefolio-static")) {
   errors.push("Service worker must cache the offline fallback and a versioned app shell.");
