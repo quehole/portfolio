@@ -1,1 +1,361 @@
-:root{--arcade-accent:#a78bfa;--arcade-line:var(--border-color,rgba(140,140,160,.2))}.arcade-page{max-width:1240px;margin:auto;padding:clamp(36px,7vw,88px) clamp(18px,4vw,48px) 72px}.arcade-hero{padding:22px 0 46px}.arcade-kicker,.arcade-section-heading,.arcade-stage-label,.arcade-stage-bottom,.arcade-stats span{font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.14em;color:var(--text-muted,#9292a3)}.arcade-hero h1{font-size:clamp(48px,8vw,86px);line-height:.98;letter-spacing:-.065em;margin:18px 0}.arcade-hero h1 span{color:var(--arcade-accent)}.arcade-hero>p{max-width:570px;color:var(--text-muted);font-size:16px;line-height:1.7}.arcade-stats{display:flex;gap:34px;margin-top:30px}.arcade-stats div{display:grid;gap:5px}.arcade-stats strong{font:600 20px "DM Mono",monospace}.arcade-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:22px}.arcade-library,.arcade-stage{border:1px solid var(--arcade-line);border-radius:18px;background:var(--card-bg,rgba(120,120,140,.035));overflow:hidden}.arcade-library{padding:18px}.arcade-section-heading{display:flex;justify-content:space-between;padding:3px 2px 14px}.arcade-game-card{width:100%;display:flex;align-items:center;gap:12px;padding:13px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}.arcade-game-card:hover,.arcade-game-card.is-selected{background:rgba(167,139,250,.09);border-color:rgba(167,139,250,.28)}.arcade-game-number{font:11px "DM Mono",monospace;color:var(--text-muted);width:20px}.arcade-game-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:rgba(167,139,250,.12);color:var(--arcade-accent);font-size:21px}.arcade-game-info{display:grid;gap:4px;flex:1}.arcade-game-info strong{font-size:13px}.arcade-game-info small{font-size:11px;color:var(--text-muted)}.arcade-card-arrow{color:var(--text-muted)}.arcade-stage{min-width:0}.arcade-stage-top{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--arcade-line);gap:12px}.arcade-stage-top h2{font-size:23px;margin:5px 0 0}.arcade-stage-actions{display:flex;align-items:center;gap:12px;font:11px "DM Mono",monospace;color:var(--text-muted)}.arcade-stage-actions button,.arcade-touch-controls button{border:1px solid var(--arcade-line);border-radius:8px;background:transparent;color:inherit;padding:9px 12px;cursor:pointer}.arcade-stage-actions button:hover,.arcade-touch-controls button:hover{border-color:var(--arcade-accent);color:var(--arcade-accent)}.arcade-board-wrap{padding:22px;min-height:370px;display:grid;place-items:center}.arcade-board{width:min(100%,520px);min-height:320px;display:grid;place-items:center;position:relative}.arcade-welcome{display:grid;place-items:center;gap:10px;color:var(--text-muted);text-align:center}.arcade-welcome>span{font-size:45px;color:var(--arcade-accent)}.arcade-welcome strong{color:var(--text-main);font-size:18px}.arcade-welcome small{font-size:12px}.arcade-controls{padding:0 22px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px}.arcade-controls p{font-size:12px;color:var(--text-muted);line-height:1.5}.arcade-touch-controls{display:none;gap:8px;flex-direction:column;align-items:center}.arcade-touch-controls>div{display:flex;gap:8px}.arcade-touch-controls button{min-width:42px;min-height:38px}.arcade-stage-bottom{display:flex;justify-content:space-between;padding:15px 22px;border-top:1px solid var(--arcade-line);gap:10px}.arcade-stage-bottom strong{color:var(--text-main);margin-left:8px}.arcade-grid{display:grid;gap:6px;width:min(100%,360px);aspect-ratio:1;padding:8px;background:rgba(120,120,140,.12);border-radius:12px}.arcade-cell{display:grid;place-items:center;border-radius:6px;background:rgba(120,120,140,.12);font:600 17px "DM Mono",monospace;min-width:0}.arcade-cell.filled{background:rgba(167,139,250,.25);color:var(--text-main)}.arcade-grid button{border:0;cursor:pointer;color:inherit}.arcade-grid button:focus-visible{outline:2px solid var(--arcade-accent)}.arcade-message{color:var(--text-muted);text-align:center;font-size:13px;margin:10px}.arcade-action{padding:10px 16px;border:1px solid var(--arcade-accent);border-radius:8px;background:rgba(167,139,250,.12);color:inherit;cursor:pointer}.arcade-canvas{display:block;width:min(100%,520px);height:auto;aspect-ratio:4/3;background:#101018;border:1px solid rgba(167,139,250,.2);border-radius:12px;touch-action:manipulation}.arcade-board button{font:inherit}.arcade-ttt{display:grid;grid-template-columns:repeat(3, min(22vw,92px));gap:8px}.arcade-ttt button{aspect-ratio:1;border:1px solid var(--arcade-line);border-radius:10px;background:rgba(120,120,140,.08);font-size:32px;color:var(--arcade-accent);cursor:pointer}.arcade-ttt button:hover{background:rgba(167,139,250,.12)}.arcade-touch-controls.is-visible{display:flex}@media(max-width:800px){.arcade-layout{grid-template-columns:1fr}.arcade-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.arcade-section-heading{grid-column:1/-1}.arcade-game-card{padding:10px 6px;gap:7px}.arcade-game-number{display:none}.arcade-game-icon{width:30px;height:30px}.arcade-game-info strong{font-size:12px}.arcade-game-info small{font-size:10px}.arcade-controls{align-items:flex-start;flex-direction:column}.arcade-touch-controls.is-visible{align-self:center}.arcade-stage-top{padding:16px}.arcade-board-wrap{padding:14px;min-height:310px}.arcade-stage-bottom{font-size:9px}.arcade-stage-actions{gap:7px;font-size:9px}}@media(prefers-reduced-motion:reduce){.arcade-game-card{transition:none}}
+/* Quefolio Arcade, tuned to the shared navy, cream and coral palette. */
+:root {
+  --arcade-accent: var(--color-accent, #FF6B5B);
+  --arcade-line: var(--line, rgba(244, 237, 224, .14));
+  --arcade-panel: var(--surface, rgba(20, 33, 61, .48));
+}
+
+.arcade-page {
+  width: min(1240px, calc(100% - 48px));
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(92px, 10vw, 132px) 0 82px;
+}
+.arcade-hero { padding: 8px 0 42px; }
+.arcade-kicker,
+.arcade-section-heading,
+.arcade-stage-label,
+.arcade-stage-bottom,
+.arcade-stats span {
+  color: var(--muted, #aaa);
+  font: 500 10px/1.45 "DM Mono", monospace;
+  letter-spacing: .14em;
+}
+.arcade-hero h1 {
+  margin: 18px 0 16px;
+  color: var(--text-strong, #F4EDE0);
+  font-size: clamp(48px, 8vw, 84px);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+.arcade-hero h1 span { color: var(--arcade-accent); }
+.arcade-hero > p {
+  max-width: 570px;
+  color: var(--muted, #aaa);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.arcade-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 28px;
+}
+.arcade-stats div { display: grid; gap: 5px; }
+.arcade-stats strong {
+  color: var(--text, #F4EDE0);
+  font: 600 20px/1.2 "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.arcade-layout {
+  display: grid;
+  grid-template-columns: minmax(225px, .72fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: 20px;
+}
+.arcade-library,
+.arcade-stage {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--arcade-line);
+  border-radius: 16px;
+  background: var(--arcade-panel);
+}
+.arcade-library { padding: 17px; }
+.arcade-section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 2px 13px;
+}
+.arcade-game-card {
+  display: flex;
+  width: 100%;
+  min-height: 66px;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.arcade-game-card + .arcade-game-card { margin-top: 3px; }
+.arcade-game-card:hover,
+.arcade-game-card.is-selected {
+  border-color: rgba(255, 107, 91, .3);
+  background: rgba(255, 107, 91, .075);
+}
+.arcade-game-card:hover { transform: translateX(2px); }
+.arcade-game-card:focus-visible,
+.arcade-stage button:focus-visible,
+.arcade-board button:focus-visible {
+  outline: 2px solid var(--arcade-accent);
+  outline-offset: 3px;
+}
+.arcade-game-number {
+  width: 21px;
+  flex: 0 0 21px;
+  color: var(--dim, #8b8b8b);
+  font: 10px "DM Mono", monospace;
+}
+.arcade-game-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid rgba(255, 107, 91, .13);
+  border-radius: 9px;
+  background: rgba(255, 107, 91, .075);
+  color: var(--arcade-accent);
+  font-size: 20px;
+}
+.arcade-game-info { display: grid; min-width: 0; flex: 1; gap: 4px; }
+.arcade-game-info strong { color: var(--text, #F4EDE0); font-size: 13px; font-weight: 600; }
+.arcade-game-info small { color: var(--muted, #aaa); font-size: 10px; }
+.arcade-card-arrow { color: var(--muted, #aaa); font-size: 13px; }
+
+.arcade-stage { min-width: 0; }
+.arcade-stage-top {
+  display: flex;
+  min-height: 79px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 21px;
+  border-bottom: 1px solid var(--arcade-line);
+}
+.arcade-stage-top h2 {
+  margin: 5px 0 0;
+  color: var(--text-strong, #F4EDE0);
+  font-size: 22px;
+  letter-spacing: -.035em;
+}
+.arcade-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted, #aaa);
+  font: 10px "DM Mono", monospace;
+  white-space: nowrap;
+}
+.arcade-stage-actions button,
+.arcade-touch-controls button {
+  min-height: 37px;
+  padding: 8px 11px;
+  border: 1px solid var(--arcade-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text, #F4EDE0);
+  font: 10px "DM Mono", monospace;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+.arcade-stage-actions button:hover,
+.arcade-touch-controls button:hover {
+  border-color: var(--arcade-accent);
+  background: rgba(255, 107, 91, .07);
+  color: var(--arcade-accent);
+}
+.arcade-board-wrap {
+  display: grid;
+  min-height: 385px;
+  place-items: center;
+  padding: 22px;
+  border-bottom: 1px solid var(--arcade-line);
+}
+.arcade-board {
+  display: flex;
+  width: min(100%, 520px);
+  min-height: 330px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  outline: none;
+}
+.arcade-board:focus-visible { outline: 2px solid rgba(255, 107, 91, .35); outline-offset: 5px; }
+.arcade-welcome {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  color: var(--muted, #aaa);
+  text-align: center;
+}
+.arcade-welcome > span { color: var(--arcade-accent); font-size: 42px; }
+.arcade-welcome strong { color: var(--text-strong, #F4EDE0); font-size: 17px; }
+.arcade-welcome small { font-size: 11px; }
+
+.arcade-grid {
+  display: grid;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid rgba(244, 237, 224, .08);
+  border-radius: 11px;
+  background: rgba(5, 10, 20, .34);
+  touch-action: none;
+}
+.arcade-cell {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(244, 237, 224, .065);
+  color: var(--text, #F4EDE0);
+  font: 600 clamp(10px, 2.4vw, 17px)/1 "DM Mono", monospace;
+}
+.arcade-cell.filled { background: rgba(255, 107, 91, .2); }
+.arcade-cell.arcade-food { background: var(--arcade-accent); box-shadow: 0 0 12px rgba(255, 107, 91, .3); }
+.arcade-tile {
+  background: rgba(244, 237, 224, var(--tile-opacity, .08));
+  color: var(--text-strong, #F4EDE0);
+  font-size: clamp(15px, 3vw, 25px);
+  font-weight: 700;
+}
+.arcade-tile.filled { background: rgba(255, 107, 91, var(--tile-opacity, .2)); }
+.arcade-mine-cell {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: clamp(10px, 2vw, 15px);
+}
+.arcade-mine-cell:disabled { cursor: default; opacity: 1; }
+.arcade-mine-cell.arcade-mine { background: #a63e39; color: #fff; }
+.arcade-message {
+  margin: 7px 0 3px;
+  color: var(--muted, #aaa);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+.arcade-action {
+  min-height: 38px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 107, 91, .55);
+  border-radius: 8px;
+  background: rgba(255, 107, 91, .1);
+  color: var(--text-strong, #F4EDE0);
+  font: 10px "DM Mono", monospace;
+  cursor: pointer;
+}
+.arcade-action:hover { background: rgba(255, 107, 91, .17); }
+.arcade-canvas {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(255, 107, 91, .17);
+  border-radius: 11px;
+  background: #14213D;
+  touch-action: manipulation;
+}
+.arcade-ttt {
+  display: grid;
+  grid-template-columns: repeat(3, min(22vw, 92px));
+  gap: 8px;
+}
+.arcade-ttt button {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--arcade-line);
+  border-radius: 10px;
+  background: rgba(244, 237, 224, .05);
+  color: var(--arcade-accent);
+  font-size: 31px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.arcade-ttt button:hover:not(:disabled) { background: rgba(255, 107, 91, .1); }
+.arcade-ttt button:disabled { cursor: default; opacity: 1; }
+.arcade-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 21px;
+}
+.arcade-controls > p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted, #aaa);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.arcade-touch-controls {
+  display: none;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.arcade-touch-controls > div { display: flex; gap: 6px; }
+.arcade-touch-controls button { min-width: 38px; min-height: 35px; padding: 6px 10px; }
+.arcade-touch-controls.is-visible { display: flex; }
+.arcade-feedback {
+  min-height: 34px;
+  padding: 8px 21px;
+  border-top: 1px solid var(--arcade-line);
+  color: var(--muted, #aaa);
+  font-size: 10px;
+  line-height: 1.55;
+}
+.arcade-stage-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 21px;
+  border-top: 1px solid var(--arcade-line);
+  font-size: 9px;
+}
+.arcade-stage-bottom strong {
+  margin-left: 7px;
+  color: var(--text-strong, #F4EDE0);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 850px) {
+  .arcade-page { width: min(100% - 32px, 700px); padding-top: 96px; }
+  .arcade-layout { grid-template-columns: 1fr; }
+  .arcade-library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .arcade-section-heading { grid-column: 1 / -1; }
+  .arcade-game-card { min-height: 60px; gap: 7px; padding: 8px 6px; }
+  .arcade-game-number { display: none; }
+  .arcade-game-icon { width: 31px; height: 31px; flex-basis: 31px; }
+  .arcade-board-wrap { min-height: 340px; padding: 15px; }
+  .arcade-board { min-height: 300px; }
+}
+@media (max-width: 520px) {
+  .arcade-page { width: calc(100% - 28px); padding-top: 88px; }
+  .arcade-hero { padding-bottom: 28px; }
+  .arcade-hero h1 { font-size: clamp(46px, 13vw, 66px); }
+  .arcade-stats { gap: 22px; }
+  .arcade-stage-top { min-height: 70px; padding: 13px; }
+  .arcade-stage-top h2 { font-size: 19px; }
+  .arcade-stage-actions { gap: 8px; font-size: 9px; }
+  .arcade-stage-actions button { min-height: 34px; padding: 6px 8px; }
+  .arcade-board-wrap { min-height: 300px; padding: 10px; }
+  .arcade-board { min-height: 270px; }
+  .arcade-grid { gap: 3px; padding: 5px; }
+  .arcade-controls { align-items: flex-start; flex-direction: column; padding: 13px; }
+  .arcade-touch-controls.is-visible { align-self: center; }
+  .arcade-feedback { padding-inline: 13px; }
+  .arcade-stage-bottom { padding: 12px 13px; font-size: 8px; }
+  .arcade-ttt { grid-template-columns: repeat(3, min(24vw, 82px)); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-game-card,
+  .arcade-stage-actions button,
+  .arcade-touch-controls button { transition: none; }
+}
