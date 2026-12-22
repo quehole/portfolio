@@ -127,11 +127,11 @@ window.PORTFOLIO_DATA = {
     {
       "id": "szh",
       "categories": [
-        "apps"
+        "previous"
       ],
       "logo": "projects/szh/logo.webp",
       "name": "SZH DEVELOPMENT",
-      "status": "ACTIVE",
+      "status": "SHUT DOWN OCTOBER 2023",
       "type": "WEB / DEVELOPMENT PROJECT",
       "stack": [
         "WEB",
@@ -139,7 +139,7 @@ window.PORTFOLIO_DATA = {
         "INTERACTION"
       ],
       "focus": "DIGITAL PROJECTS / EXPERIMENTATION",
-      "description": "A project space for custom development, web work, and technical experiments.",
+      "description": "A former project space for custom development, web work, and technical experiments. The venture closed in October 2023.",
       "link": "https://quehole.github.io/szh-website/",
       "casePage": "projects/szh/",
       "route": "casefile://szh",
@@ -147,28 +147,6 @@ window.PORTFOLIO_DATA = {
       "limitations": "The linked website and current service scope have not been independently re-audited.",
       "pinned": false,
       "role": "FOUNDER & OWNER"
-    },
-    {
-      "id": "pretend",
-      "categories": [
-        "community",
-        "integrations"
-      ],
-      "name": "PRETEND",
-      "status": "IN DEVELOPMENT",
-      "type": "DISCORD BOT",
-      "stack": [
-        "DISCORD",
-        "BOT SYSTEMS",
-        "AUTOMATION"
-      ],
-      "focus": "COMMUNITY TOOLING",
-      "description": "A multifunctional Discord bot project focused on server tools, automation and extensible workflows.",
-      "link": "https://quehole.github.io/pretend/",
-      "casePage": "projects/pretend/",
-      "route": "casefile://pretend",
-      "build": "A multifunctional bot system designed around useful server tools, automation and extensible Discord workflows. Public feature-level implementation details are intentionally not overstated.",
-      "pinned": false
     },
     {
       "id": "navithingy",
@@ -273,13 +251,6 @@ window.PORTFOLIO_DATA = {
       "language": "JS",
       "description": "Commands are normalized, parsed and routed through a local command map.",
       "code": "const normalized = value.toLowerCase();\nconst [command, ...args] = normalized.split(/\\s+/);\nif (commands[command]) commands[command](args);"
-    },
-    {
-      "id": "orb",
-      "label": "ORGANIC ORB MOTION",
-      "language": "JS",
-      "description": "Pointer movement is converted into a restrained transform offset.",
-      "code": "const targetX = (window.innerWidth / 2 - event.clientX) * 0.012;\nconst targetY = (window.innerHeight / 2 - event.clientY) * 0.012;\norb.style.setProperty(\"--orb-x\", `${targetX}px`);"
     },
     {
       "id": "audio",
