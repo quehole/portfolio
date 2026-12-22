@@ -147,3 +147,20 @@ a:hover .qf-link-arrow, a:focus-visible .qf-link-arrow { transform: translate(3p
 
 .qf-toast-exit { animation: qf-toast-out 170ms ease-in both; }
 @keyframes qf-toast-out { to { opacity: 0; transform: translateY(-4px); filter: blur(2px); } }
+
+.qf-has-check { position: relative; }
+.qf-icon-swapping { animation: qf-icon-control 340ms var(--qf-motion-smooth); }
+@keyframes qf-icon-control {
+  0% { transform: scale(1); }
+  45% { transform: scale(.92) rotate(-3deg); }
+  75% { transform: scale(1.045) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.qf-disclosure[open] > :not(summary) {
+  animation: qf-dropdown-open 320ms var(--qf-motion-smooth) both;
+  transform-origin: top center;
+}
+@keyframes qf-dropdown-open {
+  from { opacity: 0; transform: translateY(-6px) scaleY(.97); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); filter: none; }
+}

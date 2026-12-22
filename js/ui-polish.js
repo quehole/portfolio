@@ -155,6 +155,7 @@
     if (email && field) {
       const check = document.createElement("span");
       check.className = "qf-field-check";
+      field.classList.add("qf-has-check");
       check.setAttribute("aria-hidden", "true");
       check.innerHTML = '<svg viewBox="0 0 20 20" focusable="false"><path d="m4 10.5 4 4 8-9"></path></svg>';
       field.appendChild(check);
