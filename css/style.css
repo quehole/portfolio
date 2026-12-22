@@ -8953,3 +8953,9 @@ body.thank-you-page {
 @media(max-width:980px) { .hero-portrait-static { width:100%; max-width:420px; } }
 @media(max-width:850px) { .hero-portrait-static { width:min(68vw,286px); max-width:286px; justify-self:center; margin:24px auto 0; } }
 @media(max-width:520px) { .hero-portrait-static { width:min(66vw,258px); max-width:258px; margin-top:19px; } }
+
+
+/* Homepage hero without a portrait. */
+.page-main > .hero .hero-stage { grid-template-columns:minmax(0,1fr); }
+.page-main > .hero .hero-main-copy { width:100%; max-width:900px; }
+.page-main > .hero .hero-statement { max-width:900px; }
