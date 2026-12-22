@@ -199,7 +199,7 @@
       ['core','QUEHOLE','portfolio / project index',50,50],
       ['projects','CORE SOFTWARE','Uta / Spotify Activity / GraphGarden',18,22],
       ['products','DIGITAL PRODUCTS','FINDA / Fluxbox',82,22],
-      ['community','COMMUNITY TOOLS','Pretend / SZH',18,78],
+      ['community','COMMUNITY TOOLS','Archived web / systems work',18,78],
       ['previous','PREVIOUS PROJECTS','Navithingy / Tidal Subsonic / Peekless',82,78],
       ['github','GITHUB','repositories / contribution activity',50,12]
     ];
