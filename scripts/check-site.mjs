@@ -317,6 +317,9 @@ if (!coreInteractions.includes('const footerClock = document.getElementById("foo
 }
 for (const file of commandPalettePages) {
   const html = await readText(file);
+  if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) {
+    errors.push(file + ": retired Focus Mode controls or script must not return.");
+  }
   const footerStart = html.indexOf('<footer class="site-footer">');
   const footerEnd = html.indexOf("</footer>", footerStart);
   const footer = footerStart >= 0 && footerEnd >= 0 ? html.slice(footerStart, footerEnd + 9) : "";
@@ -354,7 +357,6 @@ if (homeHero.includes("data-showcase-project") || !homeHero.includes('class="her
 if (workPage.includes("architecture-section") || workPage.includes("architecture-graph") || workPage.includes("graphs.js")) {
   errors.push("Work page must not contain the removed project architecture graph.");
 }
-const terminalSource = await readText("js/terminal.js");
 if (/architecture:.*pageUrl\(["']work["']/.test(terminalSource)) {
   errors.push("Terminal must not link to the removed project architecture section.");
 }
