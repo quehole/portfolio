@@ -362,8 +362,10 @@ for (const file of htmlFiles) {
 
 const homePage = await readText("index.html");
 const homeHero = homePage.split('<section class="section home-featured-section"')[0];
-if (homeHero.includes("data-showcase-project") || !homeHero.includes('class="hero-name"')) {
-  errors.push("Homepage hero must not contain a featured project and must emphasize Abdullah Al Masud.");
+if (homeHero.includes("data-showcase-project") ||
+    !homeHero.includes('class="hero-statement"') ||
+    !/Abdullah[\s\S]*Al Masud/.test(homeHero)) {
+  errors.push("Homepage hero must keep the name-first introduction and stay free of featured project cards.");
 }
 if (workPage.includes("architecture-section") || workPage.includes("architecture-graph") || workPage.includes("graphs.js")) {
   errors.push("Work page must not contain the removed project architecture graph.");
