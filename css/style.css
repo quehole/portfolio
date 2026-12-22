@@ -8945,3 +8945,11 @@ body.thank-you-page {
         will-change: auto;
     }
 }
+
+
+/* Homepage portrait, static original photograph. */
+.hero-portrait-static { position:relative; isolation:isolate; width:100%; max-width:520px; aspect-ratio:3/4; justify-self:end; overflow:hidden; border:1px solid var(--line); background:var(--surface); box-shadow:0 30px 72px rgba(var(--rgb-shadow),.18); }
+.hero-portrait-static img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+@media(max-width:980px) { .hero-portrait-static { width:100%; max-width:420px; } }
+@media(max-width:850px) { .hero-portrait-static { width:min(68vw,286px); max-width:286px; justify-self:center; margin:24px auto 0; } }
+@media(max-width:520px) { .hero-portrait-static { width:min(66vw,258px); max-width:258px; margin-top:19px; } }
