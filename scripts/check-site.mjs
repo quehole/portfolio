@@ -29,6 +29,7 @@ const jsFiles = relativeFiles.filter(file => /\.(?:js|mjs|cjs)$/i.test(file));
 const cleanRoutes = new Map([
   ["/", "index.html"],
   ["/about", "html/about.html"],
+  ["/archive", "html/archive.html"],
   ["/work", "html/work.html"],
   ["/lab", "html/lab.html"],
   ["/activity", "html/activity.html"],
@@ -202,7 +203,7 @@ if (!sitemap.includes("https://quefolio.vercel.app/colophon")) {
  * - Autosave, bulk editing, tiers, onboarding capture, affiliate flows, and
  *   destructive confirmations are not required without matching user workflows.
  */
-const consentExemptions = new Set(["404.html", "html/system.html"]);
+const consentExemptions = new Set(["404.html", "html/system.html", "offline.html"]);
 for (const file of htmlFiles) {
   if (consentExemptions.has(file)) continue;
   const html = await readText(file);
@@ -461,6 +462,25 @@ for (const route of ["/activity", "/arcade", "/contact", "/resume"]) {
 }
 if (!sitemap.includes("https://quefolio.vercel.app/arcade")) {
   errors.push("Sitemap must include the Arcade page.");
+}
+if (!sitemap.includes("https://quefolio.vercel.app/archive")) {
+  errors.push("Sitemap must include the Personal Archive page.");
+}
+try {
+  const manifest = JSON.parse(await readText("manifest.webmanifest"));
+  if (manifest.name !== "Quefolio" || manifest.start_url !== "/" || !Array.isArray(manifest.icons) || !manifest.icons.length) {
+    errors.push("PWA manifest is missing its app identity, start URL, or icons.");
+  }
+} catch (error) {
+  errors.push("PWA manifest must be valid JSON: " + error.message);
+}
+const serviceWorker = await readText("sw.js");
+if (!serviceWorker.includes("offline.html") || !serviceWorker.includes('addEventListener("fetch"') || !serviceWorker.includes("quefolio-static")) {
+  errors.push("Service worker must cache the offline fallback and a versioned app shell.");
+}
+const offlinePage = await readText("offline.html");
+if (!offlinePage.includes('name="robots"') || !offlinePage.includes("You’re offline")) {
+  errors.push("Offline fallback must be noindex and explain the offline state.");
 }
 
 if (errors.length) {

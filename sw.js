@@ -1,0 +1,91 @@
+"use strict";
+
+const STATIC_CACHE = "quefolio-static-v1";
+const RUNTIME_CACHE = "quefolio-runtime-v1";
+const APP_SHELL = [
+  "/",
+  "/index.html",
+  "/offline.html",
+  "/archive",
+  "/about",
+  "/work",
+  "/activity",
+  "/gaming",
+  "/lab",
+  "/arcade",
+  "/css/style.css",
+  "/css/site-extras.css",
+  "/css/arcade.css",
+  "/js/core.js",
+  "/js/activity.js",
+  "/js/palette.js",
+  "/js/sidebar.js",
+  "/js/site-extras.js",
+  "/js/focus-mode.js",
+  "/js/ui-polish.js",
+  "/assets/logo.svg",
+  "/manifest.webmanifest"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(STATIC_CACHE);
+    await Promise.allSettled(APP_SHELL.map(async path => {
+      try { await cache.add(new Request(path, { cache: "reload" })); } catch {}
+    }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keep = new Set([STATIC_CACHE, RUNTIME_CACHE]);
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith("quefolio-") && !keep.has(key)).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET" || request.url.startsWith("ws:") || request.url.startsWith("wss:")) return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(RUNTIME_CACHE);
+          cache.put(request, response.clone()).catch(() => {});
+        }
+        return response;
+      } catch {
+        return (await caches.match(request, { ignoreSearch: true })) ||
+          (await caches.match("/offline.html")) ||
+          new Response("You’re offline.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      }
+    })());
+    return;
+  }
+
+  if (["style", "script", "image", "font"].includes(request.destination) || url.pathname === "/manifest.webmanifest") {
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      const network = fetch(request).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(RUNTIME_CACHE).then(cache => cache.put(request, copy)).catch(() => {});
+        }
+        return response;
+      }).catch(() => null);
+      if (cached) {
+        event.waitUntil(network.then(() => undefined));
+        return cached;
+      }
+      return (await network) || new Response("", { status: 504 });
+    })());
+  }
+});

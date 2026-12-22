@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Quefolio",
+  "short_name": "Quefolio",
+  "description": "Abdullah Al Masud's personal website, project archive and interactive workspace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14213D",
+  "theme_color": "#14213D",
+  "icons": [
+    {
+      "src": "/assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
