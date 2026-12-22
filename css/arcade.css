@@ -302,7 +302,7 @@
 }
 .arcade-touch-controls > div { display: flex; gap: 6px; }
 .arcade-touch-controls button { min-width: 38px; min-height: 35px; padding: 6px 10px; }
-.arcade-touch-controls.is-visible { display: flex; }
+@media (hover: none), (pointer: coarse) { .arcade-touch-controls.is-visible { display: flex; } }
 .arcade-feedback {
   min-height: 34px;
   padding: 8px 21px;
@@ -326,7 +326,7 @@
 }
 
 @media (max-width: 850px) {
-  .arcade-page { width: min(100% - 32px, 700px); padding-top: 96px; }
+  .arcade-page { width: min(calc(100% - 32px), 700px); padding-top: 96px; }
   .arcade-layout { grid-template-columns: 1fr; }
   .arcade-library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
   .arcade-section-heading { grid-column: 1 / -1; }
