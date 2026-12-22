@@ -8984,3 +8984,16 @@ body.thank-you-page {
     font-size: clamp(2.9rem, 13.2vw, 3.5rem);
   }
 }
+
+
+/* Restore the homepage name emphasis and give Scatter Type a visible entrance. */
+.page-main > .hero .hero-statement > span {
+    color: var(--color-accent);
+    -webkit-text-stroke: 0;
+    font-weight: 650;
+}
+.page-main > .hero .hero-statement .qf-scatter-word,
+.page-main > .hero .hero-statement .qf-scatter-letter {
+    color: inherit;
+    -webkit-text-stroke: 0;
+}
