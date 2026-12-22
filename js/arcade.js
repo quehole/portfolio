@@ -170,6 +170,7 @@
     instructions.textContent = "Use arrow keys or WASD. On mobile, use the directional pad.";
     announce("Snake is ready. Avoid the walls and your own tail.");
     draw();
+    window.arcadeSnakeTick = tick;
     intervalId = window.setInterval(() => {
       if (token === runToken && !isOver) tick();
     }, 125);
@@ -722,12 +723,7 @@
     } else if (!document.hidden && currentGame === "snake" && !isOver && !intervalId) {
       const token = runToken;
       intervalId = window.setInterval(() => {
-        if (token === runToken && !isOver) {
-          const direction = window.arcadeDirection;
-          void direction;
-          const event = new Event("arcade:tick");
-          window.dispatchEvent(event);
-        }
+        if (token === runToken && !isOver) window.arcadeSnakeTick && window.arcadeSnakeTick();
       }, 125);
     }
   });
