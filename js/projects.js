@@ -16,8 +16,7 @@
         'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
     )].filter(element => element.getClientRects().length > 0);
     const projects = {
-        szh: { title:"SZH", route:"casefile://szh", summary:"A project space for interactive web work, systems and experiments.", type:"Web / systems project", status:"Active", stack:"Web / Systems / Interaction", focus:"Experimental digital products", build:"A platform and project space for exploring interactive web work, systems and new ideas.", link:"https://quehole.github.io/szh-website/" },
-        pretend: { title:"Pretend", route:"casefile://pretend", summary:"A multifunctional Discord bot built as a practical system for communities, automation and everyday server tools.", type:"Discord bot", status:"Active development", stack:"Discord / Bot Systems / Automation", focus:"Community tooling", build:"A multifunctional bot system designed around useful server tools, automation and extensible Discord workflows.", link:"https://quehole.github.io/pretend/" }
+        szh: { title:"SZH", route:"casefile://szh", summary:"A former project space for interactive web work, systems and experiments, closed in October 2023.", type:"Archived web / systems project", status:"Shut down October 2023", stack:"Web / Systems / Interaction", focus:"Archived digital projects", build:"SZH was a project space for exploring interactive web work, systems and new ideas. The venture shut down in October 2023.", link:"https://quehole.github.io/szh-website/" }
     };
     const close = () => {
         if (!modal.classList.contains("open")) return;
