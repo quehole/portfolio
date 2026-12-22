@@ -239,6 +239,9 @@ for (const file of commandPalettePages) {
   if (!html.includes("palette.js?v=command-fix-3")) {
     errors.push(file + ": command palette script must use the current cache version.");
   }
+  if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) {
+    errors.push(file + ": retired Focus Mode controls or script must not return.");
+  }
 }
 
 const workPage = await readText("html/work.html");
@@ -277,6 +280,17 @@ if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custo
 const siteExtras = await readText("js/site-extras.js");
 const coreInteractions = await readText("js/core.js");
 const commandPalette = await readText("js/palette.js");
+const terminalSource = await readText("js/terminal.js");
+const polishSource = await readText("js/ui-polish.js");
+if (terminalSource.includes('focus: () =>') ||
+    terminalSource.includes("portfolio:focus-toggle") ||
+    terminalSource.includes('"  focus        /  toggle focus mode"') ||
+    terminalSource.includes('"activity","lab","focus","sound","ls"')) {
+  errors.push("Focus Mode must remain removed from terminal commands and autocomplete.");
+}
+if (polishSource.includes(".focus-toggle")) {
+  errors.push("UI polish must not target the retired Focus Mode button.");
+}
 if (/privacy-consent|data-analytics-choice/.test(coreInteractions)) {
   errors.push("Analytics consent must be managed only by site-extras.js to prevent duplicate or non-homepage prompts.");
 }
