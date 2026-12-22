@@ -301,6 +301,16 @@
             maskCtx.fillStyle = "#fff";
             drawOrganicBrush(pointer.x * dpr, pointer.y * dpr, pointer.angle, now);
             maskCtx.restore();
+        } else if (points.length === 1 && trailLife > 0) {
+            const last = points[0];
+            const fade = Math.pow(clamp(1 - (now - last.time) / trailLife, 0, 1), .82);
+            if (fade > 0) {
+                maskCtx.save();
+                maskCtx.globalAlpha = fade;
+                maskCtx.fillStyle = "#fff";
+                drawOrganicBrush(last.x, last.y, 0, now);
+                maskCtx.restore();
+            }
         }
 
         softMaskCtx.clearRect(0, 0, pixelWidth, pixelHeight);
