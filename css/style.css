@@ -8997,3 +8997,21 @@ body.thank-you-page {
     color: inherit;
     -webkit-text-stroke: 0;
 }
+
+
+/* Keep gaming section jump links readable on narrow screens. */
+@media (max-width: 390px) {
+  .esports-hub-nav {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .esports-hub-nav a {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: max-content;
+    justify-content: flex-start;
+    white-space: nowrap;
+  }
+}
