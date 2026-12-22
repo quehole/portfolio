@@ -1,4 +1,4 @@
-/* Cursor-painted helmet reveal on the homepage portrait. */
+/* Homepage portrait with a liquid-masked helmet reveal. */
 .page-main > .hero .hero-stage {
     grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
     align-items: center;
@@ -13,7 +13,7 @@
     justify-self: end;
     align-self: center;
     overflow: hidden;
-    background: transparent;
+    background: #08090b;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -34,19 +34,20 @@
     z-index: 0;
     object-fit: cover;
     object-position: center 43%;
-    transition: opacity .12s linear;
+    transition: opacity .16s ease;
 }
 .hero-portrait-cutout {
     z-index: 0;
     pointer-events: none;
     opacity: 0;
+    transition: opacity .16s ease;
 }
 .hero-portrait.is-cutout .hero-portrait-base { opacity: 0; }
 .hero-portrait-cutout.is-ready { opacity: 1; }
 .hero-portrait-reveal {
     z-index: 1;
     pointer-events: none;
-    mix-blend-mode: normal;
+    opacity: 1;
 }
 @media (max-width: 980px) {
     .page-main > .hero .hero-stage {
@@ -66,14 +67,17 @@
         max-width: 470px;
     }
     .hero-main-copy { order: 1; }
-    .hero-portrait.is-mobile-helmet .hero-portrait-base { opacity: 0; }
-    .hero-portrait.is-mobile-helmet .hero-portrait-cutout { opacity: 1; }
-    .hero-portrait.is-mobile-helmet .hero-portrait-reveal { z-index: 2; }
+    /* Never flash the face while the helmet assets are loading. */
+    .hero-portrait-base,
+    .hero-portrait-cutout { opacity: 0; }
+    .hero-portrait.is-mobile-ready .hero-portrait-cutout { opacity: 1; }
+    .hero-portrait-reveal { z-index: 2; }
 }
 @media (max-width: 520px) {
     .page-main > .hero .hero-stage { gap: 8px; }
     .hero-portrait { width: min(100%, 420px); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .hero-portrait-reveal { display: none; }
+    .hero-portrait-base,
+    .hero-portrait-cutout { transition: none; }
 }
