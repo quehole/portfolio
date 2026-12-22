@@ -7,12 +7,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const footer = document.querySelector("footer");
   const isCasePage = document.querySelector(".case-main, .team-main");
-  if (footer && isCasePage && !footer.classList.contains("site-footer") && !footer.querySelector(".site-policy-links")) {
-    const links = document.createElement("nav");
-    links.className = "site-policy-links";
-    links.setAttribute("aria-label", "Legal");
-    links.innerHTML = '<a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a>';
-    footer.append(links);
+  if (footer && isCasePage && !footer.classList.contains("site-footer")) {
+    const missingPolicyLinks = [
+      ...(!footer.querySelector('a[href="/privacy"], a[href="/privacy/"]') ? [{ href: "/privacy", label: "PRIVACY" }] : []),
+      ...(!footer.querySelector('a[href="/terms"], a[href="/terms/"]') ? [{ href: "/terms", label: "TERMS" }] : [])
+    ];
+    if (missingPolicyLinks.length) {
+      const links = footer.querySelector(".site-policy-links") || document.createElement("nav");
+      links.className = "site-policy-links";
+      links.setAttribute("aria-label", "Legal");
+      missingPolicyLinks.forEach(({ href, label }) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        links.append(link);
+      });
+      if (!links.isConnected) footer.append(links);
+    }
   }
 
   if (isCasePage && !document.querySelector(".mobile-contact-cta")) {

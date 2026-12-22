@@ -22,7 +22,7 @@ const APP_SHELL = [
   "/js/activity.js",
   "/js/palette.js",
   "/js/sidebar.js",
-  "/js/site-extras.js?v=consent-4",
+  "/js/site-extras.js?v=legal-links-2",
   "/js/ui-polish.js",
   "/assets/logo.svg",
   "/manifest.webmanifest"
