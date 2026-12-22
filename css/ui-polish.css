@@ -852,3 +852,67 @@ body[data-page="work"] .project-os-actions a:hover{color:var(--color-accent,#ff6
 @media(max-width:620px){.page-main>.section{padding-block:62px}.page-main>.section>.section-header{grid-template-columns:2px max-content minmax(0,1fr);gap:10px;margin-bottom:25px}.page-main>.section>.section-header h2{font-size:17px}.page-main>.hero .hero-statement{font-size:clamp(3.05rem,13.2vw,4.2rem);line-height:.93;letter-spacing:-.078em}.page-main>.hero .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.page-main>.hero .hero-actions .button{min-width:0;width:100%;min-height:48px;padding-inline:12px}.page-main>.hero .hero-actions .button-primary{grid-column:1/-1}.home-focus-grid,.beyond-grid{grid-template-columns:minmax(0,1fr);gap:9px}.beyond-card:last-child{grid-column:auto}.home-focus-card,.beyond-card,.beyond-card:last-child{min-height:0;padding:21px}.home-focus-card h3,.beyond-card h3{margin-top:17px}.home-activity-layout{gap:10px}.home-activity-presence .presence-card{grid-template-columns:minmax(0,1fr)}.activity-feed-home .activity-item{grid-template-columns:58px minmax(0,1fr);gap:9px;padding:14px 0}.simple-contact-actions{align-items:stretch;flex-direction:column}.simple-contact-actions .contact-primary-action{width:100%}body[data-page="work"] .project-explorer-grid{grid-template-columns:minmax(0,1fr)}body[data-page="work"] .project-os-card{min-height:0}}
 @media(pointer:coarse) and (max-width:850px){.site-nav .nav-right>.theme-toggle,.site-nav .nav-right>.command-trigger,.site-nav .nav-right>.sound-control .sound-toggle,.site-nav .nav-right>#sidebar-toggle.sidebar-toggle{flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}}
 @media(prefers-reduced-motion:reduce){.home-focus-card,.beyond-card,body[data-page="work"] .project-os-card,.home-work-row{transition:none!important}.home-focus-card:hover,.beyond-card:hover,body[data-page="work"] .project-os-card:hover{transform:none}}
+
+/* Keep the featured-work list readable when the desktop preview no longer fits. */
+@media (max-width: 980px) {
+  .home-work-showcase {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+  .home-work-preview {
+    display: none !important;
+  }
+  .home-work-row {
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr) 76px 24px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+  .home-work-copy {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    align-items: flex-start;
+  }
+  .home-work-category,
+  .home-work-copy strong,
+  .home-work-description,
+  .home-work-copy small {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .home-work-mobile-preview {
+    display: block;
+    width: 76px;
+    height: 66px;
+    object-fit: contain;
+    padding: 4px;
+    border: 1px solid var(--line-soft);
+    background: var(--surface);
+  }
+}
+@media (max-width: 620px) {
+  .home-work-row {
+    grid-template-columns: 20px minmax(0, 1fr) 58px 20px;
+    gap: 8px;
+    min-height: 112px;
+    padding: 15px 2px;
+  }
+  .home-work-mobile-preview {
+    width: 58px;
+    height: 58px;
+  }
+  .home-work-index { font-size: 8px; }
+  .home-work-description { display: none; }
+  .home-work-copy small {
+    max-width: 100%;
+    font-size: 7px;
+    overflow-wrap: anywhere;
+  }
+}
