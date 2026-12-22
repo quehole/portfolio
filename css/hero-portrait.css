@@ -157,6 +157,11 @@
     outline-offset: 5px;
     border-radius: 24px;
 }
+.hero-visor-toggle:focus-visible .hero-visor-surface {
+    transform: translate3d(0, -205%, 0) rotate(-2deg) scaleX(.96);
+    opacity: .08;
+    filter: blur(2px);
+}
 .hero-portrait.is-revealed .hero-visor-surface {
     transform: translate3d(0, -205%, 0) rotate(-2deg) scaleX(.96);
     opacity: .08;
