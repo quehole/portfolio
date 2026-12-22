@@ -1,26 +1,69 @@
-/* Homepage portrait with a liquid-masked helmet reveal. */
+/* Homepage hero portrait: integrated cutout with pointer-painted helmet reveal. */
 .page-main > .hero .hero-stage {
-    grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
     align-items: center;
     gap: clamp(24px, 4vw, 64px);
+    max-width: 1180px;
 }
+
+.page-main > .hero .hero-main-copy {
+    position: relative;
+    z-index: 2;
+    order: 1;
+    min-width: 0;
+}
+
 .hero-portrait {
     position: relative;
     isolation: isolate;
-    width: min(100%, 590px);
-    max-width: 590px;
+    display: block;
+    order: 2;
+    width: min(100%, 560px);
+    max-width: 560px;
     aspect-ratio: 3 / 4;
     justify-self: end;
     align-self: center;
-    overflow: hidden;
-    background: #08090b;
+    overflow: visible;
+    background: transparent;
     border: 0;
     border-radius: 0;
     box-shadow: none;
     padding: 0;
     margin: 0;
     touch-action: pan-y;
+    filter: drop-shadow(0 22px 44px rgba(var(--rgb-shadow), .18));
 }
+
+/* A quiet ambient tint ties the cutout into Quefolio's navy and coral palette. */
+.hero-portrait::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 10% 2% 12%;
+    pointer-events: none;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 54% 42%, rgba(255, 107, 91, .105), transparent 62%),
+        radial-gradient(ellipse at 48% 58%, rgba(var(--rgb-text), .055), transparent 72%);
+    filter: blur(38px);
+    opacity: .88;
+}
+
+.hero-portrait::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 72% 0 0;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 33, 61, 0),
+        rgba(20, 33, 61, .52) 58%,
+        var(--bg) 100%
+    );
+}
+
 .hero-portrait-base,
 .hero-portrait-cutout,
 .hero-portrait-reveal {
@@ -30,54 +73,106 @@
     width: 100%;
     height: 100%;
 }
+
 .hero-portrait-base {
     z-index: 0;
     object-fit: cover;
     object-position: center 43%;
-    transition: opacity .16s ease;
+    transition: opacity .18s ease;
 }
+
 .hero-portrait-cutout {
     z-index: 0;
     pointer-events: none;
     opacity: 0;
-    transition: opacity .16s ease;
+    transition: opacity .18s ease;
 }
+
 .hero-portrait.is-cutout .hero-portrait-base { opacity: 0; }
 .hero-portrait-cutout.is-ready { opacity: 1; }
+
 .hero-portrait-reveal {
     z-index: 1;
     pointer-events: none;
     opacity: 1;
 }
+
 @media (max-width: 980px) {
     .page-main > .hero .hero-stage {
-        grid-template-columns: minmax(0, 1fr) minmax(260px, .82fr);
-        gap: 26px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(250px, .82fr);
+        gap: 28px;
     }
 }
-@media (max-width: 760px) {
+
+@media (max-width: 850px) {
+    .page-main > .hero {
+        min-height: auto;
+    }
+
     .page-main > .hero .hero-stage {
         grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
+        gap: 18px;
     }
+
+    .page-main > .hero .hero-main-copy {
+        order: 1;
+        width: 100%;
+        max-width: 760px;
+    }
+
     .hero-portrait {
-        order: -1;
+        order: 2;
         justify-self: center;
-        width: min(100%, 470px);
-        max-width: 470px;
+        align-self: center;
+        width: min(72vw, 340px);
+        max-width: 340px;
+        margin: 8px auto 0;
     }
-    .hero-main-copy { order: 1; }
-    /* Never flash the face while the helmet assets are loading. */
+
+    /* Keep the concealed helmet visible while never exposing the face on first paint. */
     .hero-portrait-base,
-    .hero-portrait-cutout { opacity: 0; }
-    .hero-portrait.is-mobile-ready .hero-portrait-cutout { opacity: 1; }
-    .hero-portrait-reveal { z-index: 2; }
+    .hero-portrait-cutout {
+        opacity: 0;
+    }
+
+    .hero-portrait.is-mobile-ready .hero-portrait-cutout {
+        opacity: 1;
+    }
+
+    .hero-portrait-reveal {
+        z-index: 2;
+    }
+
+    .hero-portrait::before {
+        inset: 12% 4% 15%;
+        opacity: .58;
+        filter: blur(32px);
+    }
+
+    .hero-portrait::after {
+        inset: 76% 0 0;
+        background: linear-gradient(to bottom, rgba(20,33,61,0), var(--bg) 100%);
+    }
 }
+
 @media (max-width: 520px) {
-    .page-main > .hero .hero-stage { gap: 8px; }
-    .hero-portrait { width: min(100%, 420px); }
+    .page-main > .hero .hero-stage {
+        gap: 14px;
+    }
+
+    .hero-portrait {
+        width: min(68vw, 292px);
+        margin-top: 14px;
+    }
+
+    .hero-portrait::before {
+        filter: blur(26px);
+    }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .hero-portrait-base,
-    .hero-portrait-cutout { transition: none; }
+    .hero-portrait-cutout {
+        transition: none;
+    }
 }
