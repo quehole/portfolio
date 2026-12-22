@@ -1,7 +1,7 @@
 "use strict";
 
-const STATIC_CACHE = "quefolio-static-v7";
-const RUNTIME_CACHE = "quefolio-runtime-v7";
+const STATIC_CACHE = "quefolio-static-v8";
+const RUNTIME_CACHE = "quefolio-runtime-v8";
 const APP_SHELL = [
   "/",
   "/index.html",

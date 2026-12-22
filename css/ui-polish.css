@@ -916,3 +916,44 @@ body[data-page="work"] .project-os-actions a:hover{color:var(--color-accent,#ff6
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Final UX pass: keep project context visible and make keyboard focus unmistakable. */
+@media (max-width: 620px) {
+  .home-work-description {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .home-work-row {
+    min-height: 126px;
+    align-items: center;
+  }
+
+  .home-work-copy small {
+    margin-top: 7px;
+    font-size: 7px;
+    letter-spacing: .045em;
+  }
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent, #e879f9);
+  outline-offset: 4px;
+}
+
+:where(.home-work-row, .home-focus-card, .beyond-card, .project-os-card) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, input, select, textarea, summary, [tabindex]) {
+    scroll-behavior: auto !important;
+  }
+}

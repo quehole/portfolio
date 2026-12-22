@@ -566,6 +566,16 @@ if (!experienceStyles.includes("--qf-ease-standard") ||
   errors.push("Shared UI design tokens must keep motion, surfaces, and accents consistent.");
 }
 
+
+if (!homePage.includes('class="home-work-index">01</span>') ||
+    !homePage.includes('class="home-work-index">04</span>')) {
+  errors.push("Featured project numbering must follow the visible homepage order.");
+}
+if (!experienceStyles.includes(".home-work-description") ||
+    !experienceStyles.includes("focus-visible")) {
+  errors.push("Mobile project context and visible keyboard focus must be preserved.");
+}
+
 const serviceWorker = await readText("sw.js");
 if (!serviceWorker.includes("offline.html") || !serviceWorker.includes('addEventListener("fetch"') || !serviceWorker.includes("quefolio-static")) {
   errors.push("Service worker must cache the offline fallback and a versioned app shell.");
