@@ -26,6 +26,8 @@
         { title: "Gaming", description: "Open gaming profiles and achievements", key: "G E", action: () => location.href = pageUrl("gaming") },
         { title: "Arcade", description: "Play the Quefolio mini games", key: "↗", action: () => location.href = rootUrl("arcade") },
         { title: "Work", description: "Browse projects and case studies", key: "G P", action: () => location.href = pageUrl("work") },
+        { title: "Project Constellation", description: "Explore project case files as a connected map", key: "↗", action: () => location.href = pageUrl("work", "#project-explorer-grid") },
+        { title: "Personal Archive", description: "Browse dated milestones and historical records", key: "↗", action: () => location.href = rootUrl("archive") },
         { title: "Command Line", description: "Open the interactive terminal", key: "G T", action: () => { location.href = pageUrl("lab", "#terminal"); } },
         { title: "GitHub Activity", description: "View public repositories and contribution history", key: "G H", action: () => location.href = pageUrl("activity", "#github") },
         { title: "Lab / Experiments", description: "Open the experimental workbench", key: "G L", action: () => location.href = pageUrl("lab") },
