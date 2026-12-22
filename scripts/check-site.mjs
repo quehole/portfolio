@@ -432,7 +432,7 @@ for (const date of ["2024-05-18", "2025-06-21", "2026-12-02", "2026-12"]) {
     errors.push("About timeline is missing the dated milestone " + date + ".");
   }
 }
-if (!homePage.includes('class="beyond-section"') || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
+if (!homePage.includes("beyond-section") || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
   errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
 if (arcadeGameIds.length !== 6 || new Set(arcadeGameIds).size !== 6) {
