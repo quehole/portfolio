@@ -1,178 +1,223 @@
-/* Homepage hero portrait: integrated cutout with pointer-painted helmet reveal. */
+/* Integrated hero portrait and helmet reveal. */
+.page-main > .hero { overflow: clip; }
+.page-main > .hero > .hero-copy { width: 100%; max-width: none; }
+
 .page-main > .hero .hero-stage {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(300px, .96fr);
     align-items: center;
-    gap: clamp(24px, 4vw, 64px);
+    gap: clamp(32px, 5.2vw, 82px);
+    width: 100%;
     max-width: 1180px;
+    margin-inline: auto;
 }
-
 .page-main > .hero .hero-main-copy {
     position: relative;
     z-index: 2;
     order: 1;
+    width: 100%;
+    max-width: 660px;
     min-width: 0;
 }
+.page-main > .hero .hero-overline {
+    margin-bottom: clamp(24px, 4vh, 40px);
+    letter-spacing: .065em;
+}
+.page-main > .hero .hero-statement {
+    max-width: 720px;
+    font-size: clamp(3.9rem, 6.7vw, 7.2rem);
+    line-height: .9;
+    letter-spacing: -.078em;
+}
+.page-main > .hero .hero-statement span {
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: color-mix(in srgb, var(--text) 68%, transparent);
+}
+.page-main > .hero .hero-role {
+    margin-top: clamp(24px, 3.2vh, 36px);
+    font-size: 14px;
+}
+.page-main > .hero .hero-description {
+    max-width: 540px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+.page-main > .hero .hero-actions {
+    margin-top: 28px;
+    gap: 10px;
+}
+.page-main > .hero .hero-actions .button {
+    min-height: 46px;
+    padding-inline: 16px;
+}
+.page-main > .hero .hero-signature { margin-top: 30px; }
 
 .hero-portrait {
     position: relative;
     isolation: isolate;
     display: block;
     order: 2;
-    width: min(100%, 560px);
-    max-width: 560px;
+    width: min(100%, 520px);
+    max-width: 520px;
     aspect-ratio: 3 / 4;
     justify-self: end;
     align-self: center;
     overflow: visible;
-    background: transparent;
+    margin: 0 -1.5% 0 0;
+    padding: 0;
     border: 0;
     border-radius: 0;
+    background: transparent;
     box-shadow: none;
-    padding: 0;
-    margin: 0;
     touch-action: pan-y;
-    filter: drop-shadow(0 22px 44px rgba(var(--rgb-shadow), .18));
+    -webkit-tap-highlight-color: transparent;
 }
-
-/* A quiet ambient tint ties the cutout into Quefolio's navy and coral palette. */
 .hero-portrait::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 10% 2% 12%;
+    inset: 13% 3% 12%;
     pointer-events: none;
     border-radius: 50%;
     background:
-        radial-gradient(ellipse at 54% 42%, rgba(255, 107, 91, .105), transparent 62%),
-        radial-gradient(ellipse at 48% 58%, rgba(var(--rgb-text), .055), transparent 72%);
-    filter: blur(38px);
-    opacity: .88;
+        radial-gradient(ellipse at 58% 37%, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 58%),
+        radial-gradient(ellipse at 43% 62%, color-mix(in srgb, var(--text) 7%, transparent), transparent 68%);
+    filter: blur(44px);
+    opacity: .85;
 }
-
 .hero-portrait::after {
     content: "";
     position: absolute;
-    z-index: 4;
-    inset: 72% 0 0;
+    z-index: 5;
+    inset: 77% -2% -1%;
     pointer-events: none;
-    background: linear-gradient(
-        to bottom,
-        rgba(var(--rgb-shadow), 0),
-        rgba(var(--rgb-shadow), .52) 58%,
-        var(--bg) 100%
-    );
+    background: linear-gradient(to bottom, transparent, var(--bg) 95%);
+    opacity: .9;
 }
-
+.hero-portrait-source,
+.hero-helmet-source {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    inset: auto auto 0 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
 .hero-portrait-base,
-.hero-portrait-cutout,
+.hero-portrait-shell,
+.hero-portrait-visor,
 .hero-portrait-reveal {
     position: absolute;
     inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-}
-
-.hero-portrait-base {
-    z-index: 0;
-    object-fit: cover;
-    object-position: center 43%;
-    transition: opacity .18s ease;
-}
-
-.hero-portrait-cutout {
-    z-index: 0;
+    max-width: none;
     pointer-events: none;
     opacity: 0;
-    transition: opacity .18s ease;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
+.hero-portrait-base { z-index: 0; }
+.hero-portrait-visor { z-index: 1; }
+.hero-portrait-shell { z-index: 2; }
+.hero-portrait-reveal { z-index: 3; }
 
-.hero-portrait.is-cutout .hero-portrait-base { opacity: 0; }
-.hero-portrait-cutout.is-ready { opacity: 1; }
+.hero-portrait.is-desktop-ready .hero-portrait-base,
+.hero-portrait.is-mobile-ready .hero-portrait-base { opacity: 1; }
+.hero-portrait.is-desktop-ready .hero-portrait-reveal { opacity: 1; }
+.hero-portrait.is-mobile-ready .hero-portrait-shell,
+.hero-portrait.is-mobile-ready .hero-portrait-visor { opacity: 1; }
 
-.hero-portrait-reveal {
-    z-index: 1;
-    pointer-events: none;
-    opacity: 1;
-}
-
-@media (max-width: 980px) {
+@media (max-width: 1050px) {
     .page-main > .hero .hero-stage {
-        grid-template-columns: minmax(0, 1.05fr) minmax(250px, .82fr);
-        gap: 28px;
+        grid-template-columns: minmax(0, 1fr) minmax(270px, .78fr);
+        gap: 30px;
     }
+    .page-main > .hero .hero-statement { font-size: clamp(3.6rem, 7.4vw, 6rem); }
+    .hero-portrait { width: min(100%, 450px); margin-right: -2%; }
 }
 
 @media (max-width: 850px) {
     .page-main > .hero {
         min-height: auto;
+        padding-top: clamp(118px, 16vw, 150px);
+        padding-bottom: 64px;
     }
-
     .page-main > .hero .hero-stage {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
     }
-
     .page-main > .hero .hero-main-copy {
-        order: 1;
+        order: 0;
         width: 100%;
-        max-width: 760px;
+        max-width: 720px;
     }
-
+    .page-main > .hero .hero-statement {
+        max-width: 680px;
+        font-size: clamp(3.6rem, 10.8vw, 6.1rem);
+    }
+    .page-main > .hero .hero-description { max-width: 62ch; }
     .hero-portrait {
-        order: 2;
-        justify-self: center;
+        order: 1;
+        flex: 0 0 auto;
+        width: min(68vw, 286px);
+        max-width: 286px;
+        margin: 24px auto 0;
         align-self: center;
-        width: min(72vw, 340px);
-        max-width: 340px;
-        margin: 8px auto 0;
     }
-
-    /* Keep the concealed helmet visible while never exposing the face on first paint. */
-    .hero-portrait-base,
-    .hero-portrait-cutout {
-        opacity: 0;
-    }
-
-    .hero-portrait.is-mobile-ready .hero-portrait-cutout {
-        opacity: 1;
-    }
-
-    .hero-portrait-reveal {
-        z-index: 2;
-    }
-
     .hero-portrait::before {
-        inset: 12% 4% 15%;
-        opacity: .58;
-        filter: blur(32px);
+        inset: 14% 2% 14%;
+        filter: blur(34px);
+        opacity: .62;
     }
-
     .hero-portrait::after {
-        inset: 76% 0 0;
-        background: linear-gradient(to bottom, rgba(var(--rgb-shadow),0), var(--bg) 100%);
+        inset: 77% -4% -1%;
+        opacity: .92;
     }
 }
 
 @media (max-width: 520px) {
-    .page-main > .hero .hero-stage {
-        gap: 14px;
+    .page-main > .hero { padding-top: 112px; padding-bottom: 54px; }
+    .page-main > .hero .hero-stage { gap: 0; }
+    .page-main > .hero .hero-overline {
+        margin-bottom: 22px;
+        font-size: 9px;
     }
-
+    .page-main > .hero .hero-statement {
+        font-size: clamp(3.25rem, 14.2vw, 4.7rem);
+        line-height: .94;
+        letter-spacing: -.074em;
+    }
+    .page-main > .hero .hero-role { margin-top: 24px; font-size: 13px; }
+    .page-main > .hero .hero-description { font-size: 13px; line-height: 1.8; }
+    .page-main > .hero .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 23px;
+    }
+    .page-main > .hero .hero-actions .button {
+        width: 100%;
+        min-height: 46px;
+        padding-inline: 10px;
+    }
+    .page-main > .hero .hero-signature { margin-top: 22px; font-size: 9px; }
     .hero-portrait {
-        width: min(68vw, 292px);
-        margin-top: 14px;
-    }
-
-    .hero-portrait::before {
-        filter: blur(26px);
+        width: min(66vw, 258px);
+        max-width: 258px;
+        margin-top: 19px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-portrait-base,
-    .hero-portrait-cutout {
-        transition: none;
+    .hero-portrait,
+    .hero-portrait::before,
+    .hero-portrait::after {
+        transition: none !important;
+        animation: none !important;
     }
 }

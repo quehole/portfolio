@@ -2,89 +2,98 @@
     const portrait = document.querySelector("[data-helmet-reveal]");
     if (!portrait) return;
 
-    const baseImage = portrait.querySelector(".hero-portrait-base");
-    const cutoutCanvas = portrait.querySelector(".hero-portrait-cutout");
+    const portraitSource = portrait.querySelector(".hero-portrait-source");
+    const helmetSource = portrait.querySelector(".hero-helmet-source");
+    const baseCanvas = portrait.querySelector(".hero-portrait-base");
+    const shellCanvas = portrait.querySelector(".hero-portrait-shell");
+    const visorCanvas = portrait.querySelector(".hero-portrait-visor");
     const revealCanvas = portrait.querySelector(".hero-portrait-reveal");
-    const cutoutCtx = cutoutCanvas?.getContext("2d", { alpha: true });
-    const revealCtx = revealCanvas?.getContext("2d", { alpha: true });
-    if (!baseImage || !cutoutCanvas || !revealCanvas || !cutoutCtx || !revealCtx) return;
+    if (!portraitSource || !helmetSource || !baseCanvas || !shellCanvas || !visorCanvas || !revealCanvas) return;
 
+    const baseCtx = baseCanvas.getContext("2d", { alpha: true });
+    const shellCtx = shellCanvas.getContext("2d", { alpha: true });
+    const visorCtx = visorCanvas.getContext("2d", { alpha: true });
+    const revealCtx = revealCanvas.getContext("2d", { alpha: true });
     const maskCanvas = document.createElement("canvas");
     const maskCtx = maskCanvas.getContext("2d", { alpha: true });
     const softMaskCanvas = document.createElement("canvas");
     const softMaskCtx = softMaskCanvas.getContext("2d", { alpha: true });
-    const helmetCanvas = document.createElement("canvas");
-    const helmetCtx = helmetCanvas.getContext("2d", { alpha: true });
-    if (!maskCtx || !softMaskCtx || !helmetCtx) return;
-
-    const helmet = new Image();
-    helmet.decoding = "async";
-    helmet.src = portrait.dataset.helmetSrc;
+    if (!baseCtx || !shellCtx || !visorCtx || !revealCtx || !maskCtx || !softMaskCtx) return;
 
     const mobileQuery = window.matchMedia("(max-width: 850px)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const life = 820;
+    const trailLife = reducedMotionQuery.matches ? 0 : 720;
     const points = [];
+
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let frame = 0;
-    let lastPoint = null;
-    let pointer = null;
-    let pointerActive = false;
-    let touchPointer = null;
-    let isMobile = mobileQuery.matches;
-    let helmetReady = false;
-    let portraitReady = false;
     let pixelWidth = 0;
     let pixelHeight = 0;
+    let mobile = mobileQuery.matches;
+    let portraitReady = false;
+    let helmetReady = false;
+    let pointerActive = false;
+    let pointer = null;
+    let lastPoint = null;
+    let touchPointerId = null;
+    let frameId = 0;
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-    const removeLightBackground = (context, w, h) => {
-        if (!w || !h) return;
-        let imageData;
+    const drawCover = (context, image, w, h) => {
+        const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
+        const drawWidth = image.naturalWidth * scale;
+        const drawHeight = image.naturalHeight * scale;
+        context.drawImage(image, (w - drawWidth) / 2, (h - drawHeight) / 2, drawWidth, drawHeight);
+    };
+
+    const removeEdgeBackground = (context, w, h) => {
+        let frame;
         try {
-            imageData = context.getImageData(0, 0, w, h);
+            frame = context.getImageData(0, 0, w, h);
         } catch {
             return;
         }
 
-        const pixels = imageData.data;
-        const total = w * h;
-        const candidate = new Uint8Array(total);
-        const background = new Uint8Array(total);
-        const queue = new Uint32Array(total);
-        const corners = [
+        const pixels = frame.data;
+        const count = w * h;
+        const candidate = new Uint8Array(count);
+        const background = new Uint8Array(count);
+        const queue = new Uint32Array(count);
+        const samples = [
             [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
-            [Math.floor(w / 2), 0], [Math.floor(w / 2), h - 1]
+            [Math.floor(w * .5), 0], [Math.floor(w * .5), h - 1]
         ];
-        let bgR = 0, bgG = 0, bgB = 0;
-        for (const [x, y] of corners) {
-            const p = (y * w + x) * 4;
-            bgR += pixels[p]; bgG += pixels[p + 1]; bgB += pixels[p + 2];
-        }
-        bgR /= corners.length; bgG /= corners.length; bgB /= corners.length;
-        const bgLuma = (bgR + bgG + bgB) / 3;
-        if (bgLuma < 185) return;
 
-        for (let i = 0, p = 0; i < total; i++, p += 4) {
+        let red = 0, green = 0, blue = 0;
+        for (const [x, y] of samples) {
+            const i = (y * w + x) * 4;
+            red += pixels[i];
+            green += pixels[i + 1];
+            blue += pixels[i + 2];
+        }
+
+        red /= samples.length;
+        green /= samples.length;
+        blue /= samples.length;
+        const backgroundLuma = (red + green + blue) / 3;
+        if (backgroundLuma < 178) return;
+
+        for (let i = 0, p = 0; i < count; i++, p += 4) {
+            if (pixels[p + 3] === 0) continue;
             const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
             const luma = (r + g + b) / 3;
-            const colourDistance = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
-            const channelSpread = Math.max(r, g, b) - Math.min(r, g, b);
-            if (luma > Math.max(205, bgLuma - 35) && colourDistance < 66 && channelSpread < 45) {
-                candidate[i] = 1;
-            }
+            const distance = Math.abs(r - red) + Math.abs(g - green) + Math.abs(b - blue);
+            const spread = Math.max(r, g, b) - Math.min(r, g, b);
+            if (luma > Math.max(170, backgroundLuma - 72) && distance < 150 && spread < 62) candidate[i] = 1;
         }
 
-        let read = 0;
-        let write = 0;
+        let read = 0, write = 0;
         const enqueue = (index) => {
-            if (candidate[index] && !background[index]) {
-                background[index] = 1;
-                queue[write++] = index;
-            }
+            if (index < 0 || index >= count || background[index] || !candidate[index]) return;
+            background[index] = 1;
+            queue[write++] = index;
         };
 
         for (let x = 0; x < w; x++) {
@@ -106,7 +115,7 @@
             if (y + 1 < h) enqueue(index + w);
         }
 
-        for (let i = 0, p = 0; i < total; i++, p += 4) {
+        for (let i = 0, p = 0; i < count; i++, p += 4) {
             if (background[i]) {
                 pixels[p + 3] = 0;
                 continue;
@@ -114,168 +123,134 @@
 
             const x = i % w;
             const y = (i - x) / w;
-            const touchesBackground =
+            const edge =
                 (x > 0 && background[i - 1]) ||
                 (x + 1 < w && background[i + 1]) ||
                 (y > 0 && background[i - w]) ||
                 (y + 1 < h && background[i + w]);
-            if (touchesBackground) {
-                const luma = (pixels[p] + pixels[p + 1] + pixels[p + 2]) / 3;
-                if (luma > 170) {
-                    const alpha = 0.72;
-                    pixels[p] = clamp((pixels[p] - bgR * (1 - alpha)) / alpha, 0, 255);
-                    pixels[p + 1] = clamp((pixels[p + 1] - bgG * (1 - alpha)) / alpha, 0, 255);
-                    pixels[p + 2] = clamp((pixels[p + 2] - bgB * (1 - alpha)) / alpha, 0, 255);
-                    pixels[p + 3] = Math.min(pixels[p + 3], 184);
-                }
+
+            if (edge && pixels[p + 3] > 0) {
+                const alpha = .68;
+                pixels[p] = clamp((pixels[p] - red * (1 - alpha)) / alpha, 0, 255);
+                pixels[p + 1] = clamp((pixels[p + 1] - green * (1 - alpha)) / alpha, 0, 255);
+                pixels[p + 2] = clamp((pixels[p + 2] - blue * (1 - alpha)) / alpha, 0, 255);
+                pixels[p + 3] = Math.min(pixels[p + 3], 174);
             }
         }
 
-        context.putImageData(imageData, 0, 0);
+        context.putImageData(frame, 0, 0);
     };
 
-    const updateMobileReadyState = () => {
-        portrait.classList.toggle("is-mobile-helmet", isMobile);
-        portrait.classList.toggle("is-mobile-ready", isMobile && portraitReady && helmetReady);
-    };
-
-    const buildPortraitCutout = () => {
-        if (!baseImage.complete || !baseImage.naturalWidth || !cutoutCanvas.width) return;
-        cutoutCtx.clearRect(0, 0, pixelWidth, pixelHeight);
-        cutoutCtx.drawImage(baseImage, 0, 0, pixelWidth, pixelHeight);
-        removeLightBackground(cutoutCtx, pixelWidth, pixelHeight);
-        portrait.classList.add("is-cutout");
-        cutoutCanvas.classList.add("is-ready");
-        portraitReady = true;
-        updateMobileReadyState();
-    };
-
-    const traceVisor = (context, w, h) => {
+    const traceOpening = (context, w, h) => {
         context.beginPath();
-        context.moveTo(w * 0.29, h * 0.34);
-        context.bezierCurveTo(w * 0.32, h * 0.30, w * 0.41, h * 0.29, w * 0.50, h * 0.29);
-        context.bezierCurveTo(w * 0.60, h * 0.29, w * 0.68, h * 0.30, w * 0.71, h * 0.34);
-        context.bezierCurveTo(w * 0.75, h * 0.42, w * 0.75, h * 0.55, w * 0.70, h * 0.62);
-        context.bezierCurveTo(w * 0.65, h * 0.69, w * 0.59, h * 0.71, w * 0.50, h * 0.72);
-        context.bezierCurveTo(w * 0.41, h * 0.71, w * 0.35, h * 0.69, w * 0.30, h * 0.62);
-        context.bezierCurveTo(w * 0.25, h * 0.55, w * 0.25, h * 0.42, w * 0.29, h * 0.34);
+        context.moveTo(w * .285, h * .405);
+        context.bezierCurveTo(w * .225, h * .425, w * .215, h * .535, w * .245, h * .655);
+        context.bezierCurveTo(w * .265, h * .735, w * .345, h * .805, w * .435, h * .817);
+        context.bezierCurveTo(w * .475, h * .823, w * .525, h * .823, w * .565, h * .817);
+        context.bezierCurveTo(w * .655, h * .805, w * .735, h * .735, w * .755, h * .655);
+        context.bezierCurveTo(w * .785, h * .535, w * .775, h * .425, w * .715, h * .405);
+        context.bezierCurveTo(w * .615, h * .382, w * .385, h * .382, w * .285, h * .405);
         context.closePath();
     };
 
-    const prepareHelmet = () => {
-        if (!helmet.complete || !helmet.naturalWidth || !helmetCanvas.width) return;
-        const w = pixelWidth;
-        const h = pixelHeight;
-        helmetCtx.clearRect(0, 0, w, h);
-        helmetCtx.drawImage(helmet, 0, 0, w, h);
-        removeLightBackground(helmetCtx, w, h);
+    const updateModeState = () => {
+        portrait.classList.toggle("is-mobile-ready", mobile && portraitReady && helmetReady);
+        portrait.classList.toggle("is-desktop-ready", !mobile && portraitReady && helmetReady);
+    };
 
-        // The helmet is a closed visor, not an empty frame. This keeps the face concealed on mobile.
-        helmetCtx.save();
-        traceVisor(helmetCtx, w, h);
-        helmetCtx.clip();
-        const visorGradient = helmetCtx.createLinearGradient(0, h * 0.29, 0, h * 0.72);
-        visorGradient.addColorStop(0, "rgba(24,29,36,0.985)");
-        visorGradient.addColorStop(0.45, "rgba(8,11,15,0.99)");
-        visorGradient.addColorStop(1, "rgba(2,3,5,0.995)");
-        helmetCtx.fillStyle = visorGradient;
-        helmetCtx.fillRect(w * 0.23, h * 0.27, w * 0.54, h * 0.48);
+    const buildPortrait = () => {
+        if (!portraitSource.complete || !portraitSource.naturalWidth || !pixelWidth) return;
+        baseCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        drawCover(baseCtx, portraitSource, pixelWidth, pixelHeight);
+        removeEdgeBackground(baseCtx, pixelWidth, pixelHeight);
+        portraitReady = true;
+        updateModeState();
+    };
 
-        const leftReflection = helmetCtx.createLinearGradient(w * 0.25, 0, w * 0.39, 0);
-        leftReflection.addColorStop(0, "rgba(255,255,255,0.02)");
-        leftReflection.addColorStop(0.45, "rgba(220,232,245,0.16)");
-        leftReflection.addColorStop(1, "rgba(255,255,255,0)");
-        helmetCtx.fillStyle = leftReflection;
-        helmetCtx.fillRect(w * 0.25, h * 0.30, w * 0.16, h * 0.42);
+    const buildHelmet = () => {
+        if (!helmetSource.complete || !helmetSource.naturalWidth || !pixelWidth) return;
+        shellCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        drawCover(shellCtx, helmetSource, pixelWidth, pixelHeight);
+        removeEdgeBackground(shellCtx, pixelWidth, pixelHeight);
 
-        const rightReflection = helmetCtx.createLinearGradient(w * 0.67, 0, w * 0.75, 0);
-        rightReflection.addColorStop(0, "rgba(255,255,255,0)");
-        rightReflection.addColorStop(0.65, "rgba(220,232,245,0.08)");
-        rightReflection.addColorStop(1, "rgba(255,255,255,0.015)");
-        helmetCtx.fillStyle = rightReflection;
-        helmetCtx.fillRect(w * 0.66, h * 0.32, w * 0.10, h * 0.34);
-        helmetCtx.restore();
-
-        helmetCtx.save();
-        traceVisor(helmetCtx, w, h);
-        helmetCtx.strokeStyle = "rgba(205,215,227,0.36)";
-        helmetCtx.lineWidth = Math.max(1, dpr * 1.15);
-        helmetCtx.stroke();
-        helmetCtx.restore();
+        shellCtx.save();
+        shellCtx.globalCompositeOperation = "destination-out";
+        traceOpening(shellCtx, pixelWidth, pixelHeight);
+        shellCtx.fill();
+        shellCtx.restore();
 
         helmetReady = true;
-        updateMobileReadyState();
-        requestRender();
+        updateModeState();
+        scheduleRender();
     };
 
     const resize = () => {
         const rect = portrait.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
+
         width = rect.width;
         height = rect.height;
         dpr = Math.min(window.devicePixelRatio || 1, 1.35);
         const nextWidth = Math.round(width * dpr);
         const nextHeight = Math.round(height * dpr);
-        const dimensionsChanged = nextWidth !== pixelWidth || nextHeight !== pixelHeight;
-        if (dimensionsChanged) {
+        const changed = nextWidth !== pixelWidth || nextHeight !== pixelHeight;
+
+        if (changed) {
             pixelWidth = nextWidth;
             pixelHeight = nextHeight;
-            cutoutCanvas.width = pixelWidth;
-            cutoutCanvas.height = pixelHeight;
-            revealCanvas.width = pixelWidth;
-            revealCanvas.height = pixelHeight;
-            maskCanvas.width = pixelWidth;
-            maskCanvas.height = pixelHeight;
-            softMaskCanvas.width = pixelWidth;
-            softMaskCanvas.height = pixelHeight;
-            helmetCanvas.width = pixelWidth;
-            helmetCanvas.height = pixelHeight;
+            for (const canvas of [baseCanvas, shellCanvas, visorCanvas, revealCanvas, maskCanvas, softMaskCanvas]) {
+                canvas.width = pixelWidth;
+                canvas.height = pixelHeight;
+            }
             portraitReady = false;
             helmetReady = false;
+            points.length = 0;
         }
 
-        if (!portraitReady && baseImage.complete && baseImage.naturalWidth) buildPortraitCutout();
-        if (!helmetReady && helmet.complete && helmet.naturalWidth) prepareHelmet();
+        if (!portraitReady && portraitSource.complete && portraitSource.naturalWidth) buildPortrait();
+        if (!helmetReady && helmetSource.complete && helmetSource.naturalWidth) buildHelmet();
+        updateModeState();
     };
 
-    const addPoint = (x, y, born = performance.now()) => {
-        points.push({ x: x * dpr, y: y * dpr, born });
-        if (points.length > 90) points.splice(0, points.length - 90);
+    const addPoint = (x, y, time) => {
+        points.push({ x: x * dpr, y: y * dpr, time });
+        if (points.length > 110) points.splice(0, points.length - 110);
     };
 
     const addSegment = (x, y) => {
+        const now = performance.now();
         if (!lastPoint) {
-            addPoint(x, y);
+            addPoint(x, y, now);
             lastPoint = { x, y };
-            requestRender();
             return;
         }
 
         const dx = x - lastPoint.x;
         const dy = y - lastPoint.y;
         const distance = Math.hypot(dx, dy);
-        const steps = Math.max(1, Math.ceil(distance / 8));
-        const now = performance.now();
+        const steps = Math.max(1, Math.ceil(distance / 7));
         for (let i = 1; i <= steps; i++) {
             const t = i / steps;
             addPoint(lastPoint.x + dx * t, lastPoint.y + dy * t, now);
         }
         lastPoint = { x, y };
-        requestRender();
     };
 
-    const drawOrganicBlob = (x, y, angle, now, radiusX, radiusY) => {
+    const drawOrganicBrush = (x, y, angle, time) => {
         const vertices = [];
         const count = 48;
-        const phase = now * 0.0022;
+        const phase = time * .0014;
+
         for (let i = 0; i < count; i++) {
             const a = (i / count) * Math.PI * 2;
-            const wave = 1 + 0.075 * Math.sin(a * 3 + phase) + 0.035 * Math.cos(a * 5 - phase * 0.8);
-            const ex = Math.cos(a) * radiusX * wave;
-            const ey = Math.sin(a) * radiusY * (1 + 0.06 * Math.sin(a * 2 - phase));
+            const wave = 1 + .055 * Math.sin(a * 3 + phase) + .028 * Math.cos(a * 5 - phase);
+            const rx = 70 * dpr * wave;
+            const ry = 57 * dpr * (1 + .045 * Math.sin(a * 2 - phase));
+            const px = Math.cos(a) * rx;
+            const py = Math.sin(a) * ry;
             vertices.push({
-                x: x + ex * Math.cos(angle) - ey * Math.sin(angle),
-                y: y + ex * Math.sin(angle) + ey * Math.cos(angle)
+                x: x + px * Math.cos(angle) - py * Math.sin(angle),
+                y: y + px * Math.sin(angle) + py * Math.cos(angle)
             });
         }
 
@@ -292,85 +267,105 @@
         maskCtx.fill();
     };
 
-    const drawLiquidMask = (now) => {
+    const buildSoftMask = (now) => {
         maskCtx.clearRect(0, 0, pixelWidth, pixelHeight);
-        const active = [];
+
         for (let i = points.length - 1; i >= 0; i--) {
-            const point = points[i];
-            const age = now - point.born;
-            if (age >= life) points.splice(i, 1);
-            else active.unshift({ ...point, age });
+            if (now - points[i].time > trailLife) points.splice(i, 1);
         }
 
-        if (active.length > 1) {
-            const newestAge = active[active.length - 1].age;
-            const tailFade = Math.pow(1 - newestAge / life, 0.7);
+        if (points.length > 1 && trailLife > 0) {
+            const newest = points[points.length - 1];
+            const fade = Math.pow(clamp(1 - (now - newest.time) / trailLife, 0, 1), .72);
             maskCtx.save();
-            maskCtx.globalAlpha = 0.56 * tailFade;
+            maskCtx.globalAlpha = .7 * fade;
             maskCtx.strokeStyle = "#fff";
-            maskCtx.lineWidth = 72 * dpr;
+            maskCtx.lineWidth = 78 * dpr;
             maskCtx.lineCap = "round";
             maskCtx.lineJoin = "round";
             maskCtx.beginPath();
-            maskCtx.moveTo(active[0].x, active[0].y);
-            for (let i = 1; i < active.length - 1; i++) {
-                const current = active[i];
-                const next = active[i + 1];
-                const midX = (current.x + next.x) * 0.5;
-                const midY = (current.y + next.y) * 0.5;
-                maskCtx.quadraticCurveTo(current.x, current.y, midX, midY);
+            maskCtx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length - 1; i++) {
+                const a = points[i];
+                const b = points[i + 1];
+                maskCtx.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2);
             }
-            const last = active[active.length - 1];
+            const last = points[points.length - 1];
             maskCtx.lineTo(last.x, last.y);
             maskCtx.stroke();
             maskCtx.restore();
         }
 
         if (pointerActive && pointer) {
-            const stretch = clamp(pointer.speed / 2.8, 0, 0.32);
-            const radiusX = (76 + stretch * 28) * dpr;
-            const radiusY = (62 - stretch * 7) * dpr;
             maskCtx.save();
             maskCtx.fillStyle = "#fff";
-            drawOrganicBlob(pointer.x * dpr, pointer.y * dpr, pointer.angle, now, radiusX, radiusY);
-            maskCtx.restore();
-        } else if (active.length) {
-            const last = active[active.length - 1];
-            const ageFade = Math.pow(1 - last.age / life, 0.8);
-            maskCtx.save();
-            maskCtx.globalAlpha = ageFade;
-            maskCtx.fillStyle = "#fff";
-            drawOrganicBlob(last.x, last.y, 0, now, 60 * dpr, 48 * dpr);
+            drawOrganicBrush(pointer.x * dpr, pointer.y * dpr, pointer.angle, now);
             maskCtx.restore();
         }
 
         softMaskCtx.clearRect(0, 0, pixelWidth, pixelHeight);
         softMaskCtx.save();
-        softMaskCtx.filter = `blur(${7 * dpr}px)`;
+        softMaskCtx.filter = "blur(" + (7 * dpr) + "px)";
         softMaskCtx.drawImage(maskCanvas, 0, 0);
         softMaskCtx.restore();
     };
 
-    const render = (now) => {
-        frame = 0;
-        if (!pixelWidth || !pixelHeight || !helmetReady) return;
-        drawLiquidMask(now);
+    const drawMobileVisor = () => {
+        visorCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        visorCtx.save();
+        traceOpening(visorCtx, pixelWidth, pixelHeight);
+        visorCtx.clip();
 
-        revealCtx.clearRect(0, 0, pixelWidth, pixelHeight);
-        revealCtx.globalCompositeOperation = "source-over";
-        revealCtx.drawImage(helmetCanvas, 0, 0);
-        revealCtx.globalCompositeOperation = isMobile ? "destination-out" : "destination-in";
-        revealCtx.drawImage(softMaskCanvas, 0, 0);
-        revealCtx.globalCompositeOperation = "source-over";
+        const gradient = visorCtx.createLinearGradient(0, pixelHeight * .39, 0, pixelHeight * .83);
+        gradient.addColorStop(0, "rgba(3, 7, 13, .985)");
+        gradient.addColorStop(.52, "rgba(5, 10, 18, .995)");
+        gradient.addColorStop(1, "rgba(12, 18, 29, .995)");
+        visorCtx.fillStyle = gradient;
+        visorCtx.fillRect(0, pixelHeight * .37, pixelWidth, pixelHeight * .49);
 
-        if (pointerActive || points.length) requestRender();
+        const reflection = visorCtx.createLinearGradient(0, pixelHeight * .42, pixelWidth, pixelHeight * .58);
+        reflection.addColorStop(0, "rgba(255,255,255,0)");
+        reflection.addColorStop(.32, "rgba(244,237,224,.075)");
+        reflection.addColorStop(.68, "rgba(255,107,91,.055)");
+        reflection.addColorStop(1, "rgba(255,255,255,0)");
+        visorCtx.strokeStyle = reflection;
+        visorCtx.lineWidth = Math.max(1, dpr * 1.5);
+        visorCtx.beginPath();
+        visorCtx.moveTo(pixelWidth * .27, pixelHeight * .48);
+        visorCtx.quadraticCurveTo(pixelWidth * .5, pixelHeight * .44, pixelWidth * .73, pixelHeight * .48);
+        visorCtx.stroke();
+        visorCtx.restore();
+
+        visorCtx.globalCompositeOperation = "destination-out";
+        visorCtx.drawImage(softMaskCanvas, 0, 0);
+        visorCtx.globalCompositeOperation = "source-over";
     };
 
-    function requestRender() {
-        if (!frame) frame = requestAnimationFrame(render);
+    const render = (now) => {
+        frameId = 0;
+        if (!portraitReady || !helmetReady || !pixelWidth || !pixelHeight) return;
+        buildSoftMask(now);
+
+        if (mobile) {
+            drawMobileVisor();
+            revealCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        } else {
+            revealCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+            revealCtx.drawImage(shellCanvas, 0, 0);
+            revealCtx.globalCompositeOperation = "destination-in";
+            revealCtx.drawImage(softMaskCanvas, 0, 0);
+            revealCtx.globalCompositeOperation = "source-over";
+            visorCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        }
+
+        if (!pointerActive && points.length && trailLife) scheduleRender();
+    };
+
+    function scheduleRender() {
+        if (!frameId) frameId = requestAnimationFrame(render);
     }
 
-    const getLocalPoint = (event) => {
+    const localPoint = (event) => {
         const rect = portrait.getBoundingClientRect();
         return {
             x: clamp(event.clientX - rect.left, 0, rect.width),
@@ -379,98 +374,91 @@
     };
 
     const updatePointer = (event) => {
-        const local = getLocalPoint(event);
+        const local = localPoint(event);
         const previous = pointer;
         const dx = previous ? local.x - previous.x : 0;
         const dy = previous ? local.y - previous.y : 0;
-        const distance = Math.hypot(dx, dy);
         pointer = {
             ...local,
-            angle: distance > 0.5 ? Math.atan2(dy, dx) : (previous?.angle || 0),
-            speed: distance
+            angle: Math.hypot(dx, dy) > .5 ? Math.atan2(dy, dx) : (previous?.angle || 0)
         };
         addSegment(local.x, local.y);
-        requestRender();
+        scheduleRender();
     };
 
     portrait.addEventListener("pointerenter", (event) => {
-        if (isMobile || reducedMotionQuery.matches || event.pointerType !== "mouse") return;
+        if (mobile || event.pointerType !== "mouse") return;
         pointerActive = true;
+        pointer = null;
+        lastPoint = null;
         updatePointer(event);
     }, { passive: true });
 
     portrait.addEventListener("pointermove", (event) => {
-        if (reducedMotionQuery.matches) return;
-        if (event.pointerType === "touch") {
-            if (touchPointer !== event.pointerId) return;
-        } else if (event.pointerType !== "mouse" || isMobile) {
+        if (mobile) {
+            if (event.pointerType !== "touch" || touchPointerId !== event.pointerId) return;
+        } else if (event.pointerType !== "mouse" || !pointerActive) {
             return;
         }
-        pointerActive = true;
         updatePointer(event);
     }, { passive: true });
 
     portrait.addEventListener("pointerdown", (event) => {
-        if (reducedMotionQuery.matches || (event.pointerType !== "touch" && event.pointerType !== "pen")) return;
-        touchPointer = event.pointerId;
+        if (!mobile || (event.pointerType !== "touch" && event.pointerType !== "pen")) return;
+        touchPointerId = event.pointerId;
         pointerActive = true;
+        pointer = null;
         lastPoint = null;
+        points.length = 0;
         updatePointer(event);
     }, { passive: true });
 
-    const endPointer = (event) => {
-        if (touchPointer === event.pointerId) touchPointer = null;
-        if (event.pointerType === "touch" || event.pointerType === "pen") pointerActive = false;
-        if (event.pointerType === "mouse") pointerActive = false;
+    const stopPointer = (event) => {
+        if (event.pointerType === "touch" || event.pointerType === "pen") {
+            if (touchPointerId !== event.pointerId) return;
+            touchPointerId = null;
+        }
+        pointerActive = false;
+        pointer = null;
         lastPoint = null;
-        requestRender();
+        scheduleRender();
     };
-    portrait.addEventListener("pointerup", endPointer, { passive: true });
-    portrait.addEventListener("pointercancel", endPointer, { passive: true });
+
+    portrait.addEventListener("pointerup", stopPointer, { passive: true });
+    portrait.addEventListener("pointercancel", stopPointer, { passive: true });
     portrait.addEventListener("pointerleave", (event) => {
-        if (event.pointerType === "mouse") pointerActive = false;
+        if (event.pointerType !== "mouse") return;
+        pointerActive = false;
+        pointer = null;
         lastPoint = null;
-        requestRender();
+        scheduleRender();
     }, { passive: true });
 
-    const onImageReady = () => resize();
-    baseImage.addEventListener("load", onImageReady);
-    helmet.addEventListener("load", () => {
-        helmetReady = false;
-        prepareHelmet();
-    });
-    helmet.addEventListener("error", () => {
-        portrait.classList.add("helmet-unavailable");
-        if (isMobile) {
-            cutoutCanvas.style.opacity = "0";
-            baseImage.style.opacity = "0";
-        }
-    });
-    if (baseImage.complete && baseImage.naturalWidth) onImageReady();
-    if (helmet.complete && helmet.naturalWidth) prepareHelmet();
-
-    const onViewportModeChange = () => {
+    const handleViewportChange = () => {
         const nextMobile = mobileQuery.matches;
-        if (nextMobile === isMobile) return;
-        isMobile = nextMobile;
+        if (nextMobile === mobile) return;
+        mobile = nextMobile;
         points.length = 0;
-        pointerActive = false;
-        touchPointer = null;
-        lastPoint = null;
         pointer = null;
-        portrait.classList.remove("is-mobile-ready");
-        updateMobileReadyState();
-        if (helmet.complete && helmet.naturalWidth) {
-            helmetReady = false;
-            prepareHelmet();
-        }
-        requestRender();
+        pointerActive = false;
+        touchPointerId = null;
+        lastPoint = null;
+        updateModeState();
+        scheduleRender();
     };
-    mobileQuery.addEventListener?.("change", onViewportModeChange);
 
-    if ("ResizeObserver" in window) {
-        new ResizeObserver(resize).observe(portrait);
-    } else {
-        window.addEventListener("resize", resize, { passive: true });
-    }
+    if (typeof mobileQuery.addEventListener === "function") mobileQuery.addEventListener("change", handleViewportChange);
+    else mobileQuery.addListener(handleViewportChange);
+
+    const onImageReady = () => resize();
+    const onImageError = () => portrait.classList.add("is-helmet-unavailable");
+    portraitSource.addEventListener("load", onImageReady);
+    helmetSource.addEventListener("load", onImageReady);
+    portraitSource.addEventListener("error", onImageError);
+    helmetSource.addEventListener("error", onImageError);
+
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(portrait);
+    else window.addEventListener("resize", resize, { passive: true });
+
+    resize();
 })();
