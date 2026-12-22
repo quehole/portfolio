@@ -482,6 +482,7 @@ const arcadePage = await readText("html/arcade.html");
 const arcadeScript = await readText("js/arcade.js");
 const arcadeStyles = await readText("css/arcade.css");
 const aboutPage = await readText("html/about.html");
+const archivePage = await readText("html/archive.html");
 const projectData = JSON.parse(data.replace(/^window\.PORTFOLIO_DATA\s*=\s*/, "").replace(/;\s*$/, ""));
 const arcadeGameIds = [...arcadePage.matchAll(/data-game=["']([^"']+)["']/g)].map(match => match[1]);
 
@@ -499,8 +500,8 @@ if (aboutPage.includes('id="pc-setup"') || aboutPage.includes("hardware-section"
   errors.push("About page must not publish the unverified PC specification section.");
 }
 for (const date of ["2024-05-18", "2025-06-21", "2026-12-02", "2026-12"]) {
-  if (!aboutPage.includes('datetime="' + date + '"')) {
-    errors.push("About timeline is missing the dated milestone " + date + ".");
+  if (!archivePage.includes('datetime="' + date + '"')) {
+    errors.push("Personal Archive is missing the dated milestone " + date + ".");
   }
 }
 if (!homePage.includes("beyond-section") || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
