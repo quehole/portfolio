@@ -33,7 +33,6 @@
         { title: "Lab / Experiments", description: "Open the experimental workbench", key: "G L", action: () => location.href = pageUrl("lab") },
         { title: "Now Building", description: "See the current active project", key: "G B", action: () => location.href = rootUrl("index.html#building") },
         { title: "Developer Mode", description: "Open experimental interface controls", key: "CTRL + SHIFT + D", action: () => window.dispatchEvent(new CustomEvent("portfolio:developer-toggle")) },
-        { title: "Focus Mode", description: "Reduce the interface to essentials", key: "F", action: () => window.dispatchEvent(new CustomEvent("portfolio:focus-toggle")) },
         { title: "Ambient Sound", description: "Toggle the optional background sound", key: "↗", action: () => window.dispatchEvent(new CustomEvent("portfolio:sound-toggle")) },
         { title: "Technical Skills", description: "View the technologies and tools I use", key: "↗", action: () => location.href = pageUrl("about", "#tech-stack") },
         { title: "SZH Case File", description: "View the archived project case file", key: "↗", action: () => location.href = rootUrl("projects/szh/") },

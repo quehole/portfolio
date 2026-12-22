@@ -226,6 +226,7 @@ for (const file of primaryPages) {
     if (!html.includes(script)) errors.push(file + ": missing shared interaction script " + script);
   }
   if (!html.includes('id="command-palette"')) errors.push(file + ": command palette markup is missing");
+  if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) errors.push(file + ": retired Focus Mode controls or script must not return.");
   if (!html.includes('id="site-sidebar"')) errors.push(file + ": Control Panel markup is missing");
 }
 
@@ -278,6 +279,12 @@ const coreInteractions = await readText("js/core.js");
 const commandPalette = await readText("js/palette.js");
 if (/privacy-consent|data-analytics-choice/.test(coreInteractions)) {
   errors.push("Analytics consent must be managed only by site-extras.js to prevent duplicate or non-homepage prompts.");
+}
+if (commandPalette.includes('title: "Focus Mode"') || commandPalette.includes("portfolio:focus-toggle")) {
+  errors.push("Focus Mode must remain removed from the command palette.");
+}
+if (globalStyles.includes(".focus-mode") || globalStyles.includes(".focus-toggle") || globalStyles.includes(".focus-transition")) {
+  errors.push("Retired Focus Mode styles must not remain in the shared stylesheet.");
 }
 if (!commandPalette.includes('button.addEventListener("click", () => execute(index));')) {
   errors.push("Command palette buttons must execute the exact item that was clicked.");
@@ -478,7 +485,7 @@ if (arcadeGameIds.length !== 6 || new Set(arcadeGameIds).size !== 6) {
 for (const id of ["snake", "2048", "minesweeper", "flappy", "tictactoe", "invaders"]) {
   if (!arcadeGameIds.includes(id)) errors.push("Arcade is missing the " + id + " game.");
 }
-for (const control of ['id="focus-toggle"', 'id="command-trigger"', 'id="sidebar-toggle"', 'id="site-sidebar"', 'id="command-palette"']) {
+for (const control of ['id="command-trigger"', 'id="sidebar-toggle"', 'id="site-sidebar"', 'id="command-palette"']) {
   if (!arcadePage.includes(control)) errors.push("Arcade is missing the shared interface control " + control + ".");
 }
 if (!arcadeScript.includes("cancelAnimationFrame") || !arcadeScript.includes("runToken") || !arcadeScript.includes("localStorage")) {
@@ -513,6 +520,9 @@ try {
 const serviceWorker = await readText("sw.js");
 if (!serviceWorker.includes("offline.html") || !serviceWorker.includes('addEventListener("fetch"') || !serviceWorker.includes("quefolio-static")) {
   errors.push("Service worker must cache the offline fallback and a versioned app shell.");
+}
+if (serviceWorker.includes("focus-mode.js") || relativeFiles.includes("js/focus-mode.js")) {
+  errors.push("Retired Focus Mode script must not be cached or shipped.");
 }
 const offlinePage = await readText("offline.html");
 if (!offlinePage.includes('name="robots"') || !offlinePage.includes("You’re offline")) {
