@@ -343,6 +343,9 @@ if (!/--color-accent:\s*#FF6B5B/i.test(globalStyles) || !/--color-accent-rgb:\s*
 }
 for (const file of htmlFiles) {
   const html = await readText(file);
+  if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) {
+    errors.push(file + ": retired Focus Mode controls or script must not return.");
+  }
   if (html.includes('">><meta name="twitter:card"')) {
     errors.push(file + ": malformed extra closing angle bracket in social metadata.");
   }
