@@ -1,48 +1,196 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14213D">
-<meta name="description" content="Take a break and play a few browser games on Quefolio Arcade.">
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<script>try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.add("light-theme","light-theme-preload")}catch{}</script>
-<title>Arcade</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=scatter-type-1">
-<link rel="stylesheet" href="../css/arcade.css">
-<link rel="canonical" href="https://quefolio.vercel.app/arcade">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Arcade">
-<meta property="og:description" content="Take a break and play browser mini games on Quefolio Arcade.">
-<meta property="og:url" content="https://quefolio.vercel.app/arcade">
-<meta property="og:image" content="https://quefolio.vercel.app/assets/social/gaming.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Arcade">
-<meta name="twitter:description" content="Take a break and play browser mini games on Quefolio Arcade.">
-<meta name="twitter:image" content="https://quefolio.vercel.app/assets/social/gaming.png">
-<link rel="stylesheet" href="../css/site-extras.css">
-<link rel="stylesheet" href="../css/ui-polish.css?v=polish-1"></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14213D">
+  <meta name="description" content="Play six browser games in Quefolio Arcade, including Snake, 2048, Minesweeper, Flappy Bird, Tic-Tac-Toe and Space Invaders. Scores stay in this browser.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <script>try{const savedTheme=localStorage.getItem("portfolio-theme");if(savedTheme==="light")document.documentElement.classList.add("light-theme","light-theme-preload")}catch{}</script>
+  <title>Arcade | Quefolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=scatter-type-1">
+  <link rel="stylesheet" href="../css/arcade.css?v=arcade-2">
+  <link rel="stylesheet" href="../css/site-extras.css?v=consent-4">
+  <link rel="stylesheet" href="../css/ui-polish.css?v=polish-1">
+  <link rel="canonical" href="https://quefolio.vercel.app/arcade">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arcade | Quefolio">
+  <meta property="og:description" content="Six small browser games for a quick reset.">
+  <meta property="og:url" content="https://quefolio.vercel.app/arcade">
+  <meta property="og:image" content="https://quefolio.vercel.app/assets/social/gaming.png">
+  <meta property="og:image:alt" content="Quefolio Arcade">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arcade | Quefolio">
+  <meta name="twitter:description" content="Six small browser games for a quick reset.">
+  <meta name="twitter:image" content="https://quefolio.vercel.app/assets/social/gaming.png">
+  <meta name="twitter:image:alt" content="Quefolio Arcade">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Quefolio Arcade","url":"https://quefolio.vercel.app/arcade","description":"A collection of six browser games.","isPartOf":{"@type":"WebSite","name":"Quefolio","url":"https://quefolio.vercel.app/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Snake"},{"@type":"ListItem","position":2,"name":"2048"},{"@type":"ListItem","position":3,"name":"Minesweeper"},{"@type":"ListItem","position":4,"name":"Flappy Bird"},{"@type":"ListItem","position":5,"name":"Tic-Tac-Toe"},{"@type":"ListItem","position":6,"name":"Space Invaders"}]}}</script>
+</head>
 <body data-page="arcade">
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<nav class="site-nav"><div class="nav-content"><div class="nav-left"><a class="logo" href="../index.html" aria-label="quehole home"><img src="../assets/logo.svg" alt="quehole logo"></a></div><div class="nav-links"><a href="../index.html">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/lab">Lab</a><a href="/activity">Activity</a><a href="/contact">Contact</a><a href="/gaming">Gaming</a><a class="arcade-nav-active" href="/arcade" aria-current="page">Arcade</a></div><div class="nav-right"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg></button></div></div></nav>
-<main id="main-content" class="page-main arcade-page">
-<section class="arcade-hero"><div class="arcade-kicker">QUEFOLIO / PLAY</div><h1>Take a <span>break.</span></h1><p>A small collection of games for a quick reset. Pick one, chase a high score, and come back whenever.</p><div class="arcade-stats"><div><strong id="arcade-game-count">06</strong><span>GAMES</span></div><div><strong id="arcade-best-score">0</strong><span>BEST SCORE</span></div><div><strong>LOCAL</strong><span>NO ACCOUNT</span></div></div></section>
-<section class="arcade-layout" aria-label="Arcade games">
-<aside class="arcade-library"><div class="arcade-section-heading"><span>GAME LIBRARY</span><span>SELECT A GAME</span></div>
-<button class="arcade-game-card is-selected" data-game="snake"><span class="arcade-game-number">01</span><span class="arcade-game-icon">↝</span><span class="arcade-game-info"><strong>Snake</strong><small>Arcade · Survival</small></span><span class="arcade-card-arrow">↗</span></button>
-<button class="arcade-game-card" data-game="2048"><span class="arcade-game-number">02</span><span class="arcade-game-icon">▦</span><span class="arcade-game-info"><strong>2048</strong><small>Puzzle · Numbers</small></span><span class="arcade-card-arrow">↗</span></button>
-<button class="arcade-game-card" data-game="minesweeper"><span class="arcade-game-number">03</span><span class="arcade-game-icon">✳</span><span class="arcade-game-info"><strong>Minesweeper</strong><small>Logic · Strategy</small></span><span class="arcade-card-arrow">↗</span></button>
-<button class="arcade-game-card" data-game="flappy"><span class="arcade-game-number">04</span><span class="arcade-game-icon">⌁</span><span class="arcade-game-info"><strong>Flappy Bird</strong><small>Arcade · Reflex</small></span><span class="arcade-card-arrow">↗</span></button>
-<button class="arcade-game-card" data-game="tictactoe"><span class="arcade-game-number">05</span><span class="arcade-game-icon">×</span><span class="arcade-game-info"><strong>Tic-Tac-Toe</strong><small>Board · Strategy</small></span><span class="arcade-card-arrow">↗</span></button>
-<button class="arcade-game-card" data-game="invaders"><span class="arcade-game-number">06</span><span class="arcade-game-icon">⌖</span><span class="arcade-game-info"><strong>Space Invaders</strong><small>Arcade · Shooter</small></span><span class="arcade-card-arrow">↗</span></button>
-</aside>
-<section class="arcade-stage"><div class="arcade-stage-top"><div><span class="arcade-stage-label">NOW PLAYING</span><h2 id="arcade-title">Snake</h2></div><div class="arcade-stage-actions"><span id="arcade-score">SCORE 0</span><button id="arcade-restart" type="button">RESTART ↻</button></div></div><div class="arcade-board-wrap"><div id="arcade-board" class="arcade-board" aria-live="polite"><div class="arcade-welcome"><span>↝</span><strong>Ready when you are.</strong><small>Choose a game from the library.</small></div></div></div><div class="arcade-controls"><p id="arcade-instructions">Use the arrow keys or WASD to move. On mobile, use the directional pad.</p><div id="arcade-touch-controls" class="arcade-touch-controls" aria-label="Touch controls"><button data-direction="up" aria-label="Move up">↑</button><div><button data-direction="left" aria-label="Move left">←</button><button data-direction="down" aria-label="Move down">↓</button><button data-direction="right" aria-label="Move right">→</button></div></div></div><div class="arcade-stage-bottom"><span>PERSONAL BEST <strong id="arcade-personal-best">0</strong></span><span>PROGRESS SAVED IN THIS BROWSER</span></div></section>
-</section>
-</main>
-<footer class="site-footer"><div>QUEFOLIO ARCADE</div><div><a href="../html/colophon.html">ABOUT THIS SITE</a></div><div><a href="mailto:quehole13@gmail.com">EMAIL</a></div><div>© <span data-current-year>2026</span></div></footer>
-<script>document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new Date().getFullYear())</script>
-<script defer src="../js/site-extras.js?v=consent-4"></script><script defer src="../js/core.js?v=scatter-type-1"></script><script defer src="../js/palette.js?v=command-fix-1"></script><script defer src="../js/arcade.js"></script>
-<script defer src="../js/ui-polish.js?v=polish-1"></script></body></html>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-content">
+      <div class="nav-left">
+        <a class="logo" href="../index.html" aria-label="Quehole home"><img src="../assets/logo.svg" alt="Quehole logo"></a>
+      </div>
+      <div class="nav-links">
+        <a data-page="home" href="../index.html">Home</a>
+        <a data-page="about" href="/about">About</a>
+        <a data-page="work" href="/work">Work</a>
+        <a data-page="lab" href="/lab">Lab</a>
+        <a data-page="activity" href="/activity">Activity</a>
+        <a data-page="contact" href="/contact">Contact</a>
+        <a data-page="gaming" href="/gaming">Gaming</a>
+        <a data-page="arcade" href="/arcade" aria-current="page">Arcade</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun-core" cx="12" cy="12" r="3.5"></circle><g class="sun-rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6-1.6"></path></g><path class="moon-shape" d="M19 14.4A7.2 7.2 0 0 1 9.6 5a7.7 7.7 0 1 0 9.4 9.4Z"></path></svg>
+        </button>
+        <button class="focus-toggle" id="focus-toggle" type="button" aria-label="Enable focus mode" aria-pressed="false" title="Focus mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+        </button>
+        <button class="command-trigger" id="command-trigger" type="button" aria-label="Open command palette" aria-controls="command-palette" aria-expanded="false" title="Open command palette">⌘</button>
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open Control Panel" title="Open Control Panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M14.5 4v16"></path></svg><span>LINKS</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="site-sidebar" id="site-sidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Control Panel" inert>
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <div><h2>Control Panel</h2></div>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close Control Panel"><span aria-hidden="true">×</span> CLOSE</button>
+      </div>
+      <section class="sidebar-clock-card" aria-label="Local time">
+        <div class="sidebar-section-label">Local time</div>
+        <time class="sidebar-clock" id="clock">00:00:00</time>
+        <p class="sidebar-date" id="sidebar-date">LOCAL TIME</p>
+        <span class="sidebar-timezone">LOCAL DEVICE TIME</span>
+      </section>
+      <nav class="sidebar-mobile-nav" aria-label="Main navigation">
+        <div class="sidebar-section-label">Navigation</div>
+        <a data-page="home" href="../index.html">Home</a>
+        <a data-page="about" href="/about">About</a>
+        <a data-page="work" href="/work">Work</a>
+        <a data-page="lab" href="/lab">Lab</a>
+        <a data-page="activity" href="/activity">Activity</a>
+        <a data-page="contact" href="/contact">Contact</a>
+        <div class="sidebar-section-label">More</div>
+        <a data-page="gaming" href="/gaming">Gaming</a>
+        <a data-page="arcade" href="/arcade" aria-current="page">Arcade</a>
+      </nav>
+      <details class="sidebar-tools-disclosure">
+        <summary>Tools &amp; shortcuts <span>Show / hide</span></summary>
+        <div class="sidebar-tools-content">
+          <section class="sidebar-section">
+            <div class="sidebar-section-label">Shortcuts</div>
+            <div class="sidebar-quick-links">
+              <a href="/work">PROJECT INDEX</a>
+              <a href="/activity">ACTIVITY</a>
+              <a href="../index.html#building">BUILD LOG</a>
+              <a href="/lab#terminal">TERMINAL</a>
+              <a href="/lab">EXPERIMENTS</a>
+              <a href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">GITHUB PROFILE <b>↗</b></a>
+              <a href="https://www.tiktok.com/@queholes" target="_blank" rel="noopener noreferrer">TIKTOK PROFILE <b>↗</b></a>
+              <a href="https://guns.lol/quehole" target="_blank" rel="noopener noreferrer">GUNS.LOL PROFILE <b>↗</b></a>
+            </div>
+          </section>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <main id="main-content" class="page-main arcade-page">
+    <section class="arcade-hero" aria-labelledby="arcade-page-title">
+      <div class="arcade-kicker">QUEFOLIO / ARCADE</div>
+      <h1 id="arcade-page-title">Take a <span>break.</span></h1>
+      <p>A small collection of games for a quick reset. Pick one, chase a personal best, and come back whenever.</p>
+      <div class="arcade-stats" aria-label="Arcade statistics">
+        <div><strong id="arcade-game-count">06</strong><span>GAMES</span></div>
+        <div><strong id="arcade-best-score">0</strong><span>BEST SCORE</span></div>
+        <div><strong>LOCAL</strong><span>NO ACCOUNT</span></div>
+      </div>
+    </section>
+
+    <section class="arcade-layout" aria-label="Arcade games">
+      <aside class="arcade-library" aria-label="Game library">
+        <div class="arcade-section-heading"><span>GAME LIBRARY</span><span>SELECT A GAME</span></div>
+        <button class="arcade-game-card is-selected" type="button" data-game="snake" aria-pressed="true">
+          <span class="arcade-game-number">01</span><span class="arcade-game-icon" aria-hidden="true">↝</span><span class="arcade-game-info"><strong>Snake</strong><small>Arcade · Survival</small></span><span class="arcade-card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="arcade-game-card" type="button" data-game="2048" aria-pressed="false">
+          <span class="arcade-game-number">02</span><span class="arcade-game-icon" aria-hidden="true">▦</span><span class="arcade-game-info"><strong>2048</strong><small>Puzzle · Numbers</small></span><span class="arcade-card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="arcade-game-card" type="button" data-game="minesweeper" aria-pressed="false">
+          <span class="arcade-game-number">03</span><span class="arcade-game-icon" aria-hidden="true">✳</span><span class="arcade-game-info"><strong>Minesweeper</strong><small>Logic · Strategy</small></span><span class="arcade-card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="arcade-game-card" type="button" data-game="flappy" aria-pressed="false">
+          <span class="arcade-game-number">04</span><span class="arcade-game-icon" aria-hidden="true">⌁</span><span class="arcade-game-info"><strong>Flappy Bird</strong><small>Arcade · Reflex</small></span><span class="arcade-card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="arcade-game-card" type="button" data-game="tictactoe" aria-pressed="false">
+          <span class="arcade-game-number">05</span><span class="arcade-game-icon" aria-hidden="true">×</span><span class="arcade-game-info"><strong>Tic-Tac-Toe</strong><small>Board · Strategy</small></span><span class="arcade-card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="arcade-game-card" type="button" data-game="invaders" aria-pressed="false">
+          <span class="arcade-game-number">06</span><span class="arcade-game-icon" aria-hidden="true">⌖</span><span class="arcade-game-info"><strong>Space Invaders</strong><small>Arcade · Shooter</small></span><span class="arcade-card-arrow" aria-hidden="true">↗</span>
+        </button>
+      </aside>
+
+      <section class="arcade-stage" aria-label="Selected game">
+        <div class="arcade-stage-top">
+          <div><span class="arcade-stage-label">NOW PLAYING</span><h2 id="arcade-title">Snake</h2></div>
+          <div class="arcade-stage-actions"><span id="arcade-score">SCORE 0</span><button id="arcade-restart" type="button">RESTART ↻</button></div>
+        </div>
+        <div class="arcade-board-wrap">
+          <div id="arcade-board" class="arcade-board" tabindex="0" aria-label="Snake game board">
+            <div class="arcade-welcome"><span aria-hidden="true">↝</span><strong>Ready when you are.</strong><small>Choose a game from the library.</small></div>
+          </div>
+        </div>
+        <div class="arcade-controls">
+          <p id="arcade-instructions">Use the arrow keys or WASD to move. On mobile, use the directional pad.</p>
+          <div id="arcade-touch-controls" class="arcade-touch-controls" aria-label="Touch controls">
+            <button type="button" data-direction="up" aria-label="Move up or fire">↑</button>
+            <div>
+              <button type="button" data-direction="left" aria-label="Move left">←</button>
+              <button type="button" data-direction="down" aria-label="Move down">↓</button>
+              <button type="button" data-direction="right" aria-label="Move right">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="arcade-feedback" id="arcade-feedback" role="status" aria-live="polite">Choose a game to begin.</div>
+        <div class="arcade-stage-bottom"><span>PERSONAL BEST <strong id="arcade-personal-best">0</strong></span><span>PROGRESS SAVED IN THIS BROWSER</span></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="command-palette" id="command-palette" aria-hidden="true">
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <div class="palette-header"><div><span class="palette-kicker">COMMAND</span><h2 id="palette-title">What do you want to open?</h2></div><button id="palette-close" class="palette-close" type="button">ESC</button></div>
+      <div class="palette-search-wrap"><span>/</span><input id="palette-search" type="search" autocomplete="off" placeholder="Search commands..." aria-label="Search commands"><kbd>ESC</kbd></div>
+      <div class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></div>
+      <div class="palette-footer"><span>↑↓ navigate</span><span>↵ select</span><span>ESC close</span></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div>QUEFOLIO ARCADE</div>
+    <div><a href="/colophon">ABOUT THIS SITE</a></div>
+    <div><a href="mailto:quehole13@gmail.com">EMAIL</a></div>
+    <div>© <span data-current-year>2026</span></div>
+  </footer>
+  <script>document.querySelectorAll("[data-current-year]").forEach(el => el.textContent = new Date().getFullYear());</script>
+  <script defer src="../js/core.js?v=scatter-type-1"></script>
+  <script defer src="../js/palette.js?v=command-fix-2"></script>
+  <script defer src="../js/sidebar.js?v=control-panel-x-1"></script>
+  <script defer src="../js/focus-mode.js?v=focus-refine-1"></script>
+  <script defer src="../js/arcade.js?v=arcade-2"></script>
+  <script defer src="../js/site-extras.js?v=consent-4"></script>
+  <script defer src="../js/ui-polish.js?v=polish-1"></script>
+</body>
+</html>
