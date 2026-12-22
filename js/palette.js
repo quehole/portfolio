@@ -35,7 +35,6 @@
         { title: "Ambient Sound", description: "Toggle the optional background sound", key: "↗", action: () => window.dispatchEvent(new CustomEvent("portfolio:sound-toggle")) },
         { title: "Technical Skills", description: "View the technologies and tools I use", key: "↗", action: () => location.href = pageUrl("about", "#tech-stack") },
         { title: "SZH Case File", description: "View the archived project case file", key: "↗", action: () => location.href = rootUrl("projects/szh/") },
-        { title: "Pretend", description: "Open the multifunctional Discord bot case file", key: "↗", action: () => location.href = rootUrl("projects/pretend/") },
         { title: "Development Feed", description: "View recent public GitHub events", key: "↗", action: () => location.href = pageUrl("activity", "#activity") },
         { title: "Code Playground", description: "Run a local JavaScript experiment", key: "↗", action: () => location.href = pageUrl("lab", "#playground") },
         { title: "Contact", description: "Send an email", key: "G C", action: () => location.href = pageUrl("contact") },
