@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=color-sweep-1">
-</head>
+<link rel="stylesheet" href="css/ui-polish.css?v=polish-1"></head>
 <body class="error-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="error-minimal-header"><a href="/" class="error-minimal-brand"><img src="/assets/logo.svg" alt=""><span>quehole<span>.</span></span></a></header>
@@ -35,5 +35,5 @@ document.querySelectorAll("[data-current-year]").forEach(el=>el.textContent=new 
 const stair=document.getElementById("error-staircase");
 if(stair){for(let r=0;r<7;r++){const row=document.createElement("div");row.className="error-stair-row";row.style.setProperty("--row",r);for(let n=0;n<7;n++){const digit=document.createElement("span");digit.textContent=(r+n)%2?"0":"4";digit.style.setProperty("--n",r*7+n);row.appendChild(digit)}stair.appendChild(row)}}
 </script>
-</body>
+<script defer src="js/ui-polish.js?v=polish-1"></script></body>
 </html>
