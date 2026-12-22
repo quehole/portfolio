@@ -21,7 +21,7 @@
     helmet.decoding = "async";
     helmet.src = portrait.dataset.helmetSrc;
 
-    const mobileQuery = window.matchMedia("(max-width: 760px)");
+    const mobileQuery = window.matchMedia("(max-width: 850px)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const life = 820;
     const points = [];

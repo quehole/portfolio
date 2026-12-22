@@ -58,8 +58,8 @@
     pointer-events: none;
     background: linear-gradient(
         to bottom,
-        rgba(20, 33, 61, 0),
-        rgba(20, 33, 61, .52) 58%,
+        rgba(var(--rgb-shadow), 0),
+        rgba(var(--rgb-shadow), .52) 58%,
         var(--bg) 100%
     );
 }
@@ -151,7 +151,7 @@
 
     .hero-portrait::after {
         inset: 76% 0 0;
-        background: linear-gradient(to bottom, rgba(20,33,61,0), var(--bg) 100%);
+        background: linear-gradient(to bottom, rgba(var(--rgb-shadow),0), var(--bg) 100%);
     }
 }
 
