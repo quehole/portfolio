@@ -435,3 +435,113 @@ document.addEventListener("DOMContentLoaded", () => {
 ------------------------------ */
 
 });
+
+
+/* ------------------------------
+   Quefolio colour-sweep typography
+------------------------------ */
+(() => {
+    const initColourSweep = () => {
+        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+        if (reducedMotion?.matches) return;
+
+        const headings = [...document.querySelectorAll(
+            "main h1:not(.sr-only):not(.error-minimal-code), main h2:not(#case-study-title):not(#palette-title)"
+        )].filter((heading) => {
+            if (heading.closest(
+                "footer, nav, aside, .sidebar, .mobile-menu, #command-palette, #case-study-modal, #project-terminal, [hidden], [aria-hidden='true'], [data-no-color-sweep]"
+            )) return false;
+            if (!heading.textContent.trim()) return false;
+            if (heading.dataset.qfColorSweep === "ready") return false;
+            return true;
+        });
+
+        if (!headings.length) return;
+
+        const targets = [];
+
+        headings.forEach((heading) => {
+            const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    if (node.parentElement?.closest("a, button, code, kbd, script, style, svg, [data-no-color-sweep]")) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            });
+
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+            const words = [];
+
+            textNodes.forEach((node) => {
+                const fragment = document.createDocumentFragment();
+                const pieces = node.nodeValue.match(/\s+|[^\s]+/g) || [];
+
+                pieces.forEach((piece) => {
+                    if (/^\s+$/.test(piece)) {
+                        fragment.appendChild(document.createTextNode(piece));
+                        return;
+                    }
+
+                    const word = document.createElement("span");
+                    word.className = "qf-color-sweep-word";
+                    word.textContent = piece;
+                    word.style.setProperty("--qf-word-fill", "0%");
+                    fragment.appendChild(word);
+                    words.push(word);
+                });
+
+                node.replaceWith(fragment);
+            });
+
+            if (!words.length) return;
+            heading.dataset.qfColorSweep = "ready";
+            heading.classList.add("qf-color-sweep");
+            targets.push({ heading, words });
+        });
+
+        if (!targets.length) return;
+
+        const clamp = (value) => Math.max(0, Math.min(1, value));
+        let frame = 0;
+
+        const update = () => {
+            frame = 0;
+            const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+            const start = viewportHeight * 0.92;
+            const finish = viewportHeight * 0.43;
+            const distance = Math.max(1, start - finish);
+
+            targets.forEach(({ heading, words }) => {
+                const rect = heading.getBoundingClientRect();
+                const progress = clamp((start - rect.top) / distance);
+                const count = words.length;
+                const stagger = count > 1 ? 0.7 : 0;
+                const duration = count > 1 ? 0.3 + 0.7 / count : 1;
+
+                words.forEach((word, index) => {
+                    const wordStart = count > 1 ? (index / count) * stagger : 0;
+                    const fill = clamp((progress - wordStart) / duration);
+                    word.style.setProperty("--qf-word-fill", (fill * 100).toFixed(1) + "%");
+                });
+            });
+        };
+
+        const scheduleUpdate = () => {
+            if (!frame) frame = window.requestAnimationFrame(update);
+        };
+
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate, { passive: true });
+        window.addEventListener("pageshow", scheduleUpdate, { passive: true });
+        scheduleUpdate();
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initColourSweep, { once: true });
+    } else {
+        initColourSweep();
+    }
+})();
