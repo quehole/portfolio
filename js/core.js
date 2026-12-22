@@ -532,7 +532,39 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", scheduleUpdate, { passive: true });
         window.addEventListener("resize", scheduleUpdate, { passive: true });
         window.addEventListener("pageshow", scheduleUpdate, { passive: true });
+        const playHeroEntrance = () => {
+            if (window.scrollY > 40 || typeof Element.prototype.animate !== "function") return;
+            const heroHeading = targets.find(({ heading }) => heading.matches(".hero .hero-statement"));
+            if (!heroHeading) return;
+
+            heroHeading.letters.forEach((letter, index) => {
+                const direction = index % 2 === 0 ? -1 : 1;
+                const x = direction * (18 + (index % 4) * 3);
+                const y = direction * (17 + (index % 3) * 3);
+                const rotation = direction * (3 + (index % 3) * .6);
+
+                letter.animate([
+                    {
+                        opacity: 0,
+                        filter: "blur(4px)",
+                        transform: "translate3d(" + x + "px," + y + "px,0) rotate(" + rotation + "deg) scale(.96)"
+                    },
+                    {
+                        opacity: 1,
+                        filter: "blur(0px)",
+                        transform: "translate3d(0,0,0) rotate(0deg) scale(1)"
+                    }
+                ], {
+                    duration: 820,
+                    delay: index * 14,
+                    easing: "cubic-bezier(.16,1,.3,1)",
+                    fill: "none"
+                });
+            });
+        };
+
         scheduleUpdate();
+        playHeroEntrance();
     };
 
     if (document.readyState === "loading") {
