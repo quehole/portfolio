@@ -571,9 +571,10 @@ if (!homePage.includes('class="home-work-index">01</span>') ||
     !homePage.includes('class="home-work-index">04</span>')) {
   errors.push("Featured project numbering must follow the visible homepage order.");
 }
-if (!experienceStyles.includes(".home-work-description") ||
-    !experienceStyles.includes("focus-visible")) {
-  errors.push("Mobile project context and visible keyboard focus must be preserved.");
+const polishStyles = await readText("css/ui-polish.css");
+if (!polishStyles.includes(".home-work-description") ||
+    !polishStyles.includes("focus-visible")) {
+  errors.push("Mobile project context and visible keyboard focus must be preserved in the UI polish stylesheet.");
 }
 
 const serviceWorker = await readText("sw.js");
