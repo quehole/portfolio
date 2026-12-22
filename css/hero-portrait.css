@@ -89,7 +89,7 @@
     content: "";
     position: absolute;
     z-index: 5;
-    inset: 77% -2% -1%;
+    inset: 96% -2% -1%;
     pointer-events: none;
     background: linear-gradient(to bottom, transparent, var(--bg) 95%);
     opacity: .9;
@@ -116,8 +116,9 @@
     max-width: none;
     pointer-events: none;
     opacity: 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+    transition: opacity 220ms ease;
 }
 .hero-portrait-base { z-index: 0; }
 .hero-portrait-visor { z-index: 1; }
@@ -175,7 +176,7 @@
         opacity: .62;
     }
     .hero-portrait::after {
-        inset: 77% -4% -1%;
+        inset: 96% -4% -1%;
         opacity: .92;
     }
 }
