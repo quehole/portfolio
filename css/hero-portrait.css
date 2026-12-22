@@ -1,4 +1,4 @@
-/* Integrated hero portrait and helmet reveal. */
+/* Quefolio hero portrait: warm editorial treatment and interactive visor. */
 .page-main > .hero { overflow: clip; }
 .page-main > .hero > .hero-copy { width: 100%; max-width: none; }
 
@@ -62,74 +62,108 @@
     aspect-ratio: 3 / 4;
     justify-self: end;
     align-self: center;
-    overflow: visible;
+    overflow: hidden;
     margin: 0 -1.5% 0 0;
     padding: 0;
     border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    touch-action: pan-y;
+    border-radius: 44% 44% 14px 14px / 17% 17% 14px 14px;
+    background:
+        radial-gradient(ellipse at 50% 34%, rgba(255,255,255,.28), transparent 60%),
+        linear-gradient(145deg, #e9e1d6 0%, #d5cabe 48%, #bfb5a9 100%);
+    box-shadow: 0 30px 84px rgba(0, 0, 0, .16);
     -webkit-tap-highlight-color: transparent;
 }
 .hero-portrait::before {
     content: "";
     position: absolute;
-    z-index: -1;
-    inset: 13% 3% 12%;
+    z-index: 1;
+    inset: 0;
     pointer-events: none;
-    border-radius: 50%;
     background:
-        radial-gradient(ellipse at 58% 37%, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 58%),
-        radial-gradient(ellipse at 43% 62%, color-mix(in srgb, var(--text) 7%, transparent), transparent 68%);
-    filter: blur(44px);
-    opacity: .85;
+        linear-gradient(180deg, transparent 57%, rgba(54, 48, 43, .10) 100%),
+        radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(38, 33, 30, .11) 100%);
 }
-.hero-portrait::after {
-    content: "";
+.hero-portrait-image {
     position: absolute;
-    z-index: 5;
-    inset: 96% -2% -1%;
-    pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--bg) 95%);
-    opacity: .9;
-}
-.hero-portrait-source,
-.hero-helmet-source {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    inset: auto auto 0 0;
-    overflow: hidden;
-    opacity: 0;
-    pointer-events: none;
-}
-.hero-portrait-base,
-.hero-portrait-shell,
-.hero-portrait-visor,
-.hero-portrait-reveal {
-    position: absolute;
+    z-index: 0;
     inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     max-width: none;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(1) contrast(1.08);
+    mix-blend-mode: multiply;
     pointer-events: none;
-    opacity: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-    transition: opacity 220ms ease;
+    user-select: none;
+    -webkit-user-drag: none;
 }
-.hero-portrait-base { z-index: 0; }
-.hero-portrait-visor { z-index: 1; }
-.hero-portrait-shell { z-index: 2; }
-.hero-portrait-reveal { z-index: 3; }
 
-.hero-portrait.is-desktop-ready .hero-portrait-base,
-.hero-portrait.is-mobile-ready .hero-portrait-base { opacity: 1; }
-.hero-portrait.is-desktop-ready .hero-portrait-reveal { opacity: 1; }
-.hero-portrait.is-mobile-ready .hero-portrait-shell,
-.hero-portrait.is-mobile-ready .hero-portrait-visor { opacity: 1; }
+.hero-visor-toggle {
+    position: absolute;
+    z-index: 3;
+    top: 42.5%;
+    left: 12%;
+    width: 76%;
+    height: 15%;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.hero-visor-surface {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    clip-path: polygon(7% 5%, 93% 5%, 100% 25%, 95% 78%, 85% 100%, 15% 100%, 5% 78%, 0 25%);
+    background:
+        linear-gradient(112deg, rgba(2, 7, 13, .99) 0%, rgba(21, 29, 39, .98) 43%, rgba(4, 8, 15, .995) 100%);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .32);
+    transform: translate3d(0, 0, 0);
+    transform-origin: 50% 18%;
+    opacity: 1;
+    transition:
+        transform 620ms cubic-bezier(.2, .78, .18, 1),
+        opacity 420ms ease,
+        filter 420ms ease;
+}
+.hero-visor-surface::before {
+    content: "";
+    position: absolute;
+    inset: 9% 7% auto;
+    height: 28%;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.24) 34%, rgba(255,255,255,.07) 68%, transparent);
+    filter: blur(5px);
+    transform: skewX(-16deg);
+}
+.hero-visor-surface::after {
+    content: "";
+    position: absolute;
+    inset: auto 9% 13%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), rgba(255,107,91,.32), transparent);
+    box-shadow: 0 0 12px rgba(255,255,255,.16);
+}
+.hero-visor-toggle:focus-visible {
+    outline: 2px solid var(--color-accent, #ff6b5b);
+    outline-offset: 5px;
+    border-radius: 24px;
+}
+.hero-portrait.is-revealed .hero-visor-surface {
+    transform: translate3d(0, -205%, 0) rotate(-2deg) scaleX(.96);
+    opacity: .08;
+    filter: blur(2px);
+}
+.hero-portrait.is-revealed .hero-visor-toggle { pointer-events: auto; }
+.hero-portrait.motion-reduced .hero-visor-surface { transition: none; }
 
 @media (max-width: 1050px) {
     .page-main > .hero .hero-stage {
@@ -171,13 +205,8 @@
         align-self: center;
     }
     .hero-portrait::before {
-        inset: 14% 2% 14%;
-        filter: blur(34px);
-        opacity: .62;
-    }
-    .hero-portrait::after {
-        inset: 96% -4% -1%;
-        opacity: .92;
+        inset: 0;
+        opacity: .74;
     }
 }
 
@@ -215,24 +244,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-portrait,
-    .hero-portrait::before,
-    .hero-portrait::after {
-        transition: none !important;
-        animation: none !important;
-    }
-}
-
-/* Portrait and helmet canvases have no fallback fill: transparent means page background. */
-.hero-portrait,
-.hero-portrait canvas {
-    background: transparent !important;
-}
-.hero-portrait.is-helmet-unavailable .hero-portrait-shell,
-.hero-portrait.is-helmet-unavailable .hero-portrait-visor,
-.hero-portrait.is-helmet-unavailable .hero-portrait-reveal {
-    opacity: 0 !important;
-}
-.hero-portrait.is-helmet-unavailable .hero-portrait-base {
-    opacity: 1 !important;
+    .hero-visor-surface { transition: none !important; }
 }
