@@ -178,14 +178,25 @@
 
                 <div class="spotify-info" id="spotify-container">
                     <div class="spotify-mark" aria-hidden="true">♪</div>
-                    <div>
+                    <img class="spotify-artwork" data-spotify-artwork alt="" hidden loading="lazy" decoding="async">
+                    <div class="spotify-copy">
                         <p class="presence-label">NOW PLAYING</p>
                         <p id="spotify-song" aria-live="polite">No listening activity shared.</p>
                         <p id="spotify-artist"></p>
+                        <div class="spotify-progress-wrap" data-spotify-progress-wrap hidden><div class="spotify-progress-track" role="progressbar" aria-label="Spotify track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-spotify-progress></span></div></div>
+                        <a class="spotify-open-link" data-spotify-link href="#" target="_blank" rel="noopener noreferrer" hidden>OPEN IN SPOTIFY ↗</a>
                     </div>
                 </div>
             </div>
-        </section></main><div class="shortcut-overlay" id="shortcut-overlay" aria-hidden="true">
+        </section>
+<section class="section home-activity-section" id="recent-activity" aria-labelledby="home-activity-title">
+    <div class="section-header reveal"><h2 id="home-activity-title">Recent activity</h2><div class="section-line"></div></div>
+    <p class="home-activity-intro reveal">Recent public development events from GitHub, linked to the relevant repository, commit or release.</p>
+    <div class="activity-feed activity-feed-home reveal" id="home-activity-feed" data-limit="3" aria-live="polite" aria-relevant="additions text" aria-busy="true">
+        <div class="data-loading-skeleton" role="status" aria-label="Loading recent activity"><span class="skeleton-line skeleton-short"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-medium"></span></div>
+    </div>
+    <a class="build-plan-more" href="html/activity.html#activity">VIEW DEVELOPMENT ACTIVITY</a>
+</section></main><div class="shortcut-overlay" id="shortcut-overlay" aria-hidden="true">
         <div class="shortcut-dialog">
             <div class="terminal-bar"><div class="terminal-lights"><i></i><i></i><i></i></div><span>Keyboard shortcuts</span><button id="shortcut-close" type="button">Close</button></div>
             <div class="shortcut-grid">
@@ -224,6 +235,7 @@
 <script defer src="js/projects.js"></script>
 <script defer src="js/environment.js"></script>
 <script defer src="js/data-systems.js?v=finda-first-1"></script>
+<script defer src="js/activity.js?v=live-feed-home-1"></script>
 <script defer src="js/reveal.js"></script><script defer src="js/sidebar.js?v=control-panel-x-1"></script><script defer src="js/portfolio-enhancements.js?v=stable-ui-3"></script><script defer src="js/home-showcase.js"></script>
 <script defer src="js/focus-mode.js?v=focus-refine-1"></script>  <script defer src="js/site-extras.js?v=consent-4"></script>
 <script defer src="js/preloader.js?v=gradient-sweep-1"></script>

@@ -11,3 +11,32 @@ body.light-theme .privacy-consent { background:#FFF9EF; color:#14213D; border-co
 body.light-theme .privacy-consent p { color:#5E6878; }
 body.light-theme .privacy-consent a { color:#14213D; }
 body.light-theme .privacy-consent-actions button { color:#14213D; border-color:rgba(20,33,61,.2); }
+
+
+/* Live activity and Spotify presence */
+.activity-now-card{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:18px;padding:22px;border:1px solid rgba(244,237,224,.13);border-radius:15px;background:linear-gradient(135deg,rgba(244,237,224,.045),rgba(255,255,255,.012))}
+.activity-now-status,.activity-now-spotify{min-width:0;padding:8px}
+.activity-now-status{display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(244,237,224,.12)}
+.activity-now-label{display:block;color:#FF6B5B;font:9px/1.5 "DM Mono",monospace;letter-spacing:.13em}
+.activity-now-status strong{margin-top:10px;color:#F4EDE0;font-size:22px}
+.activity-now-status p,.activity-now-track p{color:#AEB8C8;font-size:12px;line-height:1.65}
+.activity-now-spotify{display:flex;align-items:center;gap:16px}
+.activity-now-artwork,.spotify-artwork{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border-radius:9px;background:rgba(244,237,224,.06)}
+.activity-now-track{min-width:0;flex:1}
+.activity-now-track strong{display:block;margin-top:7px;color:#F4EDE0;font-size:15px;overflow-wrap:anywhere}
+.spotify-progress-wrap{margin-top:10px}
+.spotify-progress-track{height:3px;overflow:hidden;border-radius:10px;background:rgba(244,237,224,.16)}
+.spotify-progress-track>span{display:block;width:0;height:100%;background:#FF6B5B;transition:width .25s linear}
+.spotify-open-link{display:inline-block;margin-top:9px;color:#FF6B5B;font:9px/1.5 "DM Mono",monospace;letter-spacing:.08em}
+.spotify-open-link[hidden],.spotify-progress-wrap[hidden],.spotify-artwork[hidden],.activity-now-artwork[hidden]{display:none}
+.spotify-info{align-items:center}
+.spotify-info .spotify-copy{min-width:0}
+.spotify-info .spotify-artwork{width:52px;height:52px;flex-basis:52px}
+.home-activity-intro{max-width:660px;margin:-4px 0 18px;color:var(--muted);font-size:13px;line-height:1.7}
+.activity-feed-home .activity-item{grid-template-columns:90px minmax(0,1fr) auto}
+.activity-feed-home .activity-item:nth-child(n+4){display:none}
+body.light-theme .activity-now-card{border-color:rgba(20,33,61,.14);background:rgba(20,33,61,.025)}
+body.light-theme .activity-now-status{border-color:rgba(20,33,61,.14)}
+body.light-theme .activity-now-status strong,body.light-theme .activity-now-track strong{color:#14213D}
+body.light-theme .activity-now-status p,body.light-theme .activity-now-track p{color:#5E6878}
+@media(max-width:620px){.activity-now-card{grid-template-columns:1fr}.activity-now-status{padding-bottom:14px;border-right:0;border-bottom:1px solid rgba(244,237,224,.12)}.activity-now-spotify{align-items:flex-start;padding:10px 0}.activity-feed-home .activity-item{grid-template-columns:1fr}.activity-feed-home .activity-item>b{display:none}}

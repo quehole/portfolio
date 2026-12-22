@@ -1,6 +1,6 @@
 (function initPublicActivityFeed() {
-    const feed = document.getElementById("activity-feed");
-    if (!feed) return;
+    const feeds = [...document.querySelectorAll("#activity-feed, #home-activity-feed")];
+    if (!feeds.length) return;
 
     const labels = {
         PushEvent: "PUSH",
@@ -127,10 +127,12 @@
         }
     };
 
-    const setFeedState = () => feed.setAttribute("aria-busy", "false");
+    const setFeedState = () => feeds.forEach(feed => feed.setAttribute("aria-busy", "false"));
 
     const renderUnavailable = () => {
-        feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>LIVE FEED UNAVAILABLE</strong><p>GitHub public events could not be loaded. The profile remains available for current activity.</p><a class="activity-event-link" href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">OPEN GITHUB PROFILE ↗</a></div><b>OFFLINE</b></article>';
+        feeds.forEach(feed => {
+            feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>LIVE FEED UNAVAILABLE</strong><p>GitHub public events could not be loaded. The profile remains available for current activity.</p><a class="activity-event-link" href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">OPEN GITHUB PROFILE ↗</a></div><b>OFFLINE</b></article>';
+        });
         setFeedState();
     };
 
@@ -150,12 +152,16 @@
             const usable = events.filter(event => event.repo?.name && event.created_at).slice(0, 8);
 
             if (!usable.length) {
-                feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>NO RECENT PUBLIC EVENTS</strong><p>GitHub has not returned recent public events for this account.</p><a class="activity-event-link" href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">VIEW GITHUB PROFILE ↗</a></div><b>EMPTY</b></article>';
+                feeds.forEach(feed => {
+                    feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>NO RECENT PUBLIC EVENTS</strong><p>GitHub has not returned recent public events for this account.</p><a class="activity-event-link" href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">VIEW GITHUB PROFILE ↗</a></div><b>EMPTY</b></article>';
+                });
                 setFeedState();
                 return;
             }
 
-            feed.innerHTML = usable.map(event => {
+            feeds.forEach(feed => {
+                const limit = Math.max(1, Math.min(8, Number(feed.dataset.limit) || 8));
+                feed.innerHTML = usable.slice(0, limit).map(event => {
                 const repoName = String(event.repo.name);
                 const repoURL = repoURLFor(repoName);
                 const detail = describeEvent(event);
@@ -174,7 +180,8 @@
                     </div>
                     <b>${escapeHTML(type)}</b>
                 </article>`;
-            }).join("");
+                }).join("");
+            });
 
             setFeedState();
             window.dispatchEvent(new CustomEvent("portfolio:log", {

@@ -146,8 +146,30 @@ document.addEventListener("DOMContentLoaded", () => {
     const spotifyContainer = document.getElementById("spotify-container");
     const statusDot = document.getElementById("status-indicator");
     const systemDiscordStatus = document.getElementById("system-discord-status");
+    const spotifySongTargets = [spotifySong, ...document.querySelectorAll("[data-spotify-song]")].filter(Boolean);
+    const spotifyArtistTargets = [spotifyArtist, ...document.querySelectorAll("[data-spotify-artist]")].filter(Boolean);
+    const spotifyArtworkTargets = [...document.querySelectorAll("[data-spotify-artwork]")];
+    const spotifyProgressTargets = [...document.querySelectorAll("[data-spotify-progress]")];
+    const spotifyProgressWraps = [...document.querySelectorAll("[data-spotify-progress-wrap]")];
+    const spotifyLinkTargets = [...document.querySelectorAll("[data-spotify-link]")];
+    const spotifyMarks = [...document.querySelectorAll(".spotify-mark")];
+    const activityStatusTargets = [...document.querySelectorAll("[data-discord-status]")];
+    let spotifyProgressTimer = null;
+    let spotifyTiming = null;
 
-    if (presenceName || presenceStatus || spotifySong || systemDiscordStatus) {
+    const renderSpotifyProgress = () => {
+        const start = Number(spotifyTiming?.start);
+        const end = Number(spotifyTiming?.end);
+        const available = Number.isFinite(start) && Number.isFinite(end) && end > start;
+        const progress = available ? Math.max(0, Math.min(100, ((Date.now() - start) / (end - start)) * 100)) : 0;
+        spotifyProgressTargets.forEach(target => {
+            target.style.width = progress + "%";
+            const host = target.closest('[role="progressbar"]') || target.parentElement;
+            if (host) host.setAttribute("aria-valuenow", String(Math.round(progress)));
+        });
+    };
+
+    if (presenceName || presenceStatus || spotifySong || systemDiscordStatus || activityStatusTargets.length) {
         let socket = null;
         let heartbeatTimer = null;
         let reconnectTimer = null;
@@ -167,10 +189,21 @@ document.addEventListener("DOMContentLoaded", () => {
                     state === "offline" ? "#555" : "#b68a45";
                 statusDot.dataset.state = state;
             }
-            if (spotifySong) {
-                spotifySong.textContent = state === "connecting" ? "Checking for shared listening activity…" :
-                    state === "offline" ? "No listening activity shared." : "Listening activity unavailable right now.";
-            }
+            const fallbackSong = state === "connecting" ? "Checking for shared listening activity…" :
+                state === "offline" ? "No listening activity shared." : "Listening activity unavailable right now.";
+            spotifySongTargets.forEach(target => { target.textContent = fallbackSong; });
+            spotifyArtistTargets.forEach(target => { target.textContent = ""; });
+            spotifyArtworkTargets.forEach(target => { target.hidden = true; target.removeAttribute("src"); });
+            spotifyMarks.forEach(target => { target.hidden = false; });
+            spotifyProgressWraps.forEach(target => { target.hidden = true; });
+            spotifyLinkTargets.forEach(target => { target.hidden = true; target.removeAttribute("href"); });
+            activityStatusTargets.forEach(target => {
+                target.textContent = state === "connecting" ? "Connecting" : state === "offline" ? "Offline" : "Unavailable";
+            });
+            spotifyTiming = null;
+            clearInterval(spotifyProgressTimer);
+            spotifyProgressTimer = null;
+            renderSpotifyProgress();
             window.dispatchEvent(new CustomEvent("portfolio:discord", { detail: state }));
         };
 
@@ -213,14 +246,50 @@ document.addEventListener("DOMContentLoaded", () => {
             const activityLabel = activity
                 ? `${({0:"Playing",1:"Streaming",2:"Listening to",3:"Watching",5:"Competing"}[activity.type] || "Active")}: ${activity.name}`
                 : "";
-            if (presenceStatus) presenceStatus.textContent = [custom?.state, activityLabel, !custom?.state && !activityLabel ? statusLabel : ""].filter(Boolean).join(" · ");
+            const presenceSummary = [custom?.state, activityLabel, !custom?.state && !activityLabel ? statusLabel : ""].filter(Boolean).join(" · ");
+            if (presenceStatus) presenceStatus.textContent = presenceSummary;
+            activityStatusTargets.forEach(target => { target.textContent = presenceSummary || statusLabel; });
             window.dispatchEvent(new CustomEvent("portfolio:discord", { detail: status }));
 
             const spotify = data.spotify;
             const listening = data.listening_to_spotify === true && spotify;
-            if (spotifySong) spotifySong.textContent = listening ? (spotify.song || spotify.track || "Unknown track") :
-                status === "offline" ? "Discord is offline" : "Not listening right now";
-            if (spotifyArtist) spotifyArtist.textContent = listening && spotify.artist ? `by ${spotify.artist}` : "";
+            const song = listening ? (spotify.song || spotify.track || "Unknown track") : status === "offline" ? "Discord is offline" : "Not listening right now";
+            const artist = listening && spotify.artist ? `by ${spotify.artist}` : "";
+            spotifySongTargets.forEach(target => { target.textContent = song; });
+            spotifyArtistTargets.forEach(target => { target.textContent = artist; });
+
+            let artworkUrl = "";
+            if (listening && spotify.album_art_url) {
+                try {
+                    const candidate = new URL(spotify.album_art_url);
+                    if (candidate.protocol === "https:" && (candidate.hostname === "i.scdn.co" || candidate.hostname.endsWith(".scdn.co") || candidate.hostname.endsWith(".spotifycdn.com"))) artworkUrl = candidate.href;
+                } catch {}
+            }
+            spotifyArtworkTargets.forEach(target => {
+                target.hidden = !artworkUrl;
+                if (artworkUrl) {
+                    target.src = artworkUrl;
+                    target.alt = song + " album artwork";
+                } else {
+                    target.removeAttribute("src");
+                    target.alt = "";
+                }
+            });
+            spotifyMarks.forEach(target => { target.hidden = Boolean(artworkUrl); });
+
+            const trackId = String(spotify?.track_id || "");
+            const spotifyUrl = listening && /^[A-Za-z0-9]{10,64}$/.test(trackId) ? `https://open.spotify.com/track/${trackId}` : "";
+            spotifyLinkTargets.forEach(target => {
+                target.hidden = !spotifyUrl;
+                if (spotifyUrl) target.href = spotifyUrl;
+                else target.removeAttribute("href");
+            });
+
+            spotifyTiming = listening && spotify.timestamps ? { start: Number(spotify.timestamps.start), end: Number(spotify.timestamps.end) } : null;
+            spotifyProgressWraps.forEach(target => { target.hidden = !spotifyTiming || !(spotifyTiming.end > spotifyTiming.start); });
+            clearInterval(spotifyProgressTimer);
+            spotifyProgressTimer = spotifyTiming && spotifyTiming.end > spotifyTiming.start ? window.setInterval(renderSpotifyProgress, 1000) : null;
+            renderSpotifyProgress();
             if (spotifyContainer) spotifyContainer.style.opacity = listening ? "1" : ".72";
         };
 
@@ -309,6 +378,8 @@ document.addEventListener("DOMContentLoaded", () => {
             clearSocketTimers();
             clearTimeout(reconnectTimer);
             reconnectTimer = null;
+            clearInterval(spotifyProgressTimer);
+            spotifyProgressTimer = null;
             socket?.close(1000, "Page hidden");
         });
         window.addEventListener("pageshow", (event) => {
@@ -316,6 +387,17 @@ document.addEventListener("DOMContentLoaded", () => {
             intentionalClose = false;
             connectLanyard();
         });
+    }
+
+    /* ------------------------------
+       Site-wide navigation additions
+    ------------------------------ */
+    const quickLinks = document.querySelector(".sidebar-quick-links");
+    if (quickLinks && !quickLinks.querySelector('a[href="/archive"]')) {
+        const archiveLink = document.createElement("a");
+        archiveLink.href = "/archive";
+        archiveLink.textContent = "PERSONAL ARCHIVE";
+        quickLinks.append(archiveLink);
     }
 
     /* ------------------------------

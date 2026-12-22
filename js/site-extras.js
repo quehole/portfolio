@@ -1,4 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    const registerWorker = () => navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(() => {});
+    if (document.readyState === "complete") registerWorker();
+    else window.addEventListener("load", registerWorker, { once: true });
+  }
+
   const footer = document.querySelector("footer");
   if (footer && !footer.querySelector(".site-policy-links")) {
     const links = document.createElement("nav");
