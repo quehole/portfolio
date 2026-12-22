@@ -406,6 +406,63 @@ if (vercelConfig) {
   }
 }
 
+/* Final regression checks for the current portfolio content and interactive Arcade. */
+const arcadePage = await readText("html/arcade.html");
+const arcadeScript = await readText("js/arcade.js");
+const arcadeStyles = await readText("css/arcade.css");
+const aboutPage = await readText("html/about.html");
+const projectData = JSON.parse(data.replace(/^window\.PORTFOLIO_DATA\s*=\s*/, "").replace(/;\s*$/, ""));
+const arcadeGameIds = [...arcadePage.matchAll(/data-game=["']([^"']+)["']/g)].map(match => match[1]);
+
+if (projectData.projects.some(project => project.id === "pretend")) {
+  errors.push("Retired Pretend project must not appear in the current project data.");
+}
+if (/Pretend|pretend/.test(terminalSource) || /title:\s*["']Pretend["']/.test(commandPalette) || sitemap.includes("/projects/pretend/")) {
+  errors.push("Retired Pretend project must not be discoverable through the terminal, command palette, or sitemap.");
+}
+const szhProject = projectData.projects.find(project => project.id === "szh");
+if (!szhProject || szhProject.status !== "SHUT DOWN OCTOBER 2023" || !szhProject.categories.includes("previous")) {
+  errors.push("SZH must remain classified as a previous project that shut down in October 2023.");
+}
+if (aboutPage.includes('id="pc-setup"') || aboutPage.includes("hardware-section")) {
+  errors.push("About page must not publish the unverified PC specification section.");
+}
+for (const date of ["2024-05-18", "2025-06-21", "2026-12-02", "2026-12"]) {
+  if (!aboutPage.includes('datetime="' + date + '"')) {
+    errors.push("About timeline is missing the dated milestone " + date + ".");
+  }
+}
+if (!homePage.includes('class="beyond-section"') || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
+  errors.push("Homepage must link into gaming, team experience, and public development activity.");
+}
+if (arcadeGameIds.length !== 6 || new Set(arcadeGameIds).size !== 6) {
+  errors.push("Arcade must expose six unique selectable games.");
+}
+for (const id of ["snake", "2048", "minesweeper", "flappy", "tictactoe", "invaders"]) {
+  if (!arcadeGameIds.includes(id)) errors.push("Arcade is missing the " + id + " game.");
+}
+for (const control of ['id="focus-toggle"', 'id="command-trigger"', 'id="sidebar-toggle"', 'id="site-sidebar"', 'id="command-palette"']) {
+  if (!arcadePage.includes(control)) errors.push("Arcade is missing the shared interface control " + control + ".");
+}
+if (!arcadeScript.includes("cancelAnimationFrame") || !arcadeScript.includes("runToken") || !arcadeScript.includes("localStorage")) {
+  errors.push("Arcade must cancel stale game loops, scope callbacks to the active game, and persist scores safely.");
+}
+if (!arcadeScript.includes("placeMines") || !arcadeScript.includes("No moves left.") || !arcadeScript.includes("arcadeSnakeTick")) {
+  errors.push("Arcade is missing its first-click protection, 2048 no-moves state, or Snake visibility recovery.");
+}
+if (!/prefers-reduced-motion/.test(arcadeStyles) || !/max-width:\s*520px/.test(arcadeStyles)) {
+  errors.push("Arcade must preserve reduced-motion and narrow-screen layouts.");
+}
+const lighthouseUrls = await readText("lighthouse-urls.txt");
+for (const route of ["/activity", "/arcade", "/contact", "/resume"]) {
+  if (!lighthouseUrls.includes("https://quefolio.vercel.app" + route)) {
+    errors.push("Lighthouse route coverage is missing " + route + ".");
+  }
+}
+if (!sitemap.includes("https://quefolio.vercel.app/arcade")) {
+  errors.push("Sitemap must include the Arcade page.");
+}
+
 if (errors.length) {
   console.error("Site quality checks failed:");
   for (const error of errors) console.error("- " + error);
