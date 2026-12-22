@@ -76,6 +76,7 @@
     if (animationId) window.cancelAnimationFrame(animationId);
     intervalId = 0;
     animationId = 0;
+    board.querySelectorAll("button").forEach(button => { button.disabled = true; });
     announce(message);
     const result = document.createElement("p");
     result.className = "arcade-message";
@@ -94,7 +95,7 @@
     grid.className = "arcade-grid " + (className || "");
     grid.style.gridTemplateColumns = "repeat(" + columns + ", minmax(0, 1fr))";
     grid.style.gridTemplateRows = "repeat(" + rows + ", minmax(0, 1fr))";
-    grid.setAttribute("aria-hidden", "true");
+    grid.setAttribute("role", "grid");
     board.replaceChildren(grid);
     return grid;
   };
@@ -110,6 +111,7 @@
     for (let i = 0; i < size * size; i += 1) {
       const cell = document.createElement("i");
       cell.className = "arcade-cell";
+      cell.setAttribute("role", "gridcell");
       cells.push(cell);
       grid.append(cell);
     }
@@ -131,6 +133,7 @@
         const y = Math.floor(index / size);
         cell.classList.toggle("filled", body.some(part => part.x === x && part.y === y));
         cell.classList.toggle("arcade-food", food.x === x && food.y === y);
+        cell.setAttribute("aria-label", food.x === x && food.y === y ? "Food" : body.some(part => part.x === x && part.y === y) ? "Snake segment" : "Empty");
       });
     };
     const tick = () => {
@@ -194,6 +197,7 @@
         const cell = document.createElement("div");
         cell.className = "arcade-cell arcade-tile" + (value ? " filled" : "");
         cell.textContent = value ? String(value) : "";
+        cell.setAttribute("role", "gridcell");
         cell.setAttribute("aria-label", value ? String(value) : "Empty");
         if (value) {
           const intensity = Math.min(0.12 + Math.log2(value) * 0.055, 0.64);
@@ -342,6 +346,7 @@
       const cell = document.createElement("button");
       cell.type = "button";
       cell.className = "arcade-cell arcade-mine-cell";
+      cell.setAttribute("role", "gridcell");
       cell.addEventListener("click", () => {
         if (suppressClick) {
           suppressClick = false;
