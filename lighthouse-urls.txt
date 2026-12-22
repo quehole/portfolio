@@ -3,3 +3,7 @@ https://quefolio.vercel.app/about
 https://quefolio.vercel.app/work
 https://quefolio.vercel.app/gaming
 https://quefolio.vercel.app/colophon
+https://quefolio.vercel.app/activity
+https://quefolio.vercel.app/arcade
+https://quefolio.vercel.app/contact
+https://quefolio.vercel.app/resume
