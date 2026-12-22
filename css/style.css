@@ -8959,3 +8959,28 @@ body.thank-you-page {
 .page-main > .hero .hero-stage { grid-template-columns:minmax(0,1fr); }
 .page-main > .hero .hero-main-copy { width:100%; max-width:900px; }
 .page-main > .hero .hero-statement { max-width:900px; }
+
+
+/* Name-first homepage hero. */
+.page-main > .hero .hero-statement {
+  max-width: 100%;
+  font-size: clamp(4.6rem, 10.5vw, 9.4rem);
+  line-height: .88;
+  letter-spacing: -.085em;
+  text-wrap: balance;
+}
+.page-main > .hero .hero-statement span {
+  display: inline-block;
+}
+@media (max-width: 700px) {
+  .page-main > .hero .hero-statement {
+    font-size: clamp(3.35rem, 13.5vw, 6.2rem);
+    line-height: .92;
+    letter-spacing: -.075em;
+  }
+}
+@media (max-width: 390px) {
+  .page-main > .hero .hero-statement {
+    font-size: clamp(2.9rem, 13.2vw, 3.5rem);
+  }
+}
