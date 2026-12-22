@@ -1,18 +1,738 @@
-(function(){
-const board=document.getElementById("arcade-board"),title=document.getElementById("arcade-title"),scoreEl=document.getElementById("arcade-score"),bestEl=document.getElementById("arcade-personal-best"),bestAll=document.getElementById("arcade-best-score"),instructions=document.getElementById("arcade-instructions"),touch=document.getElementById("arcade-touch-controls");
-if(!board)return;let game="snake",score=0,timer=null,state=null,over=false;
-const names={snake:"Snake","2048":"2048",minesweeper:"Minesweeper",flappy:"Flappy Bird",tictactoe:"Tic-Tac-Toe",invaders:"Space Invaders"};
-const bestKey=id=>"quefolio-arcade-best-"+id;
-function best(id){return Number(localStorage.getItem(bestKey(id))||0)}
-function updateScore(n){score=n;scoreEl.textContent="SCORE "+n;const b=best(game);if(n>b){localStorage.setItem(bestKey(game),String(n));}bestEl.textContent=Math.max(n,best(game));bestAll.textContent=Math.max(...Object.keys(names).map(best));}
-function stop(){if(timer)clearInterval(timer);timer=null;over=true}
-function choose(id){stop();over=false;window.arcadeKey=null;game=id;score=0;updateScore(0);title.textContent=names[id];document.querySelectorAll("[data-game]").forEach(b=>b.classList.toggle("is-selected",b.dataset.game===id));touch.classList.toggle("is-visible",id==="snake"||id==="flappy"||id==="invaders");({snake:startSnake,"2048":start2048,minesweeper:startMines,flappy:startFlappy,tictactoe:startTtt,invaders:startInvaders}[id]||startSnake)()}
-function end(msg){stop();const p=document.createElement("p");p.className="arcade-message";p.textContent=msg;board.append(p);const b=document.createElement("button");b.className="arcade-action";b.textContent="PLAY AGAIN";b.onclick=()=>choose(game);board.append(b)}
-function startSnake(){let s=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],dir={x:1,y:0},next=dir,food={x:12,y:8};instructions.textContent="Arrow keys or WASD to move. Use the on-screen pad on mobile.";function draw(){board.innerHTML='<div class="arcade-grid" style="grid-template-columns:repeat(18,1fr)"></div>';const g=board.firstChild;for(let y=0;y<18;y++)for(let x=0;x<18;x++){let c=document.createElement("i");c.className="arcade-cell";if(s.some(p=>p.x===x&&p.y===y))c.classList.add("filled");if(food.x===x&&food.y===y)c.style.background="#a78bfa";g.append(c)}}function tick(){dir=next;let h={x:s[0].x+dir.x,y:s[0].y+dir.y};if(h.x<0||h.y<0||h.x>=18||h.y>=18||s.some(p=>p.x===h.x&&p.y===h.y)){end("Game over. Score: "+score);return}s.unshift(h);if(h.x===food.x&&h.y===food.y){updateScore(score+10);food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*18)}}else s.pop();draw()}window.arcadeDirection=d=>{let v={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[d];if(v&&!(v.x===-dir.x&&v.y===-dir.y))next=v};draw();timer=setInterval(tick,125)}
-function start2048(){let a=Array(16).fill(0);const spawn=()=>{let z=a.map((v,i)=>v?null:i).filter(v=>v!==null);if(z.length)a[z[Math.floor(Math.random()*z.length)]]=Math.random()<.9?2:4};spawn();spawn();instructions.textContent="Use arrow keys or WASD. Combine equal tiles to reach 2048.";function draw(){board.innerHTML='<div class="arcade-grid" style="grid-template-columns:repeat(4,1fr);max-width:360px"></div>';let g=board.firstChild;a.forEach(v=>{let c=document.createElement("div");c.className="arcade-cell"+(v?" filled":"");c.textContent=v||"";if(v)c.style.background="rgba(167,139,250,"+Math.min(.15+Math.log2(v)*.035,.55)+")";g.append(c)})}function move(d){let old=a.join(",");for(let k=0;k<4;k++){let ids=Array.from({length:4},(_,i)=>d==="left"?k*4+i:d==="right"?k*4+3-i:d==="up"?i*4+k:(3-i)*4+k),vals=ids.map(i=>a[i]).filter(Boolean),out=[];for(let i=0;i<vals.length;i++){if(vals[i]===vals[i+1]){out.push(vals[i]*2);i++}else out.push(vals[i])}ids.forEach((id,i)=>a[id]=out[i]||0)}if(old!==a.join(",")){spawn();updateScore(Math.max(score,...a));draw()}}window.arcadeKey=e=>{let m={ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right",ArrowUp:"up",w:"up",ArrowDown:"down",s:"down"};if(m[e.key]){e.preventDefault();move(m[e.key])}};draw()}
-function startMines(){let size=9,mines=10,opened=new Set(),flags=new Set(),bombs=new Set();while(bombs.size<mines)bombs.add(Math.floor(Math.random()*size*size));instructions.textContent="Reveal every safe tile. Right-click or long-press to flag a mine.";function around(i){let x=i%size,y=Math.floor(i/size),n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<size&&Y<size&&bombs.has(Y*size+X))n++}return n}function reveal(i){if(opened.has(i)||flags.has(i))return;if(bombs.has(i)){draw(true);end("Mine hit. Try another board.");return}opened.add(i);if(!around(i)){let x=i%size,y=Math.floor(i/size);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<size&&Y<size)reveal(Y*size+X)}}if(opened.size===size*size-mines){updateScore(100);end("Board cleared. Nice work.")}else updateScore(opened.size)}function draw(show=false){board.innerHTML='<div class="arcade-grid" style="grid-template-columns:repeat(9,1fr);max-width:360px"></div>';let g=board.firstChild;for(let i=0;i<size*size;i++){let b=document.createElement("button");b.className="arcade-cell";b.textContent=flags.has(i)?"⚑":opened.has(i)?(around(i)||""):show&&bombs.has(i)?"✹":"";if(opened.has(i))b.classList.add("filled");b.onclick=()=>{if(show||over)return;reveal(i);if(!over)draw(show)};b.oncontextmenu=e=>{e.preventDefault();if(!opened.has(i)){flags.has(i)?flags.delete(i):flags.add(i);draw(show)}};g.append(b)}}draw()}
-function startTtt(){let a=Array(9).fill(""),turn="X";instructions.textContent="Take turns with a friend. First to line up three wins.";function draw(){board.innerHTML='<div class="arcade-ttt"></div><p class="arcade-message">'+(turn==="X"?"X":"O")+"'s turn</p>";let g=board.firstChild;a.forEach((v,i)=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>{if(v||over)return;a[i]=turn;if([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(line=>line.every(k=>a[k]===turn))){updateScore(100);over=true;draw();end(turn+" wins!")}else if(a.every(Boolean)){over=true;draw();end("It's a draw.")}else{turn=turn==="X"?"O":"X";draw()}};g.append(b)})}draw()}
-function startFlappy(){let c=document.createElement("canvas");c.width=520;c.height=390;c.className="arcade-canvas";board.innerHTML="";board.append(c);let x=100,y=180,vy=0,pipes=[],frames=0,ctx=c.getContext("2d");instructions.textContent="Tap, click or press Space to flap. Avoid the pipes.";function flap(){if(over)return;vy=-5.8}c.onclick=flap;window.arcadeKey=e=>{if(e.code==="Space"){e.preventDefault();flap()}};function frame(){if(over)return;frames++;vy+=.25;y+=vy;if(frames%90===0)pipes.push({x:540,gap:130+Math.random()*120,passed:false});pipes.forEach(p=>p.x-=2.5);pipes=pipes.filter(p=>p.x>-60);ctx.fillStyle="#101018";ctx.fillRect(0,0,520,390);ctx.fillStyle="#a78bfa";ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fill();ctx.fillStyle="#514078";pipes.forEach(p=>{ctx.fillRect(p.x,0,48,p.gap-65);ctx.fillRect(p.x,p.gap+65,48,390);if(x+12>p.x&&x-12<p.x+48&&(y-12<p.gap-65||y+12>p.gap+65))over=true;if(!p.passed&&p.x+48<x){p.passed=true;updateScore(score+1)}});if(y<0||y>390)over=true;if(over){end("Run ended. Score: "+score);return}requestAnimationFrame(frame)}frame()}
-function startInvaders(){let c=document.createElement("canvas");c.width=520;c.height=390;c.className="arcade-canvas";board.innerHTML="";board.append(c);let ctx=c.getContext("2d"),px=250,shots=[],enemies=[];for(let y=0;y<3;y++)for(let x=0;x<7;x++)enemies.push({x:55+x*60,y:35+y*42,alive:true});instructions.textContent="Move with ← → or A/D. Press Space to fire.";window.arcadeKey=e=>{if(e.key==="ArrowLeft"||e.key==="a")px=Math.max(12,px-18);if(e.key==="ArrowRight"||e.key==="d")px=Math.min(508,px+18);if(e.code==="Space")shots.push({x:px,y:340})};function frame(){if(over)return;ctx.fillStyle="#101018";ctx.fillRect(0,0,520,390);ctx.fillStyle="#a78bfa";ctx.fillRect(px-15,350,30,12);ctx.fillStyle="#e4ddff";shots.forEach(s=>{s.y-=5;ctx.fillRect(s.x-2,s.y,4,10)});enemies.forEach(en=>{if(!en.alive)return;en.x+=Math.sin(Date.now()/600)*.5;ctx.fillStyle="#8b78bd";ctx.fillRect(en.x,en.y,24,17);shots.forEach(s=>{if(s.x>en.x&&s.x<en.x+24&&s.y>en.y&&s.y<en.y+17){en.alive=false;updateScore(score+10)}});if(en.y>330){end("The invaders reached you.");}});shots=shots.filter(s=>s.y>0);if(enemies.every(e=>!e.alive)){updateScore(score+100);end("Sector cleared!")}requestAnimationFrame(frame)}frame()}
-document.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.game)));document.getElementById("arcade-restart").addEventListener("click",()=>choose(game));document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key)||"wasd".includes(e.key.toLowerCase())){if(window.arcadeKey)window.arcadeKey(e);else if(game==="snake")window.arcadeDirection?.(({ArrowUp:"up",w:"up",ArrowDown:"down",s:"down",ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right"})[e.key]||"")}});touch.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const d=b.dataset.direction;if(game==="snake")window.arcadeDirection?.(d);else if(game==="flappy"&&d==="up")window.arcadeKey?.({code:"Space",preventDefault(){}});else if(game==="invaders"&&(d==="left"||d==="right"))window.arcadeKey?.({key:d==="left"?"ArrowLeft":"ArrowRight"});else if(game==="invaders"&&d==="up")window.arcadeKey?.({code:"Space"});}));bestAll.textContent=Math.max(...Object.keys(names).map(best));choose("snake");
+(() => {
+  "use strict";
+
+  const board = document.getElementById("arcade-board");
+  const title = document.getElementById("arcade-title");
+  const scoreElement = document.getElementById("arcade-score");
+  const personalBestElement = document.getElementById("arcade-personal-best");
+  const bestOverallElement = document.getElementById("arcade-best-score");
+  const instructions = document.getElementById("arcade-instructions");
+  const touchControls = document.getElementById("arcade-touch-controls");
+  const feedback = document.getElementById("arcade-feedback");
+  const restartButton = document.getElementById("arcade-restart");
+
+  if (!board || !title || !scoreElement || !personalBestElement || !bestOverallElement || !instructions || !touchControls || !restartButton) return;
+
+  const gameNames = {
+    snake: "Snake",
+    "2048": "2048",
+    minesweeper: "Minesweeper",
+    flappy: "Flappy Bird",
+    tictactoe: "Tic-Tac-Toe",
+    invaders: "Space Invaders"
+  };
+  const storageKey = id => "quefolio-arcade-best-" + id;
+  const readBest = id => {
+    try {
+      const value = Number.parseInt(localStorage.getItem(storageKey(id)) || "0", 10);
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    } catch {
+      return 0;
+    }
+  };
+  const writeBest = (id, value) => {
+    try { localStorage.setItem(storageKey(id), String(value)); } catch {}
+  };
+
+  let currentGame = "snake";
+  let currentScore = 0;
+  let runToken = 0;
+  let intervalId = 0;
+  let animationId = 0;
+  let isOver = false;
+
+  const announce = message => {
+    if (feedback) feedback.textContent = message;
+  };
+  const bestTotal = () => Math.max(0, ...Object.keys(gameNames).map(readBest));
+  const renderBest = () => {
+    personalBestElement.textContent = String(readBest(currentGame));
+    bestOverallElement.textContent = String(bestTotal());
+  };
+  const setScore = value => {
+    currentScore = Math.max(0, Math.floor(Number(value) || 0));
+    scoreElement.textContent = "SCORE " + currentScore;
+    const personalBest = readBest(currentGame);
+    if (currentScore > personalBest) writeBest(currentGame, currentScore);
+    renderBest();
+  };
+  const stopLoops = () => {
+    runToken += 1;
+    if (intervalId) window.clearInterval(intervalId);
+    if (animationId) window.cancelAnimationFrame(animationId);
+    intervalId = 0;
+    animationId = 0;
+  };
+  const scheduleFrame = (callback, token) => {
+    animationId = window.requestAnimationFrame(time => {
+      animationId = 0;
+      if (token === runToken && !isOver) callback(time);
+    });
+  };
+  const endGame = (message, token) => {
+    if (token !== runToken || isOver) return;
+    isOver = true;
+    if (intervalId) window.clearInterval(intervalId);
+    if (animationId) window.cancelAnimationFrame(animationId);
+    intervalId = 0;
+    animationId = 0;
+    announce(message);
+    const result = document.createElement("p");
+    result.className = "arcade-message";
+    result.textContent = message + " Final score: " + currentScore + ".";
+    const replay = document.createElement("button");
+    replay.type = "button";
+    replay.className = "arcade-action";
+    replay.textContent = "PLAY AGAIN";
+    replay.addEventListener("click", () => startGame(currentGame));
+    board.append(result, replay);
+    replay.focus({ preventScroll: true });
+  };
+
+  const makeGrid = (columns, rows, className) => {
+    const grid = document.createElement("div");
+    grid.className = "arcade-grid " + (className || "");
+    grid.style.gridTemplateColumns = "repeat(" + columns + ", minmax(0, 1fr))";
+    grid.style.gridTemplateRows = "repeat(" + rows + ", minmax(0, 1fr))";
+    grid.setAttribute("aria-hidden", "true");
+    board.replaceChildren(grid);
+    return grid;
+  };
+
+  function startSnake(token) {
+    const size = 18;
+    let body = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+    let direction = { x: 1, y: 0 };
+    let nextDirection = { x: 1, y: 0 };
+    let food = { x: 12, y: 8 };
+    const grid = makeGrid(size, size, "arcade-snake-grid");
+    const cells = [];
+    for (let i = 0; i < size * size; i += 1) {
+      const cell = document.createElement("i");
+      cell.className = "arcade-cell";
+      cells.push(cell);
+      grid.append(cell);
+    }
+
+    const placeFood = () => {
+      const available = [];
+      for (let y = 0; y < size; y += 1) {
+        for (let x = 0; x < size; x += 1) {
+          if (!body.some(part => part.x === x && part.y === y)) available.push({ x, y });
+        }
+      }
+      if (!available.length) return false;
+      food = available[Math.floor(Math.random() * available.length)];
+      return true;
+    };
+    const draw = () => {
+      cells.forEach((cell, index) => {
+        const x = index % size;
+        const y = Math.floor(index / size);
+        cell.classList.toggle("filled", body.some(part => part.x === x && part.y === y));
+        cell.classList.toggle("arcade-food", food.x === x && food.y === y);
+      });
+    };
+    const tick = () => {
+      direction = nextDirection;
+      const head = { x: body[0].x + direction.x, y: body[0].y + direction.y };
+      const growing = head.x === food.x && head.y === food.y;
+      const collisionBody = growing ? body : body.slice(0, -1);
+      const hitWall = head.x < 0 || head.y < 0 || head.x >= size || head.y >= size;
+      const hitBody = collisionBody.some(part => part.x === head.x && part.y === head.y);
+      if (hitWall || hitBody) {
+        endGame("Game over.", token);
+        return;
+      }
+      body.unshift(head);
+      if (growing) {
+        setScore(currentScore + 10);
+        if (!placeFood()) {
+          draw();
+          endGame("Board cleared.", token);
+          return;
+        }
+      } else {
+        body.pop();
+      }
+      draw();
+    };
+    window.arcadeDirection = value => {
+      const vector = {
+        up: { x: 0, y: -1 },
+        down: { x: 0, y: 1 },
+        left: { x: -1, y: 0 },
+        right: { x: 1, y: 0 }
+      }[value];
+      if (!vector || (vector.x === -direction.x && vector.y === -direction.y)) return;
+      nextDirection = vector;
+    };
+    instructions.textContent = "Use arrow keys or WASD. On mobile, use the directional pad.";
+    announce("Snake is ready. Avoid the walls and your own tail.");
+    draw();
+    intervalId = window.setInterval(() => {
+      if (token === runToken && !isOver) tick();
+    }, 125);
+  }
+
+  function start2048(token) {
+    const size = 4;
+    let tiles = Array(size * size).fill(0);
+    let won = false;
+    const grid = makeGrid(size, size, "arcade-2048-grid");
+    const spawn = () => {
+      const empty = tiles.map((value, index) => value === 0 ? index : -1).filter(index => index >= 0);
+      if (!empty.length) return false;
+      const index = empty[Math.floor(Math.random() * empty.length)];
+      tiles[index] = Math.random() < 0.9 ? 2 : 4;
+      return true;
+    };
+    const draw = () => {
+      grid.replaceChildren();
+      tiles.forEach(value => {
+        const cell = document.createElement("div");
+        cell.className = "arcade-cell arcade-tile" + (value ? " filled" : "");
+        cell.textContent = value ? String(value) : "";
+        cell.setAttribute("aria-label", value ? String(value) : "Empty");
+        if (value) {
+          const intensity = Math.min(0.12 + Math.log2(value) * 0.055, 0.64);
+          cell.style.setProperty("--tile-opacity", String(intensity));
+        }
+        grid.append(cell);
+      });
+    };
+    const canMove = () => {
+      if (tiles.includes(0)) return true;
+      for (let y = 0; y < size; y += 1) {
+        for (let x = 0; x < size; x += 1) {
+          const index = y * size + x;
+          if (x < size - 1 && tiles[index] === tiles[index + 1]) return true;
+          if (y < size - 1 && tiles[index] === tiles[index + size]) return true;
+        }
+      }
+      return false;
+    };
+    const move = direction => {
+      if (token !== runToken || isOver) return;
+      const previous = tiles.join(",");
+      let gained = 0;
+      for (let lane = 0; lane < size; lane += 1) {
+        let indices;
+        if (direction === "left") indices = Array.from({ length: size }, (_, index) => lane * size + index);
+        else if (direction === "right") indices = Array.from({ length: size }, (_, index) => lane * size + size - 1 - index);
+        else if (direction === "up") indices = Array.from({ length: size }, (_, index) => index * size + lane);
+        else indices = Array.from({ length: size }, (_, index) => (size - 1 - index) * size + lane);
+        const values = indices.map(index => tiles[index]).filter(Boolean);
+        const merged = [];
+        for (let index = 0; index < values.length; index += 1) {
+          if (values[index] === values[index + 1]) {
+            const value = values[index] * 2;
+            merged.push(value);
+            gained += value;
+            index += 1;
+          } else {
+            merged.push(values[index]);
+          }
+        }
+        indices.forEach((index, position) => { tiles[index] = merged[position] || 0; });
+      }
+      if (previous === tiles.join(",")) return;
+      setScore(currentScore + gained);
+      spawn();
+      draw();
+      if (!won && tiles.some(value => value >= 2048)) {
+        won = true;
+        announce("You reached 2048. Keep playing or restart for another run.");
+      }
+      if (!canMove()) endGame("No moves left.", token);
+    };
+
+    window.arcadeMove2048 = move;
+    instructions.textContent = "Use arrow keys or WASD, or swipe the board. Combine equal tiles.";
+    announce("2048 is ready. Combine matching tiles.");
+    spawn();
+    spawn();
+    draw();
+  }
+
+  function startMinesweeper(token) {
+    const size = 9;
+    const mineCount = 10;
+    let mines = new Set();
+    let opened = new Set();
+    let flags = new Set();
+    let placed = false;
+    let suppressClick = false;
+    const grid = makeGrid(size, size, "arcade-mines-grid");
+    const cells = [];
+
+    const neighbours = index => {
+      const x = index % size;
+      const y = Math.floor(index / size);
+      const result = [];
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          if (!dx && !dy) continue;
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx >= 0 && ny >= 0 && nx < size && ny < size) result.push(ny * size + nx);
+        }
+      }
+      return result;
+    };
+    const countAround = index => neighbours(index).filter(neighbour => mines.has(neighbour)).length;
+    const placeMines = safeIndex => {
+      const protectedCells = new Set([safeIndex, ...neighbours(safeIndex)]);
+      const available = Array.from({ length: size * size }, (_, index) => index).filter(index => !protectedCells.has(index));
+      for (let index = available.length - 1; index > 0; index -= 1) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [available[index], available[swap]] = [available[swap], available[index]];
+      }
+      available.slice(0, mineCount).forEach(index => mines.add(index));
+      placed = true;
+    };
+    const draw = revealAll => {
+      cells.forEach((cell, index) => {
+        const isOpen = opened.has(index);
+        const isFlagged = flags.has(index);
+        const value = isOpen ? countAround(index) : 0;
+        cell.classList.toggle("filled", isOpen);
+        cell.classList.toggle("arcade-mine", revealAll && mines.has(index));
+        cell.textContent = isFlagged ? "⚑" : isOpen ? (value ? String(value) : "") : revealAll && mines.has(index) ? "✹" : "";
+        cell.disabled = isOpen || isOver;
+        cell.setAttribute("aria-label", isFlagged ? "Flagged tile" : isOpen ? (value ? value + " neighbouring mines" : "Empty safe tile") : "Covered tile");
+      });
+    };
+    const toggleFlag = index => {
+      if (isOver || opened.has(index)) return;
+      if (flags.has(index)) flags.delete(index);
+      else if (flags.size < mineCount) flags.add(index);
+      draw(false);
+      announce(flags.size + " of " + mineCount + " flags placed.");
+    };
+    const reveal = index => {
+      if (isOver || flags.has(index) || opened.has(index)) return;
+      if (!placed) placeMines(index);
+      if (mines.has(index)) {
+        draw(true);
+        endGame("Mine hit.", token);
+        return;
+      }
+      const queue = [index];
+      while (queue.length) {
+        const next = queue.pop();
+        if (opened.has(next) || flags.has(next) || mines.has(next)) continue;
+        opened.add(next);
+        if (countAround(next) === 0) neighbours(next).forEach(neighbour => {
+          if (!opened.has(neighbour)) queue.push(neighbour);
+        });
+      }
+      draw(false);
+      if (opened.size === size * size - mineCount) {
+        setScore(1000 + Math.max(0, mineCount - flags.size) * 10);
+        endGame("Board cleared.", token);
+      } else {
+        setScore(opened.size);
+        announce(opened.size + " safe tiles revealed.");
+      }
+    };
+
+    for (let index = 0; index < size * size; index += 1) {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "arcade-cell arcade-mine-cell";
+      cell.addEventListener("click", () => {
+        if (suppressClick) {
+          suppressClick = false;
+          return;
+        }
+        reveal(index);
+      });
+      cell.addEventListener("contextmenu", event => {
+        event.preventDefault();
+        toggleFlag(index);
+      });
+      let pressTimer = 0;
+      cell.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "touch") return;
+        suppressClick = false;
+        pressTimer = window.setTimeout(() => {
+          toggleFlag(index);
+          suppressClick = true;
+        }, 430);
+      });
+      const cancelPress = () => {
+        if (pressTimer) window.clearTimeout(pressTimer);
+        pressTimer = 0;
+      };
+      cell.addEventListener("pointerup", cancelPress);
+      cell.addEventListener("pointercancel", cancelPress);
+      cell.addEventListener("pointerleave", cancelPress);
+      cells.push(cell);
+      grid.append(cell);
+    }
+    instructions.textContent = "Tap a tile to reveal it. Right-click or long-press to place a flag. Your first reveal is protected.";
+    announce("Minesweeper is ready. Your first reveal and its neighbours are safe.");
+    draw(false);
+  }
+
+  function startTicTacToe(token) {
+    const marks = Array(9).fill("");
+    let turn = "X";
+    const winningLines = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+    const grid = document.createElement("div");
+    grid.className = "arcade-ttt";
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", "Tic-Tac-Toe board");
+    board.replaceChildren(grid);
+    const status = document.createElement("p");
+    status.className = "arcade-message";
+    board.append(status);
+    const render = () => {
+      status.textContent = turn + "'s turn";
+      cells.forEach((button, index) => {
+        button.textContent = marks[index];
+        button.disabled = Boolean(marks[index]) || isOver;
+        button.setAttribute("aria-label", "Cell " + (index + 1) + (marks[index] ? ", " + marks[index] : ", empty"));
+      });
+    };
+    const cells = [];
+    for (let index = 0; index < 9; index += 1) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.addEventListener("click", () => {
+        if (token !== runToken || isOver || marks[index]) return;
+        marks[index] = turn;
+        const won = winningLines.some(line => line.every(position => marks[position] === turn));
+        if (won) {
+          setScore(100);
+          render();
+          endGame(turn + " wins!", token);
+          return;
+        }
+        if (marks.every(Boolean)) {
+          render();
+          endGame("It's a draw.", token);
+          return;
+        }
+        turn = turn === "X" ? "O" : "X";
+        render();
+      });
+      cells.push(button);
+      grid.append(button);
+    }
+    instructions.textContent = "A local two-player game. Take turns and line up three marks to win.";
+    announce("Tic-Tac-Toe is ready. X starts.");
+    render();
+  }
+
+  function startFlappy(token) {
+    const width = 520;
+    const height = 390;
+    const canvas = document.createElement("canvas");
+    canvas.className = "arcade-canvas";
+    canvas.width = width;
+    canvas.height = height;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Flappy Bird game. Tap or press Space to flap through the gaps.");
+    const context = canvas.getContext("2d");
+    if (!context) {
+      board.textContent = "Canvas is not available in this browser.";
+      announce("This browser cannot start the game.");
+      return;
+    }
+    board.replaceChildren(canvas);
+    let birdY = 190;
+    let velocity = 0;
+    let frames = 0;
+    let lastTime = 0;
+    let pipes = [];
+    const birdX = 112;
+    const gapSize = 148;
+    const flap = () => {
+      if (!isOver && token === runToken) velocity = -5.6;
+    };
+    canvas.addEventListener("pointerdown", flap);
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = "#14213D";
+      context.fillRect(0, 0, width, height);
+      context.fillStyle = "rgba(244,237,224,.08)";
+      for (let line = 0; line < 9; line += 1) context.fillRect(line * 65 + 30, 0, 1, height);
+      context.fillStyle = "#FF6B5B";
+      context.beginPath();
+      context.arc(birdX, birdY, 12, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#F4EDE0";
+      pipes.forEach(pipe => {
+        context.fillRect(pipe.x, 0, 48, pipe.gapTop);
+        context.fillRect(pipe.x, pipe.gapTop + gapSize, 48, height - pipe.gapTop - gapSize);
+      });
+      context.fillStyle = "rgba(244,237,224,.65)";
+      context.font = "12px monospace";
+      context.fillText("SCORE " + currentScore, 18, 25);
+    };
+    const frame = time => {
+      const delta = lastTime ? Math.min(2, (time - lastTime) / 16.667) : 1;
+      lastTime = time;
+      frames += 1;
+      velocity += 0.28 * delta;
+      birdY += velocity * delta;
+      if (frames % 92 === 0) {
+        const gapTop = 55 + Math.random() * (height - gapSize - 110);
+        pipes.push({ x: width + 5, gapTop, passed: false });
+      }
+      pipes.forEach(pipe => {
+        pipe.x -= 2.7 * delta;
+        const overlaps = birdX + 10 > pipe.x && birdX - 10 < pipe.x + 48;
+        if (overlaps && (birdY - 10 < pipe.gapTop || birdY + 10 > pipe.gapTop + gapSize)) {
+          endGame("Run ended.", token);
+        }
+        if (!pipe.passed && pipe.x + 48 < birdX) {
+          pipe.passed = true;
+          setScore(currentScore + 1);
+        }
+      });
+      pipes = pipes.filter(pipe => pipe.x > -55);
+      if (birdY < 0 || birdY > height) {
+        endGame("Run ended.", token);
+      }
+      draw();
+      if (!isOver && token === runToken) scheduleFrame(frame, token);
+    };
+    instructions.textContent = "Tap or click the board, or press Space, to flap. Avoid the pipes.";
+    announce("Flappy Bird is ready. Tap to start moving.");
+    draw();
+    scheduleFrame(frame, token);
+    window.arcadeFlap = flap;
+  }
+
+  function startInvaders(token) {
+    const width = 520;
+    const height = 390;
+    const canvas = document.createElement("canvas");
+    canvas.className = "arcade-canvas";
+    canvas.width = width;
+    canvas.height = height;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Space Invaders. Move left and right and fire at the incoming formation.");
+    const context = canvas.getContext("2d");
+    if (!context) {
+      board.textContent = "Canvas is not available in this browser.";
+      announce("This browser cannot start the game.");
+      return;
+    }
+    board.replaceChildren(canvas);
+    const enemies = [];
+    for (let row = 0; row < 3; row += 1) {
+      for (let column = 0; column < 7; column += 1) {
+        enemies.push({ x: 48 + column * 60, y: 42 + row * 42, alive: true });
+      }
+    }
+    const shots = [];
+    let playerX = width / 2;
+    let direction = 1;
+    let lastShot = 0;
+    let frameCount = 0;
+    const movePlayer = amount => {
+      playerX = Math.max(18, Math.min(width - 18, playerX + amount));
+    };
+    const fire = () => {
+      if (token !== runToken || isOver || frameCount - lastShot < 13) return;
+      shots.push({ x: playerX, y: height - 42 });
+      lastShot = frameCount;
+    };
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = "#14213D";
+      context.fillRect(0, 0, width, height);
+      context.fillStyle = "rgba(244,237,224,.08)";
+      for (let y = 20; y < height; y += 30) context.fillRect(0, y, width, 1);
+      context.fillStyle = "#F4EDE0";
+      enemies.forEach(enemy => {
+        if (enemy.alive) context.fillRect(enemy.x, enemy.y, 23, 16);
+      });
+      context.fillStyle = "#FF6B5B";
+      context.fillRect(playerX - 15, height - 30, 30, 12);
+      context.fillStyle = "#F4EDE0";
+      shots.forEach(shot => context.fillRect(shot.x - 2, shot.y, 4, 11));
+      context.fillStyle = "rgba(244,237,224,.65)";
+      context.font = "12px monospace";
+      context.fillText("SCORE " + currentScore, 18, 22);
+    };
+    const frame = () => {
+      frameCount += 1;
+      const alive = enemies.filter(enemy => enemy.alive);
+      if (alive.length) {
+        const left = Math.min(...alive.map(enemy => enemy.x));
+        const right = Math.max(...alive.map(enemy => enemy.x + 23));
+        if ((direction > 0 && right >= width - 18) || (direction < 0 && left <= 18)) {
+          direction *= -1;
+          alive.forEach(enemy => { enemy.y += 17; });
+        } else {
+          alive.forEach(enemy => { enemy.x += 0.75 * direction; });
+        }
+      }
+      shots.forEach(shot => { shot.y -= 6; });
+      shots.forEach(shot => {
+        const hit = enemies.find(enemy => enemy.alive && shot.x >= enemy.x - 2 && shot.x <= enemy.x + 25 && shot.y <= enemy.y + 17 && shot.y + 11 >= enemy.y);
+        if (hit) {
+          hit.alive = false;
+          shot.y = -20;
+          setScore(currentScore + 10);
+        }
+      });
+      for (const enemy of enemies) {
+        if (enemy.alive && enemy.y + 16 >= height - 40) {
+          endGame("The formation reached your position.", token);
+          break;
+        }
+      }
+      for (let index = shots.length - 1; index >= 0; index -= 1) {
+        if (shots[index].y < -15) shots.splice(index, 1);
+      }
+      if (enemies.every(enemy => !enemy.alive)) {
+        setScore(currentScore + 100);
+        endGame("Sector cleared.", token);
+      }
+      draw();
+      if (!isOver && token === runToken) scheduleFrame(frame, token);
+    };
+    instructions.textContent = "Move with ← → or A/D. Press Space or the up button to fire.";
+    announce("Space Invaders is ready. Clear the formation.");
+    draw();
+    window.arcadeMovePlayer = movePlayer;
+    window.arcadeFire = fire;
+    scheduleFrame(frame, token);
+  }
+
+  function startGame(id) {
+    if (!Object.prototype.hasOwnProperty.call(gameNames, id)) return;
+    stopLoops();
+    isOver = false;
+    currentGame = id;
+    setScore(0);
+    title.textContent = gameNames[id];
+    document.querySelectorAll("[data-game]").forEach(button => {
+      const selected = button.dataset.game === id;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    touchControls.classList.toggle("is-visible", ["snake", "flappy", "invaders"].includes(id));
+    board.tabIndex = 0;
+    board.setAttribute("aria-label", gameNames[id] + " game board");
+    const starters = {
+      snake: startSnake,
+      "2048": start2048,
+      minesweeper: startMinesweeper,
+      flappy: startFlappy,
+      tictactoe: startTicTacToe,
+      invaders: startInvaders
+    };
+    const token = runToken;
+    starters[id](token);
+    renderBest();
+  }
+
+  document.querySelectorAll("[data-game]").forEach(button => {
+    button.type = "button";
+    button.addEventListener("click", () => startGame(button.dataset.game));
+  });
+  restartButton.addEventListener("click", () => startGame(currentGame));
+
+  document.addEventListener("keydown", event => {
+    if (event.target.closest("input, textarea, select, [contenteditable='true']")) return;
+    const key = event.key.toLowerCase();
+    const direction = {
+      arrowup: "up", w: "up",
+      arrowdown: "down", s: "down",
+      arrowleft: "left", a: "left",
+      arrowright: "right", d: "right"
+    }[key];
+    if (currentGame === "snake" && direction) {
+      event.preventDefault();
+      window.arcadeDirection && window.arcadeDirection(direction);
+      return;
+    }
+    if (currentGame === "2048" && direction) {
+      event.preventDefault();
+      window.arcadeMove2048 && window.arcadeMove2048(direction);
+      return;
+    }
+    if (currentGame === "flappy" && (event.code === "Space" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      window.arcadeFlap && window.arcadeFlap();
+      return;
+    }
+    if (currentGame === "invaders") {
+      if (key === "arrowleft" || key === "a") {
+        event.preventDefault();
+        window.arcadeMovePlayer && window.arcadeMovePlayer(-22);
+      } else if (key === "arrowright" || key === "d") {
+        event.preventDefault();
+        window.arcadeMovePlayer && window.arcadeMovePlayer(22);
+      } else if (event.code === "Space" && !event.repeat) {
+        event.preventDefault();
+        window.arcadeFire && window.arcadeFire();
+      }
+    }
+  });
+
+  let swipeStart = null;
+  board.addEventListener("pointerdown", event => {
+    if (currentGame !== "2048") return;
+    swipeStart = { x: event.clientX, y: event.clientY };
+  });
+  board.addEventListener("pointerup", event => {
+    if (currentGame !== "2048" || !swipeStart) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return;
+    const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+    window.arcadeMove2048 && window.arcadeMove2048(direction);
+  });
+  board.addEventListener("pointercancel", () => { swipeStart = null; });
+
+  touchControls.querySelectorAll("[data-direction]").forEach(button => {
+    button.type = "button";
+    button.addEventListener("click", () => {
+      const direction = button.dataset.direction;
+      if (currentGame === "snake") {
+        window.arcadeDirection && window.arcadeDirection(direction);
+      } else if (currentGame === "flappy" && direction === "up") {
+        window.arcadeFlap && window.arcadeFlap();
+      } else if (currentGame === "invaders") {
+        if (direction === "left") window.arcadeMovePlayer && window.arcadeMovePlayer(-30);
+        if (direction === "right") window.arcadeMovePlayer && window.arcadeMovePlayer(30);
+        if (direction === "up") window.arcadeFire && window.arcadeFire();
+      }
+    });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && intervalId && currentGame === "snake") {
+      window.clearInterval(intervalId);
+      intervalId = 0;
+      announce("Snake paused while this tab is in the background.");
+    } else if (!document.hidden && currentGame === "snake" && !isOver && !intervalId) {
+      const token = runToken;
+      intervalId = window.setInterval(() => {
+        if (token === runToken && !isOver) {
+          const direction = window.arcadeDirection;
+          void direction;
+          const event = new Event("arcade:tick");
+          window.dispatchEvent(event);
+        }
+      }, 125);
+    }
+  });
+
+  document.getElementById("arcade-game-count")?.replaceChildren(document.createTextNode(String(Object.keys(gameNames).length).padStart(2, "0")));
+  announce("Choose a game to begin.");
+  startGame("snake");
 })();
