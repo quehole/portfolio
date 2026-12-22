@@ -9,10 +9,9 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let hoverActive = false;
     let pinnedOpen = false;
-    let focused = false;
 
     const render = () => {
-        const revealed = pinnedOpen || hoverActive || focused;
+        const revealed = pinnedOpen || hoverActive;
         portrait.classList.toggle("is-revealed", revealed);
         toggle.setAttribute("aria-pressed", String(pinnedOpen));
         toggle.setAttribute("aria-label", pinnedOpen ? "Close visor" : "Reveal portrait");
@@ -39,15 +38,6 @@
         render();
     });
 
-    toggle.addEventListener("focus", () => {
-        focused = true;
-        render();
-    });
-
-    toggle.addEventListener("blur", () => {
-        focused = false;
-        render();
-    });
 
     if (reducedMotion.matches) {
         portrait.classList.add("motion-reduced");
