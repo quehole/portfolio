@@ -438,33 +438,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ------------------------------
-   Quefolio colour-sweep typography
+   Quefolio Scatter Type typography
 ------------------------------ */
 (() => {
-    const initColourSweep = () => {
-        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-        if (reducedMotion?.matches) return;
+    const initScatterType = () => {
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
         const headings = [...document.querySelectorAll(
-            "main h1:not(.sr-only):not(.error-minimal-code), main h2:not(#case-study-title):not(#palette-title)"
+            "main h1:not(.sr-only):not(.error-minimal-code), main h2"
         )].filter((heading) => {
-            if (heading.closest(
-                "footer, nav, aside, .sidebar, .mobile-menu, #command-palette, #case-study-modal, #project-terminal, [hidden], [aria-hidden='true'], [data-no-color-sweep]"
-            )) return false;
-            if (!heading.textContent.trim()) return false;
-            if (heading.dataset.qfColorSweep === "ready") return false;
-            return true;
+            if (!heading.textContent.trim() || heading.dataset.qfScatterReady === "true") return false;
+            return !heading.closest(
+                "footer, nav, aside, .sidebar, .mobile-menu, #command-palette, #case-study-modal, #project-terminal, [hidden], [aria-hidden='true'], [data-no-scatter]"
+            );
         });
 
-        if (!headings.length) return;
-
         const targets = [];
-
         headings.forEach((heading) => {
             const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
                 acceptNode(node) {
                     if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-                    if (node.parentElement?.closest("a, button, code, kbd, script, style, svg, [data-no-color-sweep]")) {
+                    if (node.parentElement?.closest("a, button, code, kbd, script, style, svg, [data-no-scatter]")) {
                         return NodeFilter.FILTER_REJECT;
                     }
                     return NodeFilter.FILTER_ACCEPT;
@@ -473,12 +467,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const textNodes = [];
             while (walker.nextNode()) textNodes.push(walker.currentNode);
-            const words = [];
+            const letters = [];
 
             textNodes.forEach((node) => {
                 const fragment = document.createDocumentFragment();
                 const pieces = node.nodeValue.match(/\s+|[^\s]+/g) || [];
-
                 pieces.forEach((piece) => {
                     if (/^\s+$/.test(piece)) {
                         fragment.appendChild(document.createTextNode(piece));
@@ -486,45 +479,49 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
 
                     const word = document.createElement("span");
-                    word.className = "qf-color-sweep-word";
-                    word.textContent = piece;
-                    word.style.setProperty("--qf-word-fill", "0%");
+                    word.className = "qf-scatter-word";
+                    [...piece].forEach((character) => {
+                        const letter = document.createElement("span");
+                        letter.className = "qf-scatter-letter";
+                        letter.textContent = character;
+                        letter.style.setProperty("--qf-scatter-index", String(letters.length));
+                        word.appendChild(letter);
+                        letters.push(letter);
+                    });
                     fragment.appendChild(word);
-                    words.push(word);
                 });
-
                 node.replaceWith(fragment);
             });
 
-            if (!words.length) return;
-            heading.dataset.qfColorSweep = "ready";
-            heading.classList.add("qf-color-sweep");
-            targets.push({ heading, words });
+            if (!letters.length) return;
+            heading.dataset.qfScatterReady = "true";
+            heading.classList.add("qf-scatter-heading");
+            targets.push({ heading, letters });
         });
 
         if (!targets.length) return;
 
         const clamp = (value) => Math.max(0, Math.min(1, value));
         let frame = 0;
-
         const update = () => {
             frame = 0;
             const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-            const start = viewportHeight * 0.92;
-            const finish = viewportHeight * 0.43;
-            const distance = Math.max(1, start - finish);
+            const start = viewportHeight * 0.86;
+            const finish = viewportHeight * 0.48;
+            const travel = Math.max(1, start - finish);
 
-            targets.forEach(({ heading, words }) => {
-                const rect = heading.getBoundingClientRect();
-                const progress = clamp((start - rect.top) / distance);
-                const count = words.length;
-                const stagger = count > 1 ? 0.7 : 0;
-                const duration = count > 1 ? 0.3 + 0.7 / count : 1;
-
-                words.forEach((word, index) => {
-                    const wordStart = count > 1 ? (index / count) * stagger : 0;
-                    const fill = clamp((progress - wordStart) / duration);
-                    word.style.setProperty("--qf-word-fill", (fill * 100).toFixed(1) + "%");
+            targets.forEach(({ heading, letters }) => {
+                const progress = clamp((start - heading.getBoundingClientRect().top) / travel);
+                const spread = 1 - progress;
+                letters.forEach((letter, index) => {
+                    const direction = index % 2 === 0 ? -1 : 1;
+                    const horizontal = direction * (10 + (index % 4) * 2.5) * spread;
+                    const vertical = direction * (11 + (index % 3) * 2) * spread;
+                    const rotation = direction * (1.5 + (index % 3) * .35) * spread;
+                    letter.style.transform = "translate3d(" + horizontal.toFixed(2) + "px," +
+                        vertical.toFixed(2) + "px,0) rotate(" + rotation.toFixed(2) + "deg)";
+                    letter.style.opacity = String(.68 + progress * .32);
+                    letter.style.filter = "blur(" + (spread * 1.25).toFixed(2) + "px)";
                 });
             });
         };
@@ -532,7 +529,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const scheduleUpdate = () => {
             if (!frame) frame = window.requestAnimationFrame(update);
         };
-
         window.addEventListener("scroll", scheduleUpdate, { passive: true });
         window.addEventListener("resize", scheduleUpdate, { passive: true });
         window.addEventListener("pageshow", scheduleUpdate, { passive: true });
@@ -540,8 +536,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initColourSweep, { once: true });
+        document.addEventListener("DOMContentLoaded", initScatterType, { once: true });
     } else {
-        initColourSweep();
+        initScatterType();
     }
 })();

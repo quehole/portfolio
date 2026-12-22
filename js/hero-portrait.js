@@ -18,7 +18,11 @@
     const maskCtx = maskCanvas.getContext("2d", { alpha: true });
     const softMaskCanvas = document.createElement("canvas");
     const softMaskCtx = softMaskCanvas.getContext("2d", { alpha: true });
-    if (!baseCtx || !shellCtx || !visorCtx || !revealCtx || !maskCtx || !softMaskCtx) return;
+    const openingCanvas = document.createElement("canvas");
+    const openingCtx = openingCanvas.getContext("2d", { alpha: true });
+    const openingSoftCanvas = document.createElement("canvas");
+    const openingSoftCtx = openingSoftCanvas.getContext("2d", { alpha: true });
+    if (!baseCtx || !shellCtx || !visorCtx || !revealCtx || !maskCtx || !softMaskCtx || !openingCtx || !openingSoftCtx) return;
 
     const mobileQuery = window.matchMedia("(max-width: 850px)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,63 +52,19 @@
         context.drawImage(image, (w - drawWidth) / 2, (h - drawHeight) / 2, drawWidth, drawHeight);
     };
 
-    const removeEdgeBackground = (context, w, h) => {
-        let frame;
-        try {
-            frame = context.getImageData(0, 0, w, h);
-        } catch {
-            return;
-        }
+    const createFloodMask = (candidate, w, h, seeds) => {
+        const mask = new Uint8Array(w * h);
+        const queue = new Uint32Array(w * h);
+        let read = 0;
+        let write = 0;
 
-        const pixels = frame.data;
-        const count = w * h;
-        const candidate = new Uint8Array(count);
-        const background = new Uint8Array(count);
-        const queue = new Uint32Array(count);
-        const samples = [
-            [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
-            [Math.floor(w * .5), 0], [Math.floor(w * .5), h - 1]
-        ];
-
-        let red = 0, green = 0, blue = 0;
-        for (const [x, y] of samples) {
-            const i = (y * w + x) * 4;
-            red += pixels[i];
-            green += pixels[i + 1];
-            blue += pixels[i + 2];
-        }
-
-        red /= samples.length;
-        green /= samples.length;
-        blue /= samples.length;
-        const backgroundLuma = (red + green + blue) / 3;
-        if (backgroundLuma < 178) return;
-
-        for (let i = 0, p = 0; i < count; i++, p += 4) {
-            if (pixels[p + 3] === 0) continue;
-            const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
-            const luma = (r + g + b) / 3;
-            const distance = Math.abs(r - red) + Math.abs(g - green) + Math.abs(b - blue);
-            const spread = Math.max(r, g, b) - Math.min(r, g, b);
-            if (luma > Math.max(170, backgroundLuma - 72) && distance < 150 && spread < 62) candidate[i] = 1;
-        }
-
-        let read = 0, write = 0;
         const enqueue = (index) => {
-            if (index < 0 || index >= count || background[index] || !candidate[index]) return;
-            background[index] = 1;
+            if (index < 0 || index >= mask.length || mask[index] || !candidate[index]) return;
+            mask[index] = 1;
             queue[write++] = index;
         };
 
-        for (let x = 0; x < w; x++) {
-            enqueue(x);
-            enqueue((h - 1) * w + x);
-        }
-        for (let y = 0; y < h; y++) {
-            enqueue(y * w);
-            enqueue(y * w + w - 1);
-        }
-
+        seeds.forEach(([x, y]) => enqueue(Math.round(y) * w + Math.round(x)));
         while (read < write) {
             const index = queue[read++];
             const x = index % w;
@@ -114,9 +74,99 @@
             if (y > 0) enqueue(index - w);
             if (y + 1 < h) enqueue(index + w);
         }
+        return mask;
+    };
+
+    /*
+     * Remove the edge-connected studio background. For the helmet, also
+     * remove the enclosed white face aperture using a seed inside the opening.
+     * That preserves the real helmet silhouette and avoids a guessed cutout.
+     */
+    const removeBackground = (context, w, h, includeFaceAperture = false) => {
+        let frame;
+        try {
+            frame = context.getImageData(0, 0, w, h);
+        } catch {
+            return null;
+        }
+
+        const pixels = frame.data;
+        const count = w * h;
+        const candidate = new Uint8Array(count);
+        const samples = [
+            [0, 0], [w - 1, 0], [Math.floor(w * .5), 0],
+            [0, Math.floor(h * .12)], [w - 1, Math.floor(h * .12)],
+            [0, Math.floor(h * .28)], [w - 1, Math.floor(h * .28)]
+        ];
+
+        let bgR = 0, bgG = 0, bgB = 0, sampleCount = 0;
+        for (const [x, y] of samples) {
+            const p = (y * w + x) * 4;
+            const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
+            const luma = (r + g + b) / 3;
+            const spread = Math.max(r, g, b) - Math.min(r, g, b);
+            // Ignore dark subject pixels that touch the bottom and side edges.
+            if (luma < 185 || spread > 78) continue;
+            bgR += r;
+            bgG += g;
+            bgB += b;
+            sampleCount++;
+        }
+        if (sampleCount < 3) return null;
+        bgR /= sampleCount;
+        bgG /= sampleCount;
+        bgB /= sampleCount;
+
+        const bgLuma = (bgR + bgG + bgB) / 3;
+        if (bgLuma < 185) return null;
+
+        const threshold = Math.max(172, bgLuma - 78);
+        for (let i = 0, p = 0; i < count; i++, p += 4) {
+            if (pixels[p + 3] === 0) continue;
+            const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
+            const luma = (r + g + b) / 3;
+            const distance = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+            const spread = Math.max(r, g, b) - Math.min(r, g, b);
+            if (luma > threshold && distance < 150 && spread < 72) candidate[i] = 1;
+        }
+
+        const edgeSeeds = [];
+        for (let x = 0; x < w; x++) edgeSeeds.push([x, 0], [x, h - 1]);
+        for (let y = 0; y < h; y++) edgeSeeds.push([0, y], [w - 1, y]);
+        const exterior = createFloodMask(candidate, w, h, edgeSeeds);
+
+        let aperture = null;
+        if (includeFaceAperture) {
+            const targetX = Math.round(w * .5);
+            const targetY = Math.round(h * .56);
+            const minX = Math.round(w * .36);
+            const maxX = Math.round(w * .64);
+            const minY = Math.round(h * .32);
+            const maxY = Math.round(h * .82);
+            let best = -1;
+            let bestScore = Infinity;
+
+            // Search within the inner opening only, not around the helmet rim.
+            for (let y = minY; y <= maxY; y++) {
+                for (let x = minX; x <= maxX; x++) {
+                    const index = y * w + x;
+                    if (!candidate[index] || exterior[index]) continue;
+                    const score = Math.hypot((x - targetX) / w, (y - targetY) / h);
+                    if (score < bestScore) {
+                        best = index;
+                        bestScore = score;
+                    }
+                }
+            }
+
+            if (best >= 0) aperture = createFloodMask(candidate, w, h, [[best % w, Math.floor(best / w)]]);
+        }
+
+        const removed = new Uint8Array(count);
+        for (let i = 0; i < count; i++) removed[i] = exterior[i] || aperture?.[i] ? 1 : 0;
 
         for (let i = 0, p = 0; i < count; i++, p += 4) {
-            if (background[i]) {
+            if (removed[i]) {
                 pixels[p + 3] = 0;
                 continue;
             }
@@ -124,33 +174,37 @@
             const x = i % w;
             const y = (i - x) / w;
             const edge =
-                (x > 0 && background[i - 1]) ||
-                (x + 1 < w && background[i + 1]) ||
-                (y > 0 && background[i - w]) ||
-                (y + 1 < h && background[i + w]);
+                (x > 0 && removed[i - 1]) ||
+                (x + 1 < w && removed[i + 1]) ||
+                (y > 0 && removed[i - w]) ||
+                (y + 1 < h && removed[i + w]);
 
             if (edge && pixels[p + 3] > 0) {
-                const alpha = .68;
-                pixels[p] = clamp((pixels[p] - red * (1 - alpha)) / alpha, 0, 255);
-                pixels[p + 1] = clamp((pixels[p + 1] - green * (1 - alpha)) / alpha, 0, 255);
-                pixels[p + 2] = clamp((pixels[p + 2] - blue * (1 - alpha)) / alpha, 0, 255);
-                pixels[p + 3] = Math.min(pixels[p + 3], 174);
+                const alpha = .72;
+                pixels[p] = clamp((pixels[p] - bgR * (1 - alpha)) / alpha, 0, 255);
+                pixels[p + 1] = clamp((pixels[p + 1] - bgG * (1 - alpha)) / alpha, 0, 255);
+                pixels[p + 2] = clamp((pixels[p + 2] - bgB * (1 - alpha)) / alpha, 0, 255);
+                pixels[p + 3] = Math.min(pixels[p + 3], 184);
             }
         }
 
         context.putImageData(frame, 0, 0);
-    };
 
-    const traceOpening = (context, w, h) => {
-        context.beginPath();
-        context.moveTo(w * .285, h * .405);
-        context.bezierCurveTo(w * .225, h * .425, w * .215, h * .535, w * .245, h * .655);
-        context.bezierCurveTo(w * .265, h * .735, w * .345, h * .805, w * .435, h * .817);
-        context.bezierCurveTo(w * .475, h * .823, w * .525, h * .823, w * .565, h * .817);
-        context.bezierCurveTo(w * .655, h * .805, w * .735, h * .735, w * .755, h * .655);
-        context.bezierCurveTo(w * .785, h * .535, w * .775, h * .425, w * .715, h * .405);
-        context.bezierCurveTo(w * .615, h * .382, w * .385, h * .382, w * .285, h * .405);
-        context.closePath();
+        if (!aperture) return null;
+        const maskData = context.createImageData(w, h);
+        const minOpeningX = Math.round(w * .235);
+        const maxOpeningX = Math.round(w * .765);
+        const minOpeningY = Math.round(h * .285);
+        const maxOpeningY = Math.round(h * .875);
+        for (let i = 0, p = 3; i < count; i++, p += 4) {
+            if (!aperture[i]) continue;
+            const x = i % w;
+            const y = (i - x) / w;
+            if (x >= minOpeningX && x <= maxOpeningX && y >= minOpeningY && y <= maxOpeningY) {
+                maskData.data[p] = 255;
+            }
+        }
+        return maskData;
     };
 
     const updateModeState = () => {
@@ -162,7 +216,7 @@
         if (!portraitSource.complete || !portraitSource.naturalWidth || !pixelWidth) return;
         baseCtx.clearRect(0, 0, pixelWidth, pixelHeight);
         drawCover(baseCtx, portraitSource, pixelWidth, pixelHeight);
-        removeEdgeBackground(baseCtx, pixelWidth, pixelHeight);
+        removeBackground(baseCtx, pixelWidth, pixelHeight, false);
         portraitReady = true;
         updateModeState();
     };
@@ -171,14 +225,23 @@
         if (!helmetSource.complete || !helmetSource.naturalWidth || !pixelWidth) return;
         shellCtx.clearRect(0, 0, pixelWidth, pixelHeight);
         drawCover(shellCtx, helmetSource, pixelWidth, pixelHeight);
-        removeEdgeBackground(shellCtx, pixelWidth, pixelHeight);
+        const apertureData = removeBackground(shellCtx, pixelWidth, pixelHeight, true);
+        if (!apertureData) {
+            portrait.classList.add("is-helmet-unavailable");
+            helmetReady = false;
+            updateModeState();
+            return;
+        }
 
-        shellCtx.save();
-        shellCtx.globalCompositeOperation = "destination-out";
-        traceOpening(shellCtx, pixelWidth, pixelHeight);
-        shellCtx.fill();
-        shellCtx.restore();
+        openingCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        openingCtx.putImageData(apertureData, 0, 0);
+        openingSoftCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        openingSoftCtx.save();
+        openingSoftCtx.filter = "blur(" + (1.15 * dpr) + "px)";
+        openingSoftCtx.drawImage(openingCanvas, 0, 0);
+        openingSoftCtx.restore();
 
+        portrait.classList.remove("is-helmet-unavailable");
         helmetReady = true;
         updateModeState();
         scheduleRender();
@@ -198,7 +261,7 @@
         if (changed) {
             pixelWidth = nextWidth;
             pixelHeight = nextHeight;
-            for (const canvas of [baseCanvas, shellCanvas, visorCanvas, revealCanvas, maskCanvas, softMaskCanvas]) {
+            for (const canvas of [baseCanvas, shellCanvas, visorCanvas, revealCanvas, maskCanvas, softMaskCanvas, openingCanvas, openingSoftCanvas]) {
                 canvas.width = pixelWidth;
                 canvas.height = pixelHeight;
             }
@@ -322,21 +385,21 @@
 
     const drawMobileVisor = () => {
         visorCtx.clearRect(0, 0, pixelWidth, pixelHeight);
-        visorCtx.save();
-        traceOpening(visorCtx, pixelWidth, pixelHeight);
-        visorCtx.clip();
-
-        const gradient = visorCtx.createLinearGradient(0, pixelHeight * .39, 0, pixelHeight * .83);
-        gradient.addColorStop(0, "rgba(3, 7, 13, .985)");
-        gradient.addColorStop(.52, "rgba(5, 10, 18, .995)");
-        gradient.addColorStop(1, "rgba(12, 18, 29, .995)");
+        const gradient = visorCtx.createLinearGradient(0, pixelHeight * .38, 0, pixelHeight * .84);
+        gradient.addColorStop(0, "rgba(5, 8, 14, .97)");
+        gradient.addColorStop(.55, "rgba(3, 6, 11, .995)");
+        gradient.addColorStop(1, "rgba(14, 19, 28, .99)");
         visorCtx.fillStyle = gradient;
-        visorCtx.fillRect(0, pixelHeight * .37, pixelWidth, pixelHeight * .49);
+        visorCtx.fillRect(0, 0, pixelWidth, pixelHeight);
+
+        visorCtx.globalCompositeOperation = "destination-in";
+        visorCtx.drawImage(openingSoftCanvas, 0, 0);
+        visorCtx.globalCompositeOperation = "source-atop";
 
         const reflection = visorCtx.createLinearGradient(0, pixelHeight * .42, pixelWidth, pixelHeight * .58);
         reflection.addColorStop(0, "rgba(255,255,255,0)");
-        reflection.addColorStop(.32, "rgba(244,237,224,.075)");
-        reflection.addColorStop(.68, "rgba(255,107,91,.055)");
+        reflection.addColorStop(.32, "rgba(244,237,224,.08)");
+        reflection.addColorStop(.68, "rgba(255,107,91,.06)");
         reflection.addColorStop(1, "rgba(255,255,255,0)");
         visorCtx.strokeStyle = reflection;
         visorCtx.lineWidth = Math.max(1, dpr * 1.5);
@@ -344,7 +407,7 @@
         visorCtx.moveTo(pixelWidth * .27, pixelHeight * .48);
         visorCtx.quadraticCurveTo(pixelWidth * .5, pixelHeight * .44, pixelWidth * .73, pixelHeight * .48);
         visorCtx.stroke();
-        visorCtx.restore();
+        visorCtx.globalCompositeOperation = "source-over";
 
         visorCtx.globalCompositeOperation = "destination-out";
         visorCtx.drawImage(softMaskCanvas, 0, 0);

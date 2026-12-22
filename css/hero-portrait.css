@@ -221,3 +221,17 @@
         animation: none !important;
     }
 }
+
+/* Portrait and helmet canvases have no fallback fill: transparent means page background. */
+.hero-portrait,
+.hero-portrait canvas {
+    background: transparent !important;
+}
+.hero-portrait.is-helmet-unavailable .hero-portrait-shell,
+.hero-portrait.is-helmet-unavailable .hero-portrait-visor,
+.hero-portrait.is-helmet-unavailable .hero-portrait-reveal {
+    opacity: 0 !important;
+}
+.hero-portrait.is-helmet-unavailable .hero-portrait-base {
+    opacity: 1 !important;
+}

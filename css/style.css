@@ -8922,40 +8922,26 @@ body.thank-you-page {
 }
 
 
-/* Quefolio colour sweep: warm cream/coral in dark mode, navy/coral in light mode. */
-:root {
-    --qf-sweep-idle: #8B8B88;
-    --qf-sweep-start: #F4EDE0;
-    --qf-sweep-end: #FF6B5B;
-}
-body.light-theme {
-    --qf-sweep-idle: #737982;
-    --qf-sweep-start: #14213D;
-    --qf-sweep-end: #FF6B5B;
-}
-
-.qf-color-sweep-word {
+/* Quefolio Scatter Type: alternating vertical entrances with subtle horizontal drift. */
+.qf-scatter-heading .qf-scatter-word {
     display: inline-block;
     white-space: nowrap;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: inherit;
-    background-image:
-        linear-gradient(105deg, var(--qf-sweep-start) 0%, var(--qf-sweep-end) 100%),
-        linear-gradient(var(--qf-sweep-idle), var(--qf-sweep-idle));
-    background-position: left center;
-    background-repeat: no-repeat;
-    background-size: var(--qf-word-fill, 0%) 100%, 100% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
 }
-
+.qf-scatter-heading .qf-scatter-letter {
+    display: inline-block;
+    transform-origin: 50% 65%;
+    will-change: transform, opacity, filter;
+    transition: opacity 180ms linear;
+    -webkit-text-stroke: inherit;
+}
 @media (prefers-reduced-motion: reduce) {
-    .qf-color-sweep-word {
+    .qf-scatter-heading .qf-scatter-word,
+    .qf-scatter-heading .qf-scatter-letter {
         display: inline;
-        color: inherit;
-        -webkit-text-fill-color: currentColor;
-        -webkit-text-stroke: inherit;
-        background: none;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transition: none !important;
+        will-change: auto;
     }
 }
