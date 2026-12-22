@@ -403,14 +403,6 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ------------------------------
        Site-wide contact, privacy and analytics controls
     ------------------------------ */
-    const footer = document.querySelector("footer");
-    if (footer && !footer.querySelector(".site-policy-links")) {
-        const policyLinks = document.createElement("div");
-        policyLinks.className = "site-policy-links";
-        policyLinks.innerHTML = '<a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a>';
-        footer.append(policyLinks);
-    }
-
     if (!document.querySelector(".mobile-contact-cta") && !["contact", "privacy", "terms", "thank-you"].includes(document.body.dataset.page)) {
         const mobileCta = document.createElement("a");
         mobileCta.className = "mobile-contact-cta";
@@ -422,94 +414,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Analytics consent and loading are managed by site-extras.js.
 
-    /* Conversational project enquiry and email-draft handoff. */
+    /* Single-page project enquiry and email-draft handoff. */
     const contactForm = document.getElementById("contact-form");
-    if (contactForm && contactForm.classList.contains("enquiry-wizard")) {
-        const steps = [...contactForm.querySelectorAll("[data-enquiry-step]")];
-        const progressFill = document.getElementById("enquiry-progress-fill");
-        const stepLabel = document.getElementById("enquiry-step-label");
-        const progressPercent = document.getElementById("enquiry-progress-percent");
-        const progressSteps = [...contactForm.querySelectorAll("[data-progress-step]")];
-        const backButton = document.getElementById("enquiry-back");
-        const status = document.getElementById("contact-form-status");
+    if (contactForm?.classList.contains("simple-contact-form")) {
+        const projectType = document.getElementById("enquiry-type");
         const email = document.getElementById("enquiry-email");
-        const emailError = document.getElementById("enquiry-email-error");
         const details = document.getElementById("enquiry-details");
-        const answers = { need: "", size: "" };
-        let currentStep = 0;
-        const renderStep = (index) => {
-            currentStep = Math.max(0, Math.min(steps.length - 1, index));
-            steps.forEach((step, i) => {
-                step.hidden = i !== currentStep;
-                step.classList.remove("is-active");
-                if (i === currentStep) {
-                    void step.offsetWidth;
-                    step.classList.add("is-active");
-                }
-            });
-            progressSteps.forEach((step, i) => {
-                step.classList.toggle("is-complete", i < currentStep);
-                step.classList.toggle("is-current", i === currentStep);
-            });
-            const percent = Math.round(((currentStep + 1) / steps.length) * 100);
-            progressFill.style.width = percent + "%";
-            stepLabel.textContent = "STEP " + String(currentStep + 1).padStart(2, "0") + " / " + String(steps.length).padStart(2, "0");
-            progressPercent.textContent = percent + "%";
-            backButton.hidden = currentStep === 0;
-            status.textContent = "";
-            if (currentStep === 3) {
-                document.getElementById("enquiry-review").textContent = answers.need + " · " + answers.size;
-                window.setTimeout(() => email.focus(), 80);
-            }
-        };
-        contactForm.querySelectorAll("[data-enquiry-choice]").forEach((button) => {
-            button.addEventListener("click", () => {
-                const value = button.dataset.enquiryChoice;
-                if (currentStep === 0) answers.need = value;
-                if (currentStep === 1) answers.size = value;
-                renderStep(currentStep + 1);
-            });
-        });
-        contactForm.querySelectorAll("[data-enquiry-next]").forEach((button) => button.addEventListener("click", () => renderStep(currentStep + 1)));
-        contactForm.querySelectorAll("[data-enquiry-back]").forEach((button) => button.addEventListener("click", () => renderStep(currentStep - 1)));
-        backButton.addEventListener("click", () => renderStep(currentStep - 1));
-        const emailHint = document.getElementById("enquiry-email-hint");
-        const validateEmail = (showEmpty = false) => {
-            const value = email.value.trim();
-            const valid = value.length > 0 && email.validity.valid;
-            const invalid = value.length > 0 && !email.validity.valid;
-            email.classList.toggle("is-valid", valid);
-            email.classList.toggle("is-invalid", invalid || (showEmpty && !value));
-            email.setAttribute("aria-invalid", String(invalid || (showEmpty && !value)));
-            emailError.textContent = showEmpty && !value ? "Please enter your email address." : "";
-            if (emailHint) emailHint.textContent = valid
-                ? "Email looks good."
-                : invalid ? "Check the address format, then try again."
-                : "Enter a valid email address to continue.";
-            return valid;
-        };
-        email.addEventListener("input", () => validateEmail(false));
-        email.addEventListener("blur", () => validateEmail(false));
-        contactForm.addEventListener("submit", (event) => {
+        const status = document.getElementById("contact-form-status");
+
+        contactForm.addEventListener("submit", event => {
             event.preventDefault();
-            if (!validateEmail(true)) {
-                email.focus();
-                return;
-            }
-            const subject = "Project enquiry: " + answers.need;
+            if (!contactForm.reportValidity()) return;
+            const subject = "Project enquiry: " + projectType.value;
             const body = [
-                "Project type: " + answers.need,
-                "Project size: " + answers.size,
+                "Project type: " + projectType.value,
                 "Reply to: " + email.value.trim(),
                 "",
                 "Project details:",
-                details.value.trim() || "Not provided"
+                details.value.trim() || "No additional details provided."
             ].join("\n");
             const mailto = "mailto:quehole13@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-            status.textContent = "Opening your email application. Review the draft and press Send to contact me.";
+            status.textContent = "Opening your email application with a draft. Review it and send when you're ready.";
             window.location.href = mailto;
         });
-        renderStep(0);
     }
 
 /* ------------------------------

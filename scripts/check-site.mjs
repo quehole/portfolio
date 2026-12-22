@@ -164,8 +164,8 @@ for (const file of jsFiles) {
 }
 
 const contactPage = await readText("html/contact.html");
-if (!contactPage.includes('id="contact-form-status"') || !contactPage.includes('id="enquiry-email-error"')) {
-  errors.push("Contact wizard must provide both success/status and validation error messages.");
+if (!contactPage.includes('class="contact-form simple-contact-form"') || !contactPage.includes('id="enquiry-type"') || !contactPage.includes('id="enquiry-email"') || !contactPage.includes('id="contact-form-status"')) {
+  errors.push("Contact page must provide the accessible single-page enquiry form.");
 }
 const globalCss = await readText("css/style.css");
 if (!globalCss.includes("overflow-x: clip") || !globalCss.includes(".sidebar-mobile-nav")) {
@@ -329,6 +329,9 @@ for (const file of commandPalettePages) {
   if (/A direct line|Have a question|LOCAL TIME|Contact page/.test(footer)) {
     errors.push(file + ": redundant footer copy or duplicate contact/navigation content must not return.");
   }
+  if ((footer.match(/href="\/terms"/g) || []).length !== 1) {
+    errors.push(file + ": the shared footer must contain exactly one Terms link.");
+  }
 }
 
 if (commandPalette.includes('pageUrl("work", "#architecture")')) {
@@ -338,6 +341,8 @@ if (/title: ["']Open SZH["']|active project case file/i.test(commandPalette)) {
   errors.push("SZH command palette labels must reflect its archived status.");
 }
 if (!/\.case-main, \.team-main/.test(siteExtras)) errors.push("Mobile contact CTA must stay scoped to case-study and team pages.");
+if (coreInteractions.includes('policyLinks.className = "site-policy-links"')) errors.push("Legal links must not be injected globally into the shared footer.");
+if (coreInteractions.includes("enquiry-wizard") || coreInteractions.includes("data-enquiry-step")) errors.push("The retired multi-step contact wizard must remain removed.");
 if (!/const isHomePage = document\.body\?\.dataset\?\.page === "home"/.test(siteExtras)) {
   errors.push("Analytics consent prompt must remain restricted to the homepage.");
 }

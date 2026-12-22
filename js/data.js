@@ -1,28 +1,6 @@
 window.PORTFOLIO_DATA = {
   "projects": [
     {
-      "id": "finda",
-      "categories": [
-        "products"
-      ],
-      "logo": "projects/finda/logo.svg",
-      "name": "FINDA",
-      "status": "UNVERIFIED",
-      "type": "ONLINE STORE PROJECT",
-      "role": "FOUNDER & OWNER",
-      "stack": [
-        "STACK NOT PUBLICLY VERIFIED"
-      ],
-      "focus": "STORE EXPERIENCE / PRODUCT PRESENTATION",
-      "description": "A storefront concept with an orange, dark, and beige visual identity.",
-      "link": "https://finda-store.vercel.app",
-      "casePage": "projects/finda/",
-      "route": "casefile://finda",
-      "build": "The project has been discussed as an online store concept. The portfolio lists the project while avoiding claims about payment, checkout, inventory or admin functionality until those features are verified.",
-      "limitations": "Live implementation and feature completeness have not been independently checked.",
-      "pinned": true
-    },
-    {
       "id": "uta",
       "categories": [
         "apps"
@@ -46,6 +24,33 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://uta",
       "build": "Built URL parsing for common YouTube formats, metadata retrieval through YouTube Data API v3 with an oEmbed fallback, thumbnail previews and exports, and browser-based conversion tools for media files selected by the user. Local processing depends on browser codec support.",
       "limitations": "YouTube links are used for metadata and thumbnail information only. Uta does not download or extract YouTube media streams. Local media processing is intended for files the user owns or is authorized to use.",
+      "pinned": true
+    },
+    {
+      "id": "spotify-activity",
+      "categories": [
+        "integrations"
+      ],
+      "logo": "projects/spotify-activity/spotify-activity-card.webp",
+      "name": "SPOTIFY ACTIVITY CARD",
+      "status": "PUBLIC REPOSITORY",
+      "type": "SERVERLESS SVG GENERATOR",
+      "role": "CREATOR & DEVELOPER",
+      "repository": "https://github.com/quehole/spotify-activity",
+      "stack": [
+        "JAVASCRIPT",
+        "NODE.JS",
+        "SPOTIFY WEB API",
+        "LANYARD API",
+        "SVG"
+      ],
+      "focus": "SPOTIFY API / LANYARD / ANIMATED SVG",
+      "description": "A serverless endpoint that returns an animated SVG card showing current Spotify listening activity, using the Spotify Web API with Lanyard as a fallback source.",
+      "link": "https://spotify-activity-mu.vercel.app",
+      "casePage": "projects/spotify-activity/",
+      "route": "casefile://spotify-activity",
+      "build": "The endpoint uses Spotify Web API data when credentials are configured and falls back to Lanyard presence. It returns an animated SVG with track details, validated album artwork, playback progress, and elapsed-time animation. It also handles idle playback and unavailable activity or artwork states.",
+      "limitations": "Requires the Discord account to be in the Lanyard server, Spotify connected to Discord, and activity sharing enabled. The card displays activity; it does not play or stream music.",
       "pinned": true
     },
     {
@@ -75,30 +80,25 @@ window.PORTFOLIO_DATA = {
       "pinned": true
     },
     {
-      "id": "spotify-activity",
+      "id": "finda",
       "categories": [
-        "integrations"
+        "products"
       ],
-      "logo": "projects/spotify-activity/spotify-activity-card.webp",
-      "name": "SPOTIFY ACTIVITY CARD",
-      "status": "PUBLIC REPOSITORY",
-      "type": "SERVERLESS SVG GENERATOR",
-      "role": "CREATOR & DEVELOPER",
-      "repository": "https://github.com/quehole/spotify-activity",
+      "logo": "projects/finda/logo.svg",
+      "name": "FINDA",
+      "status": "UNVERIFIED",
+      "type": "ONLINE STORE PROJECT",
+      "role": "FOUNDER & OWNER",
       "stack": [
-        "JAVASCRIPT",
-        "NODE.JS",
-        "SPOTIFY WEB API",
-        "LANYARD API",
-        "SVG"
+        "STACK NOT PUBLICLY VERIFIED"
       ],
-      "focus": "SPOTIFY API / LANYARD / ANIMATED SVG",
-      "description": "A serverless endpoint that returns an animated SVG card showing current Spotify listening activity, using the Spotify Web API with Lanyard as a fallback source.",
-      "link": "https://spotify-activity-mu.vercel.app",
-      "casePage": "projects/spotify-activity/",
-      "route": "casefile://spotify-activity",
-      "build": "The endpoint uses Spotify Web API data when credentials are configured and falls back to Lanyard presence. It returns an animated SVG with track details, validated album artwork, playback progress, and elapsed-time animation. It also handles idle playback and unavailable activity or artwork states.",
-      "limitations": "Requires the Discord account to be in the Lanyard server, Spotify connected to Discord, and activity sharing enabled. The card displays activity; it does not play or stream music.",
+      "focus": "STORE EXPERIENCE / PRODUCT PRESENTATION",
+      "description": "A storefront concept with an orange, dark, and beige visual identity.",
+      "link": "https://finda-store.vercel.app",
+      "casePage": "projects/finda/",
+      "route": "casefile://finda",
+      "build": "The project has been discussed as an online store concept. The portfolio lists the project while avoiding claims about payment, checkout, inventory or admin functionality until those features are verified.",
+      "limitations": "Live implementation and feature completeness have not been independently checked.",
       "pinned": true
     },
     {
