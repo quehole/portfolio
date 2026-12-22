@@ -64,10 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const nav = document.createElement("nav");
     nav.className = "qf-section-index";
-    nav.setAttribute("aria-label", "On this page");
-    const label = document.createElement("span");
-    label.className = "qf-section-index-label";
-    label.textContent = "On this page";
+    nav.setAttribute("aria-label", "Page sections");
     const links = document.createElement("div");
     links.className = "qf-section-index-links";
     const linkById = new Map();
@@ -88,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       linkById.set(entry.id, link);
     });
 
-    nav.append(label, links);
+    nav.append(links);
     const insertionPoint = main.querySelector(":scope > .hero, :scope > .archive-hero, :scope > .case-meta");
     if (insertionPoint) insertionPoint.after(nav);
     else entries[0].section.before(nav);
