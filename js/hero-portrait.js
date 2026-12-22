@@ -105,7 +105,6 @@
             const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
             const luma = (r + g + b) / 3;
             const spread = Math.max(r, g, b) - Math.min(r, g, b);
-            // Ignore dark subject pixels that touch the bottom and side edges.
             if (luma < 185 || spread > 78) continue;
             bgR += r;
             bgG += g;
@@ -120,14 +119,18 @@
         const bgLuma = (bgR + bgG + bgB) / 3;
         if (bgLuma < 185) return null;
 
-        const threshold = Math.max(172, bgLuma - 78);
+        /*
+         * Include the light anti-aliased pixels around the studio background.
+         * Connectivity keeps pale details inside the subject from being cut out.
+         */
+        const threshold = Math.max(112, bgLuma - 138);
         for (let i = 0, p = 0; i < count; i++, p += 4) {
             if (pixels[p + 3] === 0) continue;
             const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
             const luma = (r + g + b) / 3;
             const distance = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
             const spread = Math.max(r, g, b) - Math.min(r, g, b);
-            if (luma > threshold && distance < 150 && spread < 72) candidate[i] = 1;
+            if (luma > threshold && distance < 390 && spread < 92) candidate[i] = 1;
         }
 
         const edgeSeeds = [];
@@ -146,7 +149,6 @@
             let best = -1;
             let bestScore = Infinity;
 
-            // Search within the inner opening only, not around the helmet rim.
             for (let y = minY; y <= maxY; y++) {
                 for (let x = minX; x <= maxX; x++) {
                     const index = y * w + x;
@@ -165,7 +167,14 @@
         const removed = new Uint8Array(count);
         for (let i = 0; i < count; i++) removed[i] = exterior[i] || aperture?.[i] ? 1 : 0;
 
-        for (let i = 0, p = 0; i < count; i++, p += 4) {
+        /*
+         * Remove the white matte from boundary pixels using local foreground
+         * colour. This reconstructs the real edge instead of leaving a pale,
+         * semi-transparent fringe around hair and the helmet.
+         */
+        const original = new Uint8ClampedArray(pixels);
+        for (let i = 0; i < count; i++) {
+            const p = i * 4;
             if (removed[i]) {
                 pixels[p + 3] = 0;
                 continue;
@@ -173,40 +182,77 @@
 
             const x = i % w;
             const y = (i - x) / w;
-            const edge =
-                (x > 0 && removed[i - 1]) ||
-                (x + 1 < w && removed[i + 1]) ||
-                (y > 0 && removed[i - w]) ||
-                (y + 1 < h && removed[i + w]);
-
-            if (edge && pixels[p + 3] > 0) {
-                const alpha = .72;
-                pixels[p] = clamp((pixels[p] - bgR * (1 - alpha)) / alpha, 0, 255);
-                pixels[p + 1] = clamp((pixels[p + 1] - bgG * (1 - alpha)) / alpha, 0, 255);
-                pixels[p + 2] = clamp((pixels[p + 2] - bgB * (1 - alpha)) / alpha, 0, 255);
-                pixels[p + 3] = Math.min(pixels[p + 3], 184);
+            let touchesBackground = false;
+            for (let dy = -1; dy <= 1 && !touchesBackground; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                    if (!dx && !dy) continue;
+                    const nx = x + dx, ny = y + dy;
+                    if (nx >= 0 && nx < w && ny >= 0 && ny < h && removed[ny * w + nx]) {
+                        touchesBackground = true;
+                        break;
+                    }
+                }
             }
+            if (!touchesBackground) continue;
+
+            let fgR = 0, fgG = 0, fgB = 0, fgWeight = 0;
+            for (let radius = 1; radius <= 3; radius++) {
+                for (let dy = -radius; dy <= radius; dy++) {
+                    for (let dx = -radius; dx <= radius; dx++) {
+                        if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
+                        const nx = x + dx, ny = y + dy;
+                        if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+                        const ni = ny * w + nx;
+                        if (removed[ni]) continue;
+                        const np = ni * 4;
+                        const nr = original[np], ng = original[np + 1], nb = original[np + 2];
+                        const nl = (nr + ng + nb) / 3;
+                        if (nl > bgLuma - 18) continue;
+                        const weight = 1 / radius;
+                        fgR += nr * weight;
+                        fgG += ng * weight;
+                        fgB += nb * weight;
+                        fgWeight += weight;
+                    }
+                }
+                if (fgWeight) break;
+            }
+            if (!fgWeight) continue;
+
+            fgR /= fgWeight;
+            fgG /= fgWeight;
+            fgB /= fgWeight;
+            const observed = [original[p], original[p + 1], original[p + 2]];
+            const background = [bgR, bgG, bgB];
+            const foreground = [fgR, fgG, fgB];
+            let numerator = 0, denominator = 0;
+            for (let channel = 0; channel < 3; channel++) {
+                const delta = background[channel] - foreground[channel];
+                numerator += (background[channel] - observed[channel]) * delta;
+                denominator += delta * delta;
+            }
+            if (denominator < 1) continue;
+
+            const alpha = clamp(numerator / denominator, 0, 1);
+            if (alpha < .075) {
+                pixels[p + 3] = 0;
+                continue;
+            }
+            pixels[p] = clamp((observed[0] - bgR * (1 - alpha)) / alpha, 0, 255);
+            pixels[p + 1] = clamp((observed[1] - bgG * (1 - alpha)) / alpha, 0, 255);
+            pixels[p + 2] = clamp((observed[2] - bgB * (1 - alpha)) / alpha, 0, 255);
+            pixels[p + 3] = Math.round(alpha * 255);
         }
 
         context.putImageData(frame, 0, 0);
-
         if (!aperture) return null;
+
         const maskData = context.createImageData(w, h);
-        const minOpeningX = Math.round(w * .235);
-        const maxOpeningX = Math.round(w * .765);
-        const minOpeningY = Math.round(h * .285);
-        const maxOpeningY = Math.round(h * .875);
         for (let i = 0, p = 3; i < count; i++, p += 4) {
-            if (!aperture[i]) continue;
-            const x = i % w;
-            const y = (i - x) / w;
-            if (x >= minOpeningX && x <= maxOpeningX && y >= minOpeningY && y <= maxOpeningY) {
-                maskData.data[p] = 255;
-            }
+            if (aperture[i]) maskData.data[p] = 255;
         }
         return maskData;
     };
-
     const updateModeState = () => {
         portrait.classList.toggle("is-mobile-ready", mobile && portraitReady && helmetReady);
         portrait.classList.toggle("is-desktop-ready", !mobile && portraitReady && helmetReady);
@@ -224,7 +270,12 @@
     const buildHelmet = () => {
         if (!helmetSource.complete || !helmetSource.naturalWidth || !pixelWidth) return;
         shellCtx.clearRect(0, 0, pixelWidth, pixelHeight);
+        shellCtx.save();
+        shellCtx.translate(pixelWidth * .5, pixelHeight * .5);
+        shellCtx.scale(1.12, 1.12);
+        shellCtx.translate(-pixelWidth * .5, -pixelHeight * .5);
         drawCover(shellCtx, helmetSource, pixelWidth, pixelHeight);
+        shellCtx.restore();
         const apertureData = removeBackground(shellCtx, pixelWidth, pixelHeight, true);
         if (!apertureData) {
             portrait.classList.add("is-helmet-unavailable");
@@ -359,7 +410,11 @@
             maskCtx.restore();
         }
 
-        if (pointerActive && pointer) {
+        if (pointerActive && !mobile) {
+            // Desktop hover reveals the complete helmet, not a small cursor patch.
+            maskCtx.fillStyle = "#fff";
+            maskCtx.fillRect(0, 0, pixelWidth, pixelHeight);
+        } else if (pointerActive && pointer) {
             maskCtx.save();
             maskCtx.fillStyle = "#fff";
             drawOrganicBrush(pointer.x * dpr, pointer.y * dpr, pointer.angle, now);
@@ -504,6 +559,7 @@
         pointerActive = false;
         pointer = null;
         lastPoint = null;
+        if (!mobile) points.length = 0;
         scheduleRender();
     }, { passive: true });
 
