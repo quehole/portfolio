@@ -112,19 +112,9 @@ document.addEventListener("DOMContentLoaded", () => {
     ------------------------------ */
     const clock = document.getElementById("clock");
     const sidebarDate = document.getElementById("sidebar-date");
-    const footerClock = document.getElementById("footer-clock");
 
     const updateClock = () => {
         const now = new Date();
-        if (footerClock) {
-            footerClock.dateTime = now.toISOString();
-            footerClock.textContent = now.toLocaleTimeString("en-GB", {
-                hour12: false,
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit"
-            });
-        }
         if (clock) {
             clock.textContent = now.toLocaleTimeString("en-GB", {
                 hour12: false,

@@ -312,8 +312,8 @@ if (!globalStyles.includes("body.palette-open { overflow: hidden; }") ||
     !globalStyles.includes("max-height: min(54dvh, 460px)")) {
   errors.push("Command palette must retain scroll-safe, touch-sized mobile controls.");
 }
-if (!coreInteractions.includes('const footerClock = document.getElementById("footer-clock")')) {
-  errors.push("Shared footer clock is not connected to the local clock updater.");
+if (coreInteractions.includes('const footerClock = document.getElementById("footer-clock")')) {
+  errors.push("The decorative footer clock should not be reintroduced.");
 }
 for (const file of commandPalettePages) {
   const html = await readText(file);
@@ -323,8 +323,11 @@ for (const file of commandPalettePages) {
   const footerStart = html.indexOf('<footer class="site-footer">');
   const footerEnd = html.indexOf("</footer>", footerStart);
   const footer = footerStart >= 0 && footerEnd >= 0 ? html.slice(footerStart, footerEnd + 9) : "";
-  for (const marker of ['class="footer-main"', 'class="footer-social-links"', 'class="footer-contact"', 'class="footer-bottom"', 'id="footer-clock"']) {
-    if (!footer.includes(marker)) errors.push(file + ": expanded footer is missing " + marker + ".");
+  for (const marker of ['class="footer-main"', 'class="footer-social-links"', 'class="footer-link-group footer-pages"', 'class="footer-contact"', 'class="footer-bottom"', 'href="/privacy"', 'href="/terms"']) {
+    if (!footer.includes(marker)) errors.push(file + ": clean footer is missing " + marker + ".");
+  }
+  if (/A direct line|Have a question|LOCAL TIME|Contact page/.test(footer)) {
+    errors.push(file + ": redundant footer copy or duplicate contact/navigation content must not return.");
   }
 }
 

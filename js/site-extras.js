@@ -6,7 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const footer = document.querySelector("footer");
-  if (footer && !footer.querySelector(".site-policy-links")) {
+  const isCasePage = document.querySelector(".case-main, .team-main");
+  if (footer && isCasePage && !footer.classList.contains("site-footer") && !footer.querySelector(".site-policy-links")) {
     const links = document.createElement("nav");
     links.className = "site-policy-links";
     links.setAttribute("aria-label", "Legal");
@@ -14,7 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
     footer.append(links);
   }
 
-  const isCasePage = document.querySelector(".case-main, .team-main");
   if (isCasePage && !document.querySelector(".mobile-contact-cta")) {
     const cta = document.createElement("a");
     cta.className = "mobile-contact-cta";
