@@ -774,3 +774,39 @@ body[data-page="home"] .home-activity-section > .build-plan-more { display: flex
 /* The name follows the scroll with a measured downward parallax. */
 body[data-page="home"] .hero-statement { translate: 0 var(--hero-name-scroll-y, 0px); will-change: translate; }
 @media (prefers-reduced-motion: reduce) { body[data-page="home"] .hero-statement { translate: none !important; will-change: auto; } }
+
+
+/* Homepage page navigation remains available while scrolling. */
+body[data-page="home"] .home-quick-nav-section {
+  position: sticky;
+  top: 60px;
+  z-index: 25;
+  width: min(var(--max), calc(100% - 56px));
+  margin: 0 auto clamp(62px, 8vw, 104px);
+  padding: 20px 0 0;
+}
+
+body[data-page="home"] .home-quick-nav {
+  background: rgba(8, 8, 10, .88);
+  background: color-mix(in srgb, var(--bg, #080808) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.12);
+  backdrop-filter: blur(16px) saturate(1.12);
+}
+
+body.light-theme[data-page="home"] .home-quick-nav {
+  background: rgba(248, 248, 245, .9);
+  background: color-mix(in srgb, var(--bg, #f3f3f0) 90%, transparent);
+}
+
+@media (max-width: 700px) {
+  body[data-page="home"] .home-quick-nav-section {
+    width: calc(100% - 32px);
+    margin-bottom: 62px;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="home"] .home-quick-nav-section {
+    top: 48px;
+  }
+}
