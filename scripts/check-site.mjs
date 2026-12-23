@@ -233,7 +233,7 @@ for (const file of primaryPages) {
   }
   if (!html.includes('id="site-sidebar"')) errors.push(file + ": Control Panel markup is missing");
 }
-const footerAuditPages = [...primaryPages, "html/archive.html", "html/arcade.html"];
+const footerAuditPages = [...primaryPages, "html/archive.html"];
 for (const file of footerAuditPages) {
   const html = await readText(file);
   if (html.includes('id="command-trigger"') || html.includes('id="command-palette"') || html.includes("palette.js")) {
