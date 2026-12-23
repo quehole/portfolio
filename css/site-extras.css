@@ -153,12 +153,30 @@ body.light-theme .archive-hero h1,body.light-theme .archive-section-heading h2,b
   z-index: 24;
   display: flex;
   align-items: center;
-  gap: 0;
-  width: fit-content;
-  max-width: min(100%, 1040px);
-  margin: 0 auto 30px !important;
-  align-self: center;
-  justify-self: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text, #f4f4f1);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.qf-section-index-links {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  justify-content: center;
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
   padding: 7px;
   border: 1px solid var(--line, rgba(255,255,255,.12));
   border-radius: 999px;
@@ -170,19 +188,10 @@ body.light-theme .archive-hero h1,body.light-theme .archive-section-heading h2,b
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
 }
 
-body.light-theme .qf-section-index {
+body.light-theme .qf-section-index-links {
   background: rgba(248,248,245,.88);
   background: color-mix(in srgb, var(--bg, #f3f3f0) 88%, transparent);
   box-shadow: 0 10px 30px rgba(0,0,0,.06);
-}
-
-.qf-section-index-links {
-  display: flex;
-  min-width: 0;
-  gap: 3px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
 }
 
 .qf-section-index-links::-webkit-scrollbar { display: none; }
@@ -323,14 +332,15 @@ body.light-theme .qf-section-index {
 @media (max-width: 850px) {
   .qf-section-index {
     top: 64px;
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
-    gap: 0;
-    margin: 0 auto 24px !important;
-    border-radius: 999px;
+    margin-bottom: 24px;
   }
 
-  .qf-section-index-links { max-width: 100%; }
+  .qf-section-index-links {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
 
   .qf-section-index a { min-height: 34px; padding: 0 10px; font-size: 10px; }
   .case-main .case-hero .case-brand-logo.qf-case-artwork-wide {
