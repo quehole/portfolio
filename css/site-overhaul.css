@@ -94,3 +94,18 @@ body.light-theme .qf-showcase-viewer button{background:rgba(20,33,61,.04);color:
 @media(max-width:760px){.project-explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.project-os-card{padding:11px}.site-footer .footer-main{gap:22px}}
 @media(max-width:620px){html{scroll-padding-top:96px}.home-selected-work-grid,.case-showcase-grid{grid-template-columns:minmax(0,1fr)}.home-project-media{aspect-ratio:1.48}.home-project-card p{min-height:0}.home-selected-work-all{width:100%}.project-explorer-grid{grid-template-columns:minmax(0,1fr)}.case-showcase-head{align-items:flex-start;flex-direction:column}.qf-showcase-viewer{width:calc(100vw - 16px);padding:8px}.qf-showcase-viewer-image-wrap img{max-height:calc(92dvh - 145px)}.site-footer .footer-main{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.home-project-card,.home-project-media img,.project-os-card,.case-showcase-tile img,.site-footer a{transition:none!important}.home-project-card:hover,.project-os-card:hover{transform:none!important}}
+
+/* Keep the homepage hero directly beneath the site header. */
+body[data-page="home"] .page-main > .hero {
+  padding-top: clamp(24px, 3.5vh, 42px) !important;
+}
+@media (max-width: 980px) {
+  body[data-page="home"] .page-main > .hero {
+    padding-top: 28px !important;
+  }
+}
+@media (max-width: 620px) {
+  body[data-page="home"] .page-main > .hero {
+    padding-top: 20px !important;
+  }
+}
