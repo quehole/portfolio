@@ -1367,5 +1367,5 @@ body > .footer-cta { margin-bottom: clamp(52px, 7vw, 88px); }
 @media (max-width: 640px) { body > .footer-cta { margin-bottom: 52px; } }
 
 /* Arcade shares the quieter secondary treatment used by Gaming. */
-.site-nav .nav-links a[data-page="arcade"] { padding-left: 16px; border-left: 1px solid var(--line); color: var(--gray-low); }
+.site-nav .nav-links a[data-page="arcade"] { color: var(--gray-low); }
 .site-nav .nav-links a[data-page="arcade"]:hover, .site-nav .nav-links a[data-page="arcade"][aria-current="page"] { color: var(--text-bright); }
