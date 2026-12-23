@@ -493,7 +493,7 @@ if (!labAudit.includes("Recent development") || !labAudit.includes('id="activity
 if (!homePage.includes('id="discord-name"') || !homePage.includes('id="spotify-song"')) {
   errors.push("Homepage must retain the compact Discord presence card.");
 }
-if (!homePage.includes("beyond-section") || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
+if (!homePage.includes("beyond-section") || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="/activity"')) {
   errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
 if (arcadeGameIds.length !== 6 || new Set(arcadeGameIds).size !== 6) {
@@ -635,14 +635,14 @@ if (!homeAudit.includes("hero-editorial") ||
     homeAudit.includes("home-artifact")) {
   errors.push("Homepage must use the new typography-led cover and omit featured project artwork.");
 }
-const labAudit = await readText("html/lab.html");
-if (!labAudit.includes("Recent development") || !labAudit.includes('id="activity-feed"') ||
+const labPageAudit = await readText("html/lab.html");
+if (!labPageAudit.includes("Recent development") || !labPageAudit.includes('id="activity-feed"') ||
     homeAudit.includes("Recent development")) {
   errors.push("Recent development feed must be hosted on the Lab page.");
 }
 if (!homeAudit.includes("beyond-section") ||
     !homeAudit.includes('href="html/gaming.html"') ||
-    !homeAudit.includes('href="html/activity.html"')) {
+    !homeAudit.includes('href="/activity"')) {
   errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
 
