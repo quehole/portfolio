@@ -600,9 +600,6 @@ const experiencePages = [
 ];
 for (const file of experiencePages) {
   const html = await readText(file);
-  if (!html.includes('<section class="footer-cta" aria-labelledby="footer-cta-title"><div class="footer-cta-copy">')) {
-    errors.push(file + ": shared contact invitation wrapper is missing.");
-  }
   if (!html.includes('<div class="project-terminal" id="project-terminal" aria-hidden="true">')) {
     errors.push(file + ": project terminal must be hidden inside its dialog wrapper.");
   }
@@ -612,10 +609,15 @@ const numberedLabelPattern = /\b0[1-9]\s*\/\s*[A-Z][A-Z /&-]{2,}/;
 const numberedSuffixPattern = /\b[A-Z][A-Z /&-]{2,}\s*\/\s*0[1-9]\b/;
 const numberedSequencePattern = /\b0[1-9]\s*\/\s*0[1-9]\b/;
 const numberedMediaPattern = /\b0[1-9]\s+(?:SCREEN|SCREENS|STEP|PHASE|ITEM|PROJECT|SECTION)\b/i;
+const numberedUiPattern = /(?:class=["'](?:arcade-game-number|resume-section-index)["'][^>]*>\s*0[1-9]|Lab\s*\/\s*00[1-9])/i;
+const genericCtaPattern = /A good place to start|Have something in mind\?|Tell me what you’re working on\. We can figure out the right next step together\./i;
 for (const file of htmlFiles) {
   const html = await readText(file);
-  if (numberedLabelPattern.test(html) || numberedSuffixPattern.test(html) || numberedSequencePattern.test(html) || numberedMediaPattern.test(html)) {
-    errors.push(file + ": decorative 01/02-style section labels must not return.");
+  if (numberedLabelPattern.test(html) || numberedSuffixPattern.test(html) || numberedSequencePattern.test(html) || numberedMediaPattern.test(html) || numberedUiPattern.test(html)) {
+    errors.push(file + ": decorative numbered UI labels must not return.");
+  }
+  if (genericCtaPattern.test(html)) {
+    errors.push(file + ": repeated generic contact filler must not return.");
   }
 }
 
