@@ -624,11 +624,11 @@ if (/command palette|\b0[1-9]\s*\//i.test(colophonAudit)) {
   errors.push("Colophon must describe current navigation and remain free of decorative section numbering.");
 }
 const contactFlowAudit = await readText("js/contact-flow.js");
-if (/QUESTION\\s+0[1-9]\\s+OF\\s+0[1-9]/i.test(contactFlowAudit)) {
+if (/QUESTION\s+0[1-9]\s+OF\s+0[1-9]/i.test(contactFlowAudit)) {
   errors.push("Contact progress labels must not use zero-padded numbering.");
 }
 const projectStyleAudit = await readText("css/project.css");
-if (/#(?:00ff41|070707|a5aaa5|a8ffb9|dfffe6)\\b/i.test(projectStyleAudit)) {
+if (/#(?:00ff41|070707|a5aaa5|a8ffb9|dfffe6)\b/i.test(projectStyleAudit)) {
   errors.push("Project case studies must use the shared Quefolio palette, not the old Matrix-green theme.");
 }
 const systemsAudit = await readText("js/data-systems.js");
