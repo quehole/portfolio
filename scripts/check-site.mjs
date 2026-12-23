@@ -462,6 +462,7 @@ const arcadeGameIds = [...arcadePage.matchAll(/data-game=["']([^"']+)["']/g)].ma
 if (projectData.projects.some(project => project.id === "pretend")) {
   errors.push("Retired Pretend project must not appear in the current project data.");
 }
+if (/Pretend|pretend/.test(terminalSource) || sitemap.includes("/projects/pretend/")) {
   errors.push("Retired Pretend project must not be discoverable through the terminal or sitemap.");
 }
 const szhProject = projectData.projects.find(project => project.id === "szh");
