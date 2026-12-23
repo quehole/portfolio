@@ -9052,3 +9052,27 @@ body[data-page="about"] .about-interest-item p {
 .colophon-stack article {
   grid-template-columns: minmax(0, 1fr) auto;
 }
+
+
+/* Keep the footer email readable on narrow mobile screens. */
+@media (max-width: 390px) {
+    .site-footer .footer-contact {
+        grid-column: 1 / -1;
+        min-width: 0;
+        padding: 0;
+        border-left: 0;
+    }
+    .site-footer .footer-email-link {
+        display: inline-block;
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.6;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+    .site-footer .footer-email-link span {
+        display: inline-block;
+        margin-left: 3px;
+    }
+}
