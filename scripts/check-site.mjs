@@ -609,10 +609,10 @@ for (const file of experiencePages) {
 }
 
 const numberedLabelPattern = /\b0[1-9]\s*\/\s*[A-Z][A-Z /&-]{2,}/;
-const numberedSuffixPattern = /\b[A-Z][A-Z /&-]{2,}\s*\/\s*0[1-9]\b/;
+const numberedSuffixPattern = /\b[A-Z][A-Z /&-]{2,}\s*\/\s*0[1-9]\b/;\nconst numberedMediaPattern = /\b0[1-9]\s+(?:SCREEN|SCREENS|STEP|PHASE|ITEM|PROJECT|SECTION)\b/i;
 for (const file of htmlFiles) {
   const html = await readText(file);
-  if (numberedLabelPattern.test(html) || numberedSuffixPattern.test(html)) {
+  if (numberedLabelPattern.test(html) || numberedSuffixPattern.test(html) || numberedMediaPattern.test(html)) {
     errors.push(file + ": decorative 01/02-style section labels must not return.");
   }
 }
