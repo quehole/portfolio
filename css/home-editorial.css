@@ -773,6 +773,16 @@ body[data-page="home"] .hero-name-line {
   opacity: 1;
   filter: none;
 }
+
+/* Keep each animated glyph solid; the legacy global heading rule outlines nested spans. */
+body[data-page="home"] .hero-editorial .hero-statement .hero-name-line .hero-scramble-char {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
 body[data-page="home"] .home-activity-layout { display: block; width: min(100%, 760px); margin-inline: auto; }
 body[data-page="home"] .home-activity-presence { padding: 18px; }
 body[data-page="home"] .home-activity-presence .presence-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 18px; height: auto; }
