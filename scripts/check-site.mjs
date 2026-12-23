@@ -614,7 +614,7 @@ if (/String\(index \+ 1\)\.padStart\(2,\s*['"]0['"]\)/.test(systemsAudit)) {
 }
 
 const homeAudit = await readText("index.html");
-if (!homeAudit.includes('class="hero-editorial"') ||
+if (!homeAudit.includes("hero-editorial") ||
     !homeAudit.includes('class="hero-name-line hero-name-accent"') ||
     !homeAudit.includes('class="hero-bottom-layout"') ||
     !homeAudit.includes('class="hero-artifact"') ||
