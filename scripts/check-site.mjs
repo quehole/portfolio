@@ -477,9 +477,22 @@ for (const date of ["2024-05-18", "2025-06-21", "2026-12-02", "2026-12"]) {
     errors.push("Personal Archive is missing the dated milestone " + date + ".");
   }
 }
-const selectedWorkRows = [...homePage.matchAll(/<a class="home-work-row[^"]*"[^>]*>/g)].map(match => match[0]);
-if (!selectedWorkRows[0]?.includes("projects/finda/index.html")) errors.push("FINDA must be the first selected-work project.");
-if (!homePage.includes('src="assets/social/projects/finda.png"') || !homePage.includes('id="home-work-preview-title">FINDA')) errors.push("Selected-work preview must match the first FINDA project.");
+if (homePage.includes("home-featured-section") || homePage.includes("home-work-showcase")) {
+  errors.push("Homepage must keep the selected-work showcase removed.");
+}
+if (!homePage.includes('data-scramble-text="Abdullah"') ||
+    !homePage.includes('data-scramble-text="Al Masud"') ||
+    !homePage.includes("home-quick-nav")) {
+  errors.push("Homepage must use the neutral scramble-in name and centered quick navigation.");
+}
+const labAudit = await readText("html/lab.html");
+if (!labAudit.includes("Recent development") || !labAudit.includes('id="activity-feed"') ||
+    homePage.includes("Recent development")) {
+  errors.push("Recent development must live in the Lab, not on the homepage.");
+}
+if (!homePage.includes('id="discord-name"') || !homePage.includes('id="spotify-song"')) {
+  errors.push("Homepage must retain the compact Discord presence card.");
+}
 if (!homePage.includes("beyond-section") || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
   errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
@@ -615,17 +628,17 @@ if (/String\(index \+ 1\)\.padStart\(2,\s*['"]0['"]\)/.test(systemsAudit)) {
 
 const homeAudit = await readText("index.html");
 if (!homeAudit.includes("hero-editorial") ||
-    !homeAudit.includes('class="hero-name-line hero-name-accent"') ||
-    !homeAudit.includes('class="hero-bottom-layout"') ||
-    !homeAudit.includes('class="hero-artifact"') ||
-    !homeAudit.includes('src="assets/social/projects/uta.png"')) {
-  errors.push("Homepage must use the editorial cover layout with its existing UTA feature artwork.");
+    !homeAudit.includes('data-scramble-text="Abdullah"') ||
+    !homeAudit.includes('data-scramble-text="Al Masud"') ||
+    !homeAudit.includes("home-quick-nav") ||
+    homeAudit.includes("home-featured-section") ||
+    homeAudit.includes("home-artifact")) {
+  errors.push("Homepage must use the new typography-led cover and omit featured project artwork.");
 }
-if (!homeAudit.includes('class="home-work-row home-work-featured is-active"') ||
-    !homeAudit.includes('data-preview="assets/social/projects/finda.png"') ||
-    !homeAudit.includes('src="assets/social/projects/finda.png"') ||
-    !homeAudit.includes('id="home-work-preview-title">FINDA')) {
-  errors.push("Selected work must present FINDA first with its matching project artwork.");
+const labAudit = await readText("html/lab.html");
+if (!labAudit.includes("Recent development") || !labAudit.includes('id="activity-feed"') ||
+    homeAudit.includes("Recent development")) {
+  errors.push("Recent development feed must be hosted on the Lab page.");
 }
 if (!homeAudit.includes("beyond-section") ||
     !homeAudit.includes('href="html/gaming.html"') ||
