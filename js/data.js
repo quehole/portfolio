@@ -24,7 +24,11 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://uta",
       "build": "Built URL parsing for common YouTube formats, metadata retrieval through YouTube Data API v3 with an oEmbed fallback, thumbnail previews and exports, and browser-based conversion tools for media files selected by the user. Local processing depends on browser codec support.",
       "limitations": "YouTube links are used for metadata and thumbnail information only. Uta does not download or extract YouTube media streams. Local media processing is intended for files the user owns or is authorized to use.",
-      "pinned": true
+      "pinned": true,
+      "showcase": [
+        "assets/showcase/uta/uta1.png",
+        "assets/showcase/uta/uta2.png"
+      ]
     },
     {
       "id": "spotify-activity",
@@ -51,7 +55,10 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://spotify-activity",
       "build": "The endpoint uses Spotify Web API data when credentials are configured and falls back to Lanyard presence. It returns an animated SVG with track details, validated album artwork, playback progress, and elapsed-time animation. It also handles idle playback and unavailable activity or artwork states.",
       "limitations": "Requires the Discord account to be in the Lanyard server, Spotify connected to Discord, and activity sharing enabled. The card displays activity; it does not play or stream music.",
-      "pinned": true
+      "pinned": true,
+      "showcase": [
+        "assets/showcase/spotifycard/spotifycard.png"
+      ]
     },
     {
       "id": "graphgarden",
@@ -99,7 +106,12 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://finda",
       "build": "The project has been discussed as an online store concept. The portfolio lists the project while avoiding claims about payment, checkout, inventory or admin functionality until those features are verified.",
       "limitations": "Live implementation and feature completeness have not been independently checked.",
-      "pinned": true
+      "pinned": true,
+      "showcase": [
+        "assets/showcase/finda/finda.png",
+        "assets/showcase/finda/finda2.png",
+        "assets/showcase/finda/finda3.png"
+      ]
     },
     {
       "id": "fluxbox",
@@ -122,7 +134,10 @@ window.PORTFOLIO_DATA = {
       "route": "casefile://fluxbox",
       "build": "Listed under its current project name, Fluxbox. The portfolio does not claim specific integrations, encryption behavior or deployment capabilities without current source verification.",
       "limitations": "The supplied repository reference was unavailable during the audit; deployment and functionality should be checked before relying on it.",
-      "pinned": false
+      "pinned": false,
+      "showcase": [
+        "assets/showcase/fluxbox/fluxbox.png"
+      ]
     },
     {
       "id": "szh",
