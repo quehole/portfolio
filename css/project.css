@@ -145,7 +145,7 @@ body {
 }
 body.light-theme {
   --bg: #F4EDE0;
-  --panel: #FFF9EFfff;
+  --panel: #FFF9EF;
   --text: #14213D;
   --muted: #5E6878;
   --dim: #778092;
