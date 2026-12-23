@@ -119,6 +119,7 @@ body[data-page="home"] .hero-editorial .hero-visual-stack {
   align-items: stretch;
   gap: 11px;
   transform-origin: center;
+  translate: 0 var(--hero-art-scroll-y, 0px);
 }
 body[data-page="home"] .hero-editorial .hero-artifact {
   align-self: stretch;
