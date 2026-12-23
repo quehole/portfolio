@@ -328,3 +328,36 @@ body[data-page="home"] .home-selected-work {
     transition: none !important;
   }
 }
+
+
+/* Keep featured-project copy readable instead of breaking words into vertical letters. */
+body[data-page="home"] .hero-editorial .hero-artifact-caption {
+  grid-template-columns: auto minmax(180px, 1fr) auto;
+}
+body[data-page="home"] .hero-editorial .hero-artifact-caption > span {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  white-space: normal;
+}
+body[data-page="home"] .hero-editorial .hero-artifact-top > span:first-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+body[data-page="home"] .hero-editorial .hero-artifact-top > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  body[data-page="home"] .hero-editorial .hero-artifact-caption {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  body[data-page="home"] .hero-editorial .hero-artifact-caption > span {
+    grid-column: 1 / -1;
+  }
+}

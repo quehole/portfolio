@@ -54,7 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if ("ResizeObserver" in window) new ResizeObserver(syncSlot).observe(nav);
     window.addEventListener("resize", syncSlot, { passive: true });
     const observer = new IntersectionObserver(([entry]) => {
-      nav.classList.toggle(fixedClass, !entry.isIntersecting);
+      // Pin only after the sentinel has crossed the header boundary.
+      // A sentinel still below the viewport must not trigger a fixed nav over the hero.
+      const headerBoundary = entry.rootBounds?.top ?? 80;
+      const hasPassedHeader = entry.boundingClientRect.top < headerBoundary;
+      nav.classList.toggle(fixedClass, hasPassedHeader);
     }, { rootMargin: "-80px 0px 0px 0px", threshold: 0 });
     observer.observe(sentinel);
   };
