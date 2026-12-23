@@ -6,6 +6,9 @@ fluxbox:[{src:"/assets/showcase/fluxbox/fluxbox.png",alt:"Fluxbox temporary emai
 "spotify-activity":[{src:"/assets/showcase/spotifycard/spotifycard.png",alt:"Spotify Activity Card rendered example"}],
 uta:[{src:"/assets/showcase/uta/uta1.png",alt:"UTA interface screenshot one"},{src:"/assets/showcase/uta/uta2.png",alt:"UTA interface screenshot two"}]
 };
+// GitHub Pages serves this repository beneath /portfolio/, while Vercel uses the domain root.
+const assetRoot=location.pathname.startsWith("/portfolio/")?"/portfolio":"";
+Object.values(galleries).flat().forEach(item=>{item.src=assetRoot+item.src});
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const addCaseGallery=()=>{
 const main=document.querySelector(".case-main[data-project-file]");
