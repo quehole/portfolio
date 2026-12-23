@@ -2,17 +2,17 @@
 :root{--qf-site-radius:15px;--qf-site-ease:cubic-bezier(.22,1,.36,1)}
 html{scroll-padding-top:118px}
 body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
-:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--color-accent,#e879f9);outline-offset:4px}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--color-accent,#FF6B5B);outline-offset:4px}
 .page-main>section,.page-main>.section{scroll-margin-top:112px}
 .site-nav .nav-links{align-items:center;gap:clamp(12px,1.6vw,22px)}
 .site-nav .nav-links a{position:relative;padding:8px 0;color:var(--muted);transition:color 180ms ease}
-.site-nav .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--color-accent,#e879f9);transform:scaleX(0);transform-origin:right;transition:transform 220ms var(--qf-site-ease)}
+.site-nav .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--color-accent,#FF6B5B);transform:scaleX(0);transform-origin:right;transition:transform 220ms var(--qf-site-ease)}
 .site-nav .nav-links a:hover,.site-nav .nav-links a[aria-current=page]{color:var(--text-strong,#fff)}
 .site-nav .nav-links a:hover::after,.site-nav .nav-links a[aria-current=page]::after{transform:scaleX(1);transform-origin:left}
 body.has-scrolled .site-nav{padding-block:11px}
 .qf-section-index{scroll-margin-top:120px}
 .qf-section-index-links a{min-height:34px;display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;white-space:nowrap}
-.qf-section-index-links a[aria-current=location]{background:color-mix(in srgb,var(--color-accent,#e879f9) 13%,transparent);color:var(--text-strong,#fff)}
+.qf-section-index-links a[aria-current=location]{background:color-mix(in srgb,var(--color-accent,#FF6B5B) 13%,transparent);color:var(--text-strong,#fff)}
 body[data-page] .page-main>.section{padding-block:clamp(64px,7.5vw,104px)}
 body[data-page] .page-main>.section>.section-header{margin-bottom:clamp(23px,3vw,36px)}
 .page-main p{text-wrap:pretty}.page-main :where(h1,h2,h3){text-wrap:balance}
