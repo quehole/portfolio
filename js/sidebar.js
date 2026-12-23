@@ -4,6 +4,8 @@
   const backdrop = document.getElementById("sidebar-backdrop");
   if (!sidebar || !toggle || !backdrop || toggle.dataset.bound === "true") return;
   toggle.dataset.bound = "true";
+  toggle.setAttribute("aria-label", "Open Control Panel");
+  toggle.setAttribute("title", "Open Control Panel");
   const closeButton = sidebar.querySelector("#sidebar-close");
   if (closeButton) {
     closeButton.type = "button";
@@ -26,8 +28,8 @@
     else link.removeAttribute("aria-current");
   });
   const selector = 'a[href],button:not([disabled]),summary,input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
-  const open = () => { backdrop.hidden=false; sidebar.inert=false; sidebar.classList.add("is-open"); backdrop.classList.add("is-open"); sidebar.setAttribute("aria-hidden","false"); toggle.setAttribute("aria-expanded","true"); toggle.setAttribute("aria-label","Close Control Panel"); document.body.classList.add("sidebar-open"); const first=sidebar.querySelector(selector); if(first) first.focus(); };
-  const shut = (restore=true) => { sidebar.classList.remove("is-open"); backdrop.classList.remove("is-open"); sidebar.setAttribute("aria-hidden","true"); sidebar.inert=true; toggle.setAttribute("aria-expanded","false"); toggle.setAttribute("aria-label","Open Control Panel"); backdrop.hidden=true; document.body.classList.remove("sidebar-open"); if(restore) toggle.focus(); };
+  const open = () => { backdrop.hidden=false; sidebar.inert=false; sidebar.classList.add("is-open"); backdrop.classList.add("is-open"); sidebar.setAttribute("aria-hidden","false"); toggle.setAttribute("aria-expanded","true"); toggle.setAttribute("aria-label","Close Control Panel"); toggle.setAttribute("title","Close Control Panel"); document.body.classList.add("sidebar-open"); const first=sidebar.querySelector(selector); if(first) first.focus(); };
+  const shut = (restore=true) => { sidebar.classList.remove("is-open"); backdrop.classList.remove("is-open"); sidebar.setAttribute("aria-hidden","true"); sidebar.inert=true; toggle.setAttribute("aria-expanded","false"); toggle.setAttribute("aria-label","Open Control Panel"); toggle.setAttribute("title","Open Control Panel"); backdrop.hidden=true; document.body.classList.remove("sidebar-open"); if(restore) toggle.focus(); };
   toggle.addEventListener("click",()=>toggle.getAttribute("aria-expanded")==="true"?shut(false):open());
   sidebar.addEventListener("click", event => {
     const close = event.target.closest("#sidebar-close");
