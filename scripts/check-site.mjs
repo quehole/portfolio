@@ -614,12 +614,23 @@ if (/String\(index \+ 1\)\.padStart\(2,\s*['"]0['"]\)/.test(systemsAudit)) {
 }
 
 const homeAudit = await readText("index.html");
-if (!homeAudit.includes('class="hero-artifact"') || !homeAudit.includes('src="assets/social/projects/uta.png"')) {
-  errors.push("Homepage hero must use existing UTA project artwork in its featured-work panel.");
+if (!homeAudit.includes('class="hero-editorial"') ||
+    !homeAudit.includes('class="hero-name-line hero-name-accent"') ||
+    !homeAudit.includes('class="hero-bottom-layout"') ||
+    !homeAudit.includes('class="hero-artifact"') ||
+    !homeAudit.includes('src="assets/social/projects/uta.png"')) {
+  errors.push("Homepage must use the editorial cover layout with its existing UTA feature artwork.");
 }
-if (!homeAudit.includes('data-preview="assets/social/projects/finda.png"') ||
+if (!homeAudit.includes('class="home-work-row home-work-featured is-active"') ||
+    !homeAudit.includes('data-preview="assets/social/projects/finda.png"') ||
+    !homeAudit.includes('src="assets/social/projects/finda.png"') ||
     !homeAudit.includes('id="home-work-preview-title">FINDA')) {
-  errors.push("Selected work must keep FINDA first and show its matching preview.");
+  errors.push("Selected work must present FINDA first with its matching project artwork.");
+}
+if (!homeAudit.includes("beyond-section") ||
+    !homeAudit.includes('href="html/gaming.html"') ||
+    !homeAudit.includes('href="html/activity.html"')) {
+  errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
 
 if (errors.length) {
