@@ -753,11 +753,6 @@ body[data-page="home"] .hero-statement > .hero-name-line { color: var(--text-str
 body[data-page="home"] .hero-name-line { display: block; min-height: .86em; }
 .hero-scramble-char { display: inline-block; min-width: .48em; color: var(--text-strong); opacity: .42; filter: blur(.35px); transition: opacity .18s ease, filter .18s ease; }
 .hero-scramble-char.is-resolved { opacity: 1; filter: none; }
-.home-quick-nav-section { width: min(var(--max), calc(100% - 56px)); margin: 0 auto; padding: 20px 0 clamp(62px, 8vw, 104px); }
-.home-quick-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; padding: 17px 20px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
-.home-quick-nav-label { margin-right: 12px; color: var(--muted); font: 9px/1.5 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
-.home-quick-nav a { padding: 8px 11px; border: 1px solid transparent; border-radius: 6px; color: var(--muted); font-size: 12px; text-decoration: none; transition: color .2s ease, border-color .2s ease, background .2s ease; }
-.home-quick-nav a:hover, .home-quick-nav a:focus-visible { color: var(--text-strong); border-color: var(--line); background: rgba(var(--rgb-text), .035); }
 body[data-page="home"] .home-activity-layout { display: block; width: min(100%, 760px); margin-inline: auto; }
 body[data-page="home"] .home-activity-presence { padding: 18px; }
 body[data-page="home"] .home-activity-presence .presence-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 18px; height: auto; }
@@ -767,46 +762,10 @@ body[data-page="home"] .home-activity-section > .build-plan-more { display: flex
 .lab-development-intro { max-width: 620px; margin: -8px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.75; }
 .lab-activity-feed { padding: 0 20px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(var(--rgb-text), .025), rgba(var(--rgb-text), .008)); }
 .lab-activity-feed .activity-item { padding: 18px 4px; }
-@media (max-width: 700px) { .home-quick-nav-section { width: calc(100% - 32px); padding-bottom: 62px; } .home-quick-nav { justify-content: flex-start; gap: 5px; padding: 14px 4px; } .home-quick-nav-label { flex-basis: 100%; margin: 0 0 4px 7px; } .home-quick-nav a { padding: 8px 9px; } body[data-page="home"] .home-activity-presence .presence-card { grid-template-columns: minmax(0, 1fr); gap: 14px; } body[data-page="home"] .home-activity-presence { padding: 14px; } }
+@media (max-width: 700px) { body[data-page="home"] .home-activity-presence .presence-card { grid-template-columns: minmax(0, 1fr); gap: 14px; } body[data-page="home"] .home-activity-presence { padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { .hero-scramble-char { transition: none; } }
 
 
 /* The name follows the scroll with a measured downward parallax. */
 body[data-page="home"] .hero-statement { translate: 0 var(--hero-name-scroll-y, 0px); will-change: translate; }
 @media (prefers-reduced-motion: reduce) { body[data-page="home"] .hero-statement { translate: none !important; will-change: auto; } }
-
-
-/* Homepage page navigation remains available while scrolling. */
-body[data-page="home"] .home-quick-nav-section {
-  position: sticky;
-  top: 60px;
-  z-index: 25;
-  width: min(var(--max), calc(100% - 56px));
-  margin: 0 auto clamp(62px, 8vw, 104px);
-  padding: 20px 0 0;
-}
-
-body[data-page="home"] .home-quick-nav {
-  background: rgba(8, 8, 10, .88);
-  background: color-mix(in srgb, var(--bg, #080808) 88%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.12);
-  backdrop-filter: blur(16px) saturate(1.12);
-}
-
-body.light-theme[data-page="home"] .home-quick-nav {
-  background: rgba(248, 248, 245, .9);
-  background: color-mix(in srgb, var(--bg, #f3f3f0) 90%, transparent);
-}
-
-@media (max-width: 700px) {
-  body[data-page="home"] .home-quick-nav-section {
-    width: calc(100% - 32px);
-    margin-bottom: 62px;
-  }
-}
-
-@media (max-width: 520px) {
-  body[data-page="home"] .home-quick-nav-section {
-    top: 48px;
-  }
-}

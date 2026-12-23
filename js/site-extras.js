@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return { section, id: section.id, label, index };
     }).filter(Boolean);
 
-    const minimum = caseBlocks.length ? 3 : 4;
+    const minimum = (caseBlocks.length || document.body.dataset.page === "home") ? 3 : 4;
     if (entries.length < minimum) return;
 
     const nav = document.createElement("nav");
