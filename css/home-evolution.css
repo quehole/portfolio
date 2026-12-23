@@ -37,7 +37,7 @@ body[data-page="home"] .hero-artifact-screen {
   border-radius: 11px;
   background:
     radial-gradient(circle at 50% 45%, rgba(255,255,255,.045), transparent 65%),
-    #08090b;
+    #101C34;
 }
 body[data-page="home"] .hero-artifact-screen img {
   filter: saturate(.96);
@@ -153,7 +153,7 @@ body[data-page="home"] .beyond-card-art {
   place-items: center;
   overflow: hidden;
   border-bottom: 1px solid var(--line-soft);
-  background: radial-gradient(circle at 50% 45%, rgba(var(--color-accent-rgb, 255, 107, 91), .16), transparent 68%), #090a0d;
+  background: radial-gradient(circle at 50% 45%, rgba(var(--color-accent-rgb, 255, 107, 91), .16), transparent 68%), #101C34;
 }
 body[data-page="home"] .beyond-card-art::after {
   position: absolute;
@@ -178,7 +178,7 @@ body[data-page="home"] .beyond-card-gaming .beyond-card-art img {
   box-shadow: 0 18px 55px rgba(0,0,0,.4);
 }
 body[data-page="home"] .beyond-card-esports .beyond-card-art {
-  background: radial-gradient(circle, rgba(211,174,94,.2), transparent 65%), #090909;
+  background: radial-gradient(circle, rgba(211,174,94,.2), transparent 65%), #101C34;
 }
 body[data-page="home"] .beyond-card-esports .beyond-card-art img {
   width: 142px;
