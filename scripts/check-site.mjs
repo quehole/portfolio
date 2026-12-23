@@ -479,7 +479,7 @@ for (const date of ["2024-05-18", "2025-06-21", "2026-12-02", "2026-12"]) {
 }
 const selectedWorkRows = [...homePage.matchAll(/<a class="home-work-row[^"]*"[^>]*>/g)].map(match => match[0]);
 if (!selectedWorkRows[0]?.includes("projects/finda/index.html")) errors.push("FINDA must be the first selected-work project.");
-if (!homePage.includes('src="projects/finda/logo.svg"') || !homePage.includes('id="home-work-preview-title">FINDA')) errors.push("Selected-work preview must match the first FINDA project.");
+if (!homePage.includes('src="assets/social/projects/finda.png"') || !homePage.includes('id="home-work-preview-title">FINDA')) errors.push("Selected-work preview must match the first FINDA project.");
 if (!homePage.includes("beyond-section") || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
   errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
