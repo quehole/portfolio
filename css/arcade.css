@@ -386,3 +386,52 @@
 .arcade-record-note strong{color:var(--arcade-accent);font-family:"DM Mono",monospace}
 @media(max-width:700px){.arcade-daily-pick,.arcade-records-heading{align-items:flex-start;flex-direction:column}.arcade-records-columns{grid-template-columns:1fr}.arcade-daily-pick button{width:100%}}
 @media(prefers-reduced-motion:reduce){.arcade-records *{transition:none!important}}
+
+
+/* The selected game and live stage should be obvious at a glance. */
+.arcade-game-card {
+  position: relative;
+  text-align: left;
+}
+.arcade-game-card.is-selected {
+  border-color: color-mix(in srgb, var(--arcade-accent) 58%, var(--arcade-line));
+  background: linear-gradient(100deg, rgba(255,107,91,.12), rgba(244,237,224,.025));
+  box-shadow: inset 3px 0 0 var(--arcade-accent);
+}
+.arcade-game-card.is-selected .arcade-game-info strong,
+.arcade-game-card.is-selected .arcade-card-arrow { color: var(--arcade-accent); }
+.arcade-stage {
+  scroll-margin-top: 100px;
+}
+.arcade-stage-actions button,
+.arcade-daily-pick button,
+.arcade-touch-controls button {
+  min-height: 42px;
+  border-radius: 8px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+.arcade-board-wrap {
+  background-image: linear-gradient(rgba(244,237,224,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(244,237,224,.018) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.arcade-feedback:empty { display: none; }
+.arcade-feedback:not(:empty) { background: rgba(244,237,224,.012); }
+.arcade-records-columns > section {
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.arcade-records-columns > section:focus-within,
+.arcade-records-columns > section:hover {
+  border-color: color-mix(in srgb, var(--arcade-accent) 34%, var(--arcade-line));
+}
+@media (max-width: 520px) {
+  .arcade-library { padding: 10px; }
+  .arcade-game-card { min-width: 0; }
+  .arcade-game-info strong { overflow-wrap: anywhere; }
+  .arcade-daily-pick { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-stage-actions button,
+  .arcade-daily-pick button,
+  .arcade-touch-controls button,
+  .arcade-records-columns > section { transition: none; }
+}

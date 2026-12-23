@@ -1369,3 +1369,255 @@ body > .footer-cta { margin-bottom: clamp(52px, 7vw, 88px); }
 /* Arcade shares the quieter secondary treatment used by Gaming. */
 .site-nav .nav-links a[data-page="arcade"] { color: var(--gray-low); }
 .site-nav .nav-links a[data-page="arcade"]:hover, .site-nav .nav-links a[data-page="arcade"][aria-current="page"] { color: var(--text-bright); }
+
+
+/* About: give the existing capability and toolkit groups a consistent editorial rhythm. */
+body[data-page="about"] .about-section-intro {
+  max-width: 620px;
+  margin: -7px 0 25px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+body[data-page="about"] .about-focus-grid,
+body[data-page="about"] .about-tech-grid {
+  align-items: stretch;
+  gap: 12px;
+}
+body[data-page="about"] .about-focus-card,
+body[data-page="about"] .about-tech-card {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(var(--rgb-text), .035), rgba(var(--rgb-text), .008));
+  transition: border-color 220ms ease, transform 260ms cubic-bezier(.22,1,.36,1), background 220ms ease;
+}
+body[data-page="about"] .about-focus-card:hover,
+body[data-page="about"] .about-tech-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-accent) 36%, var(--line));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-accent) 5%, var(--panel)), var(--surface));
+}
+body[data-page="about"] .about-focus-card>span,
+body[data-page="about"] .about-tech-card>span {
+  color: var(--color-accent);
+  font: 8px/1.5 "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+body[data-page="about"] .about-focus-card h3,
+body[data-page="about"] .about-tech-card h3 {
+  margin: 14px 0 9px;
+  color: var(--text-strong);
+  font-size: clamp(17px, 1.6vw, 21px);
+  letter-spacing: -.035em;
+}
+body[data-page="about"] .about-focus-card p,
+body[data-page="about"] .about-tech-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+body[data-page="about"] .about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+body[data-page="about"] .about-tags li {
+  padding: 5px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  color: var(--text);
+  font: 8px/1.4 "DM Mono", monospace;
+}
+body[data-page="about"] .about-interest-grid { gap: 0 22px; }
+body[data-page="about"] .about-interest-item {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+body[data-page="about"] .about-interest-item h3 {
+  color: var(--text-strong);
+  font-size: 16px;
+  letter-spacing: -.025em;
+}
+body[data-page="about"] .about-interest-item p {
+  max-width: 48ch;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Activity: make the contribution graph and live feed feel like one coherent record. */
+body[data-page="activity"] .activity-page-intro {
+  width: min(var(--max), calc(100% - 56px));
+  margin-inline: auto;
+}
+body[data-page="activity"] .github-section,
+body[data-page="activity"] .contribution-section,
+body[data-page="activity"] .activity-section {
+  scroll-margin-top: 142px;
+}
+body[data-page="activity"] .contribution-panel {
+  overflow: hidden;
+  padding: clamp(17px, 2.6vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(var(--rgb-text), .035), rgba(var(--rgb-text), .008));
+}
+body[data-page="activity"] .contribution-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+body[data-page="activity"] .contribution-summary,
+body[data-page="activity"] #contribution-summary {
+  color: var(--text-strong);
+  font: 9px/1.5 "DM Mono", monospace;
+  letter-spacing: .05em;
+}
+body[data-page="activity"] .contribution-grid {
+  max-width: 100%;
+  padding-block: 17px;
+  overflow-x: auto;
+}
+body[data-page="activity"] .activity-feed {
+  border-top: 1px solid var(--line);
+}
+body[data-page="activity"] .activity-feed .activity-item {
+  min-width: 0;
+  padding-block: 17px;
+  border-bottom: 1px solid var(--line-soft);
+}
+body[data-page="activity"] .activity-feed .activity-item strong {
+  overflow-wrap: anywhere;
+}
+body[data-page="activity"] .activity-feed .activity-item a {
+  text-underline-offset: 4px;
+}
+body[data-page="activity"] .github-development-note {
+  min-height: 0;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Long gaming profiles: preserve each game's own identity and keep anchor targets visible below the nav. */
+.esports-page .esports-game-section,
+.esports-page .esports-team-strip {
+  scroll-margin-top: 148px;
+}
+.esports-page .esports-game-heading {
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.esports-page .esports-game-heading h2 {
+  font-size: clamp(28px, 4.2vw, 48px);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+.esports-page .esports-game-heading p {
+  max-width: 540px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.esports-page .esports-hub-nav:not(.is-fixed) {
+  gap: 7px;
+}
+.esports-page .esports-hub-nav:not(.is-fixed) a {
+  border-radius: 999px;
+}
+.esports-page .esports-game-section { padding-block: clamp(44px, 6vw, 74px); }
+
+/* Contact: keep the multi-step form compact, readable, and easy to operate on touch screens. */
+body[data-page="contact"] .contact-layout {
+  align-items: start;
+  gap: clamp(38px, 7vw, 92px);
+}
+body[data-page="contact"] .simple-contact-form {
+  padding-top: 12px;
+}
+body[data-page="contact"] .enquiry-progress {
+  display: grid;
+  gap: 11px;
+}
+body[data-page="contact"] .enquiry-progress-meta {
+  color: var(--muted);
+  font: 9px/1.5 "DM Mono", monospace;
+  letter-spacing: .06em;
+}
+body[data-page="contact"] .enquiry-progress-track {
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line-soft);
+}
+body[data-page="contact"] .enquiry-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 300ms cubic-bezier(.22,1,.36,1);
+}
+body[data-page="contact"] .enquiry-option {
+  min-height: 54px;
+  border-radius: 9px;
+  text-align: left;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+body[data-page="contact"] .enquiry-option[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--surface));
+}
+body[data-page="contact"] .enquiry-field input,
+body[data-page="contact"] .enquiry-field textarea {
+  min-height: 48px;
+  border-radius: 8px;
+}
+body[data-page="contact"] .enquiry-field textarea { min-height: 140px; }
+body[data-page="contact"] .enquiry-navigation button,
+body[data-page="contact"] .enquiry-actions button {
+  min-height: 44px;
+}
+body[data-page="contact"] .simple-contact-form [aria-invalid="true"] {
+  border-color: #d85c57;
+  box-shadow: 0 0 0 3px rgba(216,92,87,.1);
+}
+
+@media (max-width: 900px) {
+  body[data-page="about"] .about-focus-grid,
+  body[data-page="about"] .about-tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="contact"] .contact-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  body[data-page="about"] .about-focus-grid,
+  body[data-page="about"] .about-tech-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="about"] .about-focus-card,
+  body[data-page="about"] .about-tech-card { min-height: 0; }
+  body[data-page="activity"] .activity-page-intro { width: calc(100% - 36px); }
+  body[data-page="activity"] .contribution-panel { padding: 13px; }
+  .esports-page .esports-game-heading { align-items: flex-start; flex-direction: column; }
+  .esports-page .esports-hub-heading h1 { font-size: clamp(56px, 14vw, 82px); }
+  body[data-page="contact"] .contact-layout { gap: 28px; }
+  body[data-page="contact"] .simple-contact-form { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="about"] .about-focus-card,
+  body[data-page="about"] .about-tech-card,
+  body[data-page="contact"] .enquiry-option,
+  body[data-page="contact"] .enquiry-progress-track span { transition: none; }
+  body[data-page="about"] .about-focus-card:hover,
+  body[data-page="about"] .about-tech-card:hover,
+  body[data-page="contact"] .enquiry-option:active { transform: none; }
+}

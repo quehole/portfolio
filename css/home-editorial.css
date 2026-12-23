@@ -803,3 +803,125 @@ body[data-page="home"] .hero-statement { translate: 0 var(--hero-name-scroll-y, 
 body[data-page="home"] .qf-section-index.home-quick-nav {
   margin-inline: auto;
 }
+
+
+/* Featured interface: a real project screen, not an abstract hero ornament. */
+body[data-page="home"] .hero-visual-stack {
+  width: 100%;
+  max-width: 600px;
+  gap: 12px;
+  justify-self: end;
+}
+body[data-page="home"] .hero-artifact {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, var(--panel), var(--surface));
+  color: var(--text);
+  text-align: left;
+  cursor: zoom-in;
+  box-shadow: 0 25px 75px rgba(var(--rgb-shadow), .2), inset 0 1px 0 rgba(var(--rgb-text), .07);
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1), border-color 240ms ease, box-shadow 420ms ease;
+}
+body[data-page="home"] .hero-artifact:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-accent) 42%, var(--line));
+  box-shadow: 0 34px 90px rgba(var(--rgb-shadow), .25), inset 0 1px 0 rgba(var(--rgb-text), .07);
+}
+body[data-page="home"] .hero-artifact-top,
+body[data-page="home"] .hero-artifact-caption {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+body[data-page="home"] .hero-artifact-top {
+  color: var(--muted);
+  font: 8px/1.5 "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+body[data-page="home"] .hero-artifact-screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.58;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 9px;
+  background: #08090b;
+}
+body[data-page="home"] .hero-artifact-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 650ms cubic-bezier(.2,.8,.2,1);
+}
+body[data-page="home"] .hero-artifact:hover .hero-artifact-screen img { transform: scale(1.018); }
+body[data-page="home"] .hero-artifact-caption { flex-wrap: wrap; }
+body[data-page="home"] .hero-artifact-caption strong {
+  color: var(--text-strong);
+  font-size: 18px;
+  letter-spacing: -.04em;
+}
+body[data-page="home"] .hero-artifact-caption span {
+  flex: 1 1 150px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+body[data-page="home"] .hero-artifact-caption b {
+  color: var(--color-accent);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+body[data-page="home"] .hero-related-work a {
+  min-height: 64px;
+  padding: 9px 11px;
+}
+body[data-page="home"] .hero-related-work a span {
+  display: grid;
+  gap: 3px;
+}
+body[data-page="home"] .hero-related-work a strong {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-page="home"] .hero-related-work a small {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+body[data-page="home"] .hero-related-work a>b {
+  color: var(--color-accent);
+  font: 12px "DM Mono", monospace;
+}
+@media (max-width: 1000px) {
+  body[data-page="home"] .hero-visual-stack { max-width: 760px; justify-self: start; }
+  body[data-page="home"] .hero-artifact-screen { aspect-ratio: 1.72; }
+}
+@media (max-width: 620px) {
+  body[data-page="home"] .hero-visual-stack { margin-top: 0; }
+  body[data-page="home"] .hero-artifact { gap: 9px; padding: 9px; }
+  body[data-page="home"] .hero-artifact-top { font-size: 7px; }
+  body[data-page="home"] .hero-artifact-screen { aspect-ratio: 1.25; }
+  body[data-page="home"] .hero-artifact-caption { align-items: flex-start; }
+  body[data-page="home"] .hero-related-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="home"] .hero-related-work a { min-height: 74px; padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .hero-artifact,
+  body[data-page="home"] .hero-artifact-screen img { transition: none; }
+  body[data-page="home"] .hero-artifact:hover { transform: none; }
+}

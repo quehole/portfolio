@@ -11,11 +11,11 @@ const addCaseGallery=()=>{
 const main=document.querySelector(".case-main[data-project-file]");
 if(!main||main.querySelector(".case-showcase"))return;
 const id=main.dataset.projectFile,images=galleries[id];if(!images||!images.length)return;
-const gallery=document.createElement("section");gallery.className="case-showcase";gallery.setAttribute("aria-labelledby","case-showcase-title");
+const gallery=document.createElement("section");gallery.className="case-showcase";gallery.dataset.imageCount=String(images.length);gallery.setAttribute("aria-labelledby","case-showcase-title");
 const tiles=images.map((image,i)=>'<button class="case-showcase-tile" type="button" data-showcase-open data-project-id="'+esc(id)+'" data-showcase-index="'+i+'" aria-label="Open screenshot '+(i+1)+' of '+images.length+'"><img src="'+image.src+'" alt="'+esc(image.alt)+'" loading="lazy" decoding="async"><span>'+String(i+1).padStart(2,"0")+' / '+String(images.length).padStart(2,"0")+'</span></button>').join("");
 gallery.innerHTML='<div class="case-showcase-head"><div><span>PROJECT VISUALS</span><h2 id="case-showcase-title">A closer look</h2></div><p>'+String(images.length).padStart(2,"0")+(images.length===1?" SCREENSHOT":" SCREENSHOTS")+'</p></div><div class="case-showcase-grid">'+tiles+'</div>';
-const anchor=main.querySelector(".case-meta"),fallback=main.querySelector(".case-grid");
-if(anchor)anchor.insertAdjacentElement("afterend",gallery);else if(fallback)fallback.insertAdjacentElement("beforebegin",gallery);
+const hero=main.querySelector(".case-hero"),anchor=main.querySelector(".case-meta"),fallback=main.querySelector(".case-grid");
+if(hero)hero.insertAdjacentElement("afterend",gallery);else if(anchor)anchor.insertAdjacentElement("afterend",gallery);else if(fallback)fallback.insertAdjacentElement("beforebegin",gallery);
 };
 let dialog=null,image=null,title=null,count=null,prev=null,next=null,id="",index=0,returnFocus=null;
 const close=()=>{if(dialog&&dialog.open)dialog.close()};

@@ -37,6 +37,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* Consistent page navigation and project artwork viewing. */
+  const pinNavigation = (nav, slotClass, sentinelClass, fixedClass, preserveWidth = false) => {
+    if (!nav || !("IntersectionObserver" in window)) return;
+    const slot = document.createElement("div");
+    slot.className = slotClass;
+    const sentinel = document.createElement("span");
+    sentinel.className = sentinelClass;
+    sentinel.setAttribute("aria-hidden", "true");
+    nav.before(slot);
+    slot.append(sentinel, nav);
+    const syncSlot = () => {
+      slot.style.height = Math.ceil(nav.getBoundingClientRect().height) + "px";
+      if (preserveWidth) slot.style.width = Math.ceil(nav.getBoundingClientRect().width) + "px";
+    };
+    syncSlot();
+    if ("ResizeObserver" in window) new ResizeObserver(syncSlot).observe(nav);
+    window.addEventListener("resize", syncSlot, { passive: true });
+    const observer = new IntersectionObserver(([entry]) => {
+      nav.classList.toggle(fixedClass, !entry.isIntersecting);
+    }, { rootMargin: "-80px 0px 0px 0px", threshold: 0 });
+    observer.observe(sentinel);
+  };
+
   const initSectionIndex = () => {
     const main = document.querySelector(".case-main, .team-main, main#main-content, main.page-main, main.archive-page");
     if (!main || main.querySelector(":scope > .qf-section-index")) return;
@@ -71,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }).filter(Boolean);
 
     const isHomePage = main.hasAttribute("data-home-quick-nav");
-    const minimum = (caseBlocks.length || isHomePage) ? 3 : 4;
+    const minimum = 3;
     if (entries.length < minimum) return;
 
     const nav = document.createElement("nav");
@@ -101,6 +123,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const insertionPoint = main.querySelector(":scope > .hero, :scope > .archive-hero, :scope > .case-meta");
     if (insertionPoint) insertionPoint.after(nav);
     else entries[0].section.before(nav);
+    nav.style.margin = "0";
+    pinNavigation(nav, "qf-section-index-slot", "qf-section-index-sentinel", "is-fixed");
 
     const initialId = location.hash.slice(1);
     setActive(linkById.has(initialId) ? initialId : entries[0].id);
@@ -185,7 +209,29 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.addEventListener("close", () => artwork.focus({ preventScroll: true }));
   };
 
+  const initEsportsNavigation = () => {
+    const nav = document.querySelector(".esports-hub-nav");
+    if (!nav) return;
+    pinNavigation(nav, "esports-nav-slot", "esports-nav-sentinel", "is-fixed", true);
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const targets = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
+    const setActive = id => links.forEach(link => {
+      if (link.hash.slice(1) === id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    if (location.hash) setActive(location.hash.slice(1));
+    if ("IntersectionObserver" in window && targets.length) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      }, { rootMargin: "-24% 0px -64% 0px", threshold: 0 });
+      targets.forEach(target => observer.observe(target));
+    }
+    window.addEventListener("hashchange", () => setActive(location.hash.slice(1)));
+  };
+
   initSectionIndex();
+  initEsportsNavigation();
   initCaseArtworkViewer();
 
   const loadAnalytics = () => {

@@ -374,3 +374,72 @@ body.light-theme .qf-section-index-links {
     transform: none;
   }
 }
+
+
+/* Floating page navigation. The slot remains in flow while the pill is pinned. */
+.qf-section-index-slot,
+.esports-nav-slot {
+  position: relative;
+  min-width: 0;
+  margin: 0 0 30px;
+}
+.qf-section-index-slot { width: 100%; }
+.qf-section-index-slot .qf-section-index { position: relative; top: auto; margin: 0; }
+.qf-section-index-sentinel,
+.esports-nav-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+}
+.qf-section-index.is-fixed {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  z-index: 1200;
+  width: min(1100px, calc(100vw - 28px));
+  margin: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.qf-section-index.is-fixed .qf-section-index-links { pointer-events: auto; }
+.esports-nav-slot {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  width: max-content;
+}
+.esports-hub-nav.is-fixed {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  z-index: 1200;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  box-shadow: 0 12px 34px rgba(0,0,0,.2);
+  backdrop-filter: blur(18px) saturate(1.15);
+  transform: translateX(-50%);
+}
+.esports-hub-nav.is-fixed a { flex: 0 0 auto; min-height: 36px; border-radius: 999px; }
+.esports-hub-nav a[aria-current="location"] {
+  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--line));
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--text-strong);
+}
+@media (max-width: 850px) {
+  .qf-section-index.is-fixed,
+  .esports-hub-nav.is-fixed { top: 68px; }
+  .qf-section-index.is-fixed { width: calc(100vw - 16px); }
+  .esports-hub-nav.is-fixed { max-width: calc(100vw - 16px); }
+}
