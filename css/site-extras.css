@@ -156,7 +156,7 @@ body.light-theme .archive-hero h1,body.light-theme .archive-section-heading h2,b
   gap: 0;
   width: fit-content;
   max-width: min(100%, 1040px);
-  margin: 0 0 30px;
+  margin: 0 auto 30px;
   padding: 7px;
   border: 1px solid var(--line, rgba(255,255,255,.12));
   border-radius: 999px;
@@ -337,7 +337,7 @@ body.light-theme .qf-section-index {
 }
 
 @media (max-width: 520px) {
-  .qf-section-index { width: calc(100% + 4px); max-width: calc(100% + 4px); margin-left: -2px; }
+  .qf-section-index { width: calc(100% + 4px); max-width: calc(100% + 4px); margin-inline: -2px; }
   .qf-image-viewer { width: 96vw; max-width: 96vw; padding: 14px; border-radius: 15px; }
   .qf-image-viewer figure img { max-height: 72dvh; }
 }
