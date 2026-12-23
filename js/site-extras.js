@@ -117,6 +117,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (key === id) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
+
+      const activeLink = linkById.get(id);
+      if (activeLink && links.scrollWidth > links.clientWidth + 2) {
+        const linkLeft = activeLink.offsetLeft;
+        const targetLeft = Math.max(0, linkLeft - (links.clientWidth - activeLink.offsetWidth) / 2);
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        links.scrollTo({ left: targetLeft, behavior });
+      }
     };
 
     entries.forEach(entry => {
