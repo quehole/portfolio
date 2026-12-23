@@ -189,8 +189,8 @@ body.light-theme .archive-hero h1,body.light-theme .archive-section-heading h2,b
 }
 
 body.light-theme .qf-section-index-links {
-  background: rgba(248,248,245,.88);
-  background: color-mix(in srgb, var(--bg, #f3f3f0) 88%, transparent);
+  background: rgba(255,249,239,.88);
+  background: color-mix(in srgb, var(--bg, #F4EDE0) 88%, transparent);
   box-shadow: 0 10px 30px rgba(0,0,0,.06);
 }
 
