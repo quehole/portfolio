@@ -342,7 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         socket.close();
                         return;
                     }
-                    socket.send(JSON.stringify({ op:2, d:{ subscribe_to_id:DISCORD_ID } }));
+                    try { socket.send(JSON.stringify({ op:2, d:{ subscribe_to_id:DISCORD_ID } })); } catch { socket?.close(); return; }
                     clearTimeout(presenceDataTimer);
                     presenceDataTimer = setTimeout(() => {
                         if (!hasPresencePayload) {
@@ -393,6 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Site-wide navigation additions
     ------------------------------ */
     const quickLinks = document.querySelector(".sidebar-quick-links");
+    quickLinks?.querySelectorAll('a[href*="projects/uta"]').forEach(link => link.remove());
     if (quickLinks && !quickLinks.querySelector('a[href="/archive"]')) {
         const archiveLink = document.createElement("a");
         archiveLink.href = "/archive";

@@ -88,7 +88,7 @@
     },
     {
       "source": "/activity",
-      "destination": "/html/activity"
+      "destination": "/html/activity.html"
     },
     {
       "source": "/contact",
