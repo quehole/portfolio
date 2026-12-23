@@ -1621,3 +1621,15 @@ body[data-page="contact"] .simple-contact-form [aria-invalid="true"] {
   body[data-page="about"] .about-tech-card:hover,
   body[data-page="contact"] .enquiry-option:active { transform: none; }
 }
+
+
+/* The hero artwork is inside the text column, so the outer stage must not reserve an empty second track. */
+body[data-page="home"] .hero-stage {
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start;
+  gap: 0;
+}
+body[data-page="home"] .hero-main-copy {
+  width: 100%;
+  max-width: none;
+}
