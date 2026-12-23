@@ -458,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
         )].filter((heading) => {
             if (!heading.textContent.trim() || heading.dataset.qfScatterReady === "true") return false;
             return !heading.closest(
-                "footer, nav, aside, .sidebar, .mobile-menu, #command-palette, #case-study-modal, #project-terminal, [hidden], [aria-hidden='true'], [data-no-scatter]"
+                "footer, nav, aside, .sidebar, .mobile-menu, #case-study-modal, #project-terminal, [hidden], [aria-hidden='true'], [data-no-scatter]"
             );
         });
 

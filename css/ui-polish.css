@@ -415,10 +415,6 @@ a:hover .qf-link-arrow, a:focus-visible .qf-link-arrow { transform: translate(3p
   background: linear-gradient(90deg, rgba(var(--color-accent-rgb, 232, 121, 249), .065), transparent 78%);
 }
 
-.home-work-row .home-work-index {
-  color: var(--color-accent, #e879f9);
-}
-
 .home-work-preview {
   padding: 15px;
   overflow: hidden;
@@ -791,10 +787,10 @@ a:hover .qf-link-arrow, a:focus-visible .qf-link-arrow { transform: translate(3p
 .page-main>.section>.section-header h2{color:var(--text-strong,var(--text));font:600 clamp(17px,1.5vw,21px)/1.2 "IBM Plex Sans",sans-serif;letter-spacing:-.045em;text-transform:none}
 .page-main>.section>.section-header .section-line{background:linear-gradient(90deg,var(--line),transparent)}
 .home-featured-intro,.home-focus-intro{max-width:650px;margin:-12px 0 25px;color:var(--muted);font-size:13px;line-height:1.8}
-.home-work-showcase{grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:clamp(24px,4vw,56px);align-items:start}
+.home-work-showcase{grid-template-columns:minmax(0,1fr) 28px;gap:clamp(24px,4vw,56px);align-items:start}
 .home-work-row{min-height:132px;padding:18px 10px;border-left:2px solid transparent;border-radius:0 10px 10px 0;transition:padding 220ms var(--qf-motion),border-color 180ms ease,background-color 180ms ease}
 .home-work-row.is-active{padding-left:15px;border-left-color:var(--color-accent,#ff6b5b);background:linear-gradient(90deg,rgba(var(--color-accent-rgb,255,107,91),.075),transparent 78%)}
-.home-work-row .home-work-index{color:var(--color-accent,#ff6b5b)}
+
 .home-work-preview{top:104px;padding:14px;overflow:hidden;border:1px solid var(--line);border-radius:var(--qf-card-radius);background:radial-gradient(circle at 88% 6%,rgba(var(--color-accent-rgb,255,107,91),.08),transparent 44%),var(--panel);box-shadow:0 18px 46px rgba(0,0,0,.14)}
 .home-work-preview-frame{min-height:280px;border-radius:10px;background:radial-gradient(circle at 50% 45%,rgba(var(--color-accent-rgb,255,107,91),.07),transparent 60%),var(--surface)}
 .home-work-preview-frame img{padding:14px;object-fit:contain}
@@ -864,7 +860,7 @@ body[data-page="work"] .project-os-actions a:hover{color:var(--color-accent,#ff6
   }
   .home-work-row {
     display: grid;
-    grid-template-columns: 25px minmax(0, 1fr) 76px 24px;
+    grid-template-columns: minmax(0, 1fr) 76px 24px;
     align-items: center;
     gap: 10px;
     width: 100%;
@@ -899,7 +895,7 @@ body[data-page="work"] .project-os-actions a:hover{color:var(--color-accent,#ff6
 }
 @media (max-width: 620px) {
   .home-work-row {
-    grid-template-columns: 20px minmax(0, 1fr) 58px 20px;
+    grid-template-columns: minmax(0, 1fr) 58px 20px;
     gap: 8px;
     min-height: 112px;
     padding: 15px 2px;
@@ -908,7 +904,7 @@ body[data-page="work"] .project-os-actions a:hover{color:var(--color-accent,#ff6
     width: 58px;
     height: 58px;
   }
-  .home-work-index { font-size: 8px; }
+
   .home-work-description { display: none; }
   .home-work-copy small {
     max-width: 100%;

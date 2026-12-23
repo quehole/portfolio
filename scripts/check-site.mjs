@@ -222,25 +222,37 @@ const primaryPages = [
 ];
 for (const file of primaryPages) {
   const html = await readText(file);
-  for (const script of ["core.js", "palette.js", "sidebar.js", "portfolio-enhancements.js"]) {
+  for (const script of ["core.js", "sidebar.js", "portfolio-enhancements.js"]) {
     if (!html.includes(script)) errors.push(file + ": missing shared interaction script " + script);
   }
-  if (!html.includes('id="command-palette"')) errors.push(file + ": command palette markup is missing");
-  if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) errors.push(file + ": retired Focus Mode controls or script must not return.");
-  if (!html.includes('id="site-sidebar"')) errors.push(file + ": Control Panel markup is missing");
-}
-
-const commandPalettePages = [...primaryPages, "html/archive.html", "html/arcade.html"];
-for (const file of commandPalettePages) {
-  const html = await readText(file);
-  for (const control of ['id="command-trigger"', 'id="command-palette"', 'class="palette-dialog"', 'id="palette-search"', 'id="palette-list"', 'id="palette-close"']) {
-    if (!html.includes(control)) errors.push(file + ": command palette is missing " + control + ".");
-  }
-  if (!html.includes("palette.js?v=command-fix-3")) {
-    errors.push(file + ": command palette script must use the current cache version.");
+  if (html.includes('id="command-trigger"') || html.includes('id="command-palette"') || html.includes("palette.js")) {
+    errors.push(file + ": retired command palette must remain removed.");
   }
   if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) {
     errors.push(file + ": retired Focus Mode controls or script must not return.");
+  }
+  if (!html.includes('id="site-sidebar"')) errors.push(file + ": Control Panel markup is missing");
+}
+const footerAuditPages = [...primaryPages, "html/archive.html", "html/arcade.html"];
+for (const file of footerAuditPages) {
+  const html = await readText(file);
+  if (html.includes('id="command-trigger"') || html.includes('id="command-palette"') || html.includes("palette.js")) {
+    errors.push(file + ": retired command palette must remain removed.");
+  }
+  if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) {
+    errors.push(file + ": retired Focus Mode controls or script must not return.");
+  }
+  const footerStart = html.indexOf('<footer class="site-footer">');
+  const footerEnd = html.indexOf("</footer>", footerStart);
+  const footer = footerStart >= 0 && footerEnd >= 0 ? html.slice(footerStart, footerEnd + 9) : "";
+  for (const marker of ['class="footer-main"', 'class="footer-social-links"', 'class="footer-link-group footer-pages"', 'class="footer-contact"', 'class="footer-bottom"', 'href="/privacy"', 'href="/terms"']) {
+    if (!footer.includes(marker)) errors.push(file + ": clean footer is missing " + marker + ".");
+  }
+  if (/A direct line|Have a question|LOCAL TIME|Contact page/.test(footer)) {
+    errors.push(file + ": redundant footer copy or duplicate contact/navigation content must not return.");
+  }
+  if ((footer.match(/href="\/terms"/g) || []).length !== 1) {
+    errors.push(file + ": the shared footer must contain exactly one Terms link.");
   }
 }
 
@@ -279,7 +291,6 @@ const notFound = await readText("404.html");
 if (!/404/i.test(notFound) || !/href=["']\//i.test(notFound)) errors.push("Custom 404 page must provide a route back to the site.");
 const siteExtras = await readText("js/site-extras.js");
 const coreInteractions = await readText("js/core.js");
-const commandPalette = await readText("js/palette.js");
 const terminalSource = await readText("js/terminal.js");
 const polishSource = await readText("js/ui-polish.js");
 if (terminalSource.includes('focus: () =>') ||
@@ -294,23 +305,8 @@ if (polishSource.includes(".focus-toggle")) {
 if (/privacy-consent|data-analytics-choice/.test(coreInteractions)) {
   errors.push("Analytics consent must be managed only by site-extras.js to prevent duplicate or non-homepage prompts.");
 }
-if (commandPalette.includes('title: "Focus Mode"') || commandPalette.includes("portfolio:focus-toggle")) {
-  errors.push("Focus Mode must remain removed from the command palette.");
-}
 if (globalStyles.includes(".focus-mode") || globalStyles.includes(".focus-toggle") || globalStyles.includes(".focus-transition")) {
   errors.push("Retired Focus Mode styles must not remain in the shared stylesheet.");
-}
-if (!commandPalette.includes('button.addEventListener("click", () => execute(index));')) {
-  errors.push("Command palette buttons must execute the exact item that was clicked.");
-}
-if (!commandPalette.includes('button.addEventListener("pointerenter"') ||
-    commandPalette.includes('button.addEventListener("mouseenter"')) {
-  errors.push("Command palette must use stable pointer handling rather than touch-triggered hover re-renders.");
-}
-if (!globalStyles.includes("body.palette-open { overflow: hidden; }") ||
-    !globalStyles.includes("touch-action: manipulation") ||
-    !globalStyles.includes("max-height: min(54dvh, 460px)")) {
-  errors.push("Command palette must retain scroll-safe, touch-sized mobile controls.");
 }
 if (coreInteractions.includes('const footerClock = document.getElementById("footer-clock")')) {
   errors.push("The decorative footer clock should not be reintroduced.");
@@ -334,12 +330,6 @@ for (const file of commandPalettePages) {
   }
 }
 
-if (commandPalette.includes('pageUrl("work", "#architecture")')) {
-  errors.push("Command palette must not link to the removed Work architecture section.");
-}
-if (/title: ["']Open SZH["']|active project case file/i.test(commandPalette)) {
-  errors.push("SZH command palette labels must reflect its archived status.");
-}
 if (!/\.case-main, \.team-main/.test(siteExtras)) errors.push("Mobile contact CTA must stay scoped to case-study and team pages.");
 if (coreInteractions.includes('policyLinks.className = "site-policy-links"')) errors.push("Legal links must not be injected globally into the shared footer.");
 if (coreInteractions.includes("enquiry-wizard") || coreInteractions.includes("data-enquiry-step")) errors.push("The retired multi-step contact wizard must remain removed.");
@@ -492,7 +482,7 @@ if (projectData.projects.some(project => project.id === "pretend")) {
   errors.push("Retired Pretend project must not appear in the current project data.");
 }
 if (/Pretend|pretend/.test(terminalSource) || /title:\s*["']Pretend["']/.test(commandPalette) || sitemap.includes("/projects/pretend/")) {
-  errors.push("Retired Pretend project must not be discoverable through the terminal, command palette, or sitemap.");
+  errors.push("Retired Pretend project must not be discoverable through the terminal or sitemap.");
 }
 const szhProject = projectData.projects.find(project => project.id === "szh");
 if (!szhProject || szhProject.status !== "SHUT DOWN OCTOBER 2023" || !szhProject.categories.includes("previous")) {
@@ -506,6 +496,9 @@ for (const date of ["2024-05-18", "2025-06-21", "2026-12-02", "2026-12"]) {
     errors.push("Personal Archive is missing the dated milestone " + date + ".");
   }
 }
+const selectedWorkRows = [...homePage.matchAll(/<a class="home-work-row[^"]*"[^>]*>/g)].map(match => match[0]);
+if (!selectedWorkRows[0]?.includes("projects/finda/index.html")) errors.push("FINDA must be the first selected-work project.");
+if (!homePage.includes('src="projects/finda/logo.svg"') || !homePage.includes('id="home-work-preview-title">FINDA')) errors.push("Selected-work preview must match the first FINDA project.");
 if (!homePage.includes("beyond-section") || !homePage.includes('href="html/gaming.html"') || !homePage.includes('href="html/activity.html"')) {
   errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
@@ -515,7 +508,7 @@ if (arcadeGameIds.length !== 6 || new Set(arcadeGameIds).size !== 6) {
 for (const id of ["snake", "2048", "minesweeper", "flappy", "tictactoe", "invaders"]) {
   if (!arcadeGameIds.includes(id)) errors.push("Arcade is missing the " + id + " game.");
 }
-for (const control of ['id="command-trigger"', 'id="sidebar-toggle"', 'id="site-sidebar"', 'id="command-palette"']) {
+for (const control of ['id="sidebar-toggle"', 'id="site-sidebar"']) {
   if (!arcadePage.includes(control)) errors.push("Arcade is missing the shared interface control " + control + ".");
 }
 if (!arcadeScript.includes("cancelAnimationFrame") || !arcadeScript.includes("runToken") || !arcadeScript.includes("localStorage")) {
@@ -575,6 +568,9 @@ if (!polishStyles.includes(".home-work-description") ||
 const serviceWorker = await readText("sw.js");
 if (!serviceWorker.includes("offline.html") || !serviceWorker.includes('addEventListener("fetch"') || !serviceWorker.includes("quefolio-static")) {
   errors.push("Service worker must cache the offline fallback and a versioned app shell.");
+}
+if (serviceWorker.includes("/js/palette.js") || relativeFiles.includes("js/palette.js")) {
+  errors.push("Retired command palette script must not be cached or shipped.");
 }
 if (serviceWorker.includes("focus-mode.js") || relativeFiles.includes("js/focus-mode.js")) {
   errors.push("Retired Focus Mode script must not be cached or shipped.");

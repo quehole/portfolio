@@ -101,7 +101,7 @@
 
   const initIconTransitions = () => {
     const controls = document.querySelectorAll(
-      ".theme-toggle, .sound-toggle, .sidebar-toggle, .command-trigger, .sidebar-close, .palette-close, button[aria-expanded], button[aria-pressed]"
+      ".theme-toggle, .sound-toggle, .sidebar-toggle, .sidebar-close, button[aria-expanded], button[aria-pressed]"
     );
     controls.forEach((control) => {
       control.classList.add("qf-icon-transition");

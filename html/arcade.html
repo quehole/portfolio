@@ -49,7 +49,7 @@
       <div class="nav-right">
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun-core" cx="12" cy="12" r="3.5"></circle><g class="sun-rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6-1.6"></path></g><path class="moon-shape" d="M19 14.4A7.2 7.2 0 0 1 9.6 5a7.7 7.7 0 1 0 9.4 9.4Z"></path></svg>
-        </button><button class="command-trigger" id="command-trigger" type="button" aria-label="Open command palette" aria-controls="command-palette" aria-expanded="false" title="Open command palette">⌘</button>
+        </button>
         <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open Control Panel" title="Open Control Panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M14.5 4v16"></path></svg><span>LINKS</span>
         </button>
@@ -176,18 +176,7 @@
     </section>
   </main>
 
-  <div class="command-palette" id="command-palette" aria-hidden="true">
-    <div class="palette-backdrop" data-palette-close></div>
-    <div class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
-      <div class="palette-header"><div><span class="palette-kicker">COMMAND</span><h2 id="palette-title">What do you want to open?</h2></div><button id="palette-close" class="palette-close" type="button">ESC</button></div>
-      <div class="palette-search-wrap"><span>/</span><input id="palette-search" type="search" autocomplete="off" placeholder="Search commands..." aria-label="Search commands"><kbd>ESC</kbd></div>
-      <div class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></div>
-      <div class="palette-footer"><span>↑↓ navigate</span><span>↵ select</span><span>ESC close</span></div>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-  <div class="footer-main">
+  
     <section class="footer-brand" aria-labelledby="footer-brand-title">
       <a class="footer-wordmark" href="/" id="footer-brand-title">quehole<span>.</span></a>
       <nav class="footer-social-links" aria-label="Social profiles">
@@ -225,7 +214,7 @@
 </footer>
   <script>document.querySelectorAll("[data-current-year]").forEach(el => el.textContent = new Date().getFullYear());</script>
   <script defer src="../js/core.js?v=scatter-type-1"></script>
-  <script defer src="../js/palette.js?v=command-fix-3"></script>
+  
   <script defer src="../js/sidebar.js?v=control-panel-x-1"></script>
   <script defer src="../js/reveal.js"></script>
   <script defer src="../js/portfolio-enhancements.js?v=stable-ui-4"></script>
