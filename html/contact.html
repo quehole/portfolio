@@ -55,13 +55,14 @@
       <h2>Have an idea?<br><em>Let's build it.</em></h2>
       <p class="contact-intro">For project enquiries, collaboration, or a quick question, send me a message.</p>
 
-      <form class="contact-form enquiry-wizard" id="contact-form" novalidate>
+      <form class="contact-form simple-contact-form enquiry-wizard" id="contact-form" novalidate>
+        <input type="hidden" id="enquiry-type" name="projectType">
         <div class="enquiry-progress" aria-label="Enquiry progress">
           <div class="enquiry-progress-meta"><span id="enquiry-step-label">QUESTION 01 OF 04</span><span id="enquiry-progress-percent">25%</span></div>
           <div class="enquiry-progress-track" role="progressbar" aria-label="Enquiry progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="enquiry-progress"><span id="enquiry-progress-fill"></span></div>
         </div>
         <section class="enquiry-step" data-step="0">
-          <span class="enquiry-kicker">01 / PROJECT TYPE</span>
+          <span class="enquiry-kicker">PROJECT TYPE</span>
           <h3>What do you need?</h3>
           <p>Choose the option that best describes what you have in mind.</p>
           <div class="enquiry-options" role="group" aria-label="Project type">
@@ -73,7 +74,7 @@
           </div>
         </section>
         <section class="enquiry-step" data-step="1" hidden>
-          <span class="enquiry-kicker">02 / PROJECT SIZE</span>
+          <span class="enquiry-kicker">PROJECT SIZE</span>
           <h3>How big is the project?</h3>
           <p>A rough estimate is enough. You can clarify the scope later.</p>
           <div class="enquiry-options" role="group" aria-label="Project size">
@@ -84,14 +85,14 @@
           </div>
         </section>
         <section class="enquiry-step" data-step="2" hidden>
-          <span class="enquiry-kicker">03 / PROJECT DETAILS</span>
+          <span class="enquiry-kicker">PROJECT DETAILS</span>
           <h3>Tell me about it.</h3>
           <p>Share the goal, key features, or anything else that would help me understand the idea. This is optional.</p>
           <label class="enquiry-field" for="enquiry-details"><span>PROJECT DETAILS</span><textarea id="enquiry-details" name="details" rows="5" maxlength="2500" placeholder="A short description, goals, or anything useful..."></textarea></label>
           <div class="enquiry-actions"><button class="enquiry-next" type="button" data-next>CONTINUE <span aria-hidden="true">↗</span></button><button class="enquiry-skip" type="button" data-next>SKIP THIS QUESTION</button></div>
         </section>
         <section class="enquiry-step" data-step="3" hidden>
-          <span class="enquiry-kicker">04 / YOUR EMAIL</span>
+          <span class="enquiry-kicker">YOUR EMAIL</span>
           <h3>What's your email?</h3>
           <p>I'll use this address to reply to your enquiry.</p>
           <label class="enquiry-field" for="enquiry-email"><span>EMAIL ADDRESS</span><input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></label>
