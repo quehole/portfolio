@@ -1,6 +1,6 @@
 (() => {
   const form = document.getElementById("contact-form");
-  if (!form?.classList.contains("enquiry-wizard")) return;
+  if (!form?.classList.contains("simple-contact-form")) return;
 
   const steps = [...form.querySelectorAll("[data-step]")];
   const progress = document.getElementById("enquiry-progress");
