@@ -6714,7 +6714,7 @@ body.sidebar-open #main-content {
 /* Homepage selected work: interactive list with a shared visual preview. */
 .home-work-showcase {
     display:grid;
-    grid-template-columns:minmax(0,1fr) 28px;
+    grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);
     gap:clamp(28px,5vw,76px);
     align-items:stretch;
 }
