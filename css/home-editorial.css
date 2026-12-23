@@ -769,3 +769,7 @@ body[data-page="home"] .home-activity-section > .build-plan-more { display: flex
 /* The name follows the scroll with a measured downward parallax. */
 body[data-page="home"] .hero-statement { translate: 0 var(--hero-name-scroll-y, 0px); will-change: translate; }
 @media (prefers-reduced-motion: reduce) { body[data-page="home"] .hero-statement { translate: none !important; will-change: auto; } }
+
+body[data-page="home"] .qf-section-index.home-quick-nav {
+  margin-inline: auto;
+}

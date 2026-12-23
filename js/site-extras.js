@@ -70,11 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return { section, id: section.id, label, index };
     }).filter(Boolean);
 
-    const minimum = (caseBlocks.length || document.body.dataset.page === "home") ? 3 : 4;
+    const isHomePage = main.hasAttribute("data-home-quick-nav");
+    const minimum = (caseBlocks.length || isHomePage) ? 3 : 4;
     if (entries.length < minimum) return;
 
     const nav = document.createElement("nav");
-    nav.className = "qf-section-index";
+    nav.className = isHomePage ? "qf-section-index home-quick-nav" : "qf-section-index";
     nav.setAttribute("aria-label", "Page sections");
     const links = document.createElement("div");
     links.className = "qf-section-index-links";
