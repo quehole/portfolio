@@ -7,8 +7,7 @@
   const image = document.getElementById("home-work-preview-image");
   const title = document.getElementById("home-work-preview-title");
   const type = document.getElementById("home-work-preview-type");
-  const number = document.getElementById("home-work-preview-number");
-  if (!rows.length || !preview || !image || !title || !type || !number) return;
+  if (!rows.length || !preview || !image || !title || !type) return;
 
   const select = (row) => {
     const index = rows.indexOf(row);
@@ -34,7 +33,6 @@
     }
     title.textContent = row.querySelector("strong")?.textContent.trim() || "Project";
     type.textContent = row.querySelector(".home-work-category")?.textContent.trim() || "";
-    number.textContent = String(index + 1).padStart(2, "0") + " / " + String(rows.length).padStart(2, "0");
   };
 
   rows.forEach((row) => {
