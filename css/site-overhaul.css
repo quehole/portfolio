@@ -22,11 +22,11 @@ body[data-page] .page-main>.section>.section-header{margin-bottom:clamp(23px,3vw
 .home-selected-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .home-project-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--qf-site-radius);background:linear-gradient(145deg,rgba(var(--rgb-text),.035),rgba(var(--rgb-text),.008));transition:transform 240ms var(--qf-site-ease),border-color 200ms ease,box-shadow 240ms ease}
 .home-project-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--color-accent) 42%,var(--line));box-shadow:0 18px 44px rgba(0,0,0,.14)}
-.home-project-media,.project-os-preview{position:relative;display:block;width:100%;padding:0;overflow:hidden;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#090909;cursor:zoom-in;text-align:left}
+.home-project-media,.project-os-preview{position:relative;display:block;width:100%;padding:0;overflow:hidden;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#101C34;cursor:zoom-in;text-align:left}
 .home-project-media{aspect-ratio:1.72}
-.home-project-media img,.project-os-preview img{display:block;width:100%;height:100%;object-fit:contain;background:#090909;transition:transform 500ms var(--qf-site-ease)}
+.home-project-media img,.project-os-preview img{display:block;width:100%;height:100%;object-fit:contain;background:#101C34;transition:transform 500ms var(--qf-site-ease)}
 .home-project-card:hover .home-project-media img,.project-os-card:hover .project-os-preview img{transform:scale(1.025)}
-.home-project-media-count,.project-os-preview>span{position:absolute;right:11px;bottom:10px;padding:7px 9px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(8,8,8,.78);color:#f4f4f1;font:8px "DM Mono",monospace;letter-spacing:.08em;backdrop-filter:blur(10px)}
+.home-project-media-count,.project-os-preview>span{position:absolute;right:11px;bottom:10px;padding:7px 9px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(20,33,61,.88);color:#F4EDE0;font:8px "DM Mono",monospace;letter-spacing:.08em;backdrop-filter:blur(10px)}
 .home-project-media-count b,.project-os-preview b{color:var(--color-accent);font-size:12px;font-weight:400}
 .home-project-card-copy{padding:clamp(17px,2.4vw,24px)}
 .home-project-card-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:8px "DM Mono",monospace;letter-spacing:.1em}
@@ -74,20 +74,20 @@ body[data-page] .page-main>.section>.section-header{margin-bottom:clamp(23px,3vw
 .case-showcase[data-image-count="1"] .case-showcase-grid{grid-template-columns:minmax(0,1fr)}
 .case-showcase[data-image-count="1"] .case-showcase-tile{aspect-ratio:2.25}
 .case-showcase[data-image-count="3"] .case-showcase-tile:first-child{grid-column:1/-1;aspect-ratio:2.15}
-.case-showcase-tile{position:relative;display:block;aspect-ratio:1.55;overflow:hidden;padding:0;border:1px solid var(--line-soft);border-radius:10px;background:#090909;cursor:zoom-in}
+.case-showcase-tile{position:relative;display:block;aspect-ratio:1.55;overflow:hidden;padding:0;border:1px solid var(--line-soft);border-radius:10px;background:#101C34;cursor:zoom-in}
 .case-showcase-tile img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 450ms var(--qf-site-ease)}
 .case-showcase-tile:hover img{transform:scale(1.025)}
-.case-showcase-tile span{position:absolute;right:10px;bottom:10px;padding:6px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(8,8,8,.78);color:#f4f4f1;font:8px "DM Mono",monospace}
-.qf-showcase-viewer{width:min(1120px,calc(100vw - 32px));max-width:none;max-height:92dvh;margin:auto;padding:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:#090909;color:#f4f4f1;box-shadow:0 28px 100px rgba(0,0,0,.58)}
+.case-showcase-tile span{position:absolute;right:10px;bottom:10px;padding:6px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(20,33,61,.88);color:#F4EDE0;font:8px "DM Mono",monospace}
+.qf-showcase-viewer{width:min(1120px,calc(100vw - 32px));max-width:none;max-height:92dvh;margin:auto;padding:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:#101C34;color:#F4EDE0;box-shadow:0 28px 100px rgba(0,0,0,.58)}
 .qf-showcase-viewer::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
 .qf-showcase-viewer-inner{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;max-height:calc(92dvh - 28px)}
 .qf-showcase-viewer-top,.qf-showcase-viewer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.qf-showcase-viewer-top span,.qf-showcase-viewer-bottom span{color:rgba(244,244,241,.68);font:9px "DM Mono",monospace}
-.qf-showcase-viewer button{display:inline-flex;min-width:40px;min-height:40px;align-items:center;justify-content:center;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.045);color:#f4f4f1;font:10px "DM Mono",monospace}
-.qf-showcase-viewer-image-wrap{display:grid;min-height:0;place-items:center;overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:#050505}
+.qf-showcase-viewer-top span,.qf-showcase-viewer-bottom span{color:rgba(244,237,224,.68);font:9px "DM Mono",monospace}
+.qf-showcase-viewer button{display:inline-flex;min-width:40px;min-height:40px;align-items:center;justify-content:center;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.045);color:#F4EDE0;font:10px "DM Mono",monospace}
+.qf-showcase-viewer-image-wrap{display:grid;min-height:0;place-items:center;overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:#101C34}
 .qf-showcase-viewer-image-wrap img{display:block;width:100%;max-height:calc(92dvh - 150px);object-fit:contain}
-body.light-theme .qf-showcase-viewer{background:#f5f5f2;color:#14213d}
-body.light-theme .qf-showcase-viewer button{background:rgba(20,33,61,.04);color:#14213d}
+body.light-theme .qf-showcase-viewer{background:#F4EDE0;color:#14213D}
+body.light-theme .qf-showcase-viewer button{background:rgba(20,33,61,.04);color:#14213D}
 .site-footer .footer-main{padding-block:clamp(30px,4vw,48px)}
 .site-footer .footer-bottom{border-top-color:var(--line-soft)}
 @media(max-width:1040px){.project-explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
