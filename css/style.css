@@ -1680,8 +1680,8 @@ body.build-mode .section, body.build-mode footer { outline:1px dashed rgba(var(-
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #79f2a4;
-    box-shadow: 0 0 8px rgba(121,242,164,.25);
+    background: var(--color-accent);
+    box-shadow: 0 0 8px rgba(var(--color-accent-rgb),.25);
 }
 .service-card:hover {
     background: rgba(var(--rgb-text),.018);
@@ -2493,7 +2493,7 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
     left: 12px;
     transform: translateY(-160%);
     padding: 11px 15px;
-    border: 1px solid var(--accent, #c9a66b);
+    border: 1px solid var(--color-accent, #FF6B5B);
     border-radius: 4px;
     background: #111;
     color: #fff;
@@ -2506,7 +2506,7 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
     outline-offset: 3px;
 }
 :focus-visible {
-    outline: 2px solid var(--accent, #c9a66b);
+    outline: 2px solid var(--color-accent, #FF6B5B);
     outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
