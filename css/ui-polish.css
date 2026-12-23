@@ -1263,3 +1263,39 @@ body > .footer-cta .footer-cta-link:hover {
   body[data-page="activity"] .activity-item:hover,
   body > .footer-cta .footer-cta-link:hover { transform: none; }
 }
+
+
+/* Editorial home direction: typography leads, real work provides the visual counterweight. */
+body[data-page="home"] .page-main > .hero{position:relative;isolation:isolate;min-height:min(900px,calc(100svh - 68px));padding-top:clamp(132px,17vh,190px);padding-bottom:clamp(88px,11vh,132px)}
+body[data-page="home"] .page-main > .hero::before{content:"";position:absolute;z-index:-1;top:8%;right:-8vw;width:min(64vw,850px);height:82%;pointer-events:none;opacity:.72;background:radial-gradient(ellipse at 70% 38%,rgba(var(--color-accent-rgb),.085),transparent 58%),linear-gradient(115deg,transparent 49.8%,rgba(var(--rgb-text),.035) 50%,transparent 50.2%);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 76%,transparent)}
+body[data-page="home"] .hero-stage{grid-template-columns:minmax(0,1.06fr) minmax(300px,.84fr)!important;align-items:center;gap:clamp(36px,5.5vw,82px)}
+body[data-page="home"] .hero-main-copy{max-width:760px}
+body[data-page="home"] .hero-overline{display:flex;align-items:center;gap:10px;margin:0 0 clamp(25px,4vh,42px);color:var(--muted);font:500 10px/1.5 "DM Mono",monospace;letter-spacing:.035em}
+body[data-page="home"] .hero-overline>span{width:20px;height:1px;background:var(--color-accent)}
+body[data-page="home"] .hero-overline b{color:var(--color-accent);font-weight:400}
+body[data-page="home"] .hero-statement{max-width:780px;font-size:clamp(4.5rem,8.5vw,8.5rem)!important;line-height:.86!important;letter-spacing:-.09em!important;text-wrap:balance;animation:qf-editorial-enter 850ms cubic-bezier(.2,.75,.25,1) both}
+body[data-page="home"] .hero-statement>span{color:var(--color-accent);font-weight:650}
+body[data-page="home"] .hero-role,body[data-page="home"] .hero-description,body[data-page="home"] .hero-actions,body[data-page="home"] .hero-signature{animation:qf-editorial-enter 760ms cubic-bezier(.2,.75,.25,1) both}
+body[data-page="home"] .hero-role{animation-delay:90ms}body[data-page="home"] .hero-description{animation-delay:150ms}body[data-page="home"] .hero-actions{animation-delay:210ms}body[data-page="home"] .hero-signature{animation-delay:270ms}
+body[data-page="home"] .hero-visual-stack{max-width:540px;gap:14px;animation:qf-art-enter 1000ms cubic-bezier(.2,.75,.25,1) 120ms both}
+body[data-page="home"] .hero-artifact{padding:12px;border-radius:16px;background:radial-gradient(circle at 86% 4%,rgba(var(--color-accent-rgb),.1),transparent 48%),linear-gradient(145deg,var(--panel),var(--surface));box-shadow:0 28px 90px rgba(var(--rgb-shadow),.22),0 1px 0 rgba(var(--rgb-text),.08) inset;transition:transform 500ms cubic-bezier(.2,.8,.2,1),border-color 300ms ease,box-shadow 500ms ease}
+body[data-page="home"] .hero-artifact:hover{transform:translateY(-5px) rotate(.35deg);border-color:rgba(var(--color-accent-rgb),.38);box-shadow:0 36px 100px rgba(var(--rgb-shadow),.28),0 1px 0 rgba(var(--rgb-text),.08) inset}
+body[data-page="home"] .hero-artifact-screen{min-height:0;aspect-ratio:1.12;overflow:hidden;border-radius:9px;background:var(--surface)}
+body[data-page="home"] .hero-artifact-screen img{width:100%;height:100%;object-fit:cover;transition:transform 700ms cubic-bezier(.2,.8,.2,1)}
+body[data-page="home"] .hero-artifact:hover .hero-artifact-screen img{transform:scale(1.025)}
+body[data-page="home"] .hero-related-work a{min-height:64px;border-radius:10px;background:color-mix(in srgb,var(--panel) 88%,transparent)}
+body[data-page="home"] .home-featured-section{position:relative;border-top:1px solid var(--line-soft)}
+body[data-page="home"] .home-work-showcase{align-items:start}
+body[data-page="home"] .home-work-row{border-bottom:1px solid var(--line-soft);border-radius:0}
+body[data-page="home"] .home-work-row:first-child{border-top:1px solid var(--line-soft)}
+body[data-page="home"] .home-work-row.is-active{background:linear-gradient(90deg,rgba(var(--color-accent-rgb),.07),transparent 82%)}
+body[data-page="home"] .home-work-preview{position:sticky;top:100px;box-shadow:0 24px 72px rgba(var(--rgb-shadow),.16)}
+body[data-page="home"] .home-work-preview-frame{background-color:var(--surface)}
+body[data-page="home"] .home-work-preview-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 2px 3px}
+body[data-page="home"] .home-work-preview-caption strong{font-size:15px;letter-spacing:-.025em}
+body[data-page="home"] .home-work-preview-caption span{color:var(--muted);font:9px/1.5 "DM Mono",monospace;letter-spacing:.04em}
+@keyframes qf-editorial-enter{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes qf-art-enter{from{opacity:0;transform:translateY(24px) scale(.975);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:980px){body[data-page="home"] .page-main>.hero{min-height:0;padding-top:132px;padding-bottom:84px}body[data-page="home"] .hero-stage{grid-template-columns:minmax(0,1fr)!important;gap:42px}body[data-page="home"] .hero-main-copy{max-width:850px}body[data-page="home"] .hero-visual-stack{width:min(100%,680px);justify-self:start}body[data-page="home"] .hero-artifact-screen{aspect-ratio:1.55}body[data-page="home"] .home-work-showcase{grid-template-columns:minmax(0,1fr);gap:24px}body[data-page="home"] .home-work-preview{position:relative;top:auto;display:block;width:min(100%,680px);margin-inline:auto}}
+@media(max-width:620px){body[data-page="home"] .page-main>.hero{padding-top:116px;padding-bottom:66px}body[data-page="home"] .hero-stage{gap:32px}body[data-page="home"] .hero-statement{font-size:clamp(3.35rem,13.5vw,5.1rem)!important;line-height:.91!important}body[data-page="home"] .hero-overline{margin-bottom:26px;font-size:9px}body[data-page="home"] .hero-artifact{padding:9px}body[data-page="home"] .hero-artifact-screen{aspect-ratio:1.22}body[data-page="home"] .hero-related-work{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page="home"] .hero-related-work a{min-height:60px;gap:6px;padding:7px}body[data-page="home"] .hero-related-work img{width:30px;height:30px;flex-basis:30px}body[data-page="home"] .hero-related-work span{font-size:9px}body[data-page="home"] .home-work-preview{display:none}}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .hero-statement,body[data-page="home"] .hero-role,body[data-page="home"] .hero-description,body[data-page="home"] .hero-actions,body[data-page="home"] .hero-signature,body[data-page="home"] .hero-visual-stack{animation:none!important;filter:none!important;transform:none!important}body[data-page="home"] .hero-artifact,body[data-page="home"] .hero-artifact-screen img{transition:none!important}}
