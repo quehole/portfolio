@@ -497,3 +497,17 @@ body[data-page] .page-main :where(img) {
     transform: none !important;
   }
 }
+
+
+/* Consistent spacing for long-form content and media-led cards. */
+.page-main :where(.section-header,.case-showcase-head,.colophon-section-heading){gap:clamp(12px,2vw,20px)}
+.page-main :where(.section-header,.case-showcase-head) h2{margin:0}
+.page-main :where(.section-header,.case-showcase-head) p{margin:0;max-width:58ch}
+.page-main :where(.about-focus-card,.about-tech-card,.contribution-panel,.case-showcase,.project-os-card,.home-project-card){min-width:0}
+.page-main :where(.about-focus-card,.about-tech-card,.case-block,.colophon-section) :where(h2,h3)+p{margin-top:9px}
+.page-main :where(.about-focus-card,.about-tech-card,.case-block,.colophon-section) p{line-height:1.72}
+.page-main :where(img,video,svg,canvas){max-width:100%}
+@media(max-width:620px){
+  body[data-page] .page-main>.section{padding-block:clamp(48px,12vw,68px)}
+  body[data-page] .page-main>.section>.section-header{margin-bottom:22px}
+}
