@@ -24,7 +24,7 @@
     const percent = current === 4 ? 100 : Math.round((progressStep / 4) * 100);
     progress.setAttribute("aria-valuenow", String(progressStep));
     fill.style.width = percent + "%";
-    stepLabel.textContent = current === 4 ? "REVIEW YOUR ANSWERS" : "QUESTION 0" + progressStep + " OF 04";
+    stepLabel.textContent = current === 4 ? "REVIEW YOUR ANSWERS" : "QUESTION " + progressStep + " OF 4";
     percentLabel.textContent = percent + "%";
     back.hidden = current === 0;
     if (current === 4) renderReview();
