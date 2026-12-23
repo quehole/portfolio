@@ -719,7 +719,7 @@ body.light-theme .case-button { color:#14213D; }
   line-height: 1.8;
 }
 .case-main[data-project-file] .case-meta {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 0;
   margin-top: 24px;
   border-top: 1px solid var(--line);
