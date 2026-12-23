@@ -1341,3 +1341,21 @@ body[data-page="home"] .hero-signature{animation-delay:410ms}
 @media(prefers-reduced-motion:reduce){
  body[data-page="home"] .hero-statement,body[data-page="home"] .hero-role,body[data-page="home"] .hero-description,body[data-page="home"] .hero-actions,body[data-page="home"] .hero-signature,body[data-page="home"] .hero-visual-stack{animation:none!important;filter:none!important;transform:none!important}
 }
+
+/* Contact enquiry wizard: one focused question at a time. */
+.enquiry-wizard { max-width:720px; }
+.enquiry-wizard [hidden] { display:none !important; }
+.enquiry-wizard .enquiry-progress { margin:0 0 30px; }
+.enquiry-wizard .enquiry-progress-track { height:3px; }
+.enquiry-wizard .enquiry-progress-track span { width:25%; background:var(--color-accent,var(--text-strong)); }
+.enquiry-wizard .enquiry-step { animation:enquiry-step-in .32s cubic-bezier(.2,.75,.25,1) both; }
+.enquiry-wizard .enquiry-option { width:100%; text-transform:none; letter-spacing:normal; }
+.enquiry-wizard .enquiry-option[aria-pressed="true"] { border-color:var(--color-accent,var(--text-strong)); background:rgba(var(--color-accent-rgb,232,121,249),.08); }
+.enquiry-wizard .enquiry-field { text-transform:uppercase; }
+.enquiry-wizard .enquiry-navigation { margin-top:20px; }
+.enquiry-wizard .enquiry-review { display:grid; gap:12px; padding:18px; border:1px solid var(--line); background:var(--surface); font:12px/1.7 "IBM Plex Sans",sans-serif; letter-spacing:normal; overflow-wrap:anywhere; }
+.enquiry-wizard .enquiry-review p { margin:0; color:var(--muted); }
+.enquiry-wizard .enquiry-review strong { color:var(--text-strong); font:9px var(--mono); letter-spacing:.08em; }
+.enquiry-wizard .enquiry-step .contact-form-note { margin-top:14px; color:var(--muted); font-size:11px; line-height:1.7; }
+@keyframes enquiry-step-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .enquiry-wizard .enquiry-step { animation:none; } }

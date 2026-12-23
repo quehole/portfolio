@@ -414,30 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Analytics consent and loading are managed by site-extras.js.
 
-    /* Single-page project enquiry and email-draft handoff. */
-    const contactForm = document.getElementById("contact-form");
-    if (contactForm?.classList.contains("simple-contact-form")) {
-        const projectType = document.getElementById("enquiry-type");
-        const email = document.getElementById("enquiry-email");
-        const details = document.getElementById("enquiry-details");
-        const status = document.getElementById("contact-form-status");
-
-        contactForm.addEventListener("submit", event => {
-            event.preventDefault();
-            if (!contactForm.reportValidity()) return;
-            const subject = "Project enquiry: " + projectType.value;
-            const body = [
-                "Project type: " + projectType.value,
-                "Reply to: " + email.value.trim(),
-                "",
-                "Project details:",
-                details.value.trim() || "No additional details provided."
-            ].join("\n");
-            const mailto = "mailto:quehole13@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-            status.textContent = "Opening your email application with a draft. Review it and send when you're ready.";
-            window.location.href = mailto;
-        });
-    }
+    /* Contact enquiry flow is handled by contact-flow.js. */
 
 /* ------------------------------
    Interactive terminal
