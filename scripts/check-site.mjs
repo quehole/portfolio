@@ -549,7 +549,7 @@ if (!siteExtras.includes("initSectionIndex") ||
 }
 if (!experienceStyles.includes("--qf-ease-standard") ||
     !experienceStyles.includes("--qf-radius-panel") ||
-    !experienceStyles.includes("var(--color-accent, #e879f9)")) {
+    !experienceStyles.includes("var(--color-accent, #FF6B5B)")) {
   errors.push("Shared UI design tokens must keep motion, surfaces, and accents consistent.");
 }
 
