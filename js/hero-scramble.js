@@ -32,4 +32,26 @@
     };
     requestAnimationFrame(tick);
   });
+
+  // Downward parallax keeps the name responsive as the hero moves out of view.
+  const hero = document.querySelector(".page-main > .hero");
+  const heading = hero?.querySelector(".hero-statement");
+  if (hero && heading) {
+    const coarsePointer = window.matchMedia?.("(hover: none), (pointer: coarse)").matches;
+    const maxTravel = coarsePointer ? 34 : 52;
+    let scrollFrame = 0;
+    const updateScrollMotion = () => {
+      scrollFrame = 0;
+      const travelRange = Math.max(1, hero.offsetHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / travelRange));
+      heading.style.setProperty("--hero-name-scroll-y", (progress * maxTravel).toFixed(2) + "px");
+    };
+    const queueScrollMotion = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollMotion);
+    };
+    window.addEventListener("scroll", queueScrollMotion, { passive: true });
+    window.addEventListener("resize", queueScrollMotion, { passive: true });
+    window.addEventListener("pageshow", queueScrollMotion);
+    updateScrollMotion();
+  }
 })();

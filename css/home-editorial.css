@@ -769,3 +769,8 @@ body[data-page="home"] .home-activity-section > .build-plan-more { display: flex
 .lab-activity-feed .activity-item { padding: 18px 4px; }
 @media (max-width: 700px) { .home-quick-nav-section { width: calc(100% - 32px); padding-bottom: 62px; } .home-quick-nav { justify-content: flex-start; gap: 5px; padding: 14px 4px; } .home-quick-nav-label { flex-basis: 100%; margin: 0 0 4px 7px; } .home-quick-nav a { padding: 8px 9px; } body[data-page="home"] .home-activity-presence .presence-card { grid-template-columns: minmax(0, 1fr); gap: 14px; } body[data-page="home"] .home-activity-presence { padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { .hero-scramble-char { transition: none; } }
+
+
+/* The name follows the scroll with a measured downward parallax. */
+body[data-page="home"] .hero-statement { translate: 0 var(--hero-name-scroll-y, 0px); will-change: translate; }
+@media (prefers-reduced-motion: reduce) { body[data-page="home"] .hero-statement { translate: none !important; will-change: auto; } }
