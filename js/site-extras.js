@@ -37,22 +37,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* Consistent page navigation and project artwork viewing. */
+  const pinNavigation = (nav, slotClass, sentinelClass, fixedClass, preserveWidth = false) => {
+    if (!nav) return;
 
     const slot = document.createElement("div");
     slot.className = slotClass;
+
     const sentinel = document.createElement("span");
     sentinel.className = sentinelClass;
     sentinel.setAttribute("aria-hidden", "true");
+
     nav.before(slot);
     slot.append(sentinel, nav);
+
     const syncSlot = () => {
       slot.style.height = Math.ceil(nav.getBoundingClientRect().height) + "px";
       if (preserveWidth) slot.style.width = Math.ceil(nav.getBoundingClientRect().width) + "px";
     };
+
+    const updatePinnedState = () => {
+      // Pin only after the navigation's original position crosses the header.
+      const hasPassedHeader = sentinel.getBoundingClientRect().top <= 80;
+      nav.classList.toggle(fixedClass, hasPassedHeader);
+    };
+
     syncSlot();
     if ("ResizeObserver" in window) new ResizeObserver(syncSlot).observe(nav);
     window.addEventListener("resize", syncSlot, { passive: true });
-
+    window.addEventListener("scroll", updatePinnedState, { passive: true });
+    updatePinnedState();
   };
 
   const initSectionIndex = () => {
