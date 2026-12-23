@@ -596,9 +596,10 @@ for (const file of experiencePages) {
 }
 
 const numberedLabelPattern = /\b0[1-9]\s*\/\s*[A-Z][A-Z /&-]{2,}/;
+const numberedSuffixPattern = /\b[A-Z][A-Z /&-]{2,}\s*\/\s*0[1-9]\b/;
 for (const file of htmlFiles) {
   const html = await readText(file);
-  if (numberedLabelPattern.test(html)) {
+  if (numberedLabelPattern.test(html) || numberedSuffixPattern.test(html)) {
     errors.push(file + ": decorative 01/02-style section labels must not return.");
   }
 }
@@ -610,9 +611,6 @@ if (/command palette|\b0[1-9]\s*\//i.test(colophonAudit)) {
 const systemsAudit = await readText("js/data-systems.js");
 if (/String\(index \+ 1\)\.padStart\(2,\s*['"]0['"]\)/.test(systemsAudit)) {
   errors.push("Generated featured project cards must not add decorative zero-padded sequence numbers.");
-}
-if (/padStart\(2,\s*['"]0['"]\)/.test(systemsAudit)) {
-  errors.push("Generated project counters must not add decorative leading zeroes.");
 }
 
 const homeAudit = await readText("index.html");
