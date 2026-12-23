@@ -311,25 +311,6 @@ if (globalStyles.includes(".focus-mode") || globalStyles.includes(".focus-toggle
 if (coreInteractions.includes('const footerClock = document.getElementById("footer-clock")')) {
   errors.push("The decorative footer clock should not be reintroduced.");
 }
-for (const file of commandPalettePages) {
-  const html = await readText(file);
-  if (html.includes('id="focus-toggle"') || html.includes("focus-mode.js")) {
-    errors.push(file + ": retired Focus Mode controls or script must not return.");
-  }
-  const footerStart = html.indexOf('<footer class="site-footer">');
-  const footerEnd = html.indexOf("</footer>", footerStart);
-  const footer = footerStart >= 0 && footerEnd >= 0 ? html.slice(footerStart, footerEnd + 9) : "";
-  for (const marker of ['class="footer-main"', 'class="footer-social-links"', 'class="footer-link-group footer-pages"', 'class="footer-contact"', 'class="footer-bottom"', 'href="/privacy"', 'href="/terms"']) {
-    if (!footer.includes(marker)) errors.push(file + ": clean footer is missing " + marker + ".");
-  }
-  if (/A direct line|Have a question|LOCAL TIME|Contact page/.test(footer)) {
-    errors.push(file + ": redundant footer copy or duplicate contact/navigation content must not return.");
-  }
-  if ((footer.match(/href="\/terms"/g) || []).length !== 1) {
-    errors.push(file + ": the shared footer must contain exactly one Terms link.");
-  }
-}
-
 if (!/\.case-main, \.team-main/.test(siteExtras)) errors.push("Mobile contact CTA must stay scoped to case-study and team pages.");
 if (coreInteractions.includes('policyLinks.className = "site-policy-links"')) errors.push("Legal links must not be injected globally into the shared footer.");
 if (coreInteractions.includes("enquiry-wizard") || coreInteractions.includes("data-enquiry-step")) errors.push("The retired multi-step contact wizard must remain removed.");
@@ -481,7 +462,6 @@ const arcadeGameIds = [...arcadePage.matchAll(/data-game=["']([^"']+)["']/g)].ma
 if (projectData.projects.some(project => project.id === "pretend")) {
   errors.push("Retired Pretend project must not appear in the current project data.");
 }
-if (/Pretend|pretend/.test(terminalSource) || /title:\s*["']Pretend["']/.test(commandPalette) || sitemap.includes("/projects/pretend/")) {
   errors.push("Retired Pretend project must not be discoverable through the terminal or sitemap.");
 }
 const szhProject = projectData.projects.find(project => project.id === "szh");

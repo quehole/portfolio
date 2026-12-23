@@ -6722,7 +6722,7 @@ body.sidebar-open #main-content {
 .home-work-row {
     position:relative;
     display:grid;
-    grid-template-columns:34px minmax(0,1fr) 28px;
+    grid-template-columns:minmax(0,1fr) 28px;
     align-items:center;
     gap:14px;
     min-height:132px;
