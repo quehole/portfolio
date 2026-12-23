@@ -561,6 +561,69 @@ if (!offlinePage.includes('name="robots"') || !offlinePage.includes("You’re of
   errors.push("Offline fallback must be noindex and explain the offline state.");
 }
 
+
+/* Final experience regressions: clean labels, valid overlays, and real page content. */
+const activityAudit = await readText("html/activity.html");
+if (!activityAudit.includes('class="activity-page-intro reveal"')) {
+  errors.push("Activity must have a visible page introduction.");
+}
+if (activityAudit.includes('class="changelog-section"')) {
+  errors.push("Empty Website Updates section must not be rendered on Activity.");
+}
+if (!activityAudit.includes('<div class="project-terminal" id="project-terminal" aria-hidden="true">') ||
+    activityAudit.indexOf('<div class="project-terminal" id="project-terminal" aria-hidden="true">') > activityAudit.indexOf('<div class="project-terminal-dialog"')) {
+  errors.push("The SZH project terminal must remain inside its hidden modal wrapper on Activity.");
+}
+
+const experiencePages = [
+  "index.html",
+  "html/about.html",
+  "html/work.html",
+  "html/lab.html",
+  "html/activity.html",
+  "html/contact.html",
+  "html/gaming.html",
+  "html/archive.html"
+];
+for (const file of experiencePages) {
+  const html = await readText(file);
+  if (!html.includes('<section class="footer-cta" aria-labelledby="footer-cta-title"><div class="footer-cta-copy">')) {
+    errors.push(file + ": shared contact invitation wrapper is missing.");
+  }
+  if (!html.includes('<div class="project-terminal" id="project-terminal" aria-hidden="true">')) {
+    errors.push(file + ": project terminal must be hidden inside its dialog wrapper.");
+  }
+}
+
+const numberedLabelPattern = /\b0[1-9]\s*\/\s*[A-Z][A-Z /&-]{2,}/;
+for (const file of htmlFiles) {
+  const html = await readText(file);
+  if (numberedLabelPattern.test(html)) {
+    errors.push(file + ": decorative 01/02-style section labels must not return.");
+  }
+}
+
+const colophonAudit = await readText("html/colophon.html");
+if (/command palette|\b0[1-9]\s*\//i.test(colophonAudit)) {
+  errors.push("Colophon must describe current navigation and remain free of decorative section numbering.");
+}
+const systemsAudit = await readText("js/data-systems.js");
+if (/String\(index \+ 1\)\.padStart\(2,\s*['"]0['"]\)/.test(systemsAudit)) {
+  errors.push("Generated featured project cards must not add decorative zero-padded sequence numbers.");
+}
+if (/padStart\(2,\s*['"]0['"]\)/.test(systemsAudit)) {
+  errors.push("Generated project counters must not add decorative leading zeroes.");
+}
+
+const homeAudit = await readText("index.html");
+if (!homeAudit.includes('class="hero-artifact"') || !homeAudit.includes('src="assets/social/projects/uta.png"')) {
+  errors.push("Homepage hero must use existing UTA project artwork in its featured-work panel.");
+}
+if (!homeAudit.includes('data-preview="assets/social/projects/finda.png"') ||
+    !homeAudit.includes('id="home-work-preview-title">FINDA')) {
+  errors.push("Selected work must keep FINDA first and show its matching preview.");
+}
+
 if (errors.length) {
   console.error("Site quality checks failed:");
   for (const error of errors) console.error("- " + error);

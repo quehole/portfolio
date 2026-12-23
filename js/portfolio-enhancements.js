@@ -74,6 +74,7 @@
     progress.setAttribute("aria-valuenow", String(Math.round(percent)));
     backToTop.hidden = window.scrollY < 520;
     backToTop.classList.toggle("is-visible", !backToTop.hidden);
+    document.body.classList.toggle("has-scrolled", window.scrollY > 24);
   };
   const queueScrollUpdate = () => {
     if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollUI);

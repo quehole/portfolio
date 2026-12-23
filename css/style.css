@@ -9046,3 +9046,9 @@ body[data-page="about"] .about-interest-item p {
     body[data-page="about"] .about-more-tools summary::after { transition: none; }
 }
 
+
+
+/* Colophon rows no longer reserve space for decorative sequence numbers. */
+.colophon-stack article {
+  grid-template-columns: minmax(0, 1fr) auto;
+}

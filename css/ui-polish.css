@@ -953,3 +953,313 @@ body[data-page="work"] .project-os-actions a:hover{color:var(--color-accent,#ff6
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Editorial experience refinement */
+.site-nav {
+  transition: padding 240ms var(--qf-motion-smooth), background 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+body.has-scrolled .site-nav {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  box-shadow: 0 10px 32px rgba(var(--rgb-shadow), .12);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+body.light-theme.has-scrolled .site-nav {
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
+  box-shadow: 0 10px 28px rgba(20, 33, 61, .07);
+}
+
+/* The hero uses real project artwork instead of a decorative portrait or orb. */
+.hero-visual-stack {
+  display: grid;
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  gap: 12px;
+}
+.hero-visual-stack .hero-artifact {
+  width: 100%;
+  max-width: none;
+}
+.hero-related-work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.hero-related-work a {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(var(--rgb-text), .035), rgba(var(--rgb-text), .008));
+  color: var(--text);
+  transition: transform 220ms var(--qf-motion-smooth), border-color 180ms ease, background 180ms ease;
+}
+.hero-related-work a:hover,
+.hero-related-work a:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(var(--color-accent-rgb), .38);
+  background: rgba(var(--color-accent-rgb), .045);
+}
+.hero-related-work img {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.hero-related-work span {
+  min-width: 0;
+  flex: 1;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.hero-related-work b {
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Selected work keeps the preview and project list visually connected. */
+.home-work-preview { border-radius: 16px; }
+.home-work-preview-frame {
+  aspect-ratio: 1.3;
+  min-height: 270px;
+  border-radius: 11px;
+}
+.home-work-preview-frame img {
+  width: 100%;
+  height: 100%;
+  max-height: 390px;
+  object-fit: contain;
+  padding: 8px;
+  transition: opacity 220ms ease, transform 520ms var(--qf-motion-smooth);
+}
+.home-work-preview.is-changing .home-work-preview-frame img {
+  opacity: .25;
+  transform: scale(.975);
+}
+
+/* Activity starts with a real page introduction and readable live-data panels. */
+body[data-page="activity"] .activity-page-intro {
+  padding: 154px 0 34px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.activity-page-intro h1 {
+  color: var(--text-strong);
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 650;
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+.activity-page-intro p {
+  max-width: 580px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+body[data-page="activity"] .activity-now-section { padding-top: 38px; }
+.activity-now-card {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(var(--rgb-text), .035), rgba(var(--rgb-text), .008) 62%);
+}
+.activity-now-status {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 30px);
+  border-right: 1px solid var(--line-soft);
+}
+.activity-now-label {
+  color: var(--dim);
+  font: 9px/1.5 "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.activity-now-status strong {
+  display: block;
+  margin-top: 14px;
+  color: var(--text-strong);
+  font-size: clamp(19px, 2.2vw, 25px);
+  letter-spacing: -.04em;
+}
+.activity-now-status p {
+  max-width: 33ch;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+.activity-now-spotify {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+  padding: clamp(18px, 2.8vw, 28px);
+}
+.activity-now-artwork:not([hidden]) {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--surface);
+}
+.activity-now-track { min-width: 0; }
+.activity-now-track strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--text-strong);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.activity-now-track p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+body[data-page="activity"] .github-grid {
+  gap: 12px;
+  border: 0;
+}
+body[data-page="activity"] .github-stats,
+body[data-page="activity"] .github-recent {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(var(--rgb-text), .028), rgba(var(--rgb-text), .008));
+}
+body[data-page="activity"] .github-stats { border-right: 1px solid var(--line); }
+body[data-page="activity"] .github-stat {
+  min-height: 112px;
+  padding: 20px;
+  border-color: var(--line-soft);
+}
+body[data-page="activity"] .github-stat strong {
+  margin-top: 14px;
+  font-size: clamp(23px, 2.5vw, 30px);
+}
+body[data-page="activity"] .github-recent { padding: 22px; }
+body[data-page="activity"] .contribution-panel {
+  padding: clamp(17px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(var(--rgb-text), .028), rgba(var(--rgb-text), .008));
+}
+body[data-page="activity"] .activity-feed { border-top: 1px solid var(--line-soft); }
+body[data-page="activity"] .activity-item {
+  padding: 19px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 8px;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+body[data-page="activity"] .activity-item:hover {
+  border-color: var(--line);
+  background: rgba(var(--rgb-text), .025);
+  transform: translateX(3px);
+}
+
+/* Shared contact invitation, correctly separated from modal markup. */
+body > .footer-cta {
+  display: flex;
+  width: min(var(--max), calc(100% - 56px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 20px auto 0;
+  padding: clamp(26px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: radial-gradient(circle at 100% 0%, rgba(var(--color-accent-rgb), .09), transparent 42%), linear-gradient(125deg, var(--panel), rgba(var(--rgb-text), .012));
+}
+body > .footer-cta .footer-cta-copy { max-width: 620px; }
+body > .footer-cta .footer-cta-kicker {
+  color: var(--color-accent);
+  font: 9px/1.5 "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+body > .footer-cta .footer-cta-copy h2 {
+  margin-top: 12px;
+  color: var(--text-strong);
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.04;
+  letter-spacing: -.06em;
+}
+body > .footer-cta .footer-cta-copy p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+body > .footer-cta .footer-cta-link {
+  flex: 0 0 auto;
+  min-width: 160px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 16px;
+  border: 1px solid rgba(var(--color-accent-rgb), .35);
+  border-radius: 9px;
+  background: rgba(var(--color-accent-rgb), .05);
+  color: var(--text-strong);
+  font: 9px/1.5 "DM Mono", monospace;
+  letter-spacing: .08em;
+  transition: transform 220ms var(--qf-motion-smooth), border-color 180ms ease, background 180ms ease;
+}
+body > .footer-cta .footer-cta-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--color-accent-rgb), .62);
+  background: rgba(var(--color-accent-rgb), .1);
+}
+@media (max-width: 850px) {
+  .hero-visual-stack { max-width: 680px; justify-self: start; }
+  .activity-now-card { grid-template-columns: minmax(0, 1fr); }
+  .activity-now-status { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+  body[data-page="activity"] .github-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="activity"] .github-stats { border-bottom: 1px solid var(--line); }
+  body > .footer-cta { width: min(var(--max), calc(100% - 32px)); }
+}
+@media (max-width: 620px) {
+  body[data-page="activity"] .activity-page-intro { padding-top: 118px; padding-bottom: 26px; }
+  .activity-page-intro h1 { font-size: clamp(42px, 13vw, 58px); }
+  .activity-now-spotify { grid-template-columns: 66px minmax(0, 1fr); gap: 12px; }
+  .activity-now-artwork:not([hidden]) { width: 66px; height: 66px; }
+  .hero-related-work { grid-template-columns: minmax(0, 1fr); }
+  .home-work-preview-frame { min-height: 220px; }
+  body > .footer-cta {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px 19px;
+  }
+  body > .footer-cta .footer-cta-link { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-related-work a,
+  .home-work-preview-frame img,
+  body > .footer-cta .footer-cta-link,
+  body[data-page="activity"] .activity-item {
+    transition: none !important;
+  }
+  .hero-related-work a:hover,
+  body[data-page="activity"] .activity-item:hover,
+  body > .footer-cta .footer-cta-link:hover { transform: none; }
+}

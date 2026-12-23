@@ -20,12 +20,12 @@
     if (featuredGrid) {
         const featuredIds = ['finda', 'uta', 'spotify-activity', 'graphgarden'];
         const featured = featuredIds.map(id => data.projects.find(project => project.id === id)).filter(Boolean);
-        featuredGrid.innerHTML = featured.map((project, index) => {
+        featuredGrid.innerHTML = featured.map((project) => {
             const href = project.casePage ? resolveProjectPage(project.casePage) : '#';
             const logo = project.logo ? `<img src="${resolveSitePath(project.logo)}" alt="" loading="lazy" decoding="async">` : '';
             const stack = (project.stack || []).slice(0, 4).map(item => `<i>${escapeHTML(item)}</i>`).join('');
             const repo = project.repository ? `<a class="featured-source-link" href="${project.repository}" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>` : '';
-            return `<article class="home-featured-card">${logo}<span>${String(index + 1).padStart(2, '0')} / ${escapeHTML(project.type)}</span><strong>${escapeHTML(project.name)}</strong><p>${escapeHTML(project.description)}</p><small>ROLE / ${escapeHTML(project.role || 'PROJECT CONTRIBUTOR')}</small><div class="featured-stack">${stack}</div><div class="featured-card-actions"><a href="${href}">VIEW PROJECT ↗</a>${repo}</div></article>`;
+            return `<article class="home-featured-card">${logo}<span>${escapeHTML(project.type)}</span><strong>${escapeHTML(project.name)}</strong><p>${escapeHTML(project.description)}</p><small>ROLE / ${escapeHTML(project.role || 'PROJECT CONTRIBUTOR')}</small><div class="featured-stack">${stack}</div><div class="featured-card-actions"><a href="${href}">VIEW PROJECT ↗</a>${repo}</div></article>`;
         }).join('');
     }
 
@@ -58,8 +58,8 @@
 
     const projectCount = document.getElementById('os-project-count');
     const activeCount = document.getElementById('os-active-count');
-    if (projectCount) projectCount.textContent = String(data.projects.length).padStart(2,'0');
-    if (activeCount) activeCount.textContent = String(data.projects.filter(p => /^(?:IN DEVELOPMENT|NOW BUILDING|ACTIVE)$/.test(String(p.status || ''))).length).padStart(2,'0');
+    if (projectCount) projectCount.textContent = String(data.projects.length);
+    if (activeCount) activeCount.textContent = String(data.projects.filter(p => /^(?:IN DEVELOPMENT|NOW BUILDING|ACTIVE)$/.test(String(p.status || ''))).length);
 
     function escapeHTML(value){return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));}
 
