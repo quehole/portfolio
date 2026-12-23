@@ -207,6 +207,9 @@ body[data-page="home"] .hero-editorial .hero-artifact-caption strong {
 }
 body[data-page="home"] .hero-editorial .hero-artifact-caption span {
   min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
   color: var(--muted);
   font-size: 10px;
   line-height: 1.55;
