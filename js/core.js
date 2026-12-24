@@ -50,62 +50,105 @@ document.addEventListener("DOMContentLoaded", () => {
        Liquid interaction
     ------------------------------ */
     const orb = document.querySelector(".liquid-orb");
-    window.addEventListener("portfolio:audio-level", (event) => {
-        if (orb) orb.style.setProperty("--audio-level", String(event.detail?.level || 0));
-    });
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let orbX = 0;
-    let orbY = 0;
-    let orbScroll = 0;
-    let orbFrame = 0;
 
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+    // Keep the optional effect completely dormant on pages that do not render it.
+    if (orb) {
+        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+        const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)");
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let orbX = 0;
+        let orbY = 0;
+        let orbScroll = 0;
+        let orbFrame = 0;
 
-    if (finePointer) {
-        window.addEventListener("mousemove", (event) => {
+        const canAnimateOrb = () => Boolean(
+            finePointer?.matches &&
+            !reducedMotion?.matches &&
+            !document.hidden &&
+            window.innerWidth > 850
+        );
+
+        const stopOrbAnimation = () => {
+            if (!orbFrame) return;
+            cancelAnimationFrame(orbFrame);
+            orbFrame = 0;
+        };
+
+        const resetOrb = () => {
+            orbX = 0;
+            orbY = 0;
+            orbScroll = 0;
+            orb.style.setProperty("--orb-x", "0px");
+            orb.style.setProperty("--orb-y", "0px");
+            orb.style.setProperty("--orb-scroll-y", "0px");
+        };
+
+        const scheduleOrbAnimation = () => {
+            if (canAnimateOrb() && !orbFrame) {
+                orbFrame = requestAnimationFrame(animateOrb);
+            }
+        };
+
+        const animateOrb = () => {
+            orbFrame = 0;
+            if (!canAnimateOrb()) return;
+
+            const targetX = (mouseX / window.innerWidth - 0.5) * 22;
+            const targetY = (mouseY / window.innerHeight - 0.5) * 18;
+            const targetScroll = Math.max(-170, Math.min(22, -(window.scrollY || 0) * 0.22));
+            const approach = (current, target, factor) => {
+                const next = current + (target - current) * factor;
+                return Math.abs(target - next) < 0.08 ? target : next;
+            };
+
+            orbX = approach(orbX, targetX, 0.12);
+            orbY = approach(orbY, targetY, 0.12);
+            orbScroll = approach(orbScroll, targetScroll, 0.14);
+
+            orb.style.setProperty("--orb-x", `${orbX}px`);
+            orb.style.setProperty("--orb-y", `${orbY}px`);
+            orb.style.setProperty("--orb-scroll-y", `${orbScroll}px`);
+
+            const settled = Math.abs(orbX - targetX) < 0.08 &&
+                Math.abs(orbY - targetY) < 0.08 &&
+                Math.abs(orbScroll - targetScroll) < 0.08;
+            if (!settled) scheduleOrbAnimation();
+        };
+
+        const syncOrbAnimation = () => {
+            if (document.hidden) {
+                stopOrbAnimation();
+                return;
+            }
+            if (!canAnimateOrb()) {
+                stopOrbAnimation();
+                resetOrb();
+                return;
+            }
+            scheduleOrbAnimation();
+        };
+
+        const updatePointerPosition = (event) => {
+            if (event.pointerType !== "mouse") return;
             mouseX = event.clientX;
             mouseY = event.clientY;
-        }, { passive: true });
+            scheduleOrbAnimation();
+        };
+
+        window.addEventListener("portfolio:audio-level", (event) => {
+            orb.style.setProperty("--audio-level", String(event.detail?.level || 0));
+        });
+        if (finePointer?.matches) {
+            window.addEventListener("pointermove", updatePointerPosition, { passive: true });
+        }
+        window.addEventListener("scroll", scheduleOrbAnimation, { passive: true });
+        window.addEventListener("resize", syncOrbAnimation, { passive: true });
+        document.addEventListener("visibilitychange", syncOrbAnimation);
+        reducedMotion?.addEventListener?.("change", syncOrbAnimation);
+        finePointer?.addEventListener?.("change", syncOrbAnimation);
+        syncOrbAnimation();
     }
-
-    const canAnimateOrb = () => Boolean(orb && finePointer && !reducedMotion && !document.hidden && window.innerWidth > 850);
-    const animateOrb = () => {
-        orbFrame = 0;
-        if (!canAnimateOrb()) return;
-
-        const targetX = finePointer ? (mouseX / window.innerWidth - 0.5) * 22 : 0;
-        const targetY = finePointer ? (mouseY / window.innerHeight - 0.5) * 18 : 0;
-        const currentScrollY = window.scrollY || 0;
-        const targetScroll = Math.max(-170, Math.min(22, -currentScrollY * 0.22));
-        orbX += (targetX - orbX) * 0.035;
-        orbY += (targetY - orbY) * 0.035;
-        orbScroll += (targetScroll - orbScroll) * 0.045;
-        orb.style.setProperty("--orb-x", `${orbX}px`);
-        orb.style.setProperty("--orb-y", `${orbY}px`);
-        orb.style.setProperty("--orb-scroll-y", `${orbScroll}px`);
-        orbFrame = requestAnimationFrame(animateOrb);
-    };
-
-    const startOrbAnimation = () => {
-        if (canAnimateOrb() && !orbFrame) orbFrame = requestAnimationFrame(animateOrb);
-    };
-    const stopOrbAnimation = () => {
-        if (!orbFrame) return;
-        cancelAnimationFrame(orbFrame);
-        orbFrame = 0;
-    };
-
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 850) startOrbAnimation();
-        else stopOrbAnimation();
-    }, { passive: true });
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopOrbAnimation();
-        else startOrbAnimation();
-    });
-    startOrbAnimation();
 
     /* ------------------------------
        Local clock
