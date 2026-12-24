@@ -35,6 +35,14 @@
   const globalPlayerName = document.getElementById("arcade-global-name");
   const globalConsent = document.getElementById("arcade-global-consent");
   const globalOptInStatus = document.getElementById("arcade-global-optin-status");
+  const publicProfileConsent = document.getElementById("arcade-profile-public-optin");
+  const publicProfileStatus = document.getElementById("arcade-profile-status");
+  const publicProfileLink = document.getElementById("arcade-profile-link");
+  const publicProfileView = document.getElementById("arcade-public-profile-view");
+  const publicProfileName = document.getElementById("arcade-public-profile-name");
+  const publicProfileMeta = document.getElementById("arcade-public-profile-meta");
+  const publicProfileScores = document.getElementById("arcade-public-profile-scores");
+
 
   if (!board || !title || !scoreElement || !personalBestElement || !bestOverallElement || !instructions || !touchControls || !restartButton) return;
 
@@ -125,6 +133,7 @@
   };
 
   const globalOptInKey = "quefolio-arcade-community-sharing-v1";
+  const publicProfileKey = "quefolio-arcade-public-profile-v1";
   const readGlobalOptIn = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(globalOptInKey) || "null");
@@ -133,9 +142,44 @@
       return { enabled: false, playerName: "" };
     }
   };
+  const readPublicProfile = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(publicProfileKey) || "null");
+      return {
+        playerId: typeof saved?.playerId === "string" ? saved.playerId : "",
+        ownerToken: typeof saved?.ownerToken === "string" ? saved.ownerToken : "",
+        isPublic: saved?.isPublic === true
+      };
+    } catch {
+      return { playerId: "", ownerToken: "", isPublic: false };
+    }
+  };
+  const writePublicProfile = profile => {
+    try { localStorage.setItem(publicProfileKey, JSON.stringify(profile)); } catch {}
+  };
+  const createUuid = () => {
+    if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+    if (!window.crypto?.getRandomValues) throw new Error("Secure random IDs are unavailable in this browser.");
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    const hex = [...bytes].map(value => value.toString(16).padStart(2, "0")).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+  };
+  const syncPublicProfileLink = () => {
+    const profile = readPublicProfile();
+    if (!publicProfileLink) return;
+    const available = profile.isPublic && profile.playerId;
+    publicProfileLink.hidden = !available;
+    if (available) publicProfileLink.href = "/arcade?player=" + encodeURIComponent(profile.playerId);
+  };
   const storedOptIn = readGlobalOptIn();
+  const storedPublicProfile = readPublicProfile();
   if (globalPlayerName) globalPlayerName.value = storedOptIn.playerName;
   if (globalConsent) globalConsent.checked = storedOptIn.enabled;
+  if (publicProfileConsent) publicProfileConsent.checked = storedPublicProfile.isPublic;
+  syncPublicProfileLink();
 
   const renderGlobalLeaderboard = (items) => {
     if (!globalLeaderboard) return;
@@ -154,7 +198,15 @@
       rank.className = "arcade-global-rank";
       rank.textContent = String(index + 1);
       const player = document.createElement("strong");
-      player.textContent = String(item.player_name || "Player");
+      if (typeof item.player_id === "string" && /^[0-9a-f-]{36}$/i.test(item.player_id)) {
+        const link = document.createElement("a");
+        link.href = "/arcade?player=" + encodeURIComponent(item.player_id);
+        link.textContent = String(item.player_name || "Player");
+        link.setAttribute("aria-label", "View " + String(item.player_name || "player") + " public Arcade profile");
+        player.append(link);
+      } else {
+        player.textContent = String(item.player_name || "Player");
+      }
       const score = document.createElement("b");
       score.textContent = Number(item.score).toLocaleString();
       row.append(rank, player, score);
@@ -178,7 +230,7 @@
         throw new Error(data.error || "The community leaderboard is unavailable.");
       }
       renderGlobalLeaderboard(Array.isArray(data.items) ? data.items : []);
-      const periodLabels = { all: "all time", week: "the last 7 days", month: "the last 30 days" };
+      const periodLabels = { all: "all time", week: "the last 7 days", month: "the last 30 days", season: data.season?.label || "the current season" };
       globalLeaderboardStatus.textContent = (gameNames[game] || game) + " scores from " + (periodLabels[period] || "all time") + ".";
     } catch (error) {
       globalLeaderboard.replaceChildren();
@@ -193,10 +245,13 @@
     if (!optIn.enabled || !optIn.playerName || !Number.isSafeInteger(score) || score < 1) return;
     if (globalLeaderboardStatus) globalLeaderboardStatus.textContent = "Submitting your finished score…";
     try {
+      const publicProfile = readPublicProfile();
+      const payload = { game, playerName: optIn.playerName, score };
+      if (publicProfile.isPublic && publicProfile.playerId) payload.playerId = publicProfile.playerId;
       const response = await fetch("/api/arcade/leaderboard", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ game, playerName: optIn.playerName, score })
+        body: JSON.stringify(payload)
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Your score could not be submitted.");
@@ -207,13 +262,44 @@
     }
   };
 
-  globalOptInForm?.addEventListener("submit", (event) => {
+  const savePublicProfile = async (isPublic, playerName) => {
+    let profile = readPublicProfile();
+    if (!isPublic && !profile.playerId) {
+      if (publicProfileStatus) publicProfileStatus.textContent = "Public profile is off. No profile has been published.";
+      syncPublicProfileLink();
+      return;
+    }
+    if (!profile.playerId) profile.playerId = createUuid();
+    if (!profile.ownerToken) profile.ownerToken = createUuid() + createUuid();
+    writePublicProfile({ ...profile, isPublic: false });
+    const response = await fetch("/api/arcade/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        playerId: profile.playerId,
+        ownerToken: profile.ownerToken,
+        playerName,
+        isPublic
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "The public profile could not be saved.");
+    profile.isPublic = isPublic;
+    writePublicProfile(profile);
+    syncPublicProfileLink();
+    if (publicProfileStatus) publicProfileStatus.textContent = isPublic
+      ? "Your public player profile is published. Your private management token stays on this device."
+      : "Your public player profile is now private.";
+  };
+
+  globalOptInForm?.addEventListener("submit", async event => {
     event.preventDefault();
     const enabled = Boolean(globalConsent?.checked);
+    const wantsPublicProfile = Boolean(publicProfileConsent?.checked);
     const playerName = String(globalPlayerName?.value || "").normalize("NFC").trim();
     const validName = !playerName || ([...playerName].length <= 18 && /^[\p{L}\p{N} _.-]+$/u.test(playerName));
-    if (!validName || (enabled && !playerName)) {
-      if (globalOptInStatus) globalOptInStatus.textContent = "Enter a name with up to 18 letters, numbers, spaces, dots, underscores or hyphens. A name is required to share scores.";
+    if (!validName || ((enabled || wantsPublicProfile) && !playerName)) {
+      if (globalOptInStatus) globalOptInStatus.textContent = "Enter a name with up to 18 letters, numbers, spaces, dots, underscores or hyphens. A name is required for public sharing.";
       globalPlayerName?.focus();
       return;
     }
@@ -222,14 +308,66 @@
       if (globalOptInStatus) globalOptInStatus.textContent = enabled
         ? "Score sharing is enabled. Only finished runs will be submitted."
         : "Score sharing is off. Your player name stays on this device.";
+      await savePublicProfile(wantsPublicProfile, playerName);
       renderBest();
-    } catch {
-      if (globalOptInStatus) globalOptInStatus.textContent = "This browser could not save your participation settings.";
+    } catch (error) {
+      if (publicProfileStatus) publicProfileStatus.textContent = error.message || "The public profile could not be saved.";
+      syncPublicProfileLink();
     }
   });
 
   globalGameFilter?.addEventListener("change", loadGlobalLeaderboard);
   globalPeriodFilter?.addEventListener("change", loadGlobalLeaderboard);
+
+  const loadPublicPlayerProfile = async () => {
+    if (!publicProfileView) return;
+    const playerId = new URLSearchParams(window.location.search).get("player") || "";
+    if (!playerId) return;
+    publicProfileView.hidden = false;
+    if (publicProfileName) publicProfileName.textContent = "Loading player…";
+    if (publicProfileMeta) publicProfileMeta.textContent = "Retrieving public Arcade records.";
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(playerId)) {
+      if (publicProfileName) publicProfileName.textContent = "Profile unavailable";
+      if (publicProfileMeta) publicProfileMeta.textContent = "The player link is not valid.";
+      return;
+    }
+    try {
+      const response = await fetch("/api/arcade/profile?id=" + encodeURIComponent(playerId), {
+        headers: { Accept: "application/json" }
+      });
+      const data = await response.json();
+      if (!response.ok || !data.profile) throw new Error(data.error || "This profile is unavailable.");
+      if (publicProfileName) publicProfileName.textContent = data.profile.player_name;
+      const joined = data.profile.created_at ? new Date(data.profile.created_at).toLocaleDateString(undefined, { year: "numeric", month: "long" }) : "date unavailable";
+      if (publicProfileMeta) publicProfileMeta.textContent = "Public player · Joined " + joined + " · " + (data.scores?.length || 0) + " linked scores";
+      if (publicProfileScores) {
+        publicProfileScores.replaceChildren();
+        const bests = Array.isArray(data.bests) ? data.bests : [];
+        if (!bests.length) {
+          const empty = document.createElement("p");
+          empty.textContent = "No public scores have been linked to this profile yet.";
+          publicProfileScores.append(empty);
+        } else {
+          bests.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "arcade-public-profile-score";
+            const game = document.createElement("span");
+            game.textContent = gameNames[item.game] || item.game;
+            const score = document.createElement("strong");
+            score.textContent = Number(item.score).toLocaleString();
+            const label = document.createElement("small");
+            label.textContent = "PERSONAL BEST";
+            card.append(game, score, label);
+            publicProfileScores.append(card);
+          });
+        }
+      }
+    } catch (error) {
+      if (publicProfileName) publicProfileName.textContent = "Profile unavailable";
+      if (publicProfileMeta) publicProfileMeta.textContent = error.message || "This profile could not be loaded.";
+      publicProfileScores?.replaceChildren();
+    }
+  };
 
   let currentGame = "snake";
   let currentScore = 0;
@@ -1031,5 +1169,6 @@
   document.getElementById("arcade-game-count")?.replaceChildren(document.createTextNode(String(Object.keys(gameNames).length).padStart(2, "0")));
   announce("Choose a game to begin.");
   void loadGlobalLeaderboard();
+  void loadPublicPlayerProfile();
   startGame("snake", "initial");
 })();
