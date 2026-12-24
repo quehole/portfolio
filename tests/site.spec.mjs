@@ -154,6 +154,7 @@ test("project artwork uses matching shared-element names across navigation", asy
   await expect(destination).toBeVisible();
   expect(await destination.evaluate(element => getComputedStyle(element).viewTransitionName)).toBe("qf-project-finda");
   const galleryImage = page.locator(".qf-case-gallery img").first();
+  await galleryImage.scrollIntoViewIfNeeded();
   await expect(galleryImage).toHaveAttribute("loading", "lazy");
   await expect(galleryImage).toHaveAttribute("decoding", "async");
   await expect(galleryImage).toHaveAttribute("role", "button");
