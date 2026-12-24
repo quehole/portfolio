@@ -86,6 +86,11 @@ async function resolveLocal(fromFile, rawValue) {
 
 for (const file of htmlFiles) {
   const html = await readText(file);
+  for (const image of html.matchAll(/<img\\b[^>]*>/gi)) {
+    if (!/\\balt\\s*=/i.test(image[0])) {
+      errors.push(file + ": image is missing an alt attribute.");
+    }
+  }
   const isNoIndex = html.includes('name="robots"') && html.toLowerCase().includes("noindex");
   if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) errors.push(file + ": missing or empty page title");
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) errors.push(file + ": missing meta description");
