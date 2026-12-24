@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/lighthouse.yml"
+      - "lighthouse-urls.txt"
   schedule:
     - cron: "30 3 * * 1"
   workflow_dispatch:
