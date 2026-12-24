@@ -136,7 +136,24 @@ module.exports = async function handler(req, res) {
         query.set("select", "game,player_name,score,created_at");
         items = await supabaseRequest(config, "arcade_scores?" + query.toString());
       }
-      return send(res, 200, { configured: true, period, season, items: Array.isArray(items) ? items : [] });
+      const visibleItems = Array.isArray(items) ? items : [];
+      const linkedIds = [...new Set(visibleItems.map(item => item?.player_id).filter(id => typeof id === "string" && UUID_PATTERN.test(id)))];
+      if (linkedIds.length) {
+        try {
+          const publicProfiles = await supabaseRequest(
+            config,
+            "arcade_players?player_id=in.(" + linkedIds.map(encodeURIComponent).join(",") + ")&is_public=eq.true&select=player_id"
+          );
+          const publicIds = new Set((Array.isArray(publicProfiles) ? publicProfiles : []).map(profile => profile.player_id));
+          visibleItems.forEach(item => {
+            if (item.player_id && !publicIds.has(item.player_id)) item.player_id = null;
+          });
+        } catch (error) {
+          if (error?.status !== 400 && error?.status !== 404) throw error;
+          visibleItems.forEach(item => { item.player_id = null; });
+        }
+      }
+      return send(res, 200, { configured: true, period, season, items: visibleItems });
     }
 
     if (!allowSubmission(req)) {
