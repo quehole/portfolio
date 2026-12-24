@@ -1,6 +1,8 @@
 (function initPublicActivityFeed() {
-    const feeds = [...document.querySelectorAll("#activity-feed, #home-activity-feed")];
-    if (!feeds.length) return;
+    const feeds = [...document.querySelectorAll("#home-activity-feed")];
+    const activityTimeline = document.getElementById("activity-feed");
+    const allFeeds = [...feeds, ...(activityTimeline ? [activityTimeline] : [])];
+    if (!allFeeds.length) return;
 
     const labels = {
         PushEvent: "PUSH",
@@ -127,9 +129,91 @@
         }
     };
 
-    const setFeedState = () => feeds.forEach(feed => feed.setAttribute("aria-busy", "false"));
+    const setFeedState = () => allFeeds.forEach(feed => feed.setAttribute("aria-busy", "false"));
+    let latestEvents = [];
+    let activeFilter = "all";
+
+    const makeTimelineItem = (category, timeLabel, title, detail, kind, url, linkLabel) => {
+        const article = document.createElement("article");
+        article.className = "activity-timeline-item";
+        article.dataset.category = category;
+        const time = document.createElement("span");
+        time.className = "activity-timeline-time";
+        time.textContent = timeLabel;
+        const copy = document.createElement("div");
+        copy.className = "activity-timeline-copy";
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const description = document.createElement("p");
+        description.textContent = detail;
+        copy.append(heading, description);
+        if (url && linkLabel) {
+            const link = document.createElement("a");
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = linkLabel + " ↗";
+            copy.append(link);
+        }
+        const type = document.createElement("span");
+        type.className = "activity-timeline-kind";
+        type.textContent = kind;
+        article.append(time, copy, type);
+        return article;
+    };
+
+    const renderActivityTimeline = () => {
+        if (!activityTimeline) return;
+        const discordStatus = document.querySelector("[data-discord-status]")?.textContent?.trim() || "Status unavailable";
+        const spotifySong = document.querySelector("[data-spotify-song]")?.textContent?.trim() || "Listening status unavailable";
+        const spotifyArtist = document.querySelector("[data-spotify-artist]")?.textContent?.trim() || "";
+        const fragment = document.createDocumentFragment();
+        fragment.append(
+            makeTimelineItem("presence", "LIVE NOW", "Discord presence", discordStatus, "DISCORD"),
+            makeTimelineItem("presence", "LIVE NOW", "Spotify listening", spotifyArtist ? spotifySong + " " + spotifyArtist : spotifySong, "SPOTIFY")
+        );
+        latestEvents.forEach(event => {
+            const repoName = String(event.repo?.name || "GitHub");
+            const detail = describeEvent(event);
+            const eventURL = githubURL(detail.url, repoURLFor(repoName));
+            const type = labels[event.type] || String(event.type || "EVENT").replace(/Event$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase();
+            fragment.append(makeTimelineItem("development", formatAge(event.created_at), repoName, detail.detail, type, eventURL, detail.action));
+        });
+        if (!latestEvents.length) {
+            const empty = document.createElement("p");
+            empty.className = "activity-timeline-empty";
+            empty.textContent = "No recent public GitHub events were returned. Current shared presence remains visible.";
+            fragment.append(empty);
+        }
+        activityTimeline.replaceChildren(fragment);
+        activityTimeline.querySelectorAll("[data-category]").forEach(item => {
+            item.hidden = activeFilter !== "all" && item.dataset.category !== activeFilter;
+        });
+        activityTimeline.setAttribute("aria-busy", "false");
+    };
+
+    document.querySelectorAll("[data-activity-filter]").forEach(button => {
+        button.addEventListener("click", () => {
+            activeFilter = button.dataset.activityFilter || "all";
+            document.querySelectorAll("[data-activity-filter]").forEach(candidate => {
+                candidate.setAttribute("aria-pressed", String(candidate === button));
+            });
+            renderActivityTimeline();
+        });
+    });
+
+    const presenceTargets = [...document.querySelectorAll("[data-discord-status], [data-spotify-song], [data-spotify-artist]")];
+    if (presenceTargets.length && "MutationObserver" in window) {
+        const presenceObserver = new MutationObserver(renderActivityTimeline);
+        presenceTargets.forEach(target => presenceObserver.observe(target, { childList: true, characterData: true, subtree: true }));
+    }
+    window.addEventListener("portfolio:discord", renderActivityTimeline);
+    renderActivityTimeline();
+
 
     const renderUnavailable = () => {
+        latestEvents = [];
+        renderActivityTimeline();
         feeds.forEach(feed => {
             feed.innerHTML = '<article class="activity-item"><span>STATUS</span><div><strong>LIVE FEED UNAVAILABLE</strong><p>GitHub public events could not be loaded. The profile remains available for current activity.</p><a class="activity-event-link" href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">OPEN GITHUB PROFILE ↗</a></div><b>OFFLINE</b></article>';
         });
@@ -150,6 +234,8 @@
         .then(events => {
             if (!Array.isArray(events)) throw new Error("Invalid GitHub event response");
             const usable = events.filter(event => event.repo?.name && event.created_at).slice(0, 8);
+            latestEvents = usable;
+            renderActivityTimeline();
 
             if (!usable.length) {
                 feeds.forEach(feed => {
