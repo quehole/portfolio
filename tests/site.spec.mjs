@@ -279,6 +279,10 @@ test("mobile Control Panel opens and exposes its navigation", async ({ page }) =
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#site-sidebar")).toHaveAttribute("aria-hidden", "false");
   await expect(page.locator("#site-sidebar .sidebar-mobile-nav a[data-page=arcade]")).toBeVisible();
+  const mobileNavHeight = await page.locator("#site-sidebar .sidebar-mobile-nav a[data-page=arcade]").evaluate(element =>
+    element.getBoundingClientRect().height
+  );
+  expect(mobileNavHeight).toBeGreaterThanOrEqual(44);
 });
 
 
@@ -318,4 +322,91 @@ test("Arcade daily streak requires challenge completion and leaderboard periods 
   await expect.poll(() => requestedPeriods.at(-1)).toBe("week");
   await page.locator("#arcade-global-period").selectOption("month");
   await expect.poll(() => requestedPeriods.at(-1)).toBe("month");
+});
+
+
+test("homepage keeps UTA as the featured project and leads Selected Work with FINDA", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  await expect(page.locator(".hero-artifact")).toHaveAttribute("data-project-id", "uta");
+  const projectOrder = await page.locator(".home-selected-work-grid > [data-project-id]").evaluateAll(nodes =>
+    nodes.map(node => node.dataset.projectId)
+  );
+  expect(projectOrder).toEqual(["finda", "spotify-activity", "fluxbox"]);
+  await expect(page.locator('.home-selected-work-grid > article[data-project-id="finda"]')).toHaveClass(/home-project-card-lead/);
+
+  const tokens = await page.evaluate(() => ({
+    radius: getComputedStyle(document.documentElement).getPropertyValue("--qf-radius-card").trim(),
+    duration: getComputedStyle(document.documentElement).getPropertyValue("--qf-duration-ui").trim(),
+    easing: getComputedStyle(document.documentElement).getPropertyValue("--qf-ease-editorial").trim()
+  }));
+  expect(tokens.radius).toBe("16px");
+  expect(tokens.duration).toBe("220ms");
+  expect(tokens.easing).toContain("cubic-bezier");
+});
+
+test("shared refinement tokens load on project case studies", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/projects/finda/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator('link[href*="site-overhaul.css"]')).toHaveCount(1);
+  const radius = await page.locator(".case-main[data-project-file] .case-showcase").evaluate(element =>
+    getComputedStyle(element).borderTopLeftRadius
+  );
+  expect(parseFloat(radius)).toBeGreaterThan(0);
+});
+
+
+test("desktop and homepage section navigation retain comfortable hit areas", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const headerLinkHeight = await page.locator('.site-nav .nav-links a[data-page="home"]').evaluate(element =>
+    element.getBoundingClientRect().height
+  );
+  expect(headerLinkHeight).toBeGreaterThanOrEqual(40);
+
+  const sectionLink = page.locator(".home-quick-nav .qf-section-index-links a").first();
+  await expect(sectionLink).toBeVisible();
+  const sectionLinkHeight = await sectionLink.evaluate(element => element.getBoundingClientRect().height);
+  expect(sectionLinkHeight).toBeGreaterThanOrEqual(40);
+});
+
+
+test("shared header and Control Panel use liquid-glass surfaces in both themes", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
+
+  const header = page.locator(".site-nav");
+  const headerGlass = await header.evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      blur: style.backdropFilter || style.webkitBackdropFilter,
+      radius: style.borderTopLeftRadius,
+      background: style.backgroundImage
+    };
+  });
+  expect(headerGlass.blur).toContain("blur");
+  expect(parseFloat(headerGlass.radius)).toBeGreaterThan(0);
+  expect(headerGlass.background).toContain("linear-gradient");
+
+  await page.locator("#sidebar-toggle").click();
+  const panel = page.locator("#site-sidebar");
+  await expect(panel).toHaveClass(/is-open/);
+  const panelGlass = await panel.evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      blur: style.backdropFilter || style.webkitBackdropFilter,
+      radius: style.borderTopLeftRadius,
+      background: style.backgroundImage
+    };
+  });
+  expect(panelGlass.blur).toContain("blur");
+  expect(parseFloat(panelGlass.radius)).toBeGreaterThan(0);
+  expect(panelGlass.background).toContain("linear-gradient");
+
+  await page.locator("body").evaluate(element => element.classList.add("light-theme"));
+  const lightGlass = await header.evaluate(element => getComputedStyle(element).backgroundImage);
+  expect(lightGlass).toContain("linear-gradient");
 });
