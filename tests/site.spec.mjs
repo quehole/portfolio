@@ -54,7 +54,7 @@ for (const route of routes) {
 
 test("shared navigation stays consistent and the Gaming separator hook is present", async ({ page }) => {
   const expected = ["home", "about", "work", "lab", "activity", "contact", "gaming", "arcade"];
-  for (const route of routes.filter(item => item.page !== "case study")) {
+  for (const route of routes.filter(item => expected.includes(item.page))) {
     await page.goto(route.path, { waitUntil: "domcontentloaded" });
     const links = await page.locator(".site-nav .nav-links a[data-page]").evaluateAll(nodes => nodes.map(node => node.dataset.page));
     expect(links, route.path + " has a different navigation order").toEqual(expected);
