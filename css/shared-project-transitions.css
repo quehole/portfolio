@@ -75,6 +75,12 @@
   height: clamp(250px, 48vw, 560px);
 }
 
+.case-main[data-project-file] .case-brand-logo[role="button"]:focus-visible,
+.qf-case-gallery img[role="button"]:focus-visible {
+  outline: 2px solid var(--color-accent, #FF6B5B);
+  outline-offset: 5px;
+}
+
 .qf-case-gallery {
   margin: clamp(44px, 6vw, 76px) 0 0;
 }
