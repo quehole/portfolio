@@ -742,6 +742,7 @@ if (!experience3Page.includes('id="arcade-profile-public-optin"') ||
     !experience3Script.includes("profileToken") ||
     !profileApiAudit.includes("owner_token_hash") ||
     !profileSqlAudit.includes("create table if not exists public.arcade_players") ||
+    !profileSqlAudit.includes("grant all on table public.arcade_players to service_role") ||
     !profileLeaderboardAudit.includes('"season"')) {
   errors.push("Arcade 3.0 must keep public player profiles opt-in, ownership-protected, migration-backed, and season-filtered.");
 }
