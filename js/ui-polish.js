@@ -352,7 +352,7 @@
       focusFrame = 0;
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pageshow", onPageShow);
-      window.removeEventListener("pagehide", cleanup);
+      window.removeEventListener("pagehide", onPageHide);
       header.removeEventListener("focusout", onFocusOut);
       if (typeof reducedMotion.removeEventListener === "function") {
         reducedMotion.removeEventListener("change", onMotionChange);
@@ -363,7 +363,11 @@
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pageshow", onPageShow);
-    window.addEventListener("pagehide", cleanup, { once: true });
+    const onPageHide = (event) => {
+      if (!event.persisted) cleanup();
+    };
+
+    window.addEventListener("pagehide", onPageHide);
     header.addEventListener("focusout", onFocusOut);
     if (typeof reducedMotion.addEventListener === "function") {
       reducedMotion.addEventListener("change", onMotionChange);

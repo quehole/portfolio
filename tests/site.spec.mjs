@@ -508,3 +508,23 @@ test("shared header waits until keyboard focus leaves before hiding", async ({ p
   });
   await expect(header).toHaveClass(/is-scroll-hidden/);
 });
+
+
+test("hidden header preserves the Control Panel horizontal translation", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+  const toggle = page.locator("#sidebar-toggle");
+  await toggle.click();
+  await expect(page.locator("#site-sidebar")).toHaveClass(/is-open/);
+
+  await page.evaluate(() => window.scrollTo(0, 220));
+  const header = page.locator(".site-nav");
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+  const offset = await header.evaluate(element => {
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(element).transform);
+    return { x: matrix.m41, y: matrix.m42 };
+  });
+  expect(offset.x).toBeLessThan(0);
+  expect(offset.y).toBeLessThan(0);
+});
