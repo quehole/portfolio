@@ -1,0 +1,95 @@
+body[data-page="activity"] .activity-timeline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 18px;
+}
+body[data-page="activity"] .activity-timeline-filter {
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 9px/1.2 "DM Mono", monospace;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+body[data-page="activity"] .activity-timeline-filter[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--color-accent) 58%, var(--line));
+  background: color-mix(in srgb, var(--color-accent) 11%, transparent);
+  color: var(--text-strong);
+}
+body[data-page="activity"] .activity-timeline {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+body[data-page="activity"] .activity-timeline-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 17px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+body[data-page="activity"] .activity-timeline-time,
+body[data-page="activity"] .activity-timeline-kind {
+  color: var(--dim);
+  font: 9px/1.5 "DM Mono", monospace;
+  letter-spacing: .06em;
+}
+body[data-page="activity"] .activity-timeline-item[data-category="presence"] .activity-timeline-time {
+  color: var(--color-accent);
+}
+body[data-page="activity"] .activity-timeline-copy {
+  min-width: 0;
+}
+body[data-page="activity"] .activity-timeline-copy strong {
+  display: block;
+  color: var(--text-strong);
+  font-size: 14px;
+  letter-spacing: -.02em;
+}
+body[data-page="activity"] .activity-timeline-copy p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+body[data-page="activity"] .activity-timeline-copy a {
+  display: inline-flex;
+  margin-top: 8px;
+  color: var(--text);
+  font: 9px/1.5 "DM Mono", monospace;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+body[data-page="activity"] .activity-timeline-empty {
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  body[data-page="activity"] .activity-timeline-item {
+    grid-template-columns: 1fr auto;
+    gap: 5px 12px;
+    padding: 16px 0;
+  }
+  body[data-page="activity"] .activity-timeline-time {
+    grid-column: 1;
+  }
+  body[data-page="activity"] .activity-timeline-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  body[data-page="activity"] .activity-timeline-kind {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="activity"] .activity-timeline-filter { transition: none; }
+}
