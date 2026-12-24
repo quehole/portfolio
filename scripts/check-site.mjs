@@ -515,7 +515,7 @@ if (!/prefers-reduced-motion/.test(arcadeStyles) || !/max-width:\s*520px/.test(a
   errors.push("Arcade must preserve reduced-motion and narrow-screen layouts.");
 }
 const lighthouseUrls = await readText("lighthouse-urls.txt");
-for (const route of ["/activity", "/arcade", "/contact", "/resume"]) {
+for (const route of ["/activity","/arcade","/contact","/resume","/lab","/terminal","/privacy","/terms","/projects/uta/","/projects/graphgarden/","/projects/spotify-activity/","/projects/fluxbox/","/projects/finda/","/projects/szh/","/projects/navithingy/","/projects/tidal-subsonic/","/projects/peekless/","/projects/reloaded/","/teams/herculean-esports/"]) {
   if (!lighthouseUrls.includes("https://quefolio.vercel.app" + route)) {
     errors.push("Lighthouse route coverage is missing " + route + ".");
   }
