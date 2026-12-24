@@ -13,6 +13,7 @@ const routes = [
   { path: "/resume", page: "resume" },
   { path: "/colophon", page: "colophon" },
   { path: "/projects/finda/", page: "case study" },
+  { path: "/projects/fluxbox/", page: "case study" },
   { path: "/projects/uta/", page: "case study" },
   { path: "/projects/spotify-activity/", page: "case study" }
 ];
