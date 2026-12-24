@@ -114,9 +114,22 @@
       </div>
     </section>
 
-    <section class="arcade-daily-pick" aria-label="Daily featured game">
-      <div><span class="arcade-stage-label">TODAY'S PICK</span><h2 id="arcade-daily-game">Snake</h2><p id="arcade-daily-date">A rotating daily game, selected locally.</p></div>
-      <button id="arcade-daily-play" type="button">PLAY TODAY'S PICK ↗</button>
+    <section class="arcade-daily-pick" aria-labelledby="arcade-daily-title">
+      <div class="arcade-daily-copy">
+        <span class="arcade-stage-label">DAILY CHALLENGE</span>
+        <h2 id="arcade-daily-title"><span id="arcade-daily-game">Snake</span></h2>
+        <p id="arcade-daily-date">A rotating daily game, selected locally.</p>
+        <p class="arcade-daily-goal" id="arcade-daily-goal">Collect 5 pieces of food</p>
+        <div class="arcade-daily-progress-meta">
+          <span>CHALLENGE PROGRESS</span>
+          <strong id="arcade-daily-progress-label">0 / 50</strong>
+        </div>
+        <div class="arcade-daily-progress-track" id="arcade-daily-progress-track" role="progressbar" aria-label="Daily challenge progress" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+          <span id="arcade-daily-progress-bar"></span>
+        </div>
+        <p class="arcade-daily-status" id="arcade-daily-status" role="status" aria-live="polite">Start today's game to begin the challenge.</p>
+      </div>
+      <button id="arcade-daily-play" type="button">PLAY CHALLENGE ↗</button>
     </section>
     <section class="arcade-layout" aria-label="Arcade games">
       <aside class="arcade-library" aria-label="Game library">
@@ -167,12 +180,25 @@
       </section>
     </section>
     <section class="arcade-records" aria-labelledby="arcade-records-title">
-      <div class="arcade-records-heading"><div><span class="arcade-stage-label">LOCAL PROGRESSION</span><h2 id="arcade-records-title">Your arcade records</h2></div><p>Scores and achievements stay in this browser. Nothing is uploaded to an account or public leaderboard.</p></div>
+      <div class="arcade-records-heading"><div><span class="arcade-stage-label">LOCAL PROGRESSION</span><h2 id="arcade-records-title">Your arcade records</h2></div><p>Personal records and player statistics stay in this browser. Community scores are shared only when you opt in.</p></div>
+      <section class="arcade-player-profile" aria-label="Local player profile">
+        <div class="arcade-player-profile-main">
+          <span class="arcade-stage-label">PLAYER PROFILE</span>
+          <h3 id="arcade-profile-name">Guest player</h3>
+          <p id="arcade-profile-summary">Your activity is saved on this device.</p>
+        </div>
+        <dl class="arcade-player-profile-stats">
+          <div><dt>RUNS</dt><dd id="arcade-profile-runs">0</dd></div>
+          <div><dt>WINS</dt><dd id="arcade-profile-wins">0</dd></div>
+          <div><dt>AVG SCORE</dt><dd id="arcade-profile-average">0</dd></div>
+          <div><dt>CHALLENGE STREAK</dt><dd id="arcade-profile-streak">0</dd></div>
+        </dl>
+      </section>
       <div class="arcade-records-columns">
         <section aria-labelledby="arcade-record-list-title"><h3 id="arcade-record-list-title">Personal bests</h3><div class="arcade-record-list" id="arcade-records"></div></section>
         <section aria-labelledby="arcade-achievements-title"><h3 id="arcade-achievements-title">Achievements</h3><div class="arcade-achievement-list" id="arcade-achievements"></div></section>
       </div>
-      <p class="arcade-record-note">Daily pick streak: <strong id="arcade-daily-streak">0</strong> days.</p>
+      <p class="arcade-record-note">Completed daily challenge streak: <strong id="arcade-daily-streak">0</strong> days.</p>
     </section>
     <section class="arcade-global" aria-labelledby="arcade-global-title">
       <div class="arcade-global-heading">
@@ -181,30 +207,39 @@
       </div>
       <div class="arcade-global-layout">
         <div class="arcade-global-board">
-          <label class="arcade-global-filter" for="arcade-global-game">GAME
-            <select id="arcade-global-game">
-              <option value="snake">Snake</option>
-              <option value="2048">2048</option>
-              <option value="minesweeper">Minesweeper</option>
-              <option value="flappy">Flappy Bird</option>
-              <option value="tictactoe">Tic-Tac-Toe</option>
-              <option value="invaders">Space Invaders</option>
-            </select>
-          </label>
+          <div class="arcade-global-filters">
+            <label class="arcade-global-filter" for="arcade-global-game">GAME
+              <select id="arcade-global-game">
+                <option value="snake">Snake</option>
+                <option value="2048">2048</option>
+                <option value="minesweeper">Minesweeper</option>
+                <option value="flappy">Flappy Bird</option>
+                <option value="tictactoe">Tic-Tac-Toe</option>
+                <option value="invaders">Space Invaders</option>
+              </select>
+            </label>
+            <label class="arcade-global-filter" for="arcade-global-period">PERIOD
+              <select id="arcade-global-period">
+                <option value="all">All time</option>
+                <option value="week">Last 7 days</option>
+                <option value="month">Last 30 days</option>
+              </select>
+            </label>
+          </div>
           <p class="arcade-global-status" id="arcade-global-status" role="status" aria-live="polite">Checking community leaderboard availability…</p>
           <ol class="arcade-global-list" id="arcade-global-list" aria-busy="true"></ol>
         </div>
         <form class="arcade-global-optin" id="arcade-global-optin">
           <span class="arcade-stage-label">OPTIONAL PARTICIPATION</span>
           <h3>Share your scores</h3>
-          <p>Your display name and finished-game scores are public when sharing is enabled. You can turn it off at any time.</p>
-          <label for="arcade-global-name">DISPLAY NAME</label>
-          <input id="arcade-global-name" name="playerName" type="text" maxlength="18" autocomplete="nickname" placeholder="Choose a name">
+          <p>Your name is stored on this device. Only finished scores are uploaded when you explicitly enable public sharing.</p>
+          <label for="arcade-global-name">PLAYER NAME</label>
+          <input id="arcade-global-name" name="playerName" type="text" maxlength="18" autocomplete="nickname" placeholder="Choose a player name">
           <label class="arcade-global-consent" for="arcade-global-consent">
             <input id="arcade-global-consent" name="consent" type="checkbox">
             <span>Submit my finished scores to the public leaderboard.</span>
           </label>
-          <button type="submit">SAVE PARTICIPATION SETTINGS</button>
+          <button type="submit">SAVE PROFILE &amp; SHARING</button>
           <p id="arcade-global-optin-status" class="arcade-global-optin-status" role="status" aria-live="polite">Score sharing is off.</p>
         </form>
       </div>
