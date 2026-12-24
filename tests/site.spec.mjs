@@ -78,6 +78,71 @@ for (const route of routes) {
   });
 }
 
+test("homepage motion expands the selected project image and respects reduced motion", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 1366, height: 900 },
+    reducedMotion: "no-preference",
+    serviceWorkers: "block"
+  });
+  await isolateExternalServices(context);
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  await expect(page.locator("body")).toHaveClass(/qf-home-motion-ready/);
+  await expect(page.locator(".qf-scroll-takeover")).toHaveCount(1);
+  await expect(page.locator(".home-focus-section")).toHaveClass(/qf-scroll-panel/);
+  await expect(page.locator(".beyond-section")).toHaveClass(/qf-scroll-panel/);
+  await expect(page.locator(".home-activity-section")).toHaveClass(/qf-scroll-blend/);
+
+  const startAt = await page.locator(".home-project-card-lead .home-project-media").evaluate(element =>
+    Math.max(0, window.scrollY + element.getBoundingClientRect().top - window.innerHeight * .55)
+  );
+  await page.evaluate(top => window.scrollTo(0, top), startAt);
+  const takeover = page.locator(".qf-scroll-takeover");
+  await expect(takeover).toHaveClass(/is-visible/);
+  const expanded = await takeover.evaluate(element => ({
+    width: element.getBoundingClientRect().width,
+    sourceWidth: document.querySelector(".home-project-card-lead .home-project-media").getBoundingClientRect().width
+  }));
+  expect(expanded.width).toBeGreaterThan(expanded.sourceWidth + 1);
+
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight * .55));
+  const fullscreen = await takeover.evaluate(element => ({
+    width: element.getBoundingClientRect().width,
+    height: element.getBoundingClientRect().height,
+    opacity: Number(getComputedStyle(element).opacity)
+  }));
+  expect(fullscreen.width).toBeGreaterThanOrEqual(1365);
+  expect(fullscreen.height).toBeGreaterThanOrEqual(899);
+  expect(fullscreen.opacity).toBeGreaterThan(.9);
+  expect(pageErrors).toEqual([]);
+  await context.close();
+
+  const reducedContext = await browser.newContext({
+    viewport: { width: 1366, height: 900 },
+    reducedMotion: "reduce",
+    serviceWorkers: "block"
+  });
+  await isolateExternalServices(reducedContext);
+  const reducedPage = await reducedContext.newPage();
+  await reducedPage.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(reducedPage.locator(".qf-scroll-takeover")).toHaveCount(0);
+  await expect(reducedPage.locator("body")).not.toHaveClass(/qf-home-motion-ready/);
+  await reducedContext.close();
+});
+
+test("homepage motion stays lightweight on mobile", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("body")).toHaveClass(/qf-home-motion-ready/);
+  await expect(page.locator(".qf-scroll-takeover")).toHaveCount(1);
+  await expect(page.locator(".qf-scroll-takeover")).toBeHidden();
+  await expect(page.locator(".home-focus-section")).toHaveClass(/qf-scroll-panel/);
+});
+
 test("shared navigation stays consistent and the Gaming separator hook is present", async ({ page }) => {
   await isolateExternalServices(page);
   const expected = ["home", "about", "work", "lab", "activity", "contact", "gaming", "arcade"];

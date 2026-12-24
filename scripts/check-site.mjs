@@ -553,6 +553,19 @@ if (!experienceStyles.includes("--qf-ease-standard") ||
   errors.push("Shared UI design tokens must keep motion, surfaces, and accents consistent.");
 }
 
+const homeMotionStyles = await readText("css/home-scroll-transitions.css");
+const homeMotionScript = await readText("js/home-scroll-transitions.js");
+if (!homePage.includes("home-scroll-transitions.css") ||
+    !homePage.includes("home-scroll-transitions.js") ||
+    !homeMotionStyles.includes(".qf-scroll-takeover") ||
+    !homeMotionStyles.includes(".qf-scroll-panel::before") ||
+    !homeMotionStyles.includes("prefers-reduced-motion") ||
+    !homeMotionScript.includes("requestAnimationFrame") ||
+    !homeMotionScript.includes("ResizeObserver") ||
+    !homeMotionScript.includes("prefers-reduced-motion")) {
+  errors.push("Homepage scroll transitions must include the fullscreen image takeover, expanding panels, scroll-linked motion, and reduced-motion support.");
+}
+
 const polishStyles = await readText("css/ui-polish.css");
 if (!polishStyles.includes(".home-work-description") ||
     !polishStyles.includes("focus-visible")) {
