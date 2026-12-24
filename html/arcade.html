@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14213D">
-  <meta name="description" content="Play six browser games in Quefolio Arcade, including Snake, 2048, Minesweeper, Flappy Bird, Tic-Tac-Toe and Space Invaders. Scores stay in this browser.">
+  <meta name="description" content="Play six browser games in Quefolio Arcade, including Snake, 2048, Minesweeper, Flappy Bird, Tic-Tac-Toe and Space Invaders. Personal scores stay in this browser, with optional community score sharing.">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
   <script>try{const savedTheme=localStorage.getItem("portfolio-theme");if(savedTheme==="light")document.documentElement.classList.add("light-theme","light-theme-preload")}catch{}</script>
   <title>Arcade | Quefolio</title>
@@ -173,6 +173,42 @@
         <section aria-labelledby="arcade-achievements-title"><h3 id="arcade-achievements-title">Achievements</h3><div class="arcade-achievement-list" id="arcade-achievements"></div></section>
       </div>
       <p class="arcade-record-note">Daily pick streak: <strong id="arcade-daily-streak">0</strong> days.</p>
+    </section>
+    <section class="arcade-global" aria-labelledby="arcade-global-title">
+      <div class="arcade-global-heading">
+        <div><span class="arcade-stage-label">COMMUNITY SCORES</span><h2 id="arcade-global-title">Leaderboard</h2></div>
+        <p>Browse the highest shared scores. Joining is optional, and your local records stay on this device.</p>
+      </div>
+      <div class="arcade-global-layout">
+        <div class="arcade-global-board">
+          <label class="arcade-global-filter" for="arcade-global-game">GAME
+            <select id="arcade-global-game">
+              <option value="snake">Snake</option>
+              <option value="2048">2048</option>
+              <option value="minesweeper">Minesweeper</option>
+              <option value="flappy">Flappy Bird</option>
+              <option value="tictactoe">Tic-Tac-Toe</option>
+              <option value="invaders">Space Invaders</option>
+            </select>
+          </label>
+          <p class="arcade-global-status" id="arcade-global-status" role="status" aria-live="polite">Checking community leaderboard availability…</p>
+          <ol class="arcade-global-list" id="arcade-global-list" aria-busy="true"></ol>
+        </div>
+        <form class="arcade-global-optin" id="arcade-global-optin">
+          <span class="arcade-stage-label">OPTIONAL PARTICIPATION</span>
+          <h3>Share your scores</h3>
+          <p>Your display name and finished-game scores are public when sharing is enabled. You can turn it off at any time.</p>
+          <label for="arcade-global-name">DISPLAY NAME</label>
+          <input id="arcade-global-name" name="playerName" type="text" maxlength="18" autocomplete="nickname" placeholder="Choose a name">
+          <label class="arcade-global-consent" for="arcade-global-consent">
+            <input id="arcade-global-consent" name="consent" type="checkbox">
+            <span>Submit my finished scores to the public leaderboard.</span>
+          </label>
+          <button type="submit">SAVE PARTICIPATION SETTINGS</button>
+          <p id="arcade-global-optin-status" class="arcade-global-optin-status" role="status" aria-live="polite">Score sharing is off.</p>
+        </form>
+      </div>
+      <p class="arcade-global-note">Community scores are self-reported and are not replay-verified. Do not use them for prizes or competitive qualification.</p>
     </section>
   </main>
 

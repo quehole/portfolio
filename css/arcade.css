@@ -435,3 +435,30 @@
   .arcade-touch-controls button,
   .arcade-records-columns > section { transition: none; }
 }
+
+.arcade-global{margin:54px 0 26px;padding-top:30px;border-top:1px solid var(--arcade-line)}
+.arcade-global-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.arcade-global-heading h2{margin:8px 0 0;color:var(--text);font-size:clamp(24px,4vw,36px);letter-spacing:-.05em}
+.arcade-global-heading>p{max-width:390px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.arcade-global-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:14px}
+.arcade-global-board,.arcade-global-optin{min-width:0;padding:clamp(17px,2.3vw,23px);border:1px solid var(--arcade-line);border-radius:12px;background:rgba(244,237,224,.018)}
+.arcade-global-filter{display:grid;gap:8px;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.08em}
+.arcade-global-filter select,.arcade-global-optin input[type=text]{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--arcade-line);border-radius:7px;background:var(--panel);color:var(--text);font:12px "IBM Plex Sans",sans-serif}
+.arcade-global-status{min-height:38px;margin:14px 0 8px;color:var(--muted);font-size:11px;line-height:1.6}
+.arcade-global-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.arcade-global-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;padding:12px 0;border-top:1px solid var(--arcade-line)}
+.arcade-global-rank{color:var(--muted);font:10px "DM Mono",monospace}
+.arcade-global-row strong{overflow:hidden;color:var(--text);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.arcade-global-row>b{color:var(--arcade-accent);font:12px "DM Mono",monospace}
+.arcade-global-empty{padding:18px 0;border-top:1px solid var(--arcade-line);color:var(--muted);font-size:11px;line-height:1.6}
+.arcade-global-optin h3{margin:8px 0;color:var(--text);font-size:20px;letter-spacing:-.04em}
+.arcade-global-optin>p{margin:0 0 18px;color:var(--muted);font-size:11px;line-height:1.7}
+.arcade-global-optin>label:not(.arcade-global-consent){display:block;margin:0 0 7px;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.08em}
+.arcade-global-consent{display:flex;align-items:flex-start;gap:9px;margin:14px 0;color:var(--muted);font-size:11px;line-height:1.5}
+.arcade-global-consent input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:var(--arcade-accent)}
+.arcade-global-optin button{width:100%;min-height:42px;padding:0 13px;border:1px solid var(--arcade-accent);border-radius:7px;background:var(--arcade-accent);color:#14213D;font:9px "DM Mono",monospace;letter-spacing:.06em;cursor:pointer}
+.arcade-global-optin-status{min-height:30px;margin:11px 0 0!important;font-size:10px!important}
+.arcade-global-note{margin:13px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.arcade-global button:focus-visible,.arcade-global input:focus-visible,.arcade-global select:focus-visible{outline:2px solid var(--arcade-accent);outline-offset:3px}
+@media(max-width:760px){.arcade-global-heading{align-items:flex-start;flex-direction:column}.arcade-global-layout{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.arcade-global *{transition:none!important}}
