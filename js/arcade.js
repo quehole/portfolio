@@ -211,7 +211,7 @@
     event.preventDefault();
     const enabled = Boolean(globalConsent?.checked);
     const playerName = String(globalPlayerName?.value || "").normalize("NFC").trim();
-    const validName = !playerName || ([...playerName].length <= 18 && /^[\\p{L}\\p{N} _.-]+$/u.test(playerName));
+    const validName = !playerName || ([...playerName].length <= 18 && /^[\p{L}\p{N} _.-]+$/u.test(playerName));
     if (!validName || (enabled && !playerName)) {
       if (globalOptInStatus) globalOptInStatus.textContent = "Enter a name with up to 18 letters, numbers, spaces, dots, underscores or hyphens. A name is required to share scores.";
       globalPlayerName?.focus();
