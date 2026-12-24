@@ -692,6 +692,31 @@ for (const file of sharedHeaderPages) {
   }
 }
 
+
+const headerAutoHidePages = [
+  "index.html",
+  "html/about.html", "html/work.html", "html/lab.html", "html/activity.html",
+  "html/contact.html", "html/gaming.html", "html/arcade.html", "html/archive.html",
+  "html/colophon.html", "html/privacy.html", "html/resume.html", "html/terms.html",
+  "html/thank-you.html"
+];
+for (const file of headerAutoHidePages) {
+  const html = await readText(file);
+  if (!html.includes('class="site-nav"') || !html.includes("ui-polish.js") || !html.includes("site-overhaul.css")) {
+    errors.push(file + ": shared auto-hiding header dependencies are missing.");
+  }
+}
+const headerAutoHideScript = await readText("js/ui-polish.js");
+const headerAutoHideStyles = await readText("css/site-overhaul.css");
+if (!headerAutoHideScript.includes("initHeaderAutoHide") ||
+    !headerAutoHideScript.includes("requestAnimationFrame(updateFromScroll)") ||
+    !headerAutoHideScript.includes('header.setAttribute("inert", "")') ||
+    !headerAutoHideStyles.includes(".site-nav.is-scroll-hidden") ||
+    !headerAutoHideStyles.includes("body.sidebar-open .site-nav.is-scroll-hidden") ||
+    !headerAutoHideStyles.includes("@media (prefers-reduced-motion: reduce)")) {
+  errors.push("Shared header auto-hide must use frame-coalesced scroll handling, inert state, reduced-motion support, and preserve the Control Panel transform.");
+}
+
 const presencePage = await readText("html/activity.html");
 if (!presencePage.includes('id="presence"') ||
     !presencePage.includes("data-discord-status") ||

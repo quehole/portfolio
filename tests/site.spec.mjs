@@ -410,3 +410,101 @@ test("shared header and Control Panel use liquid-glass surfaces in both themes",
   const lightGlass = await header.evaluate(element => getComputedStyle(element).backgroundImage);
   expect(lightGlass).toContain("linear-gradient");
 });
+
+
+test("shared header hides while scrolling down and returns while scrolling up", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+  const header = page.locator(".site-nav");
+
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+  await page.evaluate(() => window.scrollTo(0, 220));
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+  await expect(header).toHaveAttribute("inert", "");
+  await expect.poll(() => header.evaluate(element => getComputedStyle(element).opacity)).toBe("0");
+  await expect.poll(() => header.evaluate(element => getComputedStyle(element).pointerEvents)).toBe("none");
+
+  await page.evaluate(() => window.scrollTo(0, 180));
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+  await expect(header).not.toHaveAttribute("inert");
+  await page.evaluate(() => window.scrollTo(0, 20));
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+});
+
+test("shared header direction thresholds ignore small reversals", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+  const header = page.locator(".site-nav");
+
+  await page.evaluate(() => window.scrollTo(0, 180));
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+
+  await page.evaluate(() => window.scrollTo(0, 176));
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+
+  await page.evaluate(() => window.scrollTo(0, 160));
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+
+  await page.evaluate(() => window.scrollTo(0, 220));
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+  await page.evaluate(() => window.scrollTo(0, 40));
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+});
+
+test("shared header responds to keyboard scrolling", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const header = page.locator(".site-nav");
+
+  await page.keyboard.press("PageDown");
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+  await page.keyboard.press("PageUp");
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+});
+
+test("shared header auto-hide works on mobile touch-sized layouts", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+  const header = page.locator(".site-nav");
+
+  await page.evaluate(() => window.scrollTo(0, 220));
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+  await page.evaluate(() => window.scrollTo(0, 160));
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+});
+
+test("shared header remains visible when reduced motion is preferred", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 1366, height: 900 },
+    reducedMotion: "reduce",
+    serviceWorkers: "block"
+  });
+  await isolateExternalServices(context);
+  const page = await context.newPage();
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => window.scrollTo(0, 240));
+  const header = page.locator(".site-nav");
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+  await expect(header).not.toHaveAttribute("inert");
+  await context.close();
+});
+
+test("shared header waits until keyboard focus leaves before hiding", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+  const header = page.locator(".site-nav");
+  await page.locator('.site-nav .nav-links a[data-page="home"]').focus();
+  await page.evaluate(() => window.scrollTo(0, 220));
+  await expect(header).not.toHaveClass(/is-scroll-hidden/);
+
+  await page.locator("#main-content").evaluate(element => {
+    element.setAttribute("tabindex", "-1");
+    element.focus();
+  });
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+});

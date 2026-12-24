@@ -938,3 +938,34 @@ body.light-theme .sidebar-backdrop {
     transition: none !important;
   }
 }
+
+
+/* Scroll-aware shared header. The Control Panel's horizontal push is preserved. */
+.site-nav {
+  transition:
+    transform .58s var(--control-panel-ease, cubic-bezier(.22,1,.36,1)),
+    filter .58s var(--control-panel-ease, cubic-bezier(.22,1,.36,1)),
+    opacity 220ms ease;
+}
+
+.site-nav.is-scroll-hidden {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+  pointer-events: none;
+}
+
+body.sidebar-open .site-nav.is-scroll-hidden {
+  transform: translate3d(calc(-1 * var(--control-panel-width)), -16px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none !important;
+  }
+
+  .site-nav.is-scroll-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}

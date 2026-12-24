@@ -240,7 +240,140 @@
     });
   };
 
+
+  const initHeaderAutoHide = () => {
+    const header = document.querySelector(".site-nav");
+    if (!header || header.dataset.qfAutoHideReady === "true") return;
+    header.dataset.qfAutoHideReady = "true";
+
+    const TOP_REVEAL = 56;
+    const HIDE_DISTANCE = 14;
+    const REVEAL_DISTANCE = 6;
+    let prefersReducedMotion = reducedMotion.matches;
+    let isHidden = false;
+    let previousY = Math.max(0, window.scrollY || 0);
+    let direction = 0;
+    let directionDistance = 0;
+    let hidePending = false;
+    let scrollFrame = 0;
+    let focusFrame = 0;
+
+    const setHidden = (nextHidden) => {
+      if (nextHidden && header.contains(document.activeElement)) {
+        hidePending = true;
+        return;
+      }
+      if (isHidden === nextHidden) {
+        if (!nextHidden) hidePending = false;
+        return;
+      }
+
+      isHidden = nextHidden;
+      header.classList.toggle("is-scroll-hidden", isHidden);
+      if (isHidden) header.setAttribute("inert", "");
+      else {
+        header.removeAttribute("inert");
+        hidePending = false;
+      }
+    };
+
+    const updateFromScroll = () => {
+      scrollFrame = 0;
+      const currentY = Math.max(0, window.scrollY || 0);
+      const delta = currentY - previousY;
+      previousY = currentY;
+
+      if (prefersReducedMotion) return;
+      if (currentY <= TOP_REVEAL) {
+        direction = 0;
+        directionDistance = 0;
+        hidePending = false;
+        setHidden(false);
+        return;
+      }
+      if (Math.abs(delta) < 1) return;
+
+      const nextDirection = Math.sign(delta);
+      if (nextDirection !== direction) {
+        direction = nextDirection;
+        directionDistance = 0;
+      }
+      directionDistance += delta;
+
+      if (nextDirection > 0 && directionDistance >= HIDE_DISTANCE) {
+        hidePending = true;
+        setHidden(true);
+      } else if (nextDirection < 0 && directionDistance <= -REVEAL_DISTANCE) {
+        hidePending = false;
+        setHidden(false);
+      }
+    };
+
+    const onScroll = () => {
+      if (prefersReducedMotion || scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    const onFocusOut = () => {
+      if (!hidePending || focusFrame || prefersReducedMotion) return;
+      focusFrame = window.requestAnimationFrame(() => {
+        focusFrame = 0;
+        if (window.scrollY > TOP_REVEAL && !header.contains(document.activeElement)) {
+          setHidden(true);
+        }
+      });
+    };
+
+    const onPageShow = () => {
+      previousY = Math.max(0, window.scrollY || 0);
+      if (previousY <= TOP_REVEAL) {
+        direction = 0;
+        directionDistance = 0;
+        hidePending = false;
+        setHidden(false);
+      }
+    };
+
+    const onMotionChange = (event) => {
+      prefersReducedMotion = event.matches;
+      previousY = Math.max(0, window.scrollY || 0);
+      direction = 0;
+      directionDistance = 0;
+      if (prefersReducedMotion) {
+        hidePending = false;
+        setHidden(false);
+      }
+    };
+
+    const cleanup = () => {
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      if (focusFrame) window.cancelAnimationFrame(focusFrame);
+      scrollFrame = 0;
+      focusFrame = 0;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("pagehide", cleanup);
+      header.removeEventListener("focusout", onFocusOut);
+      if (typeof reducedMotion.removeEventListener === "function") {
+        reducedMotion.removeEventListener("change", onMotionChange);
+      } else {
+        reducedMotion.removeListener?.(onMotionChange);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("pagehide", cleanup, { once: true });
+    header.addEventListener("focusout", onFocusOut);
+    if (typeof reducedMotion.addEventListener === "function") {
+      reducedMotion.addEventListener("change", onMotionChange);
+    } else {
+      reducedMotion.addListener?.(onMotionChange);
+    }
+  };
+
   const init = () => {
+    initHeaderAutoHide();
     initTilt();
     initDigits();
     initIconTransitions();
