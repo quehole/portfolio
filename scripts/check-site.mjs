@@ -658,6 +658,73 @@ if (!homeAudit.includes("beyond-section") ||
   errors.push("Homepage must link into gaming, team experience, and public development activity.");
 }
 
+
+/* Shared navigation, live presence, project case files, and optional Arcade backend. */
+const sharedHeaderPages = [
+  "index.html", "html/about.html", "html/work.html", "html/lab.html",
+  "html/activity.html", "html/contact.html", "html/gaming.html", "html/arcade.html"
+];
+const expectedNavigation = ["home", "about", "work", "lab", "activity", "contact", "gaming", "arcade"];
+for (const file of sharedHeaderPages) {
+  const html = await readText(file);
+  const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/i)?.[0] || "";
+  const links = [...nav.matchAll(/<a\b([^>]*?)data-page=["']([^"']+)["']([^>]*)>/gi)];
+  const actual = links.map(match => match[2]);
+  if (JSON.stringify(actual) !== JSON.stringify(expectedNavigation)) {
+    errors.push(file + ": shared header navigation order or entries differ from the site standard.");
+  }
+  const gamingLink = links.find(match => match[2] === "gaming");
+  if (!gamingLink || !/nav-link-secondary/.test(gamingLink[1] + gamingLink[3])) {
+    errors.push(file + ": Gaming navigation separator hook is missing.");
+  }
+}
+
+const presencePage = await readText("html/activity.html");
+if (!presencePage.includes('id="presence"') ||
+    !presencePage.includes("data-discord-status") ||
+    !presencePage.includes("data-spotify-song") ||
+    !presencePage.includes("data-spotify-artist") ||
+    !presencePage.includes("data-spotify-progress")) {
+  errors.push("Activity must expose Discord and Spotify presence targets used by the shared live connection.");
+}
+if (!(await exists(path.join(root, "css/activity-presence.css")))) {
+  errors.push("Activity presence cards are missing their scoped stylesheet.");
+}
+
+const arcadePageAudit = await readText("html/arcade.html");
+const arcadeScriptAudit = await readText("js/arcade.js");
+if (!arcadePageAudit.includes('id="arcade-global-list"') ||
+    !arcadePageAudit.includes('id="arcade-global-optin"') ||
+    !arcadeScriptAudit.includes("submitGlobalScore(currentGame, currentScore)") ||
+    !arcadeScriptAudit.includes("quefolio-arcade-community-sharing-v1")) {
+  errors.push("Arcade must retain optional score-sharing controls and submit only finished runs after opt-in.");
+}
+for (const requiredFile of [
+  "api/arcade/leaderboard.js",
+  "database/arcade-leaderboard.sql",
+  "docs/arcade-leaderboard.md"
+]) {
+  if (!(await exists(path.join(root, requiredFile)))) errors.push("Arcade leaderboard setup is missing " + requiredFile + ".");
+}
+
+const caseStudyPages = relativeFiles.filter(file => /^projects\/[^/]+\/index\.html$/.test(file));
+for (const file of caseStudyPages) {
+  const html = await readText(file);
+  if (!html.includes("case-study-navigation.css") || !html.includes("case-study-navigation.js")) {
+    errors.push(file + ": project case file is missing shared section navigation.");
+  }
+}
+for (const requiredFile of ["scripts/case-study-navigation.js", "css/case-study-navigation.css"]) {
+  if (!(await exists(path.join(root, requiredFile)))) errors.push("Project section navigation is missing " + requiredFile + ".");
+}
+
+if (!(await exists(path.join(root, "playwright.config.mjs"))) ||
+    !(await exists(path.join(root, "tests/site.spec.mjs"))) ||
+    !(await exists(path.join(root, ".github/workflows/browser-quality.yml"))) ||
+    !(await exists(path.join(root, "scripts/serve-site.mjs"))) {
+  errors.push("Responsive browser QA configuration, runner, or workflow is incomplete.");
+}
+
 if (errors.length) {
   console.error("Site quality checks failed:");
   for (const error of errors) console.error("- " + error);
