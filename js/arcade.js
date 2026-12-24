@@ -247,7 +247,10 @@
     try {
       const publicProfile = readPublicProfile();
       const payload = { game, playerName: optIn.playerName, score };
-      if (publicProfile.isPublic && publicProfile.playerId) payload.playerId = publicProfile.playerId;
+      if (publicProfile.isPublic && publicProfile.playerId && publicProfile.ownerToken) {
+        payload.playerId = publicProfile.playerId;
+        payload.profileToken = publicProfile.ownerToken;
+      }
       const response = await fetch("/api/arcade/leaderboard", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
