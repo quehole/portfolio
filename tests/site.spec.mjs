@@ -330,7 +330,7 @@ test("homepage keeps UTA as the featured project and leads Selected Work with FI
     nodes.map(node => node.dataset.projectId)
   );
   expect(projectOrder).toEqual(["finda", "spotify-activity", "fluxbox"]);
-  await expect(page.locator('.home-selected-work-grid [data-project-id="finda"]')).toHaveClass(/home-project-card-lead/);
+  await expect(page.locator('.home-selected-work-grid > article[data-project-id="finda"]')).toHaveClass(/home-project-card-lead/);
 
   const tokens = await page.evaluate(() => ({
     radius: getComputedStyle(document.documentElement).getPropertyValue("--qf-radius-card").trim(),
