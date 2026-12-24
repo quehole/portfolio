@@ -1366,9 +1366,13 @@ body[data-page="home"] .hero-signature{animation-delay:410ms}
 body > .footer-cta { margin-bottom: clamp(52px, 7vw, 88px); }
 @media (max-width: 640px) { body > .footer-cta { margin-bottom: 52px; } }
 
-/* Arcade shares the quieter secondary treatment used by Gaming. */
-.site-nav .nav-links a[data-page="arcade"] { color: var(--gray-low); }
-.site-nav .nav-links a[data-page="arcade"]:hover, .site-nav .nav-links a[data-page="arcade"][aria-current="page"] { color: var(--text-bright); }
+/* Gaming and Arcade share the same quieter secondary navigation treatment. */
+.site-nav .nav-links a[data-page="arcade"],
+.site-nav .nav-links a[data-page="gaming"] { color: var(--gray-low); }
+.site-nav .nav-links a[data-page="arcade"]:hover,
+.site-nav .nav-links a[data-page="arcade"][aria-current="page"],
+.site-nav .nav-links a[data-page="gaming"]:hover,
+.site-nav .nav-links a[data-page="gaming"][aria-current="page"] { color: var(--text-bright); }
 
 
 /* About: give the existing capability and toolkit groups a consistent editorial rhythm. */
