@@ -31,6 +31,7 @@
     let destroyed = false;
     let panelObserver = null;
     let resizeObserver = null;
+    let syncTakeoverImage = null;
 
     const resetTakeover = () => {
       takeover?.classList.remove("is-visible");
@@ -115,7 +116,7 @@
       takeover.append(takeoverImage);
       document.body.append(takeover);
 
-      const syncTakeoverImage = () => {
+      syncTakeoverImage = () => {
         if (!projectImage.naturalWidth || !takeoverImage || takeoverImage.src) return;
         const sourceStyle = getComputedStyle(projectImage);
         takeoverImage.style.objectFit = sourceStyle.objectFit || "cover";
@@ -173,7 +174,7 @@
       window.removeEventListener("resize", requestUpdate);
       window.removeEventListener("pageshow", requestUpdate);
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      projectImage?.removeEventListener("load", requestUpdate);
+      projectImage?.removeEventListener("load", syncTakeoverImage);
       projectImage?.removeEventListener("error", requestUpdate);
       takeoverImage?.removeEventListener("load", requestUpdate);
       takeoverImage?.removeEventListener("error", requestUpdate);

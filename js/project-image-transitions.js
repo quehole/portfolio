@@ -117,7 +117,7 @@
     });
   };
 
-  if (document.readyState === "loading") {
+  if (document.readyState === "loading" || document.readyState === "interactive") {
     document.addEventListener("DOMContentLoaded", boot, { once: true });
   } else {
     boot();
