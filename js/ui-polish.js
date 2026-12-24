@@ -283,7 +283,6 @@
       const delta = currentY - previousY;
       previousY = currentY;
 
-      if (prefersReducedMotion) return;
       if (currentY <= TOP_REVEAL) {
         direction = 0;
         directionDistance = 0;
@@ -310,12 +309,12 @@
     };
 
     const onScroll = () => {
-      if (prefersReducedMotion || scrollFrame) return;
+      if (scrollFrame) return;
       scrollFrame = window.requestAnimationFrame(updateFromScroll);
     };
 
     const onFocusOut = () => {
-      if (!hidePending || focusFrame || prefersReducedMotion) return;
+      if (!hidePending || focusFrame) return;
       focusFrame = window.requestAnimationFrame(() => {
         focusFrame = 0;
         if (window.scrollY > TOP_REVEAL && !header.contains(document.activeElement)) {
@@ -339,10 +338,6 @@
       previousY = Math.max(0, window.scrollY || 0);
       direction = 0;
       directionDistance = 0;
-      if (prefersReducedMotion) {
-        hidePending = false;
-        setHidden(false);
-      }
     };
 
     const cleanup = () => {

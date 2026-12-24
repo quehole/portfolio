@@ -964,8 +964,12 @@ body.sidebar-open .site-nav.is-scroll-hidden {
   }
 
   .site-nav.is-scroll-hidden {
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
+    opacity: 0 !important;
+    transform: translate3d(0, 0, 0) !important;
+    pointer-events: none !important;
+  }
+
+  body.sidebar-open .site-nav.is-scroll-hidden {
+    transform: translate3d(calc(-1 * var(--control-panel-width)), 0, 0) !important;
   }
 }

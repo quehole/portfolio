@@ -487,7 +487,7 @@ test("shared header auto-hide works on mobile touch-sized layouts", async ({ pag
   await expect(header).not.toHaveClass(/is-scroll-hidden/);
 });
 
-test("shared header remains visible when reduced motion is preferred", async ({ browser }) => {
+test("shared header still auto-hides without animation when reduced motion is preferred", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 1366, height: 900 },
     reducedMotion: "reduce",
@@ -498,6 +498,11 @@ test("shared header remains visible when reduced motion is preferred", async ({ 
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.evaluate(() => window.scrollTo(0, 240));
   const header = page.locator(".site-nav");
+  await expect(header).toHaveClass(/is-scroll-hidden/);
+  await expect(header).toHaveAttribute("inert", "");
+  await expect.poll(() => header.evaluate(element => getComputedStyle(element).opacity)).toBe("0");
+  await expect(header).toHaveCSS("transition-duration", "0s");
+  await page.evaluate(() => window.scrollTo(0, 20));
   await expect(header).not.toHaveClass(/is-scroll-hidden/);
   await expect(header).not.toHaveAttribute("inert");
   await context.close();
