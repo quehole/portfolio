@@ -279,6 +279,10 @@ test("mobile Control Panel opens and exposes its navigation", async ({ page }) =
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#site-sidebar")).toHaveAttribute("aria-hidden", "false");
   await expect(page.locator("#site-sidebar .sidebar-mobile-nav a[data-page=arcade]")).toBeVisible();
+  const mobileNavHeight = await page.locator("#site-sidebar .sidebar-mobile-nav a[data-page=arcade]").evaluate(element =>
+    element.getBoundingClientRect().height
+  );
+  expect(mobileNavHeight).toBeGreaterThanOrEqual(44);
 });
 
 
@@ -350,4 +354,21 @@ test("shared refinement tokens load on project case studies", async ({ page }) =
     getComputedStyle(element).borderTopLeftRadius
   );
   expect(parseFloat(radius)).toBeGreaterThan(0);
+});
+
+
+test("desktop and homepage section navigation retain comfortable hit areas", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const headerLinkHeight = await page.locator('.site-nav .nav-links a[data-page="home"]').evaluate(element =>
+    element.getBoundingClientRect().height
+  );
+  expect(headerLinkHeight).toBeGreaterThanOrEqual(40);
+
+  const sectionLink = page.locator(".home-quick-nav .qf-section-index-links a").first();
+  await expect(sectionLink).toBeVisible();
+  const sectionLinkHeight = await sectionLink.evaluate(element => element.getBoundingClientRect().height);
+  expect(sectionLinkHeight).toBeGreaterThanOrEqual(40);
 });
