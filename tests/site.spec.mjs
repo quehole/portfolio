@@ -72,3 +72,40 @@ test("mobile Control Panel opens and exposes its navigation", async ({ page }) =
   await expect(page.locator("#site-sidebar")).toHaveAttribute("aria-hidden", "false");
   await expect(page.locator("#site-sidebar .sidebar-mobile-nav a[data-page=arcade]")).toBeVisible();
 });
+
+
+test("Arcade keeps a local player profile separate from public score sharing", async ({ page }) => {
+  await page.route("**/api/arcade/leaderboard*", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ configured: true, items: [] })
+  }));
+  await page.goto("/arcade", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#arcade-profile-name")).toHaveText("Guest player");
+  await page.locator("#arcade-global-name").fill("Local Player");
+  await page.locator("#arcade-global-optin button[type=submit]").click();
+  await expect(page.locator("#arcade-profile-name")).toHaveText("Local Player");
+  await expect(page.locator("#arcade-global-consent")).not.toBeChecked();
+  await expect(page.locator("#arcade-global-optin-status")).toContainText("Score sharing is off");
+});
+
+test("Arcade daily streak requires challenge completion and leaderboard periods filter requests", async ({ page }) => {
+  const requestedPeriods = [];
+  await page.route("**/api/arcade/leaderboard*", async route => {
+    requestedPeriods.push(new URL(route.request().url()).searchParams.get("period"));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ configured: true, items: [] })
+    });
+  });
+  await page.goto("/arcade", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#arcade-daily-goal")).not.toBeEmpty();
+  await page.locator("#arcade-daily-play").click();
+  await expect(page.locator("#arcade-profile-runs")).toHaveText("1");
+  await expect(page.locator("#arcade-daily-streak")).toHaveText("0");
+  await page.locator("#arcade-global-period").selectOption("week");
+  await expect.poll(() => requestedPeriods.at(-1)).toBe("week");
+  await page.locator("#arcade-global-period").selectOption("month");
+  await expect.poll(() => requestedPeriods.at(-1)).toBe("month");
+});
