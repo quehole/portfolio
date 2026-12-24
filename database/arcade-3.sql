@@ -42,3 +42,5 @@ alter table public.arcade_players enable row level security;
 -- read the owner token hash or write directly to either table.
 revoke all on table public.arcade_players from anon, authenticated;
 revoke all on table public.arcade_scores from anon, authenticated;
+
+grant all on table public.arcade_players to service_role;
