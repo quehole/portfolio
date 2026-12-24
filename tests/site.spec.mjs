@@ -17,14 +17,40 @@ const routes = [
   { path: "/projects/spotify-activity/", page: "case study" }
 ];
 const widths = [360, 390, 430, 768, 1366, 1920];
+const localOrigin = "http://127.0.0.1:4173";
+
+async function isolateExternalServices(pageOrContext) {
+  await pageOrContext.route("**/*", route => {
+    const url = new URL(route.request().url());
+    return url.origin === localOrigin ? route.continue() : route.abort();
+  });
+  await pageOrContext.addInitScript(() => {
+    class OfflineWebSocket extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      constructor() {
+        super();
+        this.readyState = OfflineWebSocket.CLOSED;
+        queueMicrotask(() => this.dispatchEvent(new Event("error")));
+      }
+      send() {}
+      close() { this.readyState = OfflineWebSocket.CLOSED; }
+    }
+    window.WebSocket = OfflineWebSocket;
+  });
+}
 
 for (const route of routes) {
   test(route.path + " renders without horizontal overflow at target widths", async ({ browser }) => {
     for (const width of widths) {
       const context = await browser.newContext({
         viewport: { width, height: 900 },
-        reducedMotion: "reduce"
+        reducedMotion: "reduce",
+        serviceWorkers: "block"
       });
+      await isolateExternalServices(context);
       const page = await context.newPage();
       const pageErrors = [];
       page.on("pageerror", error => pageErrors.push(error.message));
@@ -53,6 +79,7 @@ for (const route of routes) {
 }
 
 test("shared navigation stays consistent and the Gaming separator hook is present", async ({ page }) => {
+  await isolateExternalServices(page);
   const expected = ["home", "about", "work", "lab", "activity", "contact", "gaming", "arcade"];
   for (const route of routes.filter(item => expected.includes(item.page))) {
     await page.goto(route.path, { waitUntil: "domcontentloaded" });
@@ -63,6 +90,7 @@ test("shared navigation stays consistent and the Gaming separator hook is presen
 });
 
 test("mobile Control Panel opens and exposes its navigation", async ({ page }) => {
+  await isolateExternalServices(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/arcade", { waitUntil: "domcontentloaded" });
   const toggle = page.locator("#sidebar-toggle");
