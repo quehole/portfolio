@@ -1,12 +1,5 @@
-/* Quefolio home motion system. All effects are tied to scroll position. */
-body[data-page="home"].qf-home-motion-ready .hero-editorial .hero-statement {
-  transform: translate3d(0, var(--qf-hero-translate, 0px), 0) scale(var(--qf-hero-scale, 1));
-  transform-origin: left center;
-  backface-visibility: hidden;
-  will-change: transform;
-}
-
-body[data-page="home"] .qf-scroll-panel {
+/* Cinematic homepage transitions, tied to real section and image geometry. */
+body[data-page="home"].qf-home-motion-ready .qf-scroll-panel {
   position: relative;
   isolation: isolate;
 }
@@ -18,13 +11,21 @@ body[data-page="home"] .qf-scroll-panel::before {
   border: 1px solid color-mix(in srgb, var(--line) 76%, transparent);
   border-radius: var(--qf-panel-radius, 28px);
   background: color-mix(in srgb, var(--panel) 64%, transparent);
-  box-shadow: 0 28px 76px rgba(var(--rgb-shadow), var(--qf-panel-shadow, 0));
+  box-shadow: 0 28px 76px rgba(var(--rgb-shadow), .04);
   content: "";
-  opacity: var(--qf-panel-opacity, .28);
+  opacity: .14;
   pointer-events: none;
-  transform: scale(var(--qf-panel-scale, .975));
+  transform: scale(.975);
   transform-origin: center;
-  will-change: transform, opacity;
+  transition:
+    opacity 620ms cubic-bezier(.22, 1, .36, 1),
+    transform 760ms cubic-bezier(.22, 1, .36, 1),
+    border-radius 620ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body[data-page="home"] .qf-scroll-panel.is-in-view::before {
+  opacity: .28;
+  transform: scale(1);
 }
 
 body[data-page="home"] .home-activity-section.qf-scroll-blend {
@@ -44,26 +45,36 @@ body[data-page="home"] .home-activity-section.qf-scroll-blend::before {
     transparent 100%
   );
   content: "";
-  opacity: var(--qf-blend-opacity, .28);
+  opacity: .12;
   pointer-events: none;
+  transition: opacity 700ms cubic-bezier(.22, 1, .36, 1);
 }
 
+body[data-page="home"] .home-activity-section.qf-scroll-blend.is-in-view::before {
+  opacity: .32;
+}
+
+/*
+ * The takeover is a viewport-sized image clipped to the selected card's live
+ * rectangle. Scrolling changes only clip-path and opacity, never layout size.
+ */
 .qf-scroll-takeover {
   position: fixed;
   z-index: 90;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
-  border-radius: 16px;
+  border-radius: 0;
   background: var(--bg);
   box-shadow: 0 30px 100px rgba(var(--rgb-shadow), .28);
+  clip-path: inset(100% 100% 0 0 round 16px);
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
-  will-change: top, left, width, height, border-radius, opacity;
+  will-change: clip-path, opacity;
 }
 
 .qf-scroll-takeover.is-visible {
@@ -74,7 +85,7 @@ body[data-page="home"] .home-activity-section.qf-scroll-blend::before {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
@@ -84,10 +95,6 @@ body[data-page="home"] .home-project-media.qf-takeover-source-active {
 }
 
 @media (max-width: 760px) {
-  body[data-page="home"].qf-home-motion-ready .hero-editorial .hero-statement {
-    will-change: auto;
-  }
-
   body[data-page="home"] .qf-scroll-takeover {
     display: none !important;
   }
@@ -98,7 +105,6 @@ body[data-page="home"] .home-project-media.qf-takeover-source-active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-page="home"].qf-home-motion-ready .hero-editorial .hero-statement,
   body[data-page="home"] .qf-scroll-panel::before,
   body[data-page="home"] .home-activity-section.qf-scroll-blend::before,
   body[data-page="home"] .qf-scroll-takeover {

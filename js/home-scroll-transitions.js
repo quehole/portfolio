@@ -10,45 +10,34 @@
     const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     if (motionPreference?.matches) return () => {};
 
-    const hero = document.querySelector(".hero-editorial");
-    const heroTitle = hero?.querySelector(".hero-statement");
-    const projectMedia = document.querySelector(".home-selected-work .home-project-card-lead .home-project-media");
+    const projectMedia = document.querySelector(
+      ".home-selected-work .home-project-card-lead .home-project-media"
+    );
     const projectImage = projectMedia?.querySelector("img");
-    const panelSections = [...document.querySelectorAll(".home-focus-section, .beyond-section")];
+    const panelSections = [
+      ...document.querySelectorAll(".home-focus-section, .beyond-section")
+    ];
     const activitySection = document.querySelector(".home-activity-section");
 
-    if (!hero && !projectMedia && !panelSections.length && !activitySection) return () => {};
+    if (!projectMedia && !panelSections.length && !activitySection) return () => {};
 
     body.classList.add("qf-home-motion-ready");
     panelSections.forEach(section => section.classList.add("qf-scroll-panel"));
     activitySection?.classList.add("qf-scroll-blend");
 
     let takeover = null;
-    if (projectMedia && projectImage) {
-      takeover = document.createElement("div");
-      takeover.className = "qf-scroll-takeover";
-      takeover.setAttribute("aria-hidden", "true");
-      takeover.setAttribute("role", "presentation");
-
-      const image = document.createElement("img");
-      image.alt = "";
-      image.decoding = "async";
-      image.draggable = false;
-      image.src = projectImage.currentSrc || projectImage.src;
-      takeover.append(image);
-      document.body.append(takeover);
-    }
-
+    let takeoverImage = null;
     let frame = 0;
     let destroyed = false;
+    let panelObserver = null;
+    let resizeObserver = null;
 
     const resetTakeover = () => {
       takeover?.classList.remove("is-visible");
       projectMedia?.classList.remove("qf-takeover-source-active");
       if (takeover) {
         takeover.style.opacity = "0";
-        takeover.style.width = "1px";
-        takeover.style.height = "1px";
+        takeover.style.clipPath = "inset(100% 100% 0 0 round 16px)";
       }
     };
 
@@ -56,63 +45,50 @@
       frame = 0;
       if (destroyed || document.hidden) return;
 
-      const viewportHeight = Math.max(1, window.innerHeight);
+      if (!takeover || !projectMedia || !projectImage?.naturalWidth ||
+          !takeoverImage?.complete || !takeoverImage.naturalWidth) {
+        resetTakeover();
+        return;
+      }
+
       const viewportWidth = Math.max(1, window.innerWidth);
-      const mobile = viewportWidth <= 760;
-
-      if (hero && heroTitle) {
-        const rect = hero.getBoundingClientRect();
-        const progress = clamp((-rect.top) / (viewportHeight * .66), 0, 1);
-        const scale = 1 + progress * (mobile ? .055 : .14);
-        heroTitle.style.setProperty("--qf-hero-scale", scale.toFixed(3));
-        heroTitle.style.setProperty("--qf-hero-translate", (-18 * progress).toFixed(1) + "px");
-      }
-
-      panelSections.forEach((section, index) => {
-        const rect = section.getBoundingClientRect();
-        const start = viewportHeight * .84;
-        const finish = viewportHeight * .22;
-        const progress = clamp((start - rect.top) / (start - finish), 0, 1);
-        section.style.setProperty("--qf-panel-scale", (0.972 + progress * .028).toFixed(3));
-        section.style.setProperty("--qf-panel-opacity", (.19 + progress * .23).toFixed(3));
-        section.style.setProperty("--qf-panel-radius", Math.round((index === 0 ? 30 : 24) - progress * 9) + "px");
-        section.style.setProperty("--qf-panel-shadow", (progress * .075).toFixed(3));
-      });
-
-      if (activitySection) {
-        const rect = activitySection.getBoundingClientRect();
-        const progress = clamp((viewportHeight * .9 - rect.top) / (viewportHeight * .7), 0, 1);
-        activitySection.style.setProperty("--qf-blend-opacity", (.22 + progress * .2).toFixed(3));
-      }
-
-      if (!takeover || !projectMedia || !projectImage || mobile) {
+      const viewportHeight = Math.max(1, window.innerHeight);
+      if (viewportWidth <= 760) {
         resetTakeover();
         return;
       }
 
       const rect = projectMedia.getBoundingClientRect();
-      const expansionDistance = viewportHeight * .76;
-      const releaseDistance = viewportHeight * .2;
-      const progress = clamp((expansionDistance - rect.top) / expansionDistance, 0, 1);
-      const release = clamp((-rect.top) / releaseDistance, 0, 1);
-      const active = rect.top < expansionDistance && rect.top > -releaseDistance && rect.bottom > 0;
+      const expansionStart = viewportHeight * 0.76;
+      const releaseDistance = viewportHeight * 0.2;
+      const active = rect.top < expansionStart &&
+        rect.top > -releaseDistance &&
+        rect.bottom > 0 &&
+        rect.right > 0 &&
+        rect.left < viewportWidth;
 
       if (!active) {
         resetTakeover();
         return;
       }
 
-      const left = rect.left * (1 - progress);
-      const top = rect.top * (1 - progress);
-      const width = rect.width + (viewportWidth - rect.width) * progress;
-      const height = rect.height + (viewportHeight - rect.height) * progress;
-      const radius = Math.max(0, 16 * (1 - progress));
+      const progress = clamp((expansionStart - rect.top) / expansionStart, 0, 1);
+      const release = clamp((-rect.top) / releaseDistance, 0, 1);
+      const remaining = 1 - progress;
 
-      takeover.style.left = left.toFixed(2) + "px";
-      takeover.style.top = top.toFixed(2) + "px";
-      takeover.style.width = width.toFixed(2) + "px";
-      takeover.style.height = height.toFixed(2) + "px";
-      takeover.style.borderRadius = radius.toFixed(2) + "px";
+      const top = clamp(rect.top * remaining, 0, viewportHeight);
+      const right = clamp((viewportWidth - rect.right) * remaining, 0, viewportWidth);
+      const bottom = clamp((viewportHeight - rect.bottom) * remaining, 0, viewportHeight);
+      const left = clamp(rect.left * remaining, 0, viewportWidth);
+      const radius = Math.max(0, 16 * remaining);
+
+      takeover.style.clipPath =
+        "inset(" +
+        top.toFixed(2) + "px " +
+        right.toFixed(2) + "px " +
+        bottom.toFixed(2) + "px " +
+        left.toFixed(2) + "px round " +
+        radius.toFixed(2) + "px)";
       takeover.style.opacity = (1 - release).toFixed(3);
       takeover.classList.add("is-visible");
       projectMedia.classList.add("qf-takeover-source-active");
@@ -123,10 +99,54 @@
       frame = window.requestAnimationFrame(update);
     };
 
+    if (projectMedia && projectImage) {
+      takeover = document.createElement("div");
+      takeover.className = "qf-scroll-takeover";
+      takeover.setAttribute("aria-hidden", "true");
+      takeover.setAttribute("role", "presentation");
+      takeover.inert = true;
+
+      takeoverImage = document.createElement("img");
+      takeoverImage.alt = "";
+      takeoverImage.decoding = "async";
+      takeoverImage.draggable = false;
+      takeoverImage.addEventListener("load", requestUpdate);
+      takeoverImage.addEventListener("error", requestUpdate);
+      takeover.append(takeoverImage);
+      document.body.append(takeover);
+
+      const syncTakeoverImage = () => {
+        if (!projectImage.naturalWidth || !takeoverImage || takeoverImage.src) return;
+        const sourceStyle = getComputedStyle(projectImage);
+        takeoverImage.style.objectFit = sourceStyle.objectFit || "cover";
+        takeoverImage.style.objectPosition = sourceStyle.objectPosition || "center";
+        takeoverImage.src = projectImage.currentSrc || projectImage.src;
+      };
+
+      if (projectImage.complete && projectImage.naturalWidth) syncTakeoverImage();
+      else projectImage.addEventListener("load", syncTakeoverImage, { once: true });
+      projectImage.addEventListener("error", requestUpdate, { once: true });
+    }
+
+    if ("IntersectionObserver" in window) {
+      panelObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+        });
+      }, { rootMargin: "-12% 0px -22% 0px", threshold: 0 });
+
+      panelSections.forEach(section => panelObserver.observe(section));
+      if (activitySection) panelObserver.observe(activitySection);
+    } else {
+      panelSections.forEach(section => section.classList.add("is-in-view"));
+      activitySection?.classList.add("is-in-view");
+    }
+
     const onVisibilityChange = () => {
       if (document.hidden) {
         if (frame) window.cancelAnimationFrame(frame);
         frame = 0;
+        resetTakeover();
       } else {
         requestUpdate();
       }
@@ -137,9 +157,10 @@
     window.addEventListener("pageshow", requestUpdate);
     document.addEventListener("visibilitychange", onVisibilityChange);
 
-    const resizeObserver = "ResizeObserver" in window ? new ResizeObserver(requestUpdate) : null;
-    if (resizeObserver) {
-      resizeObserver.observe(document.querySelector("main") || body);
+    if ("ResizeObserver" in window) {
+      resizeObserver = new ResizeObserver(requestUpdate);
+      const main = document.querySelector("main");
+      if (main) resizeObserver.observe(main);
       if (projectMedia) resizeObserver.observe(projectMedia);
     }
 
@@ -152,17 +173,16 @@
       window.removeEventListener("resize", requestUpdate);
       window.removeEventListener("pageshow", requestUpdate);
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      projectImage?.removeEventListener("load", requestUpdate);
+      projectImage?.removeEventListener("error", requestUpdate);
+      takeoverImage?.removeEventListener("load", requestUpdate);
+      takeoverImage?.removeEventListener("error", requestUpdate);
+      panelObserver?.disconnect();
       resizeObserver?.disconnect();
       takeover?.remove();
       projectMedia?.classList.remove("qf-takeover-source-active");
-      panelSections.forEach(section => {
-        section.classList.remove("qf-scroll-panel");
-        ["--qf-panel-scale", "--qf-panel-opacity", "--qf-panel-radius", "--qf-panel-shadow"].forEach(property => section.style.removeProperty(property));
-      });
-      activitySection?.classList.remove("qf-scroll-blend");
-      activitySection?.style.removeProperty("--qf-blend-opacity");
-      heroTitle?.style.removeProperty("--qf-hero-scale");
-      heroTitle?.style.removeProperty("--qf-hero-translate");
+      panelSections.forEach(section => section.classList.remove("qf-scroll-panel", "is-in-view"));
+      activitySection?.classList.remove("qf-scroll-blend", "is-in-view");
       body.classList.remove("qf-home-motion-ready");
     };
   };

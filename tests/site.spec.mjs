@@ -89,7 +89,7 @@ for (const route of routes) {
   });
 }
 
-test("homepage motion expands the selected project image and respects reduced motion", async ({ browser }) => {
+test("homepage takeover expands through clipping, reverses with scroll, and respects reduced motion", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 1366, height: 900 },
     reducedMotion: "no-preference",
@@ -102,7 +102,8 @@ test("homepage motion expands the selected project image and respects reduced mo
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   await expect(page.locator("body")).toHaveClass(/qf-home-motion-ready/);
-  await expect(page.locator(".qf-scroll-takeover")).toHaveCount(1);
+  const takeover = page.locator(".qf-scroll-takeover");
+  await expect(takeover).toHaveCount(1);
   await expect(page.locator(".home-focus-section")).toHaveClass(/qf-scroll-panel/);
   await expect(page.locator(".beyond-section")).toHaveClass(/qf-scroll-panel/);
   await expect(page.locator(".home-activity-section")).toHaveClass(/qf-scroll-blend/);
@@ -111,23 +112,36 @@ test("homepage motion expands the selected project image and respects reduced mo
     Math.max(0, window.scrollY + element.getBoundingClientRect().top - window.innerHeight * .55)
   );
   await page.evaluate(top => window.scrollTo(0, top), startAt);
-  const takeover = page.locator(".qf-scroll-takeover");
   await expect(takeover).toHaveClass(/is-visible/);
-  const expanded = await takeover.evaluate(element => ({
-    width: element.getBoundingClientRect().width,
-    sourceWidth: document.querySelector(".home-project-card-lead .home-project-media").getBoundingClientRect().width
-  }));
-  expect(expanded.width).toBeGreaterThan(expanded.sourceWidth + 1);
+
+  const readClip = () => takeover.evaluate(element => {
+    const clip = getComputedStyle(element).clipPath;
+    const match = clip.match(/inset\(([^)]*)/);
+    const values = match ? match[1].split(" round")[0].trim().split(/\s+/) : [];
+    return {
+      clip,
+      insets: values.map(value => Number.parseFloat(value)),
+      position: getComputedStyle(element).position,
+      width: element.getBoundingClientRect().width,
+      height: element.getBoundingClientRect().height
+    };
+  });
+
+  const partial = await readClip();
+  expect(partial.position).toBe("fixed");
+  expect(partial.clip).toContain("inset(");
+  expect(partial.insets.some(value => value > 1)).toBeTruthy();
+  expect(partial.width).toBeGreaterThanOrEqual(1365);
+  expect(partial.height).toBeGreaterThanOrEqual(899);
 
   await page.evaluate(() => window.scrollBy(0, window.innerHeight * .55));
-  const fullscreen = await takeover.evaluate(element => ({
-    width: element.getBoundingClientRect().width,
-    height: element.getBoundingClientRect().height,
-    opacity: Number(getComputedStyle(element).opacity)
-  }));
-  expect(fullscreen.width).toBeGreaterThanOrEqual(1365);
-  expect(fullscreen.height).toBeGreaterThanOrEqual(899);
-  expect(fullscreen.opacity).toBeGreaterThan(.9);
+  const fullscreen = await readClip();
+  expect(fullscreen.insets.every(value => value <= 1)).toBeTruthy();
+  expect(await takeover.evaluate(element => Number(getComputedStyle(element).opacity))).toBeGreaterThan(.9);
+
+  await page.evaluate(() => window.scrollBy(0, -window.innerHeight * .55));
+  const reversed = await readClip();
+  expect(reversed.insets.some(value => value > 1)).toBeTruthy();
   expect(pageErrors).toEqual([]);
   await context.close();
 
@@ -144,6 +158,22 @@ test("homepage motion expands the selected project image and respects reduced mo
   await reducedContext.close();
 });
 
+test("homepage takeover stays hidden when its source image fails to load", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.route("**/assets/showcase/finda/finda.png", route =>
+    route.fulfill({ status: 404, contentType: "image/png", body: "" })
+  );
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.locator(".home-project-card-lead").scrollIntoViewIfNeeded();
+  await expect(page.locator(".qf-scroll-takeover")).toHaveCount(1);
+  await expect(page.locator(".qf-scroll-takeover")).toBeHidden();
+  const sourceOpacity = await page.locator(".home-project-card-lead .home-project-media").evaluate(element =>
+    getComputedStyle(element).opacity
+  );
+  expect(sourceOpacity).toBe("1");
+});
+
 test("homepage motion stays lightweight on mobile", async ({ page }) => {
   await isolateExternalServices(page);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -154,16 +184,27 @@ test("homepage motion stays lightweight on mobile", async ({ page }) => {
   await expect(page.locator(".home-focus-section")).toHaveClass(/qf-scroll-panel/);
 });
 
-test("project artwork uses matching shared-element names across navigation", async ({ page }) => {
+test("project artwork uses matching shared-element names across navigation and in the image viewer", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = Document.prototype.startViewTransition;
+    if (typeof original !== "function") return;
+    window.__qfViewTransitionCount = 0;
+    Document.prototype.startViewTransition = function(callback, options) {
+      window.__qfViewTransitionCount += 1;
+      return original.call(this, callback, options);
+    };
+  });
   await isolateExternalServices(page);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const source = page.locator('.home-project-card[data-project-id="finda"] .home-project-media img');
   await expect(source).toBeVisible();
   expect(await source.evaluate(element => getComputedStyle(element).viewTransitionName)).toBe("qf-project-finda");
+
   await page.goto("/projects/finda/", { waitUntil: "domcontentloaded" });
   const destination = page.locator(".case-main[data-project-file=finda] .case-brand-logo");
   await expect(destination).toBeVisible();
   expect(await destination.evaluate(element => getComputedStyle(element).viewTransitionName)).toBe("qf-project-finda");
+
   const galleryImage = page.locator(".qf-case-gallery img").first();
   await galleryImage.scrollIntoViewIfNeeded();
   await expect(galleryImage).toHaveAttribute("loading", "lazy");
@@ -173,8 +214,46 @@ test("project artwork uses matching shared-element names across navigation", asy
   await galleryImage.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("dialog.qf-image-viewer")).toBeVisible();
+
+  const supportsViewTransitions = await page.evaluate(() => typeof document.startViewTransition === "function");
+  if (supportsViewTransitions) {
+    await expect.poll(() => page.evaluate(() => window.__qfViewTransitionCount || 0)).toBeGreaterThan(0);
+  }
+
   await page.locator(".qf-image-viewer-close").click();
   await expect(galleryImage).toBeFocused();
+
+  await page.goBack();
+  await expect(page.locator('.home-project-card[data-project-id="finda"] .home-project-media img')).toBeVisible();
+  await page.goForward();
+  await expect(page.locator(".case-main[data-project-file=finda] .case-brand-logo")).toBeVisible();
+});
+
+test("direct homepage section links remain navigable through browser history", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/#beyond-title", { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveURL(/#beyond-title$/);
+  await expect(page.locator("#beyond-title")).toBeVisible();
+  await page.goto("/#selected-work", { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveURL(/#selected-work$/);
+  await expect(page.locator("#selected-work")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/#beyond-title$/);
+});
+
+test("reduced motion keeps the project image viewer functional without shared animation", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce", serviceWorkers: "block" });
+  await isolateExternalServices(context);
+  const page = await context.newPage();
+  await page.goto("/projects/finda/", { waitUntil: "domcontentloaded" });
+  const galleryImage = page.locator(".qf-case-gallery img").first();
+  await galleryImage.scrollIntoViewIfNeeded();
+  await galleryImage.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("dialog.qf-image-viewer")).toBeVisible();
+  await page.locator(".qf-image-viewer-close").click();
+  await expect(galleryImage).toBeFocused();
+  await context.close();
 });
 
 test("Activity timeline filters live presence separately from GitHub events", async ({ page }) => {

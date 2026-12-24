@@ -234,3 +234,42 @@
     animation-duration: 1ms;
   }
 }
+
+
+/* Cinematic page and image-viewer shared-element refinement. */
+::view-transition-old(root) {
+  animation: qf-page-out 180ms ease both;
+}
+::view-transition-new(root) {
+  animation: qf-page-in 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes qf-page-out {
+  to { opacity: 0; }
+}
+@keyframes qf-page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+::view-transition-group(qf-project-viewer) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+::view-transition-image-pair(qf-project-viewer) {
+  isolation: auto;
+}
+::view-transition-old(qf-project-viewer),
+::view-transition-new(qf-project-viewer) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(qf-project-viewer) {
+    animation-duration: 1ms;
+  }
+}

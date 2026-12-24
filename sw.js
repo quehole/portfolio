@@ -1,7 +1,7 @@
 "use strict";
 
-const STATIC_CACHE = "quefolio-static-v22";
-const RUNTIME_CACHE = "quefolio-runtime-v22";
+const STATIC_CACHE = "quefolio-static-v23";
+const RUNTIME_CACHE = "quefolio-runtime-v23";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -17,15 +17,16 @@ const APP_SHELL = [
   "/css/ui-polish.css",
   "/css/site-overhaul.css",
   "/css/home-editorial.css?v=1",
-  "/css/home-scroll-transitions.css?v=1",
-  "/css/shared-project-transitions.css?v=1",
+  "/css/home-scroll-transitions.css?v=2",
+  "/css/shared-project-transitions.css?v=2",
   "/css/activity-timeline.css?v=1",
   "/css/arcade-seasonal.css?v=1",
   "/css/project.css",
   "/css/site-extras.css",
   "/css/arcade.css",
   "/js/core.js",
-  "/js/home-scroll-transitions.js?v=1",
+  "/js/home-scroll-transitions.js?v=2",
+  "/js/project-image-transitions.js?v=1",
   "/js/activity.js",
   "/js/arcade.js?v=arcade-2",
   "/js/sidebar.js",

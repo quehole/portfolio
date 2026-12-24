@@ -564,11 +564,15 @@ if (!homePage.includes("home-scroll-transitions.css") ||
     !homePage.includes("home-scroll-transitions.js") ||
     !homeMotionStyles.includes(".qf-scroll-takeover") ||
     !homeMotionStyles.includes(".qf-scroll-panel::before") ||
+    !homeMotionStyles.includes("clip-path") ||
     !homeMotionStyles.includes("prefers-reduced-motion") ||
+    !homeMotionScript.includes("clipPath") ||
     !homeMotionScript.includes("requestAnimationFrame") ||
     !homeMotionScript.includes("ResizeObserver") ||
-    !homeMotionScript.includes("prefers-reduced-motion")) {
-  errors.push("Homepage scroll transitions must include the fullscreen image takeover, expanding panels, scroll-linked motion, and reduced-motion support.");
+    !homeMotionScript.includes("IntersectionObserver") ||
+    !homeMotionScript.includes("prefers-reduced-motion") ||
+    /will-change:\s*top\s*,\s*left\s*,\s*width\s*,\s*height/i.test(homeMotionStyles)) {
+  errors.push("Homepage scroll transitions must use a reversible clipped fullscreen takeover, observer-based section reveals, and reduced-motion support without per-frame layout animation.");
 }
 
 const polishStyles = await readText("css/ui-polish.css");
@@ -787,22 +791,29 @@ if (!activityTimelinePage.includes("activity-timeline-controls") ||
   errors.push("Activity must combine current presence and public GitHub events in an accessible filterable timeline.");
 }
 const sharedTransitionStyles = await readText("css/shared-project-transitions.css");
+const projectImageTransitions = await readText("js/project-image-transitions.js");
 if (!homePage.includes("shared-project-transitions.css") ||
     !sharedTransitionStyles.includes("@view-transition") ||
     !sharedTransitionStyles.includes("qf-project-finda") ||
-    !sharedTransitionStyles.includes("qf-project-uta")) {
-  errors.push("Homepage and case-study pages must include native shared-element project transitions.");
+    !sharedTransitionStyles.includes("qf-project-uta") ||
+    !sharedTransitionStyles.includes("qf-project-viewer") ||
+    !projectImageTransitions.includes("document.startViewTransition") ||
+    !projectImageTransitions.includes("prefers-reduced-motion") ||
+    !projectImageTransitions.includes("qf-project-viewer")) {
+  errors.push("Project artwork must support native page transitions and reduced-motion-aware shared image-viewer transitions.");
 }
 for (const projectId of ["finda", "fluxbox", "spotify-activity", "uta"]) {
   const page = await readText("projects/" + projectId + "/index.html");
   if (!page.includes("shared-project-transitions.css") ||
+      !page.includes("project-image-transitions.js") ||
       !page.includes("qf-case-hero-artwork") ||
       !page.includes('alt="')) {
-    errors.push("Project case study " + projectId + " is missing shared-artwork presentation or accessible text.");
+    errors.push("Project case study " + projectId + " is missing shared-artwork transitions or accessible text.");
   }
 }
 for (const requiredFile of [
   "css/shared-project-transitions.css",
+  "js/project-image-transitions.js",
   "css/activity-timeline.css",
   "css/arcade-seasonal.css",
   "database/arcade-3.sql",
