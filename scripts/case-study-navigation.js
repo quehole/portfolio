@@ -4,7 +4,7 @@
   const main = document.querySelector(".case-main[data-project-file]");
   if (!main) return;
 
-  const headings = [...main.querySelectorAll(".case-block h2, .case-showcase h2")]
+  const headings = [...main.querySelectorAll(".case-block h2, .case-showcase h2, .qf-case-gallery h2")]
     .filter((heading) => !/^(related projects|related pages)$/i.test(heading.textContent.trim()));
 
   if (headings.length < 2) return;
