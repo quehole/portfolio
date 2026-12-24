@@ -1,0 +1,58 @@
+.case-section-nav {
+  position: relative;
+  z-index: 2;
+  margin: clamp(18px, 2.8vw, 30px) 0 clamp(28px, 4vw, 44px);
+  border-block: 1px solid var(--line);
+}
+.case-section-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 28px);
+  min-width: 0;
+  overflow-x: auto;
+  padding: 13px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.case-section-nav a {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 4px 0;
+  color: var(--muted);
+  font: 500 10px/1.4 "DM Mono", monospace;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+.case-section-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent, #FF6B5B);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+.case-section-nav a:hover,
+.case-section-nav a[aria-current="location"] {
+  color: var(--text-strong, var(--text));
+}
+.case-section-nav a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+.case-main .case-block h2,
+.case-main .case-showcase h2 {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 620px) {
+  .case-section-nav { margin-block: 16px 26px; }
+  .case-section-nav-links { gap: 18px; padding-block: 11px; }
+  .case-section-nav a { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-section-nav a,
+  .case-section-nav a::after { transition: none; }
+}
