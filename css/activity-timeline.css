@@ -33,6 +33,7 @@ body[data-page="activity"] .activity-timeline-item {
   padding: 19px 0;
   border-bottom: 1px solid var(--line);
 }
+body[data-page="activity"] .activity-timeline-item[hidden] { display: none !important; }
 body[data-page="activity"] .activity-timeline-time,
 body[data-page="activity"] .activity-timeline-kind {
   color: var(--dim);
