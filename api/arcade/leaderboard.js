@@ -100,8 +100,12 @@ module.exports = async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const rawGame = typeof req.query?.game === "string" ? req.query.game : "";
+      const period = typeof req.query?.period === "string" ? req.query.period : "all";
       if (rawGame && !Object.prototype.hasOwnProperty.call(GAME_LIMITS, rawGame)) {
         return send(res, 400, { error: "Unknown game." });
+      }
+      if (!["all", "week", "month"].includes(period)) {
+        return send(res, 400, { error: "Unknown leaderboard period." });
       }
       const query = new URLSearchParams({
         select: "game,player_name,score,created_at",
@@ -109,8 +113,12 @@ module.exports = async function handler(req, res) {
         limit: "20"
       });
       if (rawGame) query.set("game", "eq." + rawGame);
+      if (period !== "all") {
+        const days = period === "week" ? 7 : 30;
+        query.set("created_at", "gte." + new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString());
+      }
       const items = await supabaseRequest(config, "arcade_scores?" + query.toString());
-      return send(res, 200, { configured: true, items: Array.isArray(items) ? items : [] });
+      return send(res, 200, { configured: true, period, items: Array.isArray(items) ? items : [] });
     }
 
     if (!allowSubmission(req)) {

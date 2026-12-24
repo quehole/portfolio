@@ -462,3 +462,148 @@
 .arcade-global button:focus-visible,.arcade-global input:focus-visible,.arcade-global select:focus-visible{outline:2px solid var(--arcade-accent);outline-offset:3px}
 @media(max-width:760px){.arcade-global-heading{align-items:flex-start;flex-direction:column}.arcade-global-layout{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.arcade-global *{transition:none!important}}
+
+
+/* Arcade 2.0: daily challenge progress, local player profile and board filters. */
+.arcade-daily-pick {
+  align-items: flex-end;
+}
+.arcade-daily-copy {
+  min-width: 0;
+  width: min(100%, 640px);
+}
+.arcade-daily-copy h2 {
+  margin: 7px 0 3px;
+}
+.arcade-daily-goal {
+  margin: 12px 0 14px !important;
+  color: var(--arcade-text, var(--text)) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+}
+.arcade-daily-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 7px;
+  color: var(--arcade-muted, var(--muted));
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .07em;
+}
+.arcade-daily-progress-meta strong {
+  color: var(--arcade-text, var(--text));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.arcade-daily-progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(244, 237, 224, .12);
+}
+.arcade-daily-progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--arcade-accent, #FF6B5B);
+  transition: width 220ms ease;
+}
+.arcade-daily-status {
+  min-height: 16px;
+  margin: 8px 0 0 !important;
+  color: var(--arcade-muted, var(--muted));
+  font-size: 10px !important;
+}
+.arcade-daily-pick > button {
+  flex: 0 0 auto;
+}
+.arcade-player-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--arcade-line);
+  border-radius: 12px;
+  background: linear-gradient(105deg, rgba(255, 107, 91, .075), rgba(244, 237, 224, .018));
+}
+.arcade-player-profile-main {
+  min-width: 0;
+}
+.arcade-player-profile-main h3 {
+  margin: 7px 0 3px;
+  color: var(--arcade-text, var(--text));
+  font-size: 20px;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.arcade-player-profile-main p {
+  margin: 0;
+  color: var(--arcade-muted, var(--muted));
+  font-size: 10px;
+  line-height: 1.6;
+}
+.arcade-player-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(68px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.arcade-player-profile-stats div {
+  min-width: 0;
+  padding-left: 13px;
+  border-left: 1px solid var(--arcade-line);
+}
+.arcade-player-profile-stats dt {
+  color: var(--arcade-muted, var(--muted));
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .06em;
+}
+.arcade-player-profile-stats dd {
+  margin: 6px 0 0;
+  color: var(--arcade-text, var(--text));
+  font: 17px "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+.arcade-global-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 700px) {
+  .arcade-daily-pick {
+    align-items: stretch;
+  }
+  .arcade-daily-pick > button {
+    width: 100%;
+  }
+  .arcade-player-profile {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .arcade-player-profile-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .arcade-player-profile-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .arcade-player-profile-stats div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .arcade-global-filters {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-daily-progress-track span {
+    transition: none;
+  }
+}

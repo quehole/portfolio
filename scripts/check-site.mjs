@@ -695,9 +695,19 @@ const arcadePageAudit = await readText("html/arcade.html");
 const arcadeScriptAudit = await readText("js/arcade.js");
 if (!arcadePageAudit.includes('id="arcade-global-list"') ||
     !arcadePageAudit.includes('id="arcade-global-optin"') ||
+    !arcadePageAudit.includes('id="arcade-global-period"') ||
+    !arcadePageAudit.includes('id="arcade-profile-runs"') ||
+    !arcadePageAudit.includes('id="arcade-daily-progress-track"') ||
     !arcadeScriptAudit.includes("submitGlobalScore(currentGame, currentScore)") ||
-    !arcadeScriptAudit.includes("quefolio-arcade-community-sharing-v1")) {
-  errors.push("Arcade must retain optional score-sharing controls and submit only finished runs after opt-in.");
+    !arcadeScriptAudit.includes("quefolio-arcade-community-sharing-v1") ||
+    !arcadeScriptAudit.includes("completeDailyChallenge") ||
+    !arcadeScriptAudit.includes("recordResult(currentGame, outcome, currentScore)")) {
+  errors.push("Arcade 2.0 must retain opt-in sharing, player stats, completion-based daily challenges, and leaderboard filters.");
+}
+const arcadeApiAudit = await readText("api/arcade/leaderboard.js");
+if (!arcadeApiAudit.includes('["all", "week", "month"]') ||
+    !arcadeApiAudit.includes('query.set("created_at"')) {
+  errors.push("Arcade leaderboard must validate and apply all-time, 7-day, and 30-day date filters in the database query.");
 }
 for (const requiredFile of [
   "api/arcade/leaderboard.js",
