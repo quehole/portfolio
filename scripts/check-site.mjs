@@ -718,7 +718,7 @@ if (!arcadePageAudit.includes('id="arcade-global-list"') ||
   errors.push("Arcade 2.0 must retain opt-in sharing, player stats, completion-based daily challenges, and leaderboard filters.");
 }
 const arcadeApiAudit = await readText("api/arcade/leaderboard.js");
-if (!arcadeApiAudit.includes('["all", "week", "month"]') ||
+if (!arcadeApiAudit.includes('["all", "week", "month", "season"]') ||
     !arcadeApiAudit.includes('query.set("created_at"')) {
   errors.push("Arcade leaderboard must validate and apply all-time, 7-day, and 30-day date filters in the database query.");
 }
@@ -728,6 +728,56 @@ for (const requiredFile of [
   "docs/arcade-leaderboard.md"
 ]) {
   if (!(await exists(path.join(root, requiredFile)))) errors.push("Arcade leaderboard setup is missing " + requiredFile + ".");
+}
+
+const experience3Page = await readText("html/arcade.html");
+const experience3Script = await readText("js/arcade.js");
+const profileApiAudit = await readText("api/arcade/profile.js");
+const profileSqlAudit = await readText("database/arcade-3.sql");
+const profileLeaderboardAudit = await readText("api/arcade/leaderboard.js");
+if (!experience3Page.includes('id="arcade-profile-public-optin"') ||
+    !experience3Page.includes('id="arcade-public-profile-view"') ||
+    !experience3Page.includes('<option value="season">Current season</option>') ||
+    !experience3Script.includes("quefolio-arcade-public-profile-v1") ||
+    !experience3Script.includes("profileToken") ||
+    !profileApiAudit.includes("owner_token_hash") ||
+    !profileSqlAudit.includes("create table if not exists public.arcade_players") ||
+    !profileLeaderboardAudit.includes('"season"')) {
+  errors.push("Arcade 3.0 must keep public player profiles opt-in, ownership-protected, migration-backed, and season-filtered.");
+}
+const activityTimelinePage = await readText("html/activity.html");
+const activityTimelineScript = await readText("js/activity.js");
+const activityTimelineStyles = await readText("css/activity-timeline.css");
+if (!activityTimelinePage.includes("activity-timeline-controls") ||
+    !activityTimelinePage.includes("activity-timeline.css") ||
+    !activityTimelineScript.includes("renderActivityTimeline") ||
+    !activityTimelineScript.includes("data-activity-filter") ||
+    !activityTimelineStyles.includes(".activity-timeline-item")) {
+  errors.push("Activity must combine current presence and public GitHub events in an accessible filterable timeline.");
+}
+const sharedTransitionStyles = await readText("css/shared-project-transitions.css");
+if (!homePage.includes("shared-project-transitions.css") ||
+    !sharedTransitionStyles.includes("@view-transition") ||
+    !sharedTransitionStyles.includes("qf-project-finda") ||
+    !sharedTransitionStyles.includes("qf-project-uta")) {
+  errors.push("Homepage and case-study pages must include native shared-element project transitions.");
+}
+for (const projectId of ["finda", "fluxbox", "spotify-activity", "uta"]) {
+  const page = await readText("projects/" + projectId + "/index.html");
+  if (!page.includes("shared-project-transitions.css") ||
+      !page.includes("qf-case-hero-artwork") ||
+      !page.includes('alt="')) {
+    errors.push("Project case study " + projectId + " is missing shared-artwork presentation or accessible text.");
+  }
+}
+for (const requiredFile of [
+  "css/shared-project-transitions.css",
+  "css/activity-timeline.css",
+  "css/arcade-seasonal.css",
+  "database/arcade-3.sql",
+  "api/arcade/profile.js"
+]) {
+  if (!(await exists(path.join(root, requiredFile)))) errors.push("Experience 3.0 is missing " + requiredFile + ".");
 }
 
 const caseStudyPages = relativeFiles.filter(file => /^projects\/[^/]+\/index\.html$/.test(file));
