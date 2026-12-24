@@ -10,6 +10,7 @@ const GAME_LIMITS = Object.freeze({
 const rateWindows = new Map();
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_LIMIT = 20;
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function send(res, status, payload) {
   res.statusCode = status;
@@ -104,21 +105,36 @@ module.exports = async function handler(req, res) {
       if (rawGame && !Object.prototype.hasOwnProperty.call(GAME_LIMITS, rawGame)) {
         return send(res, 400, { error: "Unknown game." });
       }
-      if (!["all", "week", "month"].includes(period)) {
+      if (!["all", "week", "month", "season"].includes(period)) {
         return send(res, 400, { error: "Unknown leaderboard period." });
       }
       const query = new URLSearchParams({
-        select: "game,player_name,score,created_at",
+        select: "game,player_name,score,created_at,player_id",
         order: "score.desc,created_at.asc",
         limit: "20"
       });
       if (rawGame) query.set("game", "eq." + rawGame);
-      if (period !== "all") {
+      let season = null;
+      if (period === "week" || period === "month") {
         const days = period === "week" ? 7 : 30;
         query.set("created_at", "gte." + new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString());
+      } else if (period === "season") {
+        const now = new Date();
+        const quarter = Math.floor(now.getUTCMonth() / 3);
+        const startsAt = new Date(Date.UTC(now.getUTCFullYear(), quarter * 3, 1));
+        query.set("created_at", "gte." + startsAt.toISOString());
+        season = { label: now.getUTCFullYear() + " · Q" + (quarter + 1), startsAt: startsAt.toISOString() };
       }
-      const items = await supabaseRequest(config, "arcade_scores?" + query.toString());
-      return send(res, 200, { configured: true, period, items: Array.isArray(items) ? items : [] });
+
+      let items;
+      try {
+        items = await supabaseRequest(config, "arcade_scores?" + query.toString());
+      } catch (error) {
+        if (error?.status !== 400 && error?.status !== 404) throw error;
+        query.set("select", "game,player_name,score,created_at");
+        items = await supabaseRequest(config, "arcade_scores?" + query.toString());
+      }
+      return send(res, 200, { configured: true, period, season, items: Array.isArray(items) ? items : [] });
     }
 
     if (!allowSubmission(req)) {
@@ -127,6 +143,7 @@ module.exports = async function handler(req, res) {
     const body = parseBody(req);
     const game = String(body?.game || "");
     const playerName = validPlayerName(body?.playerName);
+    const playerId = typeof body?.playerId === "string" && UUID_PATTERN.test(body.playerId) ? body.playerId : "";
     const score = Number(body?.score);
     if (!Object.prototype.hasOwnProperty.call(GAME_LIMITS, game)) {
       return send(res, 400, { error: "Unknown game." });
@@ -137,11 +154,32 @@ module.exports = async function handler(req, res) {
     if (!Number.isSafeInteger(score) || score < 1 || score > GAME_LIMITS[game]) {
       return send(res, 400, { error: "The score is outside the allowed range for this game." });
     }
+    if (body?.playerId && !playerId) {
+      return send(res, 400, { error: "The player profile ID is invalid." });
+    }
+    if (playerId) {
+      try {
+        const profiles = await supabaseRequest(
+          config,
+          "arcade_players?player_id=eq." + encodeURIComponent(playerId) + "&is_public=eq.true&select=player_id"
+        );
+        if (!Array.isArray(profiles) || !profiles.length) {
+          return send(res, 409, { error: "Publish your player profile before linking scores to it." });
+        }
+      } catch (error) {
+        if (error?.status === 400 || error?.status === 404) {
+          return send(res, 428, { error: "Run database/arcade-3.sql in Supabase before linking public player profiles." });
+        }
+        throw error;
+      }
+    }
 
+    const scoreRow = { game, player_name: playerName, score };
+    if (playerId) scoreRow.player_id = playerId;
     const rows = await supabaseRequest(config, "arcade_scores", {
       method: "POST",
       headers: { Prefer: "return=representation" },
-      body: JSON.stringify([{ game, player_name: playerName, score }])
+      body: JSON.stringify([scoreRow])
     });
     return send(res, 201, { configured: true, item: Array.isArray(rows) ? rows[0] : null });
   } catch {
