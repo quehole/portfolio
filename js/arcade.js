@@ -16,9 +16,21 @@
   const dailyDateElement = document.getElementById("arcade-daily-date");
   const dailyStreakElement = document.getElementById("arcade-daily-streak");
   const dailyPlayButton = document.getElementById("arcade-daily-play");
+  const dailyGoalElement = document.getElementById("arcade-daily-goal");
+  const dailyProgressLabelElement = document.getElementById("arcade-daily-progress-label");
+  const dailyProgressTrack = document.getElementById("arcade-daily-progress-track");
+  const dailyProgressBar = document.getElementById("arcade-daily-progress-bar");
+  const dailyStatusElement = document.getElementById("arcade-daily-status");
+  const profileNameElement = document.getElementById("arcade-profile-name");
+  const profileSummaryElement = document.getElementById("arcade-profile-summary");
+  const profileRunsElement = document.getElementById("arcade-profile-runs");
+  const profileWinsElement = document.getElementById("arcade-profile-wins");
+  const profileAverageElement = document.getElementById("arcade-profile-average");
+  const profileStreakElement = document.getElementById("arcade-profile-streak");
   const globalLeaderboard = document.getElementById("arcade-global-list");
   const globalLeaderboardStatus = document.getElementById("arcade-global-status");
   const globalGameFilter = document.getElementById("arcade-global-game");
+  const globalPeriodFilter = document.getElementById("arcade-global-period");
   const globalOptInForm = document.getElementById("arcade-global-optin");
   const globalPlayerName = document.getElementById("arcade-global-name");
   const globalConsent = document.getElementById("arcade-global-consent");
@@ -35,17 +47,28 @@
     invaders: "Space Invaders"
   };
   const statsKey = "quefolio-arcade-stats-v1";
+  const countValue = value => Math.max(0, Math.floor(Number(value) || 0));
+  const gameIds = Object.keys(gameNames);
   const readStats = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(statsKey) || "{}");
+      const gamePlays = Object.fromEntries(gameIds.map(id => [id, countValue(saved.gamePlays?.[id])]));
       return {
-        plays: Math.max(0, Math.floor(Number(saved.plays) || 0)),
+        plays: countValue(saved.plays),
         games: Array.isArray(saved.games) ? [...new Set(saved.games.filter(id => Object.prototype.hasOwnProperty.call(gameNames, id)))] : [],
-        dailyDate: typeof saved.dailyDate === "string" ? saved.dailyDate : "",
-        dailyStreak: Math.max(0, Math.floor(Number(saved.dailyStreak) || 0))
+        challengeDate: typeof saved.challengeDate === "string" ? saved.challengeDate : "",
+        challengeStreak: countValue(saved.challengeStreak),
+        challengesCompleted: countValue(saved.challengesCompleted),
+        completedRuns: countValue(saved.completedRuns),
+        wins: countValue(saved.wins),
+        losses: countValue(saved.losses),
+        draws: countValue(saved.draws),
+        totalScore: countValue(saved.totalScore),
+        lastPlayed: typeof saved.lastPlayed === "string" ? saved.lastPlayed : "",
+        gamePlays
       };
     } catch {
-      return { plays: 0, games: [], dailyDate: "", dailyStreak: 0 };
+      return { plays: 0, games: [], challengeDate: "", challengeStreak: 0, challengesCompleted: 0, completedRuns: 0, wins: 0, losses: 0, draws: 0, totalScore: 0, lastPlayed: "", gamePlays: Object.fromEntries(gameIds.map(id => [id, 0])) };
     }
   };
   const writeStats = stats => {
@@ -58,22 +81,35 @@
   yesterday.setDate(yesterday.getDate() - 1);
   const yesterdayKey = dateKey(yesterday);
   const dayNumber = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
-  const gameIds = Object.keys(gameNames);
   const dailyGame = gameIds[dayNumber % gameIds.length];
-
-  const recordRun = (id, isDaily = false) => {
+  const dailyChallenges = {
+    snake: { target: 50, description: "Collect 5 pieces of food", scoreBased: true },
+    "2048": { target: 256, description: "Earn 256 merge points", scoreBased: true },
+    minesweeper: { target: 1, description: "Clear the minefield", scoreBased: false },
+    flappy: { target: 5, description: "Pass 5 pipes", scoreBased: true },
+    tictactoe: { target: 1, description: "Win a match", scoreBased: false },
+    invaders: { target: 1, description: "Clear the formation", scoreBased: false }
+  };
+  const dailyChallenge = dailyChallenges[dailyGame];
+  const recordRun = id => {
     const stats = readStats();
     stats.plays += 1;
+    stats.gamePlays[id] = countValue(stats.gamePlays[id]) + 1;
+    stats.lastPlayed = todayKey;
     if (!stats.games.includes(id)) stats.games.push(id);
-    if (isDaily && stats.dailyDate !== todayKey) {
-      stats.dailyStreak = stats.dailyDate === yesterdayKey ? stats.dailyStreak + 1 : 1;
-      stats.dailyDate = todayKey;
-    }
     writeStats(stats);
   };
-
+  const recordResult = (id, outcome, score) => {
+    const stats = readStats();
+    stats.completedRuns += 1;
+    stats.totalScore += countValue(score);
+    if (outcome === "win") stats.wins += 1;
+    else if (outcome === "draw") stats.draws += 1;
+    else stats.losses += 1;
+    writeStats(stats);
+  };
   if (dailyGameElement) dailyGameElement.textContent = gameNames[dailyGame];
-  if (dailyDateElement) dailyDateElement.textContent = today.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) + " · a different game is featured each day.";
+  if (dailyDateElement) dailyDateElement.textContent = today.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) + " · one challenge, refreshed each day.";
 
   const storageKey = id => "quefolio-arcade-best-" + id;
   const readBest = id => {
@@ -92,9 +128,7 @@
   const readGlobalOptIn = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(globalOptInKey) || "null");
-      return saved && saved.enabled === true && typeof saved.playerName === "string"
-        ? { enabled: true, playerName: saved.playerName.slice(0, 18) }
-        : { enabled: false, playerName: "" };
+      return { enabled: Boolean(saved && saved.enabled === true), playerName: saved && typeof saved.playerName === "string" ? saved.playerName.slice(0, 18) : "" };
     } catch {
       return { enabled: false, playerName: "" };
     }
@@ -118,7 +152,7 @@
       row.className = "arcade-global-row";
       const rank = document.createElement("span");
       rank.className = "arcade-global-rank";
-      rank.textContent = String(index + 1).padStart(2, "0");
+      rank.textContent = String(index + 1);
       const player = document.createElement("strong");
       player.textContent = String(item.player_name || "Player");
       const score = document.createElement("b");
@@ -134,7 +168,9 @@
     globalLeaderboardStatus.textContent = "Loading community scores…";
     try {
       const game = globalGameFilter?.value || "snake";
-      const response = await fetch("/api/arcade/leaderboard?game=" + encodeURIComponent(game), {
+      const period = globalPeriodFilter?.value || "all";
+      const params = new URLSearchParams({ game, period });
+      const response = await fetch("/api/arcade/leaderboard?" + params.toString(), {
         headers: { Accept: "application/json" }
       });
       const data = await response.json();
@@ -142,7 +178,8 @@
         throw new Error(data.error || "The community leaderboard is unavailable.");
       }
       renderGlobalLeaderboard(Array.isArray(data.items) ? data.items : []);
-      globalLeaderboardStatus.textContent = "Community scores for " + (gameNames[game] || game) + ".";
+      const periodLabels = { all: "all time", week: "the last 7 days", month: "the last 30 days" };
+      globalLeaderboardStatus.textContent = (gameNames[game] || game) + " scores from " + (periodLabels[period] || "all time") + ".";
     } catch (error) {
       globalLeaderboard.replaceChildren();
       globalLeaderboardStatus.textContent = error.message || "The community leaderboard is unavailable.";
@@ -174,21 +211,25 @@
     event.preventDefault();
     const enabled = Boolean(globalConsent?.checked);
     const playerName = String(globalPlayerName?.value || "").normalize("NFC").trim();
-    if (enabled && (!playerName || [...playerName].length > 18 || !/^[\\p{L}\\p{N} _.-]+$/u.test(playerName))) {
-      if (globalOptInStatus) globalOptInStatus.textContent = "Enter a name with up to 18 letters, numbers, spaces, dots, underscores or hyphens.";
+    const validName = !playerName || ([...playerName].length <= 18 && /^[\\p{L}\\p{N} _.-]+$/u.test(playerName));
+    if (!validName || (enabled && !playerName)) {
+      if (globalOptInStatus) globalOptInStatus.textContent = "Enter a name with up to 18 letters, numbers, spaces, dots, underscores or hyphens. A name is required to share scores.";
       globalPlayerName?.focus();
       return;
     }
     try {
-      if (enabled) localStorage.setItem(globalOptInKey, JSON.stringify({ enabled: true, playerName }));
-      else localStorage.removeItem(globalOptInKey);
-      if (globalOptInStatus) globalOptInStatus.textContent = enabled ? "Score sharing is enabled. Only finished runs will be submitted." : "Score sharing is off.";
+      localStorage.setItem(globalOptInKey, JSON.stringify({ enabled, playerName }));
+      if (globalOptInStatus) globalOptInStatus.textContent = enabled
+        ? "Score sharing is enabled. Only finished runs will be submitted."
+        : "Score sharing is off. Your player name stays on this device.";
+      renderBest();
     } catch {
       if (globalOptInStatus) globalOptInStatus.textContent = "This browser could not save your participation settings.";
     }
   });
 
   globalGameFilter?.addEventListener("change", loadGlobalLeaderboard);
+  globalPeriodFilter?.addEventListener("change", loadGlobalLeaderboard);
 
   let currentGame = "snake";
   let currentScore = 0;
@@ -196,17 +237,44 @@
   let intervalId = 0;
   let animationId = 0;
   let isOver = false;
+  let activeDailyRun = false;
 
   const announce = message => {
     if (feedback) feedback.textContent = message;
   };
-  const bestTotal = () => Math.max(0, ...Object.keys(gameNames).map(readBest));
+  const bestTotal = () => Math.max(0, ...gameIds.map(readBest));
+  const renderDailyChallenge = () => {
+    const stats = readStats();
+    const complete = stats.challengeDate === todayKey;
+    const active = activeDailyRun && currentGame === dailyGame;
+    const progress = complete ? dailyChallenge.target : active && dailyChallenge.scoreBased ? Math.min(dailyChallenge.target, currentScore) : 0;
+    const percent = Math.round((progress / dailyChallenge.target) * 100);
+    if (dailyGoalElement) dailyGoalElement.textContent = dailyChallenge.description;
+    if (dailyProgressLabelElement) dailyProgressLabelElement.textContent = complete ? "COMPLETE" : progress.toLocaleString() + " / " + dailyChallenge.target.toLocaleString();
+    if (dailyProgressTrack) {
+      dailyProgressTrack.setAttribute("aria-valuemax", String(dailyChallenge.target));
+      dailyProgressTrack.setAttribute("aria-valuenow", String(progress));
+      dailyProgressTrack.setAttribute("aria-valuetext", complete ? "Challenge complete" : progress + " of " + dailyChallenge.target);
+    }
+    if (dailyProgressBar) dailyProgressBar.style.width = percent + "%";
+    if (dailyStatusElement) dailyStatusElement.textContent = complete
+      ? "Completed today. Your challenge streak is " + stats.challengeStreak + " days."
+      : active ? "Progress is tracked while you play today's game." : "Start today's game to begin the challenge.";
+    if (dailyStreakElement) dailyStreakElement.textContent = String(stats.challengeStreak);
+  };
   const renderBest = () => {
+    const stats = readStats();
+    const profile = readGlobalOptIn();
+    const bestGames = gameIds.filter(id => readBest(id) > 0).length;
     personalBestElement.textContent = String(readBest(currentGame));
     bestOverallElement.textContent = String(bestTotal());
-
-    const stats = readStats();
-    if (dailyStreakElement) dailyStreakElement.textContent = String(stats.dailyStreak);
+    if (profileNameElement) profileNameElement.textContent = profile.playerName || "Guest player";
+    if (profileSummaryElement) profileSummaryElement.textContent = stats.games.length + " of " + gameIds.length + " games explored · " + (profile.enabled ? "Community score sharing is enabled." : "Player profile stays on this device.");
+    if (profileRunsElement) profileRunsElement.textContent = String(stats.plays);
+    if (profileWinsElement) profileWinsElement.textContent = String(stats.wins);
+    if (profileAverageElement) profileAverageElement.textContent = String(stats.completedRuns ? Math.round(stats.totalScore / stats.completedRuns) : 0);
+    if (profileStreakElement) profileStreakElement.textContent = String(stats.challengeStreak);
+    if (dailyStreakElement) dailyStreakElement.textContent = String(stats.challengeStreak);
 
     if (recordsElement) {
       recordsElement.replaceChildren();
@@ -226,8 +294,11 @@
       const achievements = [
         { title: "First run", detail: stats.plays ? "You have started a game." : "Start any game to unlock this.", unlocked: stats.plays > 0 },
         { title: "Full collection", detail: stats.games.length + " of " + gameIds.length + " games played.", unlocked: stats.games.length === gameIds.length },
-        { title: "Personal best", detail: bestTotal() ? "A record score has been saved." : "Set a score to unlock this.", unlocked: bestTotal() > 0 },
-        { title: "Daily regular", detail: stats.dailyStreak + " consecutive daily picks.", unlocked: stats.dailyStreak >= 3 }
+        { title: "First victory", detail: stats.wins + " completed wins.", unlocked: stats.wins > 0 },
+        { title: "Arcade regular", detail: stats.plays + " of 10 game runs.", unlocked: stats.plays >= 10 },
+        { title: "Daily challenger", detail: stats.challengesCompleted + " of 3 daily challenges completed.", unlocked: stats.challengesCompleted >= 3 },
+        { title: "Daily regular", detail: stats.challengeStreak + " consecutive completed daily challenges.", unlocked: stats.challengeStreak >= 3 },
+        { title: "Record setter", detail: bestGames + " of 3 games with a personal best.", unlocked: bestGames >= 3 }
       ];
       achievementsElement.replaceChildren();
       achievements.forEach(item => {
@@ -245,12 +316,25 @@
         achievementsElement.append(row);
       });
     }
+    renderDailyChallenge();
+  };
+  const completeDailyChallenge = () => {
+    const stats = readStats();
+    if (stats.challengeDate === todayKey) return false;
+    stats.challengeStreak = stats.challengeDate === yesterdayKey ? stats.challengeStreak + 1 : 1;
+    stats.challengeDate = todayKey;
+    stats.challengesCompleted += 1;
+    writeStats(stats);
+    announce("Daily challenge complete. Come back tomorrow to keep your streak alive.");
+    renderDailyChallenge();
+    return true;
   };
   const setScore = value => {
     currentScore = Math.max(0, Math.floor(Number(value) || 0));
     scoreElement.textContent = "SCORE " + currentScore;
     const personalBest = readBest(currentGame);
     if (currentScore > personalBest) writeBest(currentGame, currentScore);
+    if (activeDailyRun && currentGame === dailyGame && dailyChallenge.scoreBased && currentScore >= dailyChallenge.target) completeDailyChallenge();
     renderBest();
   };
   const stopLoops = () => {
@@ -266,9 +350,12 @@
       if (token === runToken && !isOver) callback(time);
     });
   };
-  const endGame = (message, token) => {
+  const endGame = (message, token, outcome = "loss") => {
     if (token !== runToken || isOver) return;
     isOver = true;
+    recordResult(currentGame, outcome, currentScore);
+    if (activeDailyRun && currentGame === dailyGame && outcome === "win") completeDailyChallenge();
+    renderBest();
     void submitGlobalScore(currentGame, currentScore);
     if (intervalId) window.clearInterval(intervalId);
     if (animationId) window.cancelAnimationFrame(animationId);
@@ -350,7 +437,7 @@
         setScore(currentScore + 10);
         if (!placeFood()) {
           draw();
-          endGame("Board cleared.", token);
+          endGame("Board cleared.", token, "win");
           return;
         }
       } else {
@@ -533,7 +620,7 @@
       draw(false);
       if (opened.size === size * size - mineCount) {
         setScore(1000 + Math.max(0, mineCount - flags.size) * 10);
-        endGame("Board cleared.", token);
+        endGame("Board cleared.", token, "win");
       } else {
         setScore(opened.size);
         announce(opened.size + " safe tiles revealed.");
@@ -615,12 +702,12 @@
         if (won) {
           setScore(100);
           render();
-          endGame(turn + " wins!", token);
+          endGame(turn + " wins!", token, "win");
           return;
         }
         if (marks.every(Boolean)) {
           render();
-          endGame("It's a draw.", token);
+          endGame("It's a draw.", token, "draw");
           return;
         }
         turn = turn === "X" ? "O" : "X";
@@ -801,7 +888,7 @@
       }
       if (enemies.every(enemy => !enemy.alive)) {
         setScore(currentScore + 100);
-        endGame("Sector cleared.", token);
+        endGame("Sector cleared.", token, "win");
       }
       draw();
       if (!isOver && token === runToken) scheduleFrame(frame, token);
@@ -816,7 +903,6 @@
 
   function startGame(id, source = "selection") {
     if (!Object.prototype.hasOwnProperty.call(gameNames, id)) return;
-    if (source !== "initial") recordRun(id, source === "daily");
     stopLoops();
     window.arcadeDirection = null;
     window.arcadeSnakeTick = null;
@@ -826,6 +912,8 @@
     window.arcadeFire = null;
     isOver = false;
     currentGame = id;
+    activeDailyRun = source !== "initial" && id === dailyGame;
+    if (source !== "initial") recordRun(id);
     setScore(0);
     title.textContent = gameNames[id];
     document.querySelectorAll("[data-game]").forEach(button => {
@@ -847,6 +935,7 @@
     const token = runToken;
     starters[id](token);
     renderBest();
+    renderDailyChallenge();
   }
 
   document.querySelectorAll("[data-game]").forEach(button => {
