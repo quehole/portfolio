@@ -551,3 +551,124 @@ body[data-page="home"] .hero-editorial .hero-statement > .hero-name-line {
   font-weight: 800;
   -webkit-text-stroke: 0;
 }
+
+
+/* Quefolio UI 4.0: shared design tokens and finishing pass. */
+:root {
+  --qf-type-section: clamp(1.75rem, 1.3rem + 1.25vw, 2.35rem);
+  --qf-type-card-title: clamp(1.125rem, 1rem + .55vw, 1.5rem);
+  --qf-radius-control: 999px;
+  --qf-radius-card: 16px;
+  --qf-radius-feature: 20px;
+  --qf-duration-ui: 220ms;
+  --qf-duration-image: 640ms;
+  --qf-ease-editorial: cubic-bezier(.22, 1, .36, 1);
+  --qf-shadow-card: 0 16px 44px rgba(var(--rgb-shadow), .16);
+  --qf-shadow-card-hover: 0 24px 60px rgba(var(--rgb-shadow), .22);
+}
+
+.page-main .section-header h2,
+.page-main .case-showcase-head h2 {
+  font-size: var(--qf-type-section);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.page-main :where(.home-project-card h3, .home-focus-card h3, .beyond-card-copy h3) {
+  font-size: var(--qf-type-card-title);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.page-main :where(.home-project-card p, .home-focus-card p, .beyond-card-copy p, .case-block p) {
+  line-height: 1.76;
+  text-wrap: pretty;
+}
+
+.page-main :where(.home-project-card, .home-focus-card, .beyond-card, .project-os-card, .case-related-card) {
+  border-color: color-mix(in srgb, var(--line) 90%, transparent);
+  transition-timing-function: var(--qf-ease-editorial);
+}
+
+.page-main :where(.home-project-card, .home-focus-card, .beyond-card, .project-os-card, .case-related-card):focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 48%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-main :where(.home-project-card, .home-focus-card, .beyond-card, .project-os-card, .case-related-card):hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: color-mix(in srgb, var(--color-accent) 36%, var(--line));
+    box-shadow: var(--qf-shadow-card-hover);
+  }
+}
+
+body[data-page="home"] .home-selected-work-asymmetric .home-project-card-lead {
+  border-radius: var(--qf-radius-feature);
+  box-shadow: var(--qf-shadow-card);
+}
+
+body[data-page="home"] .home-selected-work-asymmetric .home-project-card-side {
+  border-radius: var(--qf-radius-card);
+}
+
+body[data-page="home"] .home-selected-work-asymmetric .home-project-media img {
+  transition-duration: var(--qf-duration-image);
+  transition-timing-function: var(--qf-ease-editorial);
+}
+
+body[data-page="home"] .home-focus-card {
+  transition-property: transform, border-color, box-shadow, background-color;
+  transition-duration: var(--qf-duration-ui);
+}
+
+.case-main[data-project-file] .case-hero,
+.case-main[data-project-file] .case-showcase {
+  border-radius: var(--qf-radius-feature);
+}
+
+.case-main[data-project-file] .case-block,
+.case-main[data-project-file] .case-related-card {
+  border-radius: var(--qf-radius-card);
+}
+
+.case-main[data-project-file] .case-showcase-grid {
+  gap: clamp(10px, 1.35vw, 18px);
+}
+
+.case-main[data-project-file] .case-showcase-tile img {
+  transition-duration: var(--qf-duration-image);
+  transition-timing-function: var(--qf-ease-editorial);
+}
+
+@media (max-width: 680px) {
+  .page-main .section-header h2,
+  .page-main .case-showcase-head h2 {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+    letter-spacing: -.04em;
+  }
+
+  body[data-page="home"] .home-selected-work-asymmetric .home-project-card-lead,
+  body[data-page="home"] .home-selected-work-asymmetric .home-project-card-side {
+    border-radius: 14px;
+  }
+
+  .case-main[data-project-file] .case-hero,
+  .case-main[data-project-file] .case-showcase {
+    border-radius: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-main :where(.home-project-card, .home-focus-card, .beyond-card, .project-os-card, .case-related-card),
+  .page-main :where(.home-project-media img, .case-showcase-tile img) {
+    transition: none !important;
+  }
+
+  .page-main :where(.home-project-card, .home-focus-card, .beyond-card, .project-os-card, .case-related-card):hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

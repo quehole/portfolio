@@ -319,3 +319,35 @@ test("Arcade daily streak requires challenge completion and leaderboard periods 
   await page.locator("#arcade-global-period").selectOption("month");
   await expect.poll(() => requestedPeriods.at(-1)).toBe("month");
 });
+
+
+test("homepage keeps UTA as the featured project and leads Selected Work with FINDA", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  await expect(page.locator(".hero-artifact")).toHaveAttribute("data-project-id", "uta");
+  const projectOrder = await page.locator(".home-selected-work-grid > [data-project-id]").evaluateAll(nodes =>
+    nodes.map(node => node.dataset.projectId)
+  );
+  expect(projectOrder).toEqual(["finda", "spotify-activity", "fluxbox"]);
+  await expect(page.locator('.home-selected-work-grid [data-project-id="finda"]')).toHaveClass(/home-project-card-lead/);
+
+  const tokens = await page.evaluate(() => ({
+    radius: getComputedStyle(document.documentElement).getPropertyValue("--qf-radius-card").trim(),
+    duration: getComputedStyle(document.documentElement).getPropertyValue("--qf-duration-ui").trim(),
+    easing: getComputedStyle(document.documentElement).getPropertyValue("--qf-ease-editorial").trim()
+  }));
+  expect(tokens.radius).toBe("16px");
+  expect(tokens.duration).toBe("220ms");
+  expect(tokens.easing).toContain("cubic-bezier");
+});
+
+test("shared refinement tokens load on project case studies", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/projects/finda/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator('link[href*="site-overhaul.css"]')).toHaveCount(1);
+  const radius = await page.locator(".case-main[data-project-file] .case-showcase").evaluate(element =>
+    getComputedStyle(element).borderTopLeftRadius
+  );
+  expect(parseFloat(radius)).toBeGreaterThan(0);
+});

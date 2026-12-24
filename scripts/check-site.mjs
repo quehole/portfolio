@@ -799,6 +799,23 @@ if (!(await exists(path.join(root, "playwright.config.mjs"))) ||
   errors.push("Responsive browser QA configuration, runner, or workflow is incomplete.");
 }
 
+
+const ui4Styles = await readText("css/site-overhaul.css");
+for (const token of ["--qf-type-section", "--qf-radius-card", "--qf-duration-ui", "--qf-ease-editorial"]) {
+  if (!ui4Styles.includes(token)) errors.push("Quefolio UI 4.0 is missing shared design token " + token + ".");
+}
+if (!ui4Styles.includes("@media (prefers-reduced-motion: reduce)")) {
+  errors.push("Quefolio UI 4.0 shared refinements must respect reduced motion.");
+}
+const ui4Home = await readText("index.html");
+const ui4ProjectIds = [...ui4Home.matchAll(new RegExp('<article class="home-project-card[^]*?data-project-id="([^"]+)"[^]*?</article>', "g"))].map(match => match[1]);
+if (ui4ProjectIds.slice(0, 3).join(",") !== "finda,spotify-activity,fluxbox") {
+  errors.push("Selected Work must lead with FINDA, followed by Spotify Activity Card and Fluxbox.");
+}
+if (!ui4Home.includes('class="hero-artifact" type="button" data-showcase-open data-project-id="uta"')) {
+  errors.push("The existing UTA hero feature must remain intact.");
+}
+
 if (errors.length) {
   console.error("Site quality checks failed:");
   for (const error of errors) console.error("- " + error);
