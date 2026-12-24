@@ -36,6 +36,11 @@ async function resolveFile(pathname) {
 
 createServer(async (req,res) => {
   const url = new URL(req.url || "/", "http://127.0.0.1");
+  if (url.pathname === "/api/arcade/leaderboard") {
+    res.writeHead(503, { "Content-Type":"application/json; charset=utf-8", "Cache-Control":"no-store" });
+    res.end(JSON.stringify({ configured:false, error:"The community leaderboard is not configured in the local browser test server. Personal records still work locally." }));
+    return;
+  }
   const file = await resolveFile(url.pathname);
   if (!file) {
     res.writeHead(404, { "Content-Type":"text/plain; charset=utf-8", "Cache-Control":"no-store" });
