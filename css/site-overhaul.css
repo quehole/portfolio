@@ -511,3 +511,43 @@ body[data-page] .page-main :where(img) {
   body[data-page] .page-main>.section{padding-block:clamp(48px,12vw,68px)}
   body[data-page] .page-main>.section>.section-header{margin-bottom:22px}
 }
+
+
+/* Header divider: center it in the actual Contact/Gaming navigation gap. */
+.site-nav .nav-links {
+  --nav-link-gap: clamp(12px, 1.6vw, 22px);
+  gap: var(--nav-link-gap);
+}
+.site-nav .nav-links .nav-link-secondary {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+.site-nav .nav-links .nav-link-secondary::before {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--nav-link-gap) * -0.5);
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  content: "";
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.site-nav .nav-links .nav-link-secondary::after {
+  left: 0;
+  right: 0;
+}
+
+/* Give the homepage name its own expressive, heavy display typeface. */
+body[data-page="home"] .hero-editorial .hero-statement {
+  font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  font-weight: 800;
+  letter-spacing: -.068em;
+  font-optical-sizing: auto;
+}
+body[data-page="home"] .hero-editorial .hero-statement > .hero-name-line {
+  font-family: inherit;
+  font-weight: 800;
+  -webkit-text-stroke: 0;
+}
