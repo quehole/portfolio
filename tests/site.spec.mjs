@@ -458,16 +458,18 @@ test("shared header responds to keyboard scrolling", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
   const header = page.locator(".site-nav");
-  await page.locator("body").evaluate(element => {
-    element.setAttribute("tabindex", "-1");
+  const main = page.locator("#main-content");
+  await main.evaluate(element => {
+    element.setAttribute("tabindex", "0");
     element.focus();
   });
+  await expect(main).toBeFocused();
 
-  await page.keyboard.press("PageDown");
+  await page.keyboard.press("End");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(56);
   await expect(header).toHaveClass(/is-scroll-hidden/);
 
-  await page.keyboard.press("PageUp");
+  await page.keyboard.press("Home");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(56);
   await expect(header).not.toHaveClass(/is-scroll-hidden/);
 });
