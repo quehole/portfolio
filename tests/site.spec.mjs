@@ -372,3 +372,41 @@ test("desktop and homepage section navigation retain comfortable hit areas", asy
   const sectionLinkHeight = await sectionLink.evaluate(element => element.getBoundingClientRect().height);
   expect(sectionLinkHeight).toBeGreaterThanOrEqual(40);
 });
+
+
+test("shared header and Control Panel use liquid-glass surfaces in both themes", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
+
+  const header = page.locator(".site-nav");
+  const headerGlass = await header.evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      blur: style.backdropFilter || style.webkitBackdropFilter,
+      radius: style.borderTopLeftRadius,
+      background: style.backgroundImage
+    };
+  });
+  expect(headerGlass.blur).toContain("blur");
+  expect(parseFloat(headerGlass.radius)).toBeGreaterThan(0);
+  expect(headerGlass.background).toContain("linear-gradient");
+
+  await page.locator("#sidebar-toggle").click();
+  const panel = page.locator("#site-sidebar");
+  await expect(panel).toHaveClass(/is-open/);
+  const panelGlass = await panel.evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      blur: style.backdropFilter || style.webkitBackdropFilter,
+      radius: style.borderTopLeftRadius,
+      background: style.backgroundImage
+    };
+  });
+  expect(panelGlass.blur).toContain("blur");
+  expect(parseFloat(panelGlass.radius)).toBeGreaterThan(0);
+  expect(panelGlass.background).toContain("linear-gradient");
+
+  await page.locator("body").evaluate(element => element.classList.add("light-theme"));
+  const lightGlass = await header.evaluate(element => getComputedStyle(element).backgroundImage);
+  expect(lightGlass).toContain("linear-gradient");
+});
