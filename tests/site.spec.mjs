@@ -103,6 +103,7 @@ test("mobile Control Panel opens and exposes its navigation", async ({ page }) =
 
 
 test("Arcade keeps a local player profile separate from public score sharing", async ({ page }) => {
+  await isolateExternalServices(page);
   await page.route("**/api/arcade/leaderboard*", route => route.fulfill({
     status: 200,
     contentType: "application/json",
@@ -118,6 +119,7 @@ test("Arcade keeps a local player profile separate from public score sharing", a
 });
 
 test("Arcade daily streak requires challenge completion and leaderboard periods filter requests", async ({ page }) => {
+  await isolateExternalServices(page);
   const requestedPeriods = [];
   await page.route("**/api/arcade/leaderboard*", async route => {
     requestedPeriods.push(new URL(route.request().url()).searchParams.get("period"));
