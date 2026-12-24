@@ -12,10 +12,20 @@ const routes = [
   { path: "/archive", page: "archive" },
   { path: "/resume", page: "resume" },
   { path: "/colophon", page: "colophon" },
+  { path: "/privacy", page: "privacy" },
+  { path: "/terms", page: "terms" },
+  { path: "/terminal", page: "terminal" },
   { path: "/projects/finda/", page: "case study" },
   { path: "/projects/fluxbox/", page: "case study" },
   { path: "/projects/uta/", page: "case study" },
-  { path: "/projects/spotify-activity/", page: "case study" }
+  { path: "/projects/spotify-activity/", page: "case study" },
+  { path: "/projects/graphgarden/", page: "case study" },
+  { path: "/projects/szh/", page: "case study" },
+  { path: "/projects/navithingy/", page: "case study" },
+  { path: "/projects/tidal-subsonic/", page: "case study" },
+  { path: "/projects/peekless/", page: "case study" },
+  { path: "/projects/reloaded/", page: "case study" },
+  { path: "/teams/herculean-esports/", page: "team" }
 ];
 const widths = [360, 390, 430, 768, 1366, 1920];
 const localOrigin = "http://127.0.0.1:4173";
