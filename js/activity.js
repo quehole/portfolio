@@ -1,6 +1,9 @@
 (function initPublicActivityFeed() {
-    const feeds = [...document.querySelectorAll("#home-activity-feed")];
-    const activityTimeline = document.getElementById("activity-feed");
+    const activityTimeline = document.body?.dataset?.page === "activity"
+        ? document.getElementById("activity-feed")
+        : null;
+    const feeds = [...document.querySelectorAll("#home-activity-feed, #activity-feed")]
+        .filter(feed => feed !== activityTimeline);
     const allFeeds = [...feeds, ...(activityTimeline ? [activityTimeline] : [])];
     if (!allFeeds.length) return;
 
