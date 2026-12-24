@@ -721,7 +721,7 @@ for (const requiredFile of ["scripts/case-study-navigation.js", "css/case-study-
 if (!(await exists(path.join(root, "playwright.config.mjs"))) ||
     !(await exists(path.join(root, "tests/site.spec.mjs"))) ||
     !(await exists(path.join(root, ".github/workflows/browser-quality.yml"))) ||
-    !(await exists(path.join(root, "scripts/serve-site.mjs"))) {
+    !(await exists(path.join(root, "scripts/serve-site.mjs")))) {
   errors.push("Responsive browser QA configuration, runner, or workflow is incomplete.");
 }
 
