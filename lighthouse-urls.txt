@@ -8,3 +8,7 @@ https://quefolio.vercel.app/activity
 https://quefolio.vercel.app/arcade
 https://quefolio.vercel.app/contact
 https://quefolio.vercel.app/resume
+https://quefolio.vercel.app/projects/finda/
+https://quefolio.vercel.app/projects/fluxbox/
+https://quefolio.vercel.app/projects/spotify-activity/
+https://quefolio.vercel.app/projects/uta/

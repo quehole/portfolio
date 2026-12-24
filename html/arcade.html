@@ -200,6 +200,12 @@
       </div>
       <p class="arcade-record-note">Completed daily challenge streak: <strong id="arcade-daily-streak">0</strong> days.</p>
     </section>
+    <section class="arcade-public-profile-view" id="arcade-public-profile-view" hidden aria-labelledby="arcade-public-profile-name">
+      <span class="arcade-stage-label">PUBLIC PLAYER PROFILE</span>
+      <h2 id="arcade-public-profile-name">Player</h2>
+      <p id="arcade-public-profile-meta">Public Arcade records.</p>
+      <div class="arcade-public-profile-scores" id="arcade-public-profile-scores"></div>
+    </section>
     <section class="arcade-global" aria-labelledby="arcade-global-title">
       <div class="arcade-global-heading">
         <div><span class="arcade-stage-label">COMMUNITY SCORES</span><h2 id="arcade-global-title">Leaderboard</h2></div>
@@ -223,6 +229,7 @@
                 <option value="all">All time</option>
                 <option value="week">Last 7 days</option>
                 <option value="month">Last 30 days</option>
+                <option value="season">Current season</option>
               </select>
             </label>
           </div>
@@ -232,15 +239,21 @@
         <form class="arcade-global-optin" id="arcade-global-optin">
           <span class="arcade-stage-label">OPTIONAL PARTICIPATION</span>
           <h3>Share your scores</h3>
-          <p>Your name is stored on this device. Only finished scores are uploaded when you explicitly enable public sharing.</p>
+          <p>Public profile publication and score sharing are separate choices. Only finished scores are uploaded when you explicitly enable score sharing.</p>
           <label for="arcade-global-name">PLAYER NAME</label>
           <input id="arcade-global-name" name="playerName" type="text" maxlength="18" autocomplete="nickname" placeholder="Choose a player name">
           <label class="arcade-global-consent" for="arcade-global-consent">
             <input id="arcade-global-consent" name="consent" type="checkbox">
             <span>Submit my finished scores to the public leaderboard.</span>
           </label>
-          <button type="submit">SAVE PROFILE &amp; SHARING</button>
+          <label class="arcade-public-profile-consent" for="arcade-profile-public-optin">
+            <input id="arcade-profile-public-optin" name="publicProfile" type="checkbox">
+            <span>Publish a public player profile with my display name and linked scores. This is separate from score-sharing consent.</span>
+          </label>
+          <button type="submit">SAVE PARTICIPATION SETTINGS</button>
           <p id="arcade-global-optin-status" class="arcade-global-optin-status" role="status" aria-live="polite">Score sharing is off.</p>
+          <p id="arcade-profile-status" class="arcade-global-optin-status" role="status" aria-live="polite">Public profile is off.</p>
+          <a id="arcade-profile-link" class="arcade-profile-link" href="#" hidden>OPEN PUBLIC PROFILE ↗</a>
         </form>
       </div>
       <p class="arcade-global-note">Community scores are self-reported and are not replay-verified. Do not use them for prizes or competitive qualification.</p>
