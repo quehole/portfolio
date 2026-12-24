@@ -23,7 +23,7 @@ To enable public profiles and link scores to them:
 2. Run `database/arcade-3.sql` in the Supabase SQL editor. It creates `arcade_players` and adds the optional `player_id` column to `arcade_scores`.
 3. Redeploy the Vercel project after the API changes are deployed. No additional environment variables are needed.
 4. In Arcade, choose a display name and explicitly enable public profile publication. Score sharing remains a separate checkbox.
-5. A published profile can be opened at `/arcade?player=<player-uuid>`. Unpublishing the profile hides it from the public profile API. Scores remain self-reported.
+5. A published profile can be opened at `/arcade?player=<player-uuid>`. Unpublishing the profile hides it from the public profile API and removes its profile links from leaderboard responses. Existing score rows are retained in the database, and become visible again if the same profile is republished. Scores remain self-reported.
 
 The leaderboard has a Current season filter based on the current UTC calendar quarter. Existing all-time, 7-day, and 30-day filters remain unchanged. Without the Arcade 3.0 database migration, existing leaderboards continue to function, while public profile and score-linking endpoints report that the migration is required.
 
