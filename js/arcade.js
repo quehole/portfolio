@@ -410,7 +410,8 @@
     personalBestElement.textContent = String(readBest(currentGame));
     bestOverallElement.textContent = String(bestTotal());
     if (profileNameElement) profileNameElement.textContent = profile.playerName || "Guest player";
-    if (profileSummaryElement) profileSummaryElement.textContent = stats.games.length + " of " + gameIds.length + " games explored · " + (profile.enabled ? "Community score sharing is enabled." : "Player profile stays on this device.");
+    const publicProfile = readPublicProfile();
+    if (profileSummaryElement) profileSummaryElement.textContent = stats.games.length + " of " + gameIds.length + " games explored · " + (publicProfile.isPublic ? "Public player profile is published." : "Player profile is private.") + " " + (profile.enabled ? "Score sharing is enabled." : "Score sharing is off.");
     if (profileRunsElement) profileRunsElement.textContent = String(stats.plays);
     if (profileWinsElement) profileWinsElement.textContent = String(stats.wins);
     if (profileAverageElement) profileAverageElement.textContent = String(stats.completedRuns ? Math.round(stats.totalScore / stats.completedRuns) : 0);
