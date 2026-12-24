@@ -16,6 +16,13 @@
   const dailyDateElement = document.getElementById("arcade-daily-date");
   const dailyStreakElement = document.getElementById("arcade-daily-streak");
   const dailyPlayButton = document.getElementById("arcade-daily-play");
+  const globalLeaderboard = document.getElementById("arcade-global-list");
+  const globalLeaderboardStatus = document.getElementById("arcade-global-status");
+  const globalGameFilter = document.getElementById("arcade-global-game");
+  const globalOptInForm = document.getElementById("arcade-global-optin");
+  const globalPlayerName = document.getElementById("arcade-global-name");
+  const globalConsent = document.getElementById("arcade-global-consent");
+  const globalOptInStatus = document.getElementById("arcade-global-optin-status");
 
   if (!board || !title || !scoreElement || !personalBestElement || !bestOverallElement || !instructions || !touchControls || !restartButton) return;
 
@@ -80,6 +87,108 @@
   const writeBest = (id, value) => {
     try { localStorage.setItem(storageKey(id), String(value)); } catch {}
   };
+
+  const globalOptInKey = "quefolio-arcade-community-sharing-v1";
+  const readGlobalOptIn = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(globalOptInKey) || "null");
+      return saved && saved.enabled === true && typeof saved.playerName === "string"
+        ? { enabled: true, playerName: saved.playerName.slice(0, 18) }
+        : { enabled: false, playerName: "" };
+    } catch {
+      return { enabled: false, playerName: "" };
+    }
+  };
+  const storedOptIn = readGlobalOptIn();
+  if (globalPlayerName) globalPlayerName.value = storedOptIn.playerName;
+  if (globalConsent) globalConsent.checked = storedOptIn.enabled;
+
+  const renderGlobalLeaderboard = (items) => {
+    if (!globalLeaderboard) return;
+    globalLeaderboard.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("li");
+      empty.className = "arcade-global-empty";
+      empty.textContent = "No scores have been shared for this game yet.";
+      globalLeaderboard.append(empty);
+      return;
+    }
+    items.forEach((item, index) => {
+      const row = document.createElement("li");
+      row.className = "arcade-global-row";
+      const rank = document.createElement("span");
+      rank.className = "arcade-global-rank";
+      rank.textContent = String(index + 1).padStart(2, "0");
+      const player = document.createElement("strong");
+      player.textContent = String(item.player_name || "Player");
+      const score = document.createElement("b");
+      score.textContent = Number(item.score).toLocaleString();
+      row.append(rank, player, score);
+      globalLeaderboard.append(row);
+    });
+  };
+
+  const loadGlobalLeaderboard = async () => {
+    if (!globalLeaderboard || !globalLeaderboardStatus) return;
+    globalLeaderboard.setAttribute("aria-busy", "true");
+    globalLeaderboardStatus.textContent = "Loading community scores…";
+    try {
+      const game = globalGameFilter?.value || "snake";
+      const response = await fetch("/api/arcade/leaderboard?game=" + encodeURIComponent(game), {
+        headers: { Accept: "application/json" }
+      });
+      const data = await response.json();
+      if (!response.ok || data.configured !== true) {
+        throw new Error(data.error || "The community leaderboard is unavailable.");
+      }
+      renderGlobalLeaderboard(Array.isArray(data.items) ? data.items : []);
+      globalLeaderboardStatus.textContent = "Community scores for " + (gameNames[game] || game) + ".";
+    } catch (error) {
+      globalLeaderboard.replaceChildren();
+      globalLeaderboardStatus.textContent = error.message || "The community leaderboard is unavailable.";
+    } finally {
+      globalLeaderboard.setAttribute("aria-busy", "false");
+    }
+  };
+
+  const submitGlobalScore = async (game, score) => {
+    const optIn = readGlobalOptIn();
+    if (!optIn.enabled || !optIn.playerName || !Number.isSafeInteger(score) || score < 1) return;
+    if (globalLeaderboardStatus) globalLeaderboardStatus.textContent = "Submitting your finished score…";
+    try {
+      const response = await fetch("/api/arcade/leaderboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ game, playerName: optIn.playerName, score })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Your score could not be submitted.");
+      if (globalGameFilter && globalGameFilter.value === game) await loadGlobalLeaderboard();
+      if (globalOptInStatus) globalOptInStatus.textContent = "Your finished score was shared.";
+    } catch (error) {
+      if (globalLeaderboardStatus) globalLeaderboardStatus.textContent = error.message || "Your score could not be submitted.";
+    }
+  };
+
+  globalOptInForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const enabled = Boolean(globalConsent?.checked);
+    const playerName = String(globalPlayerName?.value || "").normalize("NFC").trim();
+    if (enabled && (!playerName || [...playerName].length > 18 || !/^[\\p{L}\\p{N} _.-]+$/u.test(playerName))) {
+      if (globalOptInStatus) globalOptInStatus.textContent = "Enter a name with up to 18 letters, numbers, spaces, dots, underscores or hyphens.";
+      globalPlayerName?.focus();
+      return;
+    }
+    try {
+      if (enabled) localStorage.setItem(globalOptInKey, JSON.stringify({ enabled: true, playerName }));
+      else localStorage.removeItem(globalOptInKey);
+      if (globalOptInStatus) globalOptInStatus.textContent = enabled ? "Score sharing is enabled. Only finished runs will be submitted." : "Score sharing is off.";
+    } catch {
+      if (globalOptInStatus) globalOptInStatus.textContent = "This browser could not save your participation settings.";
+    }
+  });
+
+  globalGameFilter?.addEventListener("change", loadGlobalLeaderboard);
 
   let currentGame = "snake";
   let currentScore = 0;
@@ -160,6 +269,7 @@
   const endGame = (message, token) => {
     if (token !== runToken || isOver) return;
     isOver = true;
+    void submitGlobalScore(currentGame, currentScore);
     if (intervalId) window.clearInterval(intervalId);
     if (animationId) window.cancelAnimationFrame(animationId);
     intervalId = 0;
@@ -831,5 +941,6 @@
 
   document.getElementById("arcade-game-count")?.replaceChildren(document.createTextNode(String(Object.keys(gameNames).length).padStart(2, "0")));
   announce("Choose a game to begin.");
+  void loadGlobalLeaderboard();
   startGame("snake", "initial");
 })();
