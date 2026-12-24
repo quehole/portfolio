@@ -1,0 +1,116 @@
+/* Quefolio home motion system. All effects are tied to scroll position. */
+body[data-page="home"].qf-home-motion-ready .hero-editorial .hero-statement {
+  transform: translate3d(0, var(--qf-hero-translate, 0px), 0) scale(var(--qf-hero-scale, 1));
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+body[data-page="home"] .qf-scroll-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-page="home"] .qf-scroll-panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--line) 76%, transparent);
+  border-radius: var(--qf-panel-radius, 28px);
+  background: color-mix(in srgb, var(--panel) 64%, transparent);
+  box-shadow: 0 28px 76px rgba(var(--rgb-shadow), var(--qf-panel-shadow, 0));
+  content: "";
+  opacity: var(--qf-panel-opacity, .28);
+  pointer-events: none;
+  transform: scale(var(--qf-panel-scale, .975));
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+body[data-page="home"] .home-activity-section.qf-scroll-blend {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-page="home"] .home-activity-section.qf-scroll-blend::before {
+  position: absolute;
+  z-index: -1;
+  inset: -76px -4vw -42px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--surface) 48%, transparent) 34%,
+    color-mix(in srgb, var(--panel) 34%, transparent) 68%,
+    transparent 100%
+  );
+  content: "";
+  opacity: var(--qf-blend-opacity, .28);
+  pointer-events: none;
+}
+
+.qf-scroll-takeover {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 30px 100px rgba(var(--rgb-shadow), .28);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: top, left, width, height, border-radius, opacity;
+}
+
+.qf-scroll-takeover.is-visible {
+  visibility: visible;
+}
+
+.qf-scroll-takeover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+body[data-page="home"] .home-project-media.qf-takeover-source-active {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  body[data-page="home"].qf-home-motion-ready .hero-editorial .hero-statement {
+    will-change: auto;
+  }
+
+  body[data-page="home"] .qf-scroll-takeover {
+    display: none !important;
+  }
+
+  body[data-page="home"] .qf-scroll-panel::before {
+    border-radius: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"].qf-home-motion-ready .hero-editorial .hero-statement,
+  body[data-page="home"] .qf-scroll-panel::before,
+  body[data-page="home"] .home-activity-section.qf-scroll-blend::before,
+  body[data-page="home"] .qf-scroll-takeover {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto !important;
+  }
+
+  body[data-page="home"] .home-project-media.qf-takeover-source-active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
