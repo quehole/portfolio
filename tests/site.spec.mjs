@@ -456,11 +456,19 @@ test("shared header direction thresholds ignore small reversals", async ({ page 
 test("shared header responds to keyboard scrolling", async ({ page }) => {
   await isolateExternalServices(page);
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
   const header = page.locator(".site-nav");
+  await page.locator("body").evaluate(element => {
+    element.setAttribute("tabindex", "-1");
+    element.focus();
+  });
 
   await page.keyboard.press("PageDown");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(56);
   await expect(header).toHaveClass(/is-scroll-hidden/);
+
   await page.keyboard.press("PageUp");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(56);
   await expect(header).not.toHaveClass(/is-scroll-hidden/);
 });
 
