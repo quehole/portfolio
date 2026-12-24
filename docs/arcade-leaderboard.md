@@ -15,7 +15,7 @@ Never expose the service-role key in browser code, public environment variables,
 
 ## Arcade 3.0 public profiles and seasons
 
-Public player profiles are a separate, explicit opt-in from public score submission. The player ID and private profile-management token are generated in the browser and stored in that browser's local storage. Only a SHA-256 hash of the management token is stored by the API. The raw token is never sent back by the profile API.
+Public player profiles are a separate, explicit opt-in from public score submission. The player ID and private profile-management token are generated in the browser and stored in that browser's local storage. Only a SHA-256 hash of the management token is stored by the API. The raw token is never sent back by the profile API. The management token remains in that browser's local storage; clearing site data or moving to another browser removes the ability to update or unpublish that profile. The public profile remains visible until it is unpublished from the original browser.
 
 To enable public profiles and link scores to them:
 
