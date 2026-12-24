@@ -1,3 +1,5 @@
+const crypto = require("crypto");
+
 const GAME_LIMITS = Object.freeze({
   snake: 100000,
   "2048": 100000,
@@ -158,13 +160,23 @@ module.exports = async function handler(req, res) {
       return send(res, 400, { error: "The player profile ID is invalid." });
     }
     if (playerId) {
+      const profileToken = String(body?.profileToken || "");
+      if (!/^[A-Za-z0-9_-]{32,100}$/.test(profileToken)) {
+        return send(res, 400, { error: "A valid private player profile token is required to link this score." });
+      }
       try {
         const profiles = await supabaseRequest(
           config,
-          "arcade_players?player_id=eq." + encodeURIComponent(playerId) + "&is_public=eq.true&select=player_id"
+          "arcade_players?player_id=eq." + encodeURIComponent(playerId) + "&is_public=eq.true&select=player_id,owner_token_hash"
         );
-        if (!Array.isArray(profiles) || !profiles.length) {
+        const profile = Array.isArray(profiles) ? profiles[0] : null;
+        if (!profile) {
           return send(res, 409, { error: "Publish your player profile before linking scores to it." });
+        }
+        const suppliedHash = crypto.createHash("sha256").update(profileToken, "utf8").digest();
+        const storedHash = Buffer.from(String(profile.owner_token_hash || ""), "hex");
+        if (suppliedHash.length !== storedHash.length || !crypto.timingSafeEqual(suppliedHash, storedHash)) {
+          return send(res, 403, { error: "This browser does not own the selected public player profile." });
         }
       } catch (error) {
         if (error?.status === 400 || error?.status === 404) {
