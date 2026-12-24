@@ -20,36 +20,48 @@
     let activeTrigger = null;
     let transitionVersion = 0;
 
-    const cleanupTransitionName = () => {
-      main.querySelectorAll('[style*="view-transition-name"]').forEach(element => {
-        if (element.style.viewTransitionName === "qf-project-viewer") {
-          element.style.removeProperty("view-transition-name");
-        }
-      });
+    const clearTransitionNames = trigger => {
+      if (trigger?.isConnected) trigger.style.removeProperty("view-transition-name");
       dialogImage.style.removeProperty("view-transition-name");
     };
 
-    const runTransition = (trigger, update) => {
-      if (!canTransition() || !trigger?.isConnected) {
-        update();
-        return null;
-      }
+    const startArtworkTransition = (trigger, opening) => {
+      if (!canTransition() || !trigger?.isConnected) return null;
 
-      trigger.style.viewTransitionName = "qf-project-viewer";
-      dialogImage.style.viewTransitionName = "qf-project-viewer";
+      /*
+       * Exactly one element owns qf-project-viewer in each snapshot:
+       * opening: source -> dialog image
+       * closing: dialog image -> source
+       */
+      if (opening) {
+        trigger.style.viewTransitionName = "qf-project-viewer";
+        dialogImage.style.viewTransitionName = "none";
+      } else {
+        trigger.style.viewTransitionName = "none";
+        dialogImage.style.viewTransitionName = "qf-project-viewer";
+      }
 
       let transition;
       try {
-        transition = document.startViewTransition(update);
+        transition = document.startViewTransition(() => {
+          if (opening) {
+            dialog.showModal();
+            trigger.style.viewTransitionName = "none";
+            dialogImage.style.viewTransitionName = "qf-project-viewer";
+          } else {
+            dialog.close();
+            trigger.style.viewTransitionName = "qf-project-viewer";
+            dialogImage.style.viewTransitionName = "none";
+          }
+        });
       } catch {
-        cleanupTransitionName();
-        update();
+        clearTransitionNames(trigger);
         return null;
       }
 
       const version = ++transitionVersion;
       transition.finished.catch(() => {}).finally(() => {
-        if (version === transitionVersion) cleanupTransitionName();
+        if (version === transitionVersion) clearTransitionNames(trigger);
       });
       return transition;
     };
@@ -69,7 +81,8 @@
         if (typeof dialogImage.decode === "function") await dialogImage.decode();
       } catch {}
 
-      const transition = runTransition(artwork, () => dialog.showModal());
+      const transition = startArtworkTransition(artwork, true);
+      if (!transition) dialog.showModal();
       if (transition?.updateCallbackDone) {
         try { await transition.updateCallbackDone; } catch {}
       }
@@ -78,7 +91,9 @@
 
     const closeArtwork = () => {
       if (!dialog.open) return;
-      runTransition(activeTrigger, () => dialog.close());
+      const trigger = activeTrigger;
+      const transition = startArtworkTransition(trigger, false);
+      if (!transition) dialog.close();
     };
 
     document.addEventListener("click", event => {

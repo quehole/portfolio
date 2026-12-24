@@ -188,10 +188,26 @@ test("project artwork uses matching shared-element names across navigation and i
   await page.addInitScript(() => {
     const original = Document.prototype.startViewTransition;
     if (typeof original !== "function") return;
-    window.__qfViewTransitionCount = 0;
+    window.__qfViewTransitions = { count: 0, snapshots: [], finished: [] };
+    const snapshot = phase => {
+      const source = document.querySelector(".case-main[data-project-file=finda] .qf-case-gallery img");
+      const target = document.querySelector("dialog.qf-image-viewer img");
+      window.__qfViewTransitions.snapshots.push({
+        phase,
+        source: source?.style.viewTransitionName || "",
+        target: target?.style.viewTransitionName || ""
+      });
+    };
     Document.prototype.startViewTransition = function(callback, options) {
-      window.__qfViewTransitionCount += 1;
-      return original.call(this, callback, options);
+      window.__qfViewTransitions.count += 1;
+      snapshot("before");
+      const transition = original.call(this, () => {
+        const result = callback();
+        snapshot("after");
+        return result;
+      }, options);
+      window.__qfViewTransitions.finished.push(transition.finished.catch(() => {}));
+      return transition;
     };
   });
   await isolateExternalServices(page);
@@ -217,11 +233,31 @@ test("project artwork uses matching shared-element names across navigation and i
 
   const supportsViewTransitions = await page.evaluate(() => typeof document.startViewTransition === "function");
   if (supportsViewTransitions) {
-    await expect.poll(() => page.evaluate(() => window.__qfViewTransitionCount || 0)).toBeGreaterThan(0);
+    await expect.poll(() => page.evaluate(() => window.__qfViewTransitions?.count || 0)).toBeGreaterThan(0);
+    const openingSnapshots = await page.evaluate(() => window.__qfViewTransitions.snapshots.slice(0, 2));
+    expect(openingSnapshots).toEqual([
+      { phase: "before", source: "qf-project-viewer", target: "none" },
+      { phase: "after", source: "none", target: "qf-project-viewer" }
+    ]);
+    await page.evaluate(async () => {
+      const transitions = window.__qfViewTransitions.finished;
+      await transitions[transitions.length - 1];
+    });
   }
 
   await page.locator(".qf-image-viewer-close").click();
   await expect(galleryImage).toBeFocused();
+  if (supportsViewTransitions) {
+    await page.evaluate(async () => {
+      const transitions = window.__qfViewTransitions.finished;
+      await transitions[transitions.length - 1];
+    });
+    const closingSnapshots = await page.evaluate(() => window.__qfViewTransitions.snapshots.slice(2, 4));
+    expect(closingSnapshots).toEqual([
+      { phase: "before", source: "none", target: "qf-project-viewer" },
+      { phase: "after", source: "qf-project-viewer", target: "none" }
+    ]);
+  }
 
   await page.goBack();
   await expect(page.locator('.home-project-card[data-project-id="finda"] .home-project-media img')).toBeVisible();
