@@ -143,6 +143,119 @@ test("homepage motion stays lightweight on mobile", async ({ page }) => {
   await expect(page.locator(".home-focus-section")).toHaveClass(/qf-scroll-panel/);
 });
 
+test("project artwork uses matching shared-element names across navigation", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const source = page.locator('.home-project-card[data-project-id="finda"] .home-project-media img');
+  await expect(source).toBeVisible();
+  expect(await source.evaluate(element => getComputedStyle(element).viewTransitionName)).toBe("qf-project-finda");
+  await page.goto("/projects/finda/", { waitUntil: "domcontentloaded" });
+  const destination = page.locator(".case-main[data-project-file=finda] .case-brand-logo");
+  await expect(destination).toBeVisible();
+  expect(await destination.evaluate(element => getComputedStyle(element).viewTransitionName)).toBe("qf-project-finda");
+  const galleryImage = page.locator(".qf-case-gallery img").first();
+  await expect(galleryImage).toHaveAttribute("loading", "lazy");
+  await expect(galleryImage).toHaveAttribute("decoding", "async");
+  await expect(galleryImage).toHaveAttribute("role", "button");
+  await expect(galleryImage).toHaveAttribute("aria-haspopup", "dialog");
+  await galleryImage.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("dialog.qf-image-viewer")).toBeVisible();
+  await page.locator(".qf-image-viewer-close").click();
+  await expect(galleryImage).toBeFocused();
+});
+
+test("Activity timeline filters live presence separately from GitHub events", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.route("https://api.github.com/users/quehole/events/public?per_page=20", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify([{
+      type: "PushEvent",
+      created_at: "2026-12-24T09:00:00Z",
+      repo: { name: "quehole/portfolio" },
+      payload: { size: 1, commits: [{ sha: "1234567890abcdef", message: "Add activity timeline" }] }
+    }])
+  }));
+  await page.goto("/activity", { waitUntil: "domcontentloaded" });
+  const timeline = page.locator("#activity-feed");
+  await expect(timeline.locator('[data-category="development"]')).toHaveCount(1);
+  await expect(timeline.locator('[data-category="presence"]')).toHaveCount(2);
+  await page.locator('[data-activity-filter="development"]').click();
+  await expect(timeline.locator('[data-category="development"]')).toBeVisible();
+  await expect(timeline.locator('[data-category="presence"]').first()).toBeHidden();
+  await page.locator('[data-activity-filter="presence"]').click();
+  await expect(timeline.locator('[data-category="presence"]').first()).toBeVisible();
+  await expect(timeline.locator('[data-category="development"]')).toBeHidden();
+  await expect(page.locator('[data-activity-filter="presence"]')).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Arcade public identity is separately opt-in and resolves to a public profile", async ({ page }) => {
+  await isolateExternalServices(page);
+  const playerId = "8e3f1f20-1da5-4a7f-9d45-8e2fbc4a2001";
+  const profileRequests = [];
+  await page.route("**/api/arcade/leaderboard*", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ configured: true, items: [] })
+  }));
+  await page.route("**/api/arcade/profile*", async route => {
+    const request = route.request();
+    if (request.method() === "POST") {
+      profileRequests.push(request.postDataJSON());
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ configured: true, published: true, playerId, profileUrl: "/arcade?player=" + playerId }) });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        configured: true,
+        profile: { player_id: playerId, player_name: "Public Player", created_at: "2026-12-24T09:00:00Z" },
+        scores: [{ game: "snake", score: 42 }],
+        bests: [{ game: "snake", score: 42 }]
+      })
+    });
+  });
+  await page.goto("/arcade", { waitUntil: "domcontentloaded" });
+  await page.locator("#arcade-global-name").fill("Public Player");
+  await page.locator("#arcade-profile-public-optin").check();
+  await page.locator("#arcade-global-optin button[type=submit]").click();
+  await expect.poll(() => profileRequests.length).toBe(1);
+  expect(profileRequests[0].isPublic).toBe(true);
+  expect(profileRequests[0].playerName).toBe("Public Player");
+  expect(profileRequests[0].ownerToken.length).toBeGreaterThanOrEqual(32);
+  await expect(page.locator("#arcade-global-consent")).not.toBeChecked();
+  await expect(page.locator("#arcade-profile-link")).toBeVisible();
+  await page.locator("#arcade-profile-link").click();
+  await expect(page.locator("#arcade-public-profile-view")).toBeVisible();
+  await expect(page.locator("#arcade-public-profile-name")).toHaveText("Public Player");
+  await expect(page.locator(".arcade-public-profile-score strong")).toHaveText("42");
+});
+
+test("Arcade leaderboard supports the current UTC season filter", async ({ page }) => {
+  await isolateExternalServices(page);
+  const requestedPeriods = [];
+  await page.route("**/api/arcade/leaderboard*", async route => {
+    requestedPeriods.push(new URL(route.request().url()).searchParams.get("period"));
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ configured: true, period: "season", season: { label: "2026 · Q4" }, items: [] }) });
+  });
+  await page.goto("/arcade", { waitUntil: "domcontentloaded" });
+  await page.locator("#arcade-global-period").selectOption("season");
+  await expect.poll(() => requestedPeriods.at(-1)).toBe("season");
+});
+
+test("new project and Arcade controls expose keyboard and assistive-technology labels", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.goto("/arcade", { waitUntil: "domcontentloaded" });
+  await expect(page.locator('label[for="arcade-profile-public-optin"]')).toBeVisible();
+  await expect(page.locator("#arcade-profile-public-optin")).toHaveAttribute("type", "checkbox");
+  await expect(page.locator("#arcade-profile-status")).toHaveAttribute("role", "status");
+  await page.goto("/projects/uta/", { waitUntil: "domcontentloaded" });
+  const heroArtwork = page.locator(".case-main .case-hero .case-brand-logo");
+  await expect(heroArtwork).toHaveAttribute("alt", /UTA/);
+  await expect(heroArtwork).toHaveAttribute("aria-haspopup", "dialog");
+});
 test("shared navigation stays consistent and the Gaming separator hook is present", async ({ page }) => {
   await isolateExternalServices(page);
   const expected = ["home", "about", "work", "lab", "activity", "contact", "gaming", "arcade"];
