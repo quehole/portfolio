@@ -8968,3 +8968,30 @@ body[data-page="about"] .about-interest-item p {
 .colophon-dot,
 .sidebar-status-dot { display: none !important; }
 .service-card li { padding-left: 0 !important; }
+
+
+/* Shared header fallback for pages that do not load the editorial overrides. */
+.site-nav {
+    top: 0;
+    padding: 16px 0;
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+@media (max-width: 850px) {
+    .site-nav {
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 9px 0;
+        border-radius: 0;
+        background: transparent;
+        background-image: none;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
