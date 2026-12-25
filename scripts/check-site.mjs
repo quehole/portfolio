@@ -52,7 +52,7 @@ const sourceAuditFiles = relativeFiles.filter(file =>
 );
 for (const file of sourceAuditFiles) {
   const source = await readText(file);
-  if (source.includes("—")) {
+  if (source.includes(String.fromCharCode(0x2014))) {
     errors.push(file + ": em dashes are not allowed in site copy or source comments.");
   }
 }
