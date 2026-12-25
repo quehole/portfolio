@@ -5,21 +5,32 @@
     const elements = [...document.querySelectorAll(".reveal")];
     if (!elements.length) return;
 
-    const root = document.documentElement;
     const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let observer = null;
 
     const reveal = (element) => {
-        element.classList.remove("reveal-pending");
         element.classList.add("active");
         element.style.removeProperty("--reveal-delay");
         element.style.removeProperty("--reveal-offset");
+
+        if (!element.classList.contains("reveal-pending")) return;
+        const clearPending = () => element.classList.remove("reveal-pending");
+        const fallback = window.setTimeout(clearPending, 800);
+        element.addEventListener("transitionend", () => {
+            window.clearTimeout(fallback);
+            clearPending();
+        }, { once: true });
     };
 
     const revealAll = () => {
         observer?.disconnect();
         observer = null;
-        elements.forEach(reveal);
+        elements.forEach((element) => {
+            element.classList.remove("reveal-pending");
+            element.classList.add("active");
+            element.style.removeProperty("--reveal-delay");
+            element.style.removeProperty("--reveal-offset");
+        });
     };
 
     const observePending = () => {
@@ -56,9 +67,7 @@
             else observePending();
         });
         document.addEventListener("visibilitychange", () => {
-            if (document.hidden) return;
-            /* Re-evaluate after background-tab restoration without restarting revealed items. */
-            if (!observer && !motionPreference?.matches) observePending();
+            if (!document.hidden && !observer && !motionPreference?.matches) observePending();
         });
     } catch {
         revealAll();
