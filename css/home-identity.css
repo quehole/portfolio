@@ -1,0 +1,67 @@
+/* Homepage identity refinement: give the name room to lead. */
+body[data-page="home"] .hero-bottom-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 780px;
+    gap: 0;
+    margin-top: clamp(34px, 5vw, 58px);
+}
+
+body[data-page="home"] .hero-intro-block {
+    max-width: 720px;
+}
+
+body[data-page="home"] .hero-editorial .hero-role-rotator {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .38em;
+    min-height: 1.5em;
+}
+
+body[data-page="home"] .hero-role-prefix {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+body[data-page="home"] .hero-role-slot {
+    display: inline-block;
+    color: var(--text-strong);
+    transform-origin: left center;
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(.22,1,.36,1);
+}
+
+body[data-page="home"] .hero-role-slot.is-changing {
+    opacity: 0;
+    transform: translateY(5px);
+}
+
+body[data-page="home"] .hero-editorial .hero-description {
+    max-width: 590px;
+}
+
+@media (max-width: 700px) {
+    body[data-page="home"] .page-main > .hero.hero-editorial {
+        width: min(100% - 36px, 1320px);
+        padding-top: clamp(104px, 13vh, 132px);
+    }
+
+    body[data-page="home"] .hero-editorial .hero-statement {
+        font-size: clamp(4rem, 15.2vw, 7rem);
+        letter-spacing: -.105em;
+    }
+
+    body[data-page="home"] .hero-bottom-layout {
+        margin-top: 34px;
+        padding-top: 22px;
+    }
+
+    body[data-page="home"] .hero-editorial .hero-actions {
+        gap: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="home"] .hero-role-slot {
+        transition: none;
+    }
+}
