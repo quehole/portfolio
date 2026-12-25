@@ -109,7 +109,7 @@ test("homepage takeover expands through clipping, reverses with scroll, and resp
   await expect(page.locator(".beyond-section")).toHaveClass(/qf-scroll-panel/);
   await expect(page.locator(".home-activity-section")).toHaveClass(/qf-scroll-blend/);
 
-  const startAt = await page.locator(".home-project-card-lead .home-project-media").evaluate(element =>
+  const startAt = await page.locator('[data-project-id="finda"] .home-project-media').evaluate(element =>
     Math.max(0, window.scrollY + element.getBoundingClientRect().top - window.innerHeight * .55)
   );
   await page.evaluate(top => window.scrollTo(0, top), startAt);
@@ -166,10 +166,10 @@ test("homepage takeover stays hidden when its source image fails to load", async
   );
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.locator(".home-project-card-lead").scrollIntoViewIfNeeded();
+  await page.locator('[data-project-id="finda"]').scrollIntoViewIfNeeded();
   await expect(page.locator(".qf-scroll-takeover")).toHaveCount(1);
   await expect(page.locator(".qf-scroll-takeover")).toBeHidden();
-  const sourceOpacity = await page.locator(".home-project-card-lead .home-project-media").evaluate(element =>
+  const sourceOpacity = await page.locator('[data-project-id="finda"] .home-project-media').evaluate(element =>
     getComputedStyle(element).opacity
   );
   expect(sourceOpacity).toBe("1");
@@ -481,16 +481,18 @@ test("Arcade daily streak requires challenge completion and leaderboard periods 
 });
 
 
-test("homepage keeps UTA as the featured project and leads Selected Work with FINDA", async ({ page }) => {
+test("homepage uses an identity-led hero and leads Selected Work with FINDA", async ({ page }) => {
   await isolateExternalServices(page);
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await expect(page.locator(".hero-artifact")).toHaveAttribute("data-project-id", "uta");
+  await expect(page.locator(".hero-artifact")).toHaveCount(0);
+  await expect(page.locator(".hero-statement")).toContainText("Abdullah");
+  await expect(page.locator("#hero-role-rotator")).toBeVisible();
   const projectOrder = await page.locator(".home-selected-work-grid > [data-project-id]").evaluateAll(nodes =>
     nodes.map(node => node.dataset.projectId)
   );
   expect(projectOrder).toEqual(["finda", "spotify-activity", "fluxbox"]);
-  await expect(page.locator('.home-selected-work-grid > article[data-project-id="finda"]')).toHaveClass(/home-project-card-lead/);
+  await expect(page.locator('.home-selected-work-grid > article[data-project-id="finda"]')).toHaveClass(/dossier-work-row/);
 
   const tokens = await page.evaluate(() => ({
     radius: getComputedStyle(document.documentElement).getPropertyValue("--qf-radius-card").trim(),
