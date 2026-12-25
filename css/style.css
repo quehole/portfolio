@@ -1940,7 +1940,6 @@ body.light-theme .arch-node.selected {
 body.light-theme .mobile-menu-panel { background: var(--panel); }
 body.light-theme .mobile-menu-links a { color: var(--text); }
 body.light-theme .service-card li { color: var(--gray-mid); }
-body.light-theme .service-card li::before { background: var(--color-accent); }
 body.light-theme .github-development-note,
 body.light-theme .footer-hint { color: var(--gray-mid); }
 body.light-theme .case-study-grid span,
@@ -6067,7 +6066,6 @@ body {
     border-bottom: 0;
     color: var(--muted);
 }
-.service-card li::before { display: none; }
 .service-card:hover {
     background: transparent !important;
     box-shadow: none !important;
