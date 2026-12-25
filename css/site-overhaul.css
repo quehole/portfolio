@@ -909,3 +909,22 @@ body[data-page="home"] .hero-editorial .hero-role-slot.is-changing {
     margin-top: 12px;
   }
 }
+
+
+/* Keep the shared header free of decorative gradient overlays and give every control a consistent hit area. */
+.site-nav::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+.site-nav .nav-right > #theme-toggle.theme-toggle,
+.site-nav .nav-right > #sound-toggle.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  flex: 0 0 40px !important;
+  padding: 0 !important;
+}
