@@ -769,8 +769,13 @@ const experience3Script = await readText("js/arcade.js");
 const profileApiAudit = await readText("api/arcade/profile.js");
 const profileSqlAudit = await readText("database/arcade-3.sql");
 const profileLeaderboardAudit = await readText("api/arcade/leaderboard.js");
+const arcadeProfileStyles = await readText("css/arcade-seasonal.css");
 if (!experience3Page.includes('id="arcade-profile-public-optin"') ||
     !experience3Page.includes('id="arcade-public-profile-view"') ||
+    !experience3Page.includes('href="../css/arcade-seasonal.css?v=2"') ||
+    !arcadeProfileStyles.includes(".arcade-public-profile-view") ||
+    !arcadeProfileStyles.includes(".arcade-public-profile-score") ||
+    !arcadeProfileStyles.includes(".arcade-public-profile-view[hidden]") ||
     !experience3Page.includes('<option value="season">Current season</option>') ||
     !experience3Script.includes("quefolio-arcade-public-profile-v1") ||
     !experience3Script.includes("profileToken") ||
@@ -778,7 +783,7 @@ if (!experience3Page.includes('id="arcade-profile-public-optin"') ||
     !profileSqlAudit.includes("create table if not exists public.arcade_players") ||
     !profileSqlAudit.includes("grant all on table public.arcade_players to service_role") ||
     !profileLeaderboardAudit.includes('"season"')) {
-  errors.push("Arcade 3.0 must keep public player profiles opt-in, ownership-protected, migration-backed, and season-filtered.");
+  errors.push("Arcade 3.0 must keep public player profiles opt-in, styled, ownership-protected, migration-backed, and season-filtered.");
 }
 const activityTimelinePage = await readText("html/activity.html");
 const activityTimelineScript = await readText("js/activity.js");

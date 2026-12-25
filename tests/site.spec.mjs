@@ -358,6 +358,34 @@ test("Arcade public identity is separately opt-in and resolves to a public profi
   await expect(page.locator("#arcade-public-profile-view")).toBeVisible();
   await expect(page.locator("#arcade-public-profile-name")).toHaveText("Public Player");
   await expect(page.locator(".arcade-public-profile-score strong")).toHaveText("42");
+  await expect(page.locator('link[href*="arcade-seasonal.css"]')).toHaveCount(1);
+
+  const desktopStyle = await page.locator("#arcade-public-profile-view").evaluate(element => {
+    const style = getComputedStyle(element);
+    const grid = getComputedStyle(document.querySelector(".arcade-public-profile-scores"));
+    return {
+      borderStyle: style.borderTopStyle,
+      borderRadius: Number.parseFloat(style.borderTopLeftRadius),
+      padding: Number.parseFloat(style.paddingTop),
+      background: style.backgroundImage,
+      scoreDisplay: grid.display,
+      scoreColumns: grid.gridTemplateColumns.split(" ").length
+    };
+  });
+  expect(desktopStyle.borderStyle).toBe("solid");
+  expect(desktopStyle.borderRadius).toBeGreaterThanOrEqual(14);
+  expect(desktopStyle.padding).toBeGreaterThanOrEqual(20);
+  expect(desktopStyle.background).not.toBe("none");
+  expect(desktopStyle.scoreDisplay).toBe("grid");
+  expect(desktopStyle.scoreColumns).toBe(3);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileColumns = await page.locator(".arcade-public-profile-scores").evaluate(element =>
+    getComputedStyle(element).gridTemplateColumns.split(" ").length
+  );
+  expect(mobileColumns).toBe(2);
+  const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(mobileOverflow).toBeLessThanOrEqual(1);
 });
 
 test("Arcade leaderboard supports the current UTC season filter", async ({ page }) => {
