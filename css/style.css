@@ -9092,5 +9092,4 @@ body[data-page="about"] .about-interest-item p {
 .building-live i,
 .colophon-dot,
 .sidebar-status-dot { display: none !important; }
-.service-card li::before { display: none !important; }
 .service-card li { padding-left: 0 !important; }
