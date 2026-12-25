@@ -48,7 +48,7 @@ const cleanRoutes = new Map([
 const readText = file => readFile(path.join(root, file), "utf8");
 
 const sourceAuditFiles = relativeFiles.filter(file =>
-  /\\.(?:html|css|js|mjs|cjs|md|json|webmanifest|xml|yml|yaml|txt)$/i.test(file)
+  /\.(?:html|css|js|mjs|cjs|md|json|webmanifest|xml|yml|yaml|txt)$/i.test(file)
 );
 for (const file of sourceAuditFiles) {
   const source = await readText(file);
@@ -920,7 +920,7 @@ if (ui4Home.includes('class="hero-artifact"') ||
 }
 
 const homepageStyleAudit = await readText("css/ui-polish.css");
-if (/\\.section-header::before/i.test(homepageStyleAudit)) {
+if (/\.section-header::before/i.test(homepageStyleAudit)) {
   errors.push("Section headings must not have decorative marks before their text.");
 }
 if (/status-indicator|status-dot|beyond-card-index|A closer look at a few things|The problems I spend the most time|Software is one part of what I do|A good place to start|Independent developer|SCROLL TO EXPLORE/i.test(ui4Home)) {
