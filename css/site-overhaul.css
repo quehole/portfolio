@@ -973,3 +973,12 @@ body.sidebar-open .site-nav.is-scroll-hidden {
     transform: translate3d(calc(-1 * var(--control-panel-width)), 0, 0) !important;
   }
 }
+
+
+/* The full navigation is visible on desktop. The drawer is a mobile menu only. */
+@media (min-width: 851px) {
+  .site-nav .sidebar-toggle { display: none !important; }
+}
+@media (max-width: 850px) {
+  .site-nav .sidebar-toggle { display: inline-flex !important; }
+}
