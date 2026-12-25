@@ -148,9 +148,11 @@ input:focus-visible {
     left: 0;
     right: 0;
     z-index: 100;
-    padding: 25px 0;
-    background: linear-gradient(to bottom, rgba(7,7,7,.78), transparent);
-    backdrop-filter: blur(10px);
+    padding: 16px 0;
+    background: transparent;
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 .nav-content {
@@ -685,7 +687,7 @@ footer {
 
 @media (max-width: 520px) {
     main, footer { width: min(100% - 32px, var(--max)); }
-    .site-nav { padding: 19px 0; }
+    .site-nav { padding: 9px 0; }
     .hero { padding-top: 135px; }
     h1 { font-size: clamp(4rem, 20vw, 6rem); }
     .hero-bottom { margin-top: 35px; }
@@ -1379,7 +1381,7 @@ footer {
 /* ------------------------------
    v11 header repair / compact audio dock
 ------------------------------ */
-.site-nav { padding:18px 0; }
+.site-nav { padding:14px 0; }
 .nav-content {
   width:min(var(--max),calc(100% - 56px));
   margin-inline:auto;
@@ -1759,7 +1761,7 @@ body.modal-open { overflow:hidden; }
   :root { --mobile-pad: 16px; }
   html { overflow-x:hidden; }
   body { width:100%; overflow-x:hidden; }
-  .site-nav { padding:12px 0; }
+  .site-nav { padding:9px 0; }
   .nav-content { width:calc(100% - 32px); min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .nav-left { flex:1 1 auto; min-width:0; gap:9px; }
   .logo { width:32px; height:32px; flex:0 0 32px; }
@@ -6964,7 +6966,7 @@ body {
   background: radial-gradient(ellipse at 76% 8%, rgba(244,237,224,.055), transparent 34%), var(--bg);
   color: var(--text);
 }
-.site-nav { background: linear-gradient(to bottom, rgba(20,33,61,.94), rgba(20,33,61,.68), transparent); }
+.site-nav { background: transparent; background-image: none; }
 .nav-status i, .live i { background: var(--accent); box-shadow: 0 0 12px rgba(255,107,91,.45); }
 .button-primary { background: var(--accent); border-color: var(--accent); color: #14213D; }
 .button-primary:hover { background: #FF8275; border-color: #FF8275; }
@@ -6992,7 +6994,7 @@ body.light-theme {
   background: radial-gradient(ellipse at 76% 8%, rgba(20,33,61,.055), transparent 34%), var(--bg);
   color: var(--text);
 }
-body.light-theme .site-nav { background: linear-gradient(to bottom, rgba(244,237,224,.96), rgba(244,237,224,.76), transparent); }
+body.light-theme .site-nav { background: transparent; background-image: none; }
 body.light-theme .button-primary { background: var(--accent); border-color: var(--accent); color: #14213D; }
 body.light-theme .button-ghost { color: var(--muted); }
 
