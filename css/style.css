@@ -2689,7 +2689,7 @@ body.light-theme .architecture-detail { background:linear-gradient(145deg,rgba(2
 }
 
 
-/* "IBM Plex Sans"active wireframe sculpture — replaces the former liquid blob. */
+/* IBM Plex Sans wireframe sculpture replaces the former liquid blob. */
 .liquid-orb {
     --orb-tilt-x: 0deg;
     --orb-tilt-y: 0deg;
@@ -9104,3 +9104,15 @@ body[data-page="about"] .about-interest-item p {
         will-change: auto !important;
     }
 }
+
+
+/* Interface standard: status is expressed in text, not decorative dots. */
+.nav-status i,
+.live i,
+.status-dot,
+.status-led,
+.building-live i,
+.colophon-dot,
+.sidebar-status-dot { display: none !important; }
+.service-card li::before { display: none !important; }
+.service-card li { padding-left: 0 !important; }
