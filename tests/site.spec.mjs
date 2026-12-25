@@ -442,6 +442,29 @@ test("mobile menu opens and exposes its navigation", async ({ page }) => {
 });
 
 
+test("Control Panel restores working J and K page navigation shortcuts", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
+
+  await page.locator("#sidebar-toggle").click();
+  const panel = page.locator("#site-sidebar");
+  await expect(panel.locator(".sidebar-shortcuts")).toBeVisible();
+  await expect(panel.locator(".sidebar-shortcuts kbd")).toHaveText(["J", "K"]);
+  await expect(panel.locator("#clock")).not.toBeEmpty();
+  await expect(panel.locator("#sidebar-date")).not.toBeEmpty();
+  await expect(panel.locator("#sound-track option")).toHaveCount(5);
+  await expect(panel.locator("#sound-volume")).toHaveValue("18");
+  await expect(panel.locator(".sidebar-quick-links a")).toHaveCount(7);
+  await page.locator("#sidebar-close").click();
+
+  await page.keyboard.press("j");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(40);
+  const downPosition = await page.evaluate(() => window.scrollY);
+  await page.keyboard.press("k");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(downPosition);
+});
+
 test("Arcade keeps a local player profile separate from public score sharing", async ({ page }) => {
   await isolateExternalServices(page);
   await page.route("**/api/arcade/leaderboard*", route => route.fulfill({
