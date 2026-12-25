@@ -6997,7 +6997,7 @@ body.light-theme .button-primary { background: var(--accent); border-color: var(
 body.light-theme .button-ghost { color: var(--muted); }
 
 
-/* Control Panel glass surface, above legacy panel background rules. */
+/* Mobile menu glass surface, above legacy panel background rules. */
 #site-sidebar.site-sidebar {
     background: rgba(20, 33, 61, .62) !important;
     -webkit-backdrop-filter: blur(28px) saturate(145%) !important;
@@ -7024,7 +7024,7 @@ body.light-theme {
     --surface-accent: 255, 107, 91;
 }
 
-/* A lighter glass surface that still keeps Control Panel text readable. */
+/* A lighter glass surface that still keeps menu text readable. */
 #site-sidebar.site-sidebar {
     background: rgba(20, 33, 61, .56) !important;
     background-image: linear-gradient(135deg, rgba(244, 237, 224, .075), transparent 46%) !important;
@@ -7069,7 +7069,7 @@ body.light-theme .button-resume:hover {
 body.light-theme .button-resume b { color: #D95348; }
 
 
-/* Command palette refresh: match the site's translucent Control Panel surface. */
+/* Command palette refresh: match the site's translucent mobile menu surface. */
 .command-palette {
     z-index: 1200 !important;
     padding: clamp(72px, 12vh, 120px) 18px 28px !important;
@@ -7316,7 +7316,7 @@ body.light-theme .palette-close:hover {
 }
 
 
-/* Control Panel close button and shortcut labels */
+/* Mobile menu close button */
 .sidebar-close {
     display: grid;
     place-items: center;
