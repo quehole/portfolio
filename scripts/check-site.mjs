@@ -797,7 +797,7 @@ if (!headerAutoHideScript.includes("initHeaderAutoHide") ||
     !headerAutoHideScript.includes('header.setAttribute("inert", "")') ||
     !headerAutoHideStyles.includes(".site-nav.is-scroll-hidden") ||
     !headerAutoHideStyles.includes("@media (prefers-reduced-motion: reduce)") ||
-    /body\\.sidebar-open[^{}]*\\{[^}]*translateX/i.test(mobileMenuStyles) ||
+    mobileMenuStyles.includes("transform:translateX(calc(-1 * var(--menu-width)))") ||
     headerAutoHideStyles.includes("body.sidebar-open .site-nav.is-scroll-hidden")) {
   errors.push("The shared header must auto-hide accessibly, while the mobile menu overlays without shifting the page.");
 }
