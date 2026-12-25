@@ -940,11 +940,11 @@ body.light-theme .sidebar-backdrop {
 }
 
 
-/* Scroll-aware shared header. The Control Panel's horizontal push is preserved. */
+/* Scroll-aware shared header. The mobile menu does not move the page. */
 .site-nav {
   transition:
-    transform .58s var(--control-panel-ease, cubic-bezier(.22,1,.36,1)),
-    filter .58s var(--control-panel-ease, cubic-bezier(.22,1,.36,1)),
+    transform .58s var(--menu-ease, cubic-bezier(.22,1,.36,1)),
+    filter .58s var(--menu-ease, cubic-bezier(.22,1,.36,1)),
     opacity 220ms ease;
 }
 
@@ -952,10 +952,6 @@ body.light-theme .sidebar-backdrop {
   opacity: 0;
   transform: translate3d(0, -16px, 0);
   pointer-events: none;
-}
-
-body.sidebar-open .site-nav.is-scroll-hidden {
-  transform: translate3d(calc(-1 * var(--control-panel-width)), -16px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -969,9 +965,6 @@ body.sidebar-open .site-nav.is-scroll-hidden {
     pointer-events: none !important;
   }
 
-  body.sidebar-open .site-nav.is-scroll-hidden {
-    transform: translate3d(calc(-1 * var(--control-panel-width)), 0, 0) !important;
-  }
 }
 
 
