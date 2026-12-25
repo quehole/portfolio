@@ -700,10 +700,11 @@ test("hidden header stays vertically hidden without shifting when the menu is op
   await expect(header).toHaveClass(/is-scroll-hidden/);
   const offset = await header.evaluate(element => {
     const matrix = new DOMMatrixReadOnly(getComputedStyle(element).transform);
-    return { x: matrix.m41, y: matrix.m42 };
+    return { x: matrix.m41, y: matrix.m42, opacity: getComputedStyle(element).opacity };
   });
   expect(Math.abs(offset.x)).toBeLessThan(1);
-  expect(offset.y).toBeLessThan(0);
+  expect(offset.opacity).toBe("0");
+  expect(offset.y).toBeLessThanOrEqual(0);
 });
 
 
