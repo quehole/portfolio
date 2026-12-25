@@ -22,7 +22,6 @@
 .case-main[data-project-file="spotify-activity"] .case-brand-logo {
   view-transition-name: qf-project-spotify;
 }
-.hero-artifact-screen img[data-project-transition="uta"],
 .project-os-card[data-project-id="uta"] .project-os-preview img,
 .case-main[data-project-file="uta"] .case-brand-logo {
   view-transition-name: qf-project-uta;
