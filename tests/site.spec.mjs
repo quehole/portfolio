@@ -166,7 +166,7 @@ test("homepage takeover stays hidden when its source image fails to load", async
   );
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.locator('[data-project-id="finda"]').scrollIntoViewIfNeeded();
+  await page.locator('article[data-project-id="finda"]').scrollIntoViewIfNeeded();
   await expect(page.locator(".qf-scroll-takeover")).toHaveCount(1);
   await expect(page.locator(".qf-scroll-takeover")).toBeHidden();
   const sourceOpacity = await page.locator('[data-project-id="finda"] .home-project-media').evaluate(element =>
