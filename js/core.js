@@ -151,35 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ------------------------------
-       Local clock
-    ------------------------------ */
-    const clock = document.getElementById("clock");
-    const sidebarDate = document.getElementById("sidebar-date");
-
-    const updateClock = () => {
-        const now = new Date();
-        if (clock) {
-            clock.textContent = now.toLocaleTimeString("en-GB", {
-                hour12: false,
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit"
-            });
-        }
-        if (sidebarDate) {
-            sidebarDate.textContent = now.toLocaleDateString("en-GB", {
-                weekday: "long",
-                day: "2-digit",
-                month: "long",
-                year: "numeric"
-            }).toUpperCase().replace(/, /g, " / ");
-        }
-    };
-
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    /* ------------------------------
        Discord / Lanyard presence
     ------------------------------ */
     const presenceName = document.getElementById("discord-name");
@@ -187,7 +158,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const spotifySong = document.getElementById("spotify-song");
     const spotifyArtist = document.getElementById("spotify-artist");
     const spotifyContainer = document.getElementById("spotify-container");
-    const statusDot = document.getElementById("status-indicator");
     const systemDiscordStatus = document.getElementById("system-discord-status");
     const spotifySongTargets = [spotifySong, ...document.querySelectorAll("[data-spotify-song]")].filter(Boolean);
     const spotifyArtistTargets = [spotifyArtist, ...document.querySelectorAll("[data-spotify-artist]")].filter(Boolean);
@@ -227,11 +197,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (state === "connecting") hasPresencePayload = false;
             if (presenceName) presenceName.textContent = "quehole";
             if (presenceStatus) presenceStatus.textContent = message;
-            if (statusDot) {
-                statusDot.style.backgroundColor = state === "connected" ? "#79f2a4" :
-                    state === "offline" ? "#555" : "#b68a45";
-                statusDot.dataset.state = state;
-            }
             const fallbackSong = state === "connecting" ? "Checking for shared listening activity…" :
                 state === "offline" ? "No listening activity shared." : "Listening activity unavailable right now.";
             spotifySongTargets.forEach(target => { target.textContent = fallbackSong; });
@@ -277,11 +242,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     : `https://cdn.discordapp.com/embed/avatars/${Number(user.discriminator || 0) % 5}.png`;
                 avatar.alt = `${user.global_name || user.username || "Discord"} avatar`;
                 avatar.loading = "lazy";
-            }
-            const colors = { online:"#79f2a4", idle:"#e7c75a", dnd:"#ef6d6d", offline:"#555" };
-            if (statusDot) {
-                statusDot.style.backgroundColor = colors[status] || colors.offline;
-                statusDot.dataset.state = status;
             }
             const custom = activities.find(activity => activity.type === 4);
             const activity = activities.find(item => item.type !== 4 && item.name);
