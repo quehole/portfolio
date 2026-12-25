@@ -46,6 +46,17 @@ const cleanRoutes = new Map([
 ]);
 
 const readText = file => readFile(path.join(root, file), "utf8");
+
+const sourceAuditFiles = relativeFiles.filter(file =>
+  /\\.(?:html|css|js|mjs|cjs|md|json|webmanifest|xml|yml|yaml|txt)$/i.test(file)
+);
+for (const file of sourceAuditFiles) {
+  const source = await readText(file);
+  if (source.includes("—")) {
+    errors.push(file + ": em dashes are not allowed in site copy or source comments.");
+  }
+}
+
 const idExists = (html, id) =>
   html.includes('id="' + id + '"') ||
   html.includes("id='" + id + "'") ||
@@ -907,6 +918,18 @@ if (ui4Home.includes('class="hero-artifact"') ||
     !ui4Home.includes('id="hero-role-rotator"')) {
   errors.push("Homepage must use the identity-led hero without the UTA feature panel.");
 }
+
+const homepageStyleAudit = await readText("css/ui-polish.css");
+if (/\\.section-header::before/i.test(homepageStyleAudit)) {
+  errors.push("Section headings must not have decorative marks before their text.");
+}
+if (/status-indicator|status-dot|beyond-card-index|A closer look at a few things|The problems I spend the most time|Software is one part of what I do|A good place to start|Independent developer|SCROLL TO EXPLORE/i.test(ui4Home)) {
+  errors.push("Homepage contains a decorative status marker or generic filler copy.");
+}
+if (ui4Home.includes("Control Panel") || ui4Home.includes("Tools &amp; shortcuts")) {
+  errors.push("Homepage navigation must remain a simple menu, not a control panel.");
+}
+
 
 if (errors.length) {
   console.error("Site quality checks failed:");
