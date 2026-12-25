@@ -296,16 +296,6 @@ a:hover .qf-link-arrow, a:focus-visible .qf-link-arrow { transform: translate(3p
   letter-spacing: .055em;
 }
 
-.page-main > .hero .hero-overline::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  border-radius: 50%;
-  background: var(--color-accent, #FF6B5B);
-  box-shadow: 0 0 12px rgba(var(--color-accent-rgb, 255, 107, 91), .38);
-}
-
 .page-main > .hero .hero-statement {
   max-width: 100%;
   font-size: clamp(4.15rem, 9.3vw, 8.7rem);
