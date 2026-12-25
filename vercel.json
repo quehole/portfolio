@@ -71,6 +71,11 @@
       "source": "/html/archive",
       "destination": "/archive",
       "permanent": true
+    },
+    {
+      "source": "/html/certificates",
+      "destination": "/certificates",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -129,6 +134,10 @@
     {
       "source": "/archive",
       "destination": "/html/archive"
+    },
+    {
+      "source": "/certificates",
+      "destination": "/html/certificates"
     }
   ]
 }

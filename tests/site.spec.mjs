@@ -10,6 +10,7 @@ const routes = [
   { path: "/gaming", page: "gaming" },
   { path: "/arcade", page: "arcade" },
   { path: "/archive", page: "archive" },
+  { path: "/certificates", page: "certificates" },
   { path: "/resume", page: "resume" },
   { path: "/colophon", page: "colophon" },
   { path: "/privacy", page: "privacy" },
@@ -701,4 +702,55 @@ test("hidden header preserves the Control Panel horizontal translation", async (
   });
   expect(offset.x).toBeLessThan(0);
   expect(offset.y).toBeLessThan(0);
+});
+
+
+test("Certificates page renders the manifest record, opens the original, and provides a download", async ({ page }) => {
+  await isolateExternalServices(page);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.goto("/certificates", { waitUntil: "domcontentloaded" });
+
+  await expect(page.locator("#certificate-count")).toHaveText("1 certificate");
+  const entry = page.locator(".certificate-entry");
+  await expect(entry).toHaveCount(1);
+  await expect(entry.locator(".certificate-award")).toHaveText("First Place, Hackathon Winner");
+  await expect(entry.locator("h2")).toHaveText("Certificate of Achievement");
+  await expect(entry.locator(".certificate-program")).toHaveText("MLH Local Hack Day: Community Innovation Edition");
+  await expect(entry.locator(".certificate-detail").filter({ hasText: "Community Hackathon Organizing Team" })).toHaveCount(1);
+  await expect(entry.locator(".certificate-detail").filter({ hasText: "October 24, 2026" })).toHaveCount(1);
+  await expect(entry.locator(".certificate-detail").filter({ hasText: "LHD-DHK-2026-1024" })).toHaveCount(1);
+
+  const preview = entry.locator(".certificate-preview");
+  const image = preview.locator("img");
+  await expect(image).toHaveAttribute("src", "../assets/certificates/MLH.png");
+  await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
+  const download = entry.locator('a[download="MLH.png"]');
+  await expect(download).toHaveAttribute("href", "../assets/certificates/MLH.png");
+
+  await preview.click();
+  const viewer = page.locator("#certificate-viewer");
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator("img")).toBeVisible();
+  await expect(viewer.locator("img")).toHaveAttribute("alt", /Certificate of Achievement awarded to Abdullah Al Masud/);
+  await expect(page.locator("#certificate-viewer-download")).toHaveAttribute("download", "MLH.png");
+  await page.keyboard.press("Escape");
+  await expect(viewer).not.toBeVisible();
+  await expect(preview).toBeFocused();
+
+  const darkText = await entry.locator("h2").evaluate(element => getComputedStyle(element).color);
+  await page.evaluate(() => document.documentElement.classList.add("light-theme"));
+  const lightText = await entry.locator("h2").evaluate(element => getComputedStyle(element).color);
+  expect(lightText).not.toBe(darkText);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const columns = await entry.evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length);
+  expect(columns).toBe(1);
+  const metrics = await page.evaluate(() => ({
+    width: window.innerWidth,
+    scrollWidth: document.documentElement.scrollWidth
+  }));
+  expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.width + 1);
+  expect(pageErrors).toEqual([]);
 });

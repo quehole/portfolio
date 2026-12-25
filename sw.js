@@ -1,12 +1,13 @@
 "use strict";
 
-const STATIC_CACHE = "quefolio-static-v25";
-const RUNTIME_CACHE = "quefolio-runtime-v25";
+const STATIC_CACHE = "quefolio-static-v26";
+const RUNTIME_CACHE = "quefolio-runtime-v26";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/offline.html",
   "/archive",
+  "/certificates",
   "/about",
   "/work",
   "/activity",
@@ -14,6 +15,7 @@ const APP_SHELL = [
   "/lab",
   "/arcade",
   "/css/style.css",
+  "/css/certificates.css?v=1",
   "/css/ui-polish.css",
   "/css/site-overhaul.css",
   "/css/home-editorial.css?v=1",
@@ -25,6 +27,7 @@ const APP_SHELL = [
   "/css/site-extras.css",
   "/css/arcade.css",
   "/js/core.js",
+  "/js/certificates.js?v=1",
   "/js/home-scroll-transitions.js?v=2",
   "/js/project-image-transitions.js?v=1",
   "/js/activity.js",
@@ -33,6 +36,8 @@ const APP_SHELL = [
   "/js/site-extras.js?v=legal-links-2",
   "/js/ui-polish.js",
   "/assets/logo.svg",
+  "/assets/certificates/manifest.json",
+  "/assets/certificates/MLH.png",
   "/manifest.webmanifest"
 ];
 
@@ -80,7 +85,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (["style", "script", "image", "font"].includes(request.destination) || url.pathname === "/manifest.webmanifest") {
+  if (["style", "script", "image", "font"].includes(request.destination) || url.pathname === "/manifest.webmanifest" || url.pathname === "/assets/certificates/manifest.json") {
     event.respondWith((async () => {
       const cached = await caches.match(request);
       const network = fetch(request).then(response => {

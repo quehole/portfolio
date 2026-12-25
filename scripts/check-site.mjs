@@ -30,6 +30,7 @@ const cleanRoutes = new Map([
   ["/", "index.html"],
   ["/about", "html/about.html"],
   ["/archive", "html/archive.html"],
+  ["/certificates", "html/certificates.html"],
   ["/work", "html/work.html"],
   ["/lab", "html/lab.html"],
   ["/activity", "html/activity.html"],
@@ -520,7 +521,7 @@ if (!/prefers-reduced-motion/.test(arcadeStyles) || !/max-width:\s*520px/.test(a
   errors.push("Arcade must preserve reduced-motion and narrow-screen layouts.");
 }
 const lighthouseUrls = await readText("lighthouse-urls.txt");
-for (const route of ["/activity","/arcade","/contact","/resume","/lab","/terminal","/privacy","/terms","/projects/uta/","/projects/graphgarden/","/projects/spotify-activity/","/projects/fluxbox/","/projects/finda/","/projects/szh/","/projects/navithingy/","/projects/tidal-subsonic/","/projects/peekless/","/projects/reloaded/","/teams/herculean-esports/"]) {
+for (const route of ["/activity","/arcade","/certificates","/contact","/resume","/lab","/terminal","/privacy","/terms","/projects/uta/","/projects/graphgarden/","/projects/spotify-activity/","/projects/fluxbox/","/projects/finda/","/projects/szh/","/projects/navithingy/","/projects/tidal-subsonic/","/projects/peekless/","/projects/reloaded/","/teams/herculean-esports/"]) {
   if (!lighthouseUrls.includes("https://quefolio.vercel.app" + route)) {
     errors.push("Lighthouse route coverage is missing " + route + ".");
   }
@@ -530,6 +531,9 @@ if (!sitemap.includes("https://quefolio.vercel.app/arcade")) {
 }
 if (!sitemap.includes("https://quefolio.vercel.app/archive")) {
   errors.push("Sitemap must include the Personal Archive page.");
+}
+if (!sitemap.includes("https://quefolio.vercel.app/certificates")) {
+  errors.push("Sitemap must include the Certificates page.");
 }
 try {
   const manifest = JSON.parse(await readText("manifest.webmanifest"));
@@ -643,6 +647,46 @@ for (const file of htmlFiles) {
   }
 }
 
+
+const certificatesPageAudit = await readText("html/certificates.html");
+let certificatesManifest;
+try {
+  certificatesManifest = JSON.parse(await readText("assets/certificates/manifest.json"));
+} catch (error) {
+  errors.push("Certificates manifest must be valid JSON: " + error.message);
+  certificatesManifest = null;
+}
+if (!certificatesPageAudit.includes('data-page="certificates"') ||
+    !certificatesPageAudit.includes("certificates.css") ||
+    !certificatesPageAudit.includes("certificates.js") ||
+    !certificatesPageAudit.includes('id="certificate-viewer"') ||
+    !certificatesManifest || !Array.isArray(certificatesManifest.certificates) ||
+    !certificatesManifest.certificates.length) {
+  errors.push("Certificates page must include its scoped styling, accessible viewer, script, and a non-empty manifest.");
+} else {
+  const allowedCertificateTypes = new Set(["image/png", "image/jpeg", "image/webp", "application/pdf"]);
+  for (const record of certificatesManifest.certificates) {
+    if (!record || typeof record.file !== "string" ||
+        !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(record.file) ||
+        record.file.includes("..") ||
+        !allowedCertificateTypes.has(record.mediaType) ||
+        !record.title || !record.award || !record.program || !record.issuer ||
+        !record.eventDate || !record.alt ||
+        !(await exists(path.join(root, "assets/certificates", record.file)))) {
+      errors.push("A certificate manifest entry is incomplete or points to a missing/unsupported original file.");
+      break;
+    }
+  }
+}
+const certificatesScriptAudit = await readText("js/certificates.js");
+const certificatesStylesAudit = await readText("css/certificates.css");
+if (!certificatesScriptAudit.includes("showModal") ||
+    !certificatesScriptAudit.includes("download") ||
+    !certificatesStylesAudit.includes(".certificate-viewer::backdrop") ||
+    !certificatesStylesAudit.includes("prefers-reduced-motion")) {
+  errors.push("Certificates must include a native full-size viewer, original-file download, and reduced-motion styling.");
+}
+
 const colophonAudit = await readText("html/colophon.html");
 if (/command palette|\b0[1-9]\s*\//i.test(colophonAudit)) {
   errors.push("Colophon must describe current navigation and remain free of decorative section numbering.");
@@ -706,7 +750,7 @@ const headerAutoHidePages = [
   "index.html",
   "html/about.html", "html/work.html", "html/lab.html", "html/activity.html",
   "html/contact.html", "html/gaming.html", "html/arcade.html", "html/archive.html",
-  "html/colophon.html", "html/privacy.html", "html/resume.html", "html/terms.html",
+  "html/colophon.html", "html/certificates.html", "html/privacy.html", "html/resume.html", "html/terms.html",
   "html/thank-you.html"
 ];
 for (const file of headerAutoHidePages) {
