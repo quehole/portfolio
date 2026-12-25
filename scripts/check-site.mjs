@@ -902,8 +902,10 @@ const ui4ProjectIds = [...ui4Home.matchAll(new RegExp('<article class="home-proj
 if (ui4ProjectIds.slice(0, 3).join(",") !== "finda,spotify-activity,fluxbox") {
   errors.push("Selected Work must lead with FINDA, followed by Spotify Activity Card and Fluxbox.");
 }
-if (!ui4Home.includes('class="hero-artifact" type="button" data-showcase-open data-project-id="uta"')) {
-  errors.push("The existing UTA hero feature must remain intact.");
+if (ui4Home.includes('class="hero-artifact"') ||
+    !ui4Home.includes('data-scramble-text="Abdullah"') ||
+    !ui4Home.includes('id="hero-role-rotator"')) {
+  errors.push("Homepage must use the identity-led hero without the UTA feature panel.");
 }
 
 if (errors.length) {
