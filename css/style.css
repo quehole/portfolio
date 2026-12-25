@@ -4802,7 +4802,7 @@ body.light-theme .contact-side {
 
 
 
-/* Control Panel close action: keep it in the drawer header and clear the floating toggle while open. */
+/* Menu close action stays in the drawer header. */
 .sidebar-head .sidebar-close {
     flex: 0 0 auto;
 }
@@ -4842,7 +4842,7 @@ body.light-theme .contact-side {
 
 
 
-/* Desktop header alignment: keep the Control Panel toggle in the nav control row. */
+/* Desktop header alignment for navigation controls. */
 @media (min-width: 851px) {
     .site-nav .nav-right > #sidebar-toggle.sidebar-toggle {
         position: static !important;
@@ -6607,32 +6607,16 @@ body[data-page="work"] .project-gallery-navigation #project-gallery-reset {
 }
 
 
-/* Right-side Control Panel: push the site aside instead of covering it. */
+/* Mobile menu drawer. The page remains stationary behind the overlay. */
 :root {
-    --control-panel-width: min(420px, 38vw);
-    --control-panel-ease: cubic-bezier(.22,1,.36,1);
-}
-.site-nav,
-#main-content,
-body > footer,
-body > .site-footer {
-    transition:transform .58s var(--control-panel-ease),filter .58s var(--control-panel-ease);
-    will-change:transform;
-}
-body.sidebar-open .site-nav,
-body.sidebar-open #main-content,
-body.sidebar-open > footer,
-body.sidebar-open > .site-footer {
-    transform:translateX(calc(-1 * var(--control-panel-width)));
-}
-body.sidebar-open #main-content {
-    filter:brightness(.88);
+    --menu-width: min(420px, 38vw);
+    --menu-ease: cubic-bezier(.22,1,.36,1);
 }
 .site-sidebar {
-    width:var(--control-panel-width);
+    width:var(--menu-width);
     min-width:min(360px, 100vw);
     transform:translateX(102%);
-    transition:transform .58s var(--control-panel-ease),visibility .58s;
+    transition:transform .58s var(--menu-ease),visibility .58s;
     background:color-mix(in srgb,var(--panel) 78%,transparent);
     -webkit-backdrop-filter:blur(22px) saturate(135%);
     backdrop-filter:blur(22px) saturate(135%);
@@ -6645,29 +6629,23 @@ body.sidebar-open #main-content {
 .sidebar-backdrop {
     background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.38));
     backdrop-filter:none;
-    transition:opacity .58s var(--control-panel-ease);
+    transition:opacity .58s var(--menu-ease);
 }
 .sidebar-inner > * {
-    animation:control-panel-enter .42s var(--control-panel-ease) both;
+    animation:menu-enter .42s var(--menu-ease) both;
 }
 .sidebar-inner > *:nth-child(1) { animation-delay:.08s; }
 .sidebar-inner > *:nth-child(2) { animation-delay:.13s; }
 .sidebar-inner > *:nth-child(3) { animation-delay:.18s; }
 .sidebar-inner > *:nth-child(4) { animation-delay:.23s; }
-@keyframes control-panel-enter {
+@keyframes menu-enter {
     from { opacity:.72; transform:translateX(12px); }
     to { opacity:1; transform:translateX(0); }
 }
 @media (max-width:850px) {
-    :root { --control-panel-width:min(88vw, 390px); }
-    body.sidebar-open .site-nav,
-    body.sidebar-open #main-content,
-    body.sidebar-open > footer,
-    body.sidebar-open > .site-footer {
-        transform:translateX(calc(-1 * var(--control-panel-width)));
-    }
+    :root { --menu-width:min(88vw, 390px); }
     .site-sidebar {
-        width:var(--control-panel-width) !important;
+        width:var(--menu-width) !important;
         min-width:0;
     }
 }
