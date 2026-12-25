@@ -11,7 +11,7 @@
     if (motionPreference?.matches) return () => {};
 
     const projectMedia = document.querySelector(
-      ".home-selected-work [data-project-id="finda"] .home-project-media"
+      ".home-selected-work [data-project-id=finda] .home-project-media"
     );
     const projectImage = projectMedia?.querySelector("img");
     const panelSections = [
