@@ -515,44 +515,65 @@ test("shared refinement tokens load on project case studies", async ({ page }) =
 });
 
 
-test("desktop and homepage section navigation retain comfortable hit areas", async ({ page }) => {
+test("desktop header controls have comfortable hit areas without page-level quick navigation", async ({ page }) => {
   await isolateExternalServices(page);
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  const headerLinkHeight = await page.locator('.site-nav .nav-links a[data-page="home"]').evaluate(element =>
+  const homeLinkHeight = await page.locator('.site-nav .nav-links a[data-page="home"]').evaluate(element =>
     element.getBoundingClientRect().height
   );
-  expect(headerLinkHeight).toBeGreaterThanOrEqual(40);
+  expect(homeLinkHeight).toBeGreaterThanOrEqual(40);
 
-  const sectionLink = page.locator(".home-quick-nav .qf-section-index-links a").first();
-  await expect(sectionLink).toBeVisible();
-  const sectionLinkHeight = await sectionLink.evaluate(element => element.getBoundingClientRect().height);
-  expect(sectionLinkHeight).toBeGreaterThanOrEqual(40);
+  for (const selector of ["#theme-toggle", "#sound-toggle", "#sidebar-toggle"]) {
+    const size = await page.locator(selector).evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    });
+    expect(size.width, selector + " width").toBeGreaterThanOrEqual(40);
+    expect(size.height, selector + " height").toBeGreaterThanOrEqual(40);
+  }
+
+  await expect(page.locator(".home-quick-nav, .qf-section-index, .page-quick-nav, .gaming-section-nav, .gaming-hero-index")).toHaveCount(0);
 });
 
 
-test("shared header and mobile menu use liquid-glass surfaces in both themes", async ({ page }) => {
+test("shared header stays square and gradient-free while the full Control Panel remains functional", async ({ page }) => {
   await isolateExternalServices(page);
+  await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto("/about", { waitUntil: "domcontentloaded" });
 
   const header = page.locator(".site-nav");
-  const headerGlass = await header.evaluate(element => {
+  const topHeader = await header.evaluate(element => {
     const style = getComputedStyle(element);
     return {
-      blur: style.backdropFilter || style.webkitBackdropFilter,
+      backgroundImage: style.backgroundImage,
+      backgroundColor: style.backgroundColor,
       radius: style.borderTopLeftRadius,
-      background: style.backgroundImage
+      paddingTop: style.paddingTop,
+      paddingBottom: style.paddingBottom,
+      position: style.position
     };
   });
-  expect(headerGlass.blur).toContain("blur");
-  expect(parseFloat(headerGlass.radius)).toBeGreaterThan(0);
-  expect(headerGlass.background).toContain("linear-gradient");
+  expect(topHeader.backgroundImage).toBe("none");
+  expect(topHeader.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+  expect(parseFloat(topHeader.radius)).toBe(0);
+  expect(topHeader.paddingTop).toBe("14px");
+  expect(topHeader.paddingBottom).toBe("14px");
+  expect(topHeader.position).toBe("fixed");
 
   await page.locator("#sidebar-toggle").click();
   const panel = page.locator("#site-sidebar");
   await expect(panel).toHaveClass(/is-open/);
-  const panelGlass = await panel.evaluate(element => {
+  await expect(panel.locator("#clock")).toBeVisible();
+  await expect(panel.locator("#sound-track")).toBeVisible();
+  await expect(panel.locator("#sound-volume")).toBeVisible();
+  await expect(panel.locator("#audio-visualizer")).toBeVisible();
+  await expect(panel.locator("#mobile-theme-toggle")).toBeVisible();
+  await expect(panel.locator(".sidebar-quick-links a")).toHaveCount(7);
+  await expect(panel.locator(".sidebar-tools-disclosure")).toHaveAttribute("open", "");
+
+  const panelSurface = await panel.evaluate(element => {
     const style = getComputedStyle(element);
     return {
       blur: style.backdropFilter || style.webkitBackdropFilter,
@@ -560,13 +581,22 @@ test("shared header and mobile menu use liquid-glass surfaces in both themes", a
       background: style.backgroundImage
     };
   });
-  expect(panelGlass.blur).toContain("blur");
-  expect(parseFloat(panelGlass.radius)).toBeGreaterThan(0);
-  expect(panelGlass.background).toContain("linear-gradient");
+  expect(panelSurface.blur).toContain("blur");
+  expect(parseFloat(panelSurface.radius)).toBeGreaterThan(0);
+  expect(panelSurface.background).toContain("linear-gradient");
 
   await page.locator("body").evaluate(element => element.classList.add("light-theme"));
-  const lightGlass = await header.evaluate(element => getComputedStyle(element).backgroundImage);
-  expect(lightGlass).toContain("linear-gradient");
+  const lightHeader = await header.evaluate(element => {
+    const style = getComputedStyle(element);
+    return { backgroundImage: style.backgroundImage, radius: style.borderTopLeftRadius };
+  });
+  expect(lightHeader.backgroundImage).toBe("none");
+  expect(parseFloat(lightHeader.radius)).toBe(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(panel.locator(".sidebar-mobile-nav")).toBeVisible();
+  await expect(panel.locator("#mobile-theme-toggle")).toBeVisible();
+  await expect(panel.locator(".sidebar-tools-disclosure")).not.toHaveAttribute("open", "");
 });
 
 
