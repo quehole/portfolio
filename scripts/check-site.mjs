@@ -57,6 +57,24 @@ for (const file of sourceAuditFiles) {
   }
 }
 
+
+for (const file of htmlFiles) {
+  const html = await readText(file);
+  if (/class=["'][^"']*(?:status-dot|status-led|sidebar-status-dot)[^"']*["']/i.test(html) ||
+      html.includes('id="status-indicator"')) {
+    errors.push(file + ": remove decorative status dots and use text status only.");
+  }
+  if (/aria-label=["']Control Panel["']|<h2>Control Panel<\\/h2>|Open Control Panel/.test(html)) {
+    errors.push(file + ": replace the old control-panel drawer with simple navigation.");
+  }
+}
+for (const file of relativeFiles.filter(file => file.endsWith(".css"))) {
+  const css = await readText(file);
+  if (/\\.section-header::before|\\.hero-overline::before|\\.service-card li::before/.test(css)) {
+    errors.push(file + ": remove decorative dots or markers before text.");
+  }
+}
+
 const idExists = (html, id) =>
   html.includes('id="' + id + '"') ||
   html.includes("id='" + id + "'") ||
