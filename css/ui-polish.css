@@ -1004,18 +1004,16 @@ body[data-page="home"] .hero-statement{max-width:780px;font-size:clamp(4.5rem,8.
 body[data-page="home"] .hero-statement>span{color:var(--color-accent);font-weight:650}
 body[data-page="home"] .hero-role,body[data-page="home"] .hero-description,body[data-page="home"] .hero-actions,body[data-page="home"] .hero-signature{animation:qf-editorial-enter 760ms cubic-bezier(.2,.75,.25,1) both}
 body[data-page="home"] .hero-role{animation-delay:90ms}body[data-page="home"] .hero-description{animation-delay:150ms}body[data-page="home"] .hero-actions{animation-delay:210ms}body[data-page="home"] .hero-signature{animation-delay:270ms}
-body[data-page="home"] .hero-artifact-screen{min-height:0;aspect-ratio:1.12;overflow:hidden;border-radius:9px;background:var(--surface)}
-body[data-page="home"] .hero-artifact-screen img{width:100%;height:100%;object-fit:cover;transition:transform 700ms cubic-bezier(.2,.8,.2,1)}
 body[data-page="home"] .home-featured-section{position:relative;border-top:1px solid var(--line-soft)}
 @keyframes qf-editorial-enter{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes qf-art-enter{from{opacity:0;transform:translateY(24px) scale(.975);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@media(max-width:980px){body[data-page="home"] .page-main>.hero{min-height:0;padding-top:132px;padding-bottom:84px}body[data-page="home"] .hero-stage{grid-template-columns:minmax(0,1fr)!important;gap:42px}body[data-page="home"] .hero-main-copy{max-width:850px}body[data-page="home"] .hero-artifact-screen{aspect-ratio:1.55}}
-@media(max-width:620px){body[data-page="home"] .page-main>.hero{padding-top:116px;padding-bottom:66px}body[data-page="home"] .hero-stage{gap:32px}body[data-page="home"] .hero-statement{font-size:clamp(3.35rem,13.5vw,5.1rem)!important;line-height:.91!important}body[data-page="home"] .hero-overline{margin-bottom:26px;font-size:9px}body[data-page="home"] .hero-artifact-screen{aspect-ratio:1.22}}
+@media(max-width:980px){body[data-page="home"] .page-main>.hero{min-height:0;padding-top:132px;padding-bottom:84px}body[data-page="home"] .hero-stage{grid-template-columns:minmax(0,1fr)!important;gap:42px}body[data-page="home"] .hero-main-copy{max-width:850px}}
+@media(max-width:620px){body[data-page="home"] .page-main>.hero{padding-top:116px;padding-bottom:66px}body[data-page="home"] .hero-stage{gap:32px}body[data-page="home"] .hero-statement{font-size:clamp(3.35rem,13.5vw,5.1rem)!important;line-height:.91!important}body[data-page="home"] .hero-overline{margin-bottom:26px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){body[data-page="home"] .hero-statement,
 body[data-page="home"] .hero-role,
 body[data-page="home"] .hero-description,
 body[data-page="home"] .hero-actions,
-body[data-page="home"] .hero-signature {animation:none!important;filter:none!important;transform:none!important}body[data-page="home"] .hero-artifact-screen img {transition:none!important}}
+body[data-page="home"] .hero-signature {animation:none!important;filter:none!important;transform:none!important}}
 
 
 /* Typography-led editorial hero: the name owns the first screen. */
@@ -1026,8 +1024,6 @@ body[data-page="home"] .hero-statement{max-width:1100px;font-size:clamp(5.2rem,1
 body[data-page="home"] .hero-statement span{display:inline-block;color:var(--color-accent);font-weight:650}
 body[data-page="home"] .hero-role{margin-top:clamp(24px,3.4vw,40px);font-size:clamp(15px,1.55vw,20px)}
 body[data-page="home"] .hero-description{max-width:570px;font-size:clamp(13px,1.1vw,15px)}
-body[data-page="home"] .hero-artifact-top{grid-column:1/-1}
-body[data-page="home"] .hero-artifact-screen{height:78px;aspect-ratio:auto}
 body[data-page="home"] .hero-statement{animation:qf-editorial-enter 1050ms cubic-bezier(.16,1,.3,1) both}
 body[data-page="home"] .hero-role{animation-delay:140ms}
 body[data-page="home"] .hero-description{animation-delay:230ms}
@@ -1043,7 +1039,6 @@ body[data-page="home"] .hero-signature{animation-delay:410ms}
  body[data-page="home"] .hero-stage{gap:28px}
  body[data-page="home"] .hero-statement{font-size:clamp(3.65rem,14.8vw,6rem)!important;line-height:.86!important;letter-spacing:-.105em!important}
  body[data-page="home"] .hero-role{margin-top:22px}
- body[data-page="home"] .hero-artifact-screen{height:64px}
 }
 @media(prefers-reduced-motion:reduce){
  body[data-page="home"] .hero-statement,
