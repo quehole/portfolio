@@ -17,16 +17,10 @@ body[data-page="home"] .dossier-work-section .section-header h2 {
     line-height: .98;
 }
 
-body[data-page="home"] .dossier-work-section .home-selected-work-intro {
-    max-width: 42rem;
-    margin: -1rem 0 clamp(2rem, 5vh, 3.5rem);
-    color: var(--muted);
-    font-size: clamp(.95rem, 1.3vw, 1.08rem);
-}
-
 body[data-page="home"] .dossier-work-list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     border-top: 1px solid var(--line);
 }
 
