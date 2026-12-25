@@ -64,9 +64,6 @@ for (const file of htmlFiles) {
       html.includes('id="status-indicator"')) {
     errors.push(file + ": remove decorative status dots and use text status only.");
   }
-  if (/aria-label=["']Control Panel["']|<h2>Control Panel<\/h2>|Open Control Panel/.test(html)) {
-    errors.push(file + ": replace the old control-panel drawer with simple navigation.");
-  }
 }
 for (const file of relativeFiles.filter(file => file.endsWith(".css"))) {
   const css = await readText(file);
@@ -940,6 +937,48 @@ if (ui4Home.includes('class="hero-artifact"') ||
   errors.push("Homepage must use the identity-led hero without the UTA feature panel.");
 }
 
+/* Restored shared Control Panel and the no-gradient header contract. */
+const controlPanelPages = [
+  "index.html", "html/about.html", "html/work.html", "html/lab.html",
+  "html/activity.html", "html/contact.html", "html/gaming.html",
+  "html/archive.html", "html/certificates.html", "html/arcade.html"
+];
+for (const file of controlPanelPages) {
+  const html = await readText(file);
+  for (const id of ["site-sidebar", "sidebar-toggle", "clock", "sidebar-date",
+    "mobile-theme-toggle", "sound-toggle", "sound-track", "sound-volume",
+    "sound-volume-value", "volume-slider", "audio-now-playing",
+    "audio-track-name", "audio-visualizer"]) {
+    if (!idExists(html, id)) errors.push(file + ": restored Control Panel is missing #" + id + ".");
+  }
+  if (!html.includes("/js/audio.js") || !html.includes("TOOLS &amp; SHORTCUTS")) {
+    errors.push(file + ": restored Control Panel scripts or tools disclosure are missing.");
+  }
+}
+const audioController = await readText("js/audio.js");
+if (!audioController.includes("/assets/audio/") || audioController.includes("Focus mode")) {
+  errors.push("Ambient audio must load from the root asset path and must not restore retired Focus Mode.");
+}
+for (const track of ["brown-noise.mp3", "rain.mp3", "deep-space.mp3", "night-drive.mp3", "low-frequency.mp3"]) {
+  if (!(await exists(path.join(root, "assets/audio", track)))) {
+    errors.push("Ambient audio track is missing: " + track);
+  }
+}
+const headerStyles = await readText("css/site-overhaul.css");
+const baseStyles = await readText("css/style.css");
+if (!headerStyles.includes("padding: 14px 0") ||
+    !headerStyles.includes("padding: 9px 0") ||
+    !headerStyles.includes("background: transparent") ||
+    !headerStyles.includes("background: var(--bg)") ||
+    !headerStyles.includes("#sidebar-toggle.sidebar-toggle") ||
+    !headerStyles.includes("position: relative !important")) {
+  errors.push("Shared header must retain the measured spacing, transparent top state, solid scrolled state, and in-header Control Panel trigger.");
+}
+if (!baseStyles.slice(-1800).includes("background: transparent") ||
+    baseStyles.slice(-1800).includes("rgba(7,7,7")) {
+  errors.push("Base header styles must not reintroduce the black gradient or pill surface.");
+}
+
 const homepageStyleAudit = await readText("css/ui-polish.css");
 if (/\.section-header::before/i.test(homepageStyleAudit)) {
   errors.push("Section headings must not have decorative marks before their text.");
@@ -947,8 +986,8 @@ if (/\.section-header::before/i.test(homepageStyleAudit)) {
 if (/status-indicator|status-dot|beyond-card-index|A closer look at a few things|The problems I spend the most time|Software is one part of what I do|A good place to start|Independent developer|SCROLL TO EXPLORE/i.test(ui4Home)) {
   errors.push("Homepage contains a decorative status marker or generic filler copy.");
 }
-if (ui4Home.includes("Control Panel") || ui4Home.includes("Tools &amp; shortcuts")) {
-  errors.push("Homepage navigation must remain a simple menu, not a control panel.");
+if (/class=["'][^"']*(?:home-quick-nav|qf-section-index|page-quick-nav)[^"']*["']/.test(ui4Home)) {
+  errors.push("Homepage must not render page-level quick navigation.");
 }
 
 
