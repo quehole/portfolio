@@ -856,3 +856,56 @@ body[data-page="home"] .hero-editorial .hero-role-slot.is-changing {
 @media (prefers-reduced-motion: reduce) {
   .site-nav { transition: none !important; }
 }
+
+
+/* Keep the panel trigger in the header, not detached at the viewport corner. */
+.site-nav .nav-content {
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+}
+.site-nav .nav-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+#sidebar-toggle.sidebar-toggle {
+  position: relative !important;
+  inset: auto !important;
+  z-index: auto !important;
+  width: auto !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  flex: 0 0 auto !important;
+}
+#site-sidebar .sidebar-quick-links a {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  text-transform: uppercase;
+}
+@media (max-width: 850px) {
+  #sidebar-toggle.sidebar-toggle {
+    position: relative !important;
+    inset: auto !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 40px !important;
+  }
+  .site-nav .theme-toggle,
+  .site-nav .sound-toggle {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 40px !important;
+  }
+  .sidebar-mobile-nav .mobile-theme-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    margin-top: 12px;
+  }
+}
