@@ -955,6 +955,11 @@ for (const file of controlPanelPages) {
     errors.push(file + ": restored Control Panel scripts or tools disclosure are missing.");
   }
 }
+const sidebarController = await readText("js/sidebar.js");
+if (!sidebarController.includes('key !== "j" && key !== "k"') ||
+    !sidebarController.includes("window.scrollBy")) {
+  errors.push("Control Panel J and K page-navigation shortcuts must remain functional.");
+}
 const audioController = await readText("js/audio.js");
 if (!audioController.includes("/assets/audio/") || audioController.includes("Focus mode")) {
   errors.push("Ambient audio must load from the root asset path and must not restore retired Focus Mode.");
