@@ -816,7 +816,7 @@ const profileLeaderboardAudit = await readText("api/arcade/leaderboard.js");
 const arcadeProfileStyles = await readText("css/arcade-seasonal.css");
 if (!experience3Page.includes('id="arcade-profile-public-optin"') ||
     !experience3Page.includes('id="arcade-public-profile-view"') ||
-    !experience3Page.includes('href="../css/arcade-seasonal.css?v=2"') ||
+    !experience3Page.includes('href="../css/arcade-seasonal.css?v=3"') ||
     !arcadeProfileStyles.includes(".arcade-public-profile-view") ||
     !arcadeProfileStyles.includes(".arcade-public-profile-score") ||
     !arcadeProfileStyles.includes(".arcade-public-profile-view[hidden]") ||
