@@ -741,3 +741,19 @@ body.light-theme .sidebar-backdrop {
 @media (max-width: 850px) {
   .site-nav .sidebar-toggle { display: inline-flex !important; }
 }
+
+
+/* Restore the earlier editorial header and remove page-level quick navigation. */
+.site-nav, body.has-scrolled .site-nav {
+  width:100%; max-width:none; left:0; right:0; border:0; border-radius:0;
+  box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+  background:linear-gradient(to bottom,rgba(7,7,7,.78),transparent);
+}
+body.has-scrolled .site-nav { background:linear-gradient(to bottom,rgba(7,7,7,.9),rgba(7,7,7,.42),transparent); }
+body.light-theme.has-scrolled .site-nav { background:linear-gradient(to bottom,rgba(244,237,224,.96),rgba(244,237,224,.72),transparent); }
+.home-quick-nav,.qf-section-index,.page-quick-nav,[data-page-quick-nav],.gaming-section-nav,.gaming-hero-index { display:none!important; }
+body[data-page="home"] .hero-editorial .hero-role-rotator { display:block; min-height:0; margin-top:18px; white-space:normal; }
+body[data-page="home"] .hero-editorial .hero-role-prefix,body[data-page="home"] .hero-editorial .hero-role-slot { display:inline; padding:0; margin:0; vertical-align:baseline; }
+body[data-page="home"] .hero-editorial .hero-role-slot { margin-left:.28em; }
+body[data-page="home"] .hero-bottom-layout { margin-top:clamp(24px,3vw,38px); }
+body[data-page="home"] .hero-editorial .hero-role-slot.is-changing { display:inline-block; }
