@@ -608,10 +608,11 @@ if (!homePage.includes("home-scroll-transitions.css") ||
   errors.push("Homepage scroll transitions must use a reversible clipped fullscreen takeover, observer-based section reveals, and reduced-motion support without per-frame layout animation.");
 }
 
-const polishStyles = await readText("css/ui-polish.css");
-if (!polishStyles.includes(".home-work-description") ||
-    !polishStyles.includes("focus-visible")) {
-  errors.push("Mobile project context and visible keyboard focus must be preserved in the UI polish stylesheet.");
+const dossierStyles = await readText("css/dossier.css");
+if (!dossierStyles.includes(".dossier-work-copy p") ||
+    !dossierStyles.includes(".dossier-work-open:focus-visible") ||
+    !dossierStyles.includes("@media (max-width: 700px)")) {
+  errors.push("Selected Work must retain project context, visible keyboard focus, and mobile layout rules.");
 }
 
 const serviceWorker = await readText("sw.js");
@@ -790,13 +791,15 @@ for (const file of headerAutoHidePages) {
 }
 const headerAutoHideScript = await readText("js/ui-polish.js");
 const headerAutoHideStyles = await readText("css/site-overhaul.css");
+const mobileMenuStyles = await readText("css/style.css");
 if (!headerAutoHideScript.includes("initHeaderAutoHide") ||
     !headerAutoHideScript.includes("requestAnimationFrame(updateFromScroll)") ||
     !headerAutoHideScript.includes('header.setAttribute("inert", "")') ||
     !headerAutoHideStyles.includes(".site-nav.is-scroll-hidden") ||
-    !headerAutoHideStyles.includes("body.sidebar-open .site-nav.is-scroll-hidden") ||
-    !headerAutoHideStyles.includes("@media (prefers-reduced-motion: reduce)")) {
-  errors.push("Shared header auto-hide must use frame-coalesced scroll handling, inert state, reduced-motion support, and preserve the Control Panel transform.");
+    !headerAutoHideStyles.includes("@media (prefers-reduced-motion: reduce)") ||
+    /body\\.sidebar-open[^{}]*\\{[^}]*translateX/i.test(mobileMenuStyles) ||
+    headerAutoHideStyles.includes("body.sidebar-open .site-nav.is-scroll-hidden")) {
+  errors.push("The shared header must auto-hide accessibly, while the mobile menu overlays without shifting the page.");
 }
 
 const presencePage = await readText("html/activity.html");
