@@ -425,7 +425,7 @@ test("shared navigation stays consistent and the Gaming separator hook is presen
   }
 });
 
-test("mobile Control Panel opens and exposes its navigation", async ({ page }) => {
+test("mobile menu opens and exposes its navigation", async ({ page }) => {
   await isolateExternalServices(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/arcade", { waitUntil: "domcontentloaded" });
@@ -532,7 +532,7 @@ test("desktop and homepage section navigation retain comfortable hit areas", asy
 });
 
 
-test("shared header and Control Panel use liquid-glass surfaces in both themes", async ({ page }) => {
+test("shared header and mobile menu use liquid-glass surfaces in both themes", async ({ page }) => {
   await isolateExternalServices(page);
   await page.goto("/about", { waitUntil: "domcontentloaded" });
 
@@ -687,7 +687,7 @@ test("shared header waits until keyboard focus leaves before hiding", async ({ p
 });
 
 
-test("hidden header preserves the Control Panel horizontal translation", async ({ page }) => {
+test("hidden header stays vertically hidden without shifting when the menu is open", async ({ page }) => {
   await isolateExternalServices(page);
   await page.goto("/about", { waitUntil: "domcontentloaded" });
   await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
@@ -702,7 +702,7 @@ test("hidden header preserves the Control Panel horizontal translation", async (
     const matrix = new DOMMatrixReadOnly(getComputedStyle(element).transform);
     return { x: matrix.m41, y: matrix.m42 };
   });
-  expect(offset.x).toBeLessThan(0);
+  expect(Math.abs(offset.x)).toBeLessThan(1);
   expect(offset.y).toBeLessThan(0);
 });
 
