@@ -9075,3 +9075,32 @@ body[data-page="about"] .about-interest-item p {
         margin-left: 3px;
     }
 }
+
+/* Progressive scroll reveals. Content remains visible if the enhancement cannot run. */
+.reveal:not(.reveal-pending) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+.reveal.reveal-pending {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(.99);
+    filter: none;
+    transition: opacity .55s ease var(--reveal-delay, 0ms),
+                transform .65s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+}
+.reveal.reveal-pending.active {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.reveal-pending,
+    .reveal.active {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
