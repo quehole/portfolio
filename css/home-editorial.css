@@ -146,55 +146,6 @@ body[data-page="home"] .hero-editorial .hero-signature {
   font: 10px/1.5 "DM Mono", monospace;
 }
 
-body[data-page="home"] .hero-editorial .hero-artifact-top {
-  min-height: 42px;
-  padding: 0 15px;
-}
-
-body[data-page="home"] .hero-editorial .hero-artifact-screen {
-  min-height: 0;
-  aspect-ratio: 1.9;
-  border: 0;
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
-  background: var(--surface);
-}
-
-body[data-page="home"] .hero-editorial .hero-artifact-screen::before {
-  display: none;
-}
-
-body[data-page="home"] .hero-editorial .hero-artifact-screen img {
-  width: 100%;
-  height: 100%;
-  max-height: 340px;
-  object-fit: cover;
-  transition: transform 750ms cubic-bezier(.2,.8,.2,1);
-}
-
-body[data-page="home"] .hero-editorial .hero-artifact-base {
-  min-height: 54px;
-  padding: 0 15px;
-}
-
-body[data-page="home"] .hero-editorial .hero-artifact-base > div {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-body[data-page="home"] .hero-editorial .hero-artifact-base strong {
-  color: var(--text-strong);
-  font: 600 14px/1.2 "IBM Plex Sans", sans-serif;
-  letter-spacing: -.035em;
-}
-
-body[data-page="home"] .hero-editorial .hero-artifact-base > div span {
-  color: var(--dim);
-  font: 8px/1.5 "DM Mono", monospace;
-  letter-spacing: .07em;
-}
-
 /* Selected work becomes a featured project and a compact project rail. */
 body[data-page="home"] .home-featured-section {
   width: min(1320px, calc(100% - 72px));
@@ -318,20 +269,6 @@ body[data-page="home"] .home-featured-section .build-plan-more {
     font-size: 11px;
   }
 
-  body[data-page="home"] .hero-editorial .hero-artifact-top {
-    min-height: 38px;
-    padding-inline: 11px;
-  }
-
-  body[data-page="home"] .hero-editorial .hero-artifact-screen {
-    aspect-ratio: 1.62;
-  }
-
-  body[data-page="home"] .hero-editorial .hero-artifact-base {
-    min-height: 48px;
-    padding-inline: 11px;
-  }
-
   body[data-page="home"] .home-work-list {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
@@ -346,8 +283,7 @@ body[data-page="home"] .home-featured-section .build-plan-more {
 @media (prefers-reduced-motion: reduce) {
   body[data-page="home"] .hero-edition-row,
 body[data-page="home"] .hero-name-line,
-body[data-page="home"] .hero-intro-block,
-body[data-page="home"] .hero-artifact-screen img {
+body[data-page="home"] .hero-intro-block {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -412,62 +348,9 @@ body[data-page="home"] .hero-statement { translate: 0 var(--hero-name-scroll-y, 
 body[data-page="home"] .qf-section-index.home-quick-nav {
   margin-inline: auto;
 }
-body[data-page="home"] .hero-artifact-top,
-body[data-page="home"] .hero-artifact-caption {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-body[data-page="home"] .hero-artifact-top {
-  color: var(--muted);
-  font: 8px/1.5 "DM Mono", monospace;
-  letter-spacing: .1em;
-}
-body[data-page="home"] .hero-artifact-screen {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1.58;
-  min-height: 0;
-  overflow: hidden;
-  border: 1px solid var(--line-soft);
-  border-radius: 9px;
-  background: #08090b;
-}
-body[data-page="home"] .hero-artifact-screen img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  transition: transform 650ms cubic-bezier(.2,.8,.2,1);
-}
-body[data-page="home"] .hero-artifact-caption { flex-wrap: wrap; }
-body[data-page="home"] .hero-artifact-caption strong {
-  color: var(--text-strong);
-  font-size: 18px;
-  letter-spacing: -.04em;
-}
-body[data-page="home"] .hero-artifact-caption span {
-  flex: 1 1 150px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.55;
-}
-body[data-page="home"] .hero-artifact-caption b {
-  color: var(--color-accent);
-  font: 8px "DM Mono", monospace;
-  letter-spacing: .08em;
-}
 @media (max-width: 1000px) {
-  body[data-page="home"] .hero-artifact-screen { aspect-ratio: 1.72; }
 }
 @media (max-width: 620px) {
-  body[data-page="home"] .hero-artifact-top { font-size: 7px; }
-  body[data-page="home"] .hero-artifact-screen { aspect-ratio: 1.25; }
-  body[data-page="home"] .hero-artifact-caption { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body[data-page="home"] .hero-artifact-screen img { transition: none; }
 }
