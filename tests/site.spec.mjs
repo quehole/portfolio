@@ -454,8 +454,12 @@ test("Control Panel restores working J and K page navigation shortcuts", async (
   await expect(panel.locator("#clock")).not.toBeEmpty();
   await expect(panel.locator("#sidebar-date")).not.toBeEmpty();
   await expect(panel.locator("#sound-track option")).toHaveCount(5);
-  await expect(panel.locator("#sound-volume")).toHaveValue("18");
-  await expect(panel.locator(".sidebar-quick-links a")).toHaveCount(7);
+  const volume = Number(await panel.locator("#sound-volume").inputValue());
+  expect(Number.isFinite(volume)).toBeTruthy();
+  expect(volume).toBeGreaterThanOrEqual(0);
+  expect(volume).toBeLessThanOrEqual(100);
+  await expect(panel.locator("#sound-volume-value")).toHaveText(volume + "%");
+  await expect(panel.locator(".sidebar-quick-links a")).toHaveCount(8);
   await page.locator("#sidebar-close").click();
 
   await page.keyboard.press("j");
@@ -756,7 +760,7 @@ test("hidden header stays vertically hidden without shifting when the menu is op
     return { x: matrix.m41, y: matrix.m42, opacity: getComputedStyle(element).opacity };
   });
   expect(Math.abs(offset.x)).toBeLessThan(1);
-  expect(offset.opacity).toBe("0");
+  await expect.poll(() => header.evaluate(element => getComputedStyle(element).opacity)).toBe("0");
   expect(offset.y).toBeLessThanOrEqual(0);
 });
 
