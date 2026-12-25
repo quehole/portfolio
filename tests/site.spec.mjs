@@ -368,6 +368,7 @@ test("Arcade public identity is separately opt-in and resolves to a public profi
       borderRadius: Number.parseFloat(style.borderTopLeftRadius),
       padding: Number.parseFloat(style.paddingTop),
       background: style.backgroundImage,
+      labelDot: getComputedStyle(document.querySelector(".arcade-public-profile-view > .arcade-stage-label"), "::before").content,
       scoreDisplay: grid.display,
       scoreColumns: grid.gridTemplateColumns.split(" ").length
     };
@@ -376,6 +377,7 @@ test("Arcade public identity is separately opt-in and resolves to a public profi
   expect(desktopStyle.borderRadius).toBeGreaterThanOrEqual(14);
   expect(desktopStyle.padding).toBeGreaterThanOrEqual(20);
   expect(desktopStyle.background).not.toBe("none");
+  expect(desktopStyle.labelDot).toBe("none");
   expect(desktopStyle.scoreDisplay).toBe("grid");
   expect(desktopStyle.scoreColumns).toBe(3);
 

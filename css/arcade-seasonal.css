@@ -79,14 +79,7 @@
   font-size: 8px;
   letter-spacing: .12em;
 }
-.arcade-public-profile-view > .arcade-stage-label::before {
-  width: 5px;
-  height: 5px;
-  flex: 0 0 5px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  content: "";
-}
+
 .arcade-public-profile-view h2 {
   position: relative;
   margin: 16px 0 7px;
