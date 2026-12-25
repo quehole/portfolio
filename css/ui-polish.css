@@ -270,20 +270,10 @@ a:hover .qf-link-arrow, a:focus-visible .qf-link-arrow { transform: translate(3p
 }
 
 .page-main > .section > .section-header {
-  grid-template-columns: 3px max-content minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   gap: clamp(12px, 1.6vw, 18px);
   margin-bottom: clamp(30px, 3.4vw, 42px);
-}
-
-.page-main > .section > .section-header::before {
-  content: "";
-  display: block;
-  width: 2px;
-  height: 17px;
-  border-radius: 2px;
-  background: var(--color-accent, #FF6B5B);
-  box-shadow: 0 0 15px rgba(var(--color-accent-rgb, 255, 107, 91), .24);
 }
 
 .page-main > .section > .section-header h2 {
@@ -659,13 +649,9 @@ a:hover .qf-link-arrow, a:focus-visible .qf-link-arrow { transform: translate(3p
   }
 
   .page-main > .section > .section-header {
-    grid-template-columns: 2px max-content minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: 10px;
     margin-bottom: 26px;
-  }
-
-  .page-main > .section > .section-header::before {
-    height: 15px;
   }
 
   .page-main > .section > .section-header h2 {
@@ -782,8 +768,8 @@ a:hover .qf-link-arrow, a:focus-visible .qf-link-arrow { transform: translate(3p
 /* Quefolio UX refinement: editorial hierarchy, readable cards, and predictable controls. */
 :root{--qf-section-space:clamp(68px,7vw,104px);--qf-card-radius:14px;--qf-control-height:44px;--qf-motion:cubic-bezier(.22,1,.36,1)}
 .page-main>.section{padding-block:var(--qf-section-space)}
-.page-main>.section>.section-header{grid-template-columns:3px max-content minmax(0,1fr);gap:14px;margin-bottom:30px}
-.page-main>.section>.section-header::before{content:"";display:block;width:2px;height:18px;border-radius:2px;background:var(--color-accent,#ff6b5b)}
+.page-main>.section>.section-header{grid-template-columns:max-content minmax(0,1fr);gap:14px;margin-bottom:30px}
+
 .page-main>.section>.section-header h2{color:var(--text-strong,var(--text));font:600 clamp(17px,1.5vw,21px)/1.2 "IBM Plex Sans",sans-serif;letter-spacing:-.045em;text-transform:none}
 .page-main>.section>.section-header .section-line{background:linear-gradient(90deg,var(--line),transparent)}
 .home-featured-intro,.home-focus-intro{max-width:650px;margin:-12px 0 25px;color:var(--muted);font-size:13px;line-height:1.8}
