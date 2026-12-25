@@ -6,6 +6,21 @@
   toggle.dataset.bound = "true";
   toggle.setAttribute("aria-label", "Open menu");
   toggle.setAttribute("title", "Open menu");
+  const clock = sidebar.querySelector("#clock");
+  const dateLabel = sidebar.querySelector("#sidebar-date");
+  if (clock || dateLabel) {
+    const updateLocalTime = () => {
+      const now = new Date();
+      if (clock) clock.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+      }).format(now);
+      if (dateLabel) dateLabel.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Dhaka", weekday: "long", day: "2-digit", month: "long", year: "numeric"
+      }).format(now).toUpperCase().replace(",", " /");
+    };
+    updateLocalTime();
+    window.setInterval(updateLocalTime, 1000);
+  }
   const closeButton = sidebar.querySelector("#sidebar-close");
   if (closeButton) {
     closeButton.type = "button";
