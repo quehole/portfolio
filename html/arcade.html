@@ -51,57 +51,25 @@
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun-core" cx="12" cy="12" r="3.5"></circle><g class="sun-rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6-1.6"></path></g><path class="moon-shape" d="M19 14.4A7.2 7.2 0 0 1 9.6 5a7.7 7.7 0 1 0 9.4 9.4Z"></path></svg>
         </button>
-        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open Control Panel" title="Open Control Panel">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M14.5 4v16"></path></svg><span>LINKS</span>
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open menu" title="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M14.5 4v16"></path></svg><span>MENU</span>
         </button>
       </div>
     </div>
   </nav>
   <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
-  <aside class="site-sidebar" id="site-sidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Control Panel" inert>
-    <div class="sidebar-inner">
-      <div class="sidebar-head">
-        <div><h2>Control Panel</h2></div>
-        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close Control Panel"><span aria-hidden="true">×</span> CLOSE</button>
-      </div>
-      <section class="sidebar-clock-card" aria-label="Local time">
-        <div class="sidebar-section-label">Local time</div>
-        <time class="sidebar-clock" id="clock">00:00:00</time>
-        <p class="sidebar-date" id="sidebar-date">LOCAL TIME</p>
-        <span class="sidebar-timezone">LOCAL DEVICE TIME</span>
-      </section>
-      <nav class="sidebar-mobile-nav" aria-label="Main navigation">
-        <div class="sidebar-section-label">Navigation</div>
+  <aside class="site-sidebar" id="site-sidebar" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menu" inert><div class="sidebar-inner"><div class="sidebar-head"><h2>Menu</h2><button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close menu"><span aria-hidden="true">×</span> CLOSE</button></div><nav class="sidebar-mobile-nav" aria-label="Site navigation">
+        
         <a data-page="home" href="../index.html">Home</a>
         <a data-page="about" href="/about">About</a>
         <a data-page="work" href="/work">Work</a>
         <a data-page="lab" href="/lab">Lab</a>
         <a data-page="activity" href="/activity">Activity</a>
         <a data-page="contact" href="/contact">Contact</a>
-        <div class="sidebar-section-label">More</div>
+        
         <a data-page="gaming" href="/gaming">Gaming</a>
         <a data-page="arcade" href="/arcade" aria-current="page">Arcade</a>
-      </nav>
-      <details class="sidebar-tools-disclosure">
-        <summary>Tools &amp; shortcuts <span>Show / hide</span></summary>
-        <div class="sidebar-tools-content">
-          <section class="sidebar-section">
-            <div class="sidebar-section-label">Shortcuts</div>
-            <div class="sidebar-quick-links">
-              <a href="/work">PROJECT INDEX</a>
-              <a href="/activity">ACTIVITY</a>
-              <a href="../projects/uta/index.html">UTA PROJECT</a>
-              <a href="/lab#terminal">TERMINAL</a>
-              <a href="/lab">EXPERIMENTS</a>
-              <a href="https://github.com/quehole" target="_blank" rel="noopener noreferrer">GITHUB PROFILE <b>↗</b></a>
-              <a href="https://www.tiktok.com/@queholes" target="_blank" rel="noopener noreferrer">TIKTOK PROFILE <b>↗</b></a>
-              <a href="https://guns.lol/quehole" target="_blank" rel="noopener noreferrer">GUNS.LOL PROFILE <b>↗</b></a>
-            </div>
-          </section>
-        </div>
-      </details>
-    </div>
-  </aside>
+      </nav></div></aside>
 
   <main id="main-content" class="page-main arcade-page">
     <section class="arcade-hero" aria-labelledby="arcade-page-title">
