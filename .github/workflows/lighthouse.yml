@@ -6,6 +6,21 @@ on:
     paths:
       - ".github/workflows/lighthouse.yml"
       - "lighthouse-urls.txt"
+      - "html/**"
+      - "js/**"
+      - "css/**"
+      - "assets/**"
+      - "vercel.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/lighthouse.yml"
+      - "lighthouse-urls.txt"
+      - "html/**"
+      - "js/**"
+      - "css/**"
+      - "assets/**"
+      - "vercel.json"
   schedule:
     - cron: "30 3 * * 1"
   workflow_dispatch:
@@ -45,30 +60,68 @@ jobs:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         shell: bash
         run: |
-          mkdir -p lighthouse-reports
-          failed=0
-          while IFS= read -r url; do
-            [[ -z "$url" ]] && continue
+          set -uo pipefail
+          mkdir -p lighthouse-reports/logs
+          failed_urls=()
+
+          while IFS= read -r url || [[ -n "$url" ]]; do
+            [[ -z "$url" || "$url" =~ ^[[:space:]]*# ]] && continue
+
             name=$(printf '%s' "$url" | sed -E 's#^https?://##; s#[^A-Za-z0-9]+#-#g; s#-+$##')
+            passed=0
+
             echo "::group::Lighthouse: $url"
-            if ! lighthouse "$url" \
-              --only-categories=performance,accessibility,best-practices,seo \
-              --output=html --output=json \
-              --output-path="./lighthouse-reports/$name" \
-              --chrome-flags="--headless --no-sandbox" \
-              --quiet; then
-              echo "::warning::Lighthouse could not complete for $url. Check the deployed route and HTTP response."
-              failed=1
+
+            for attempt in 1 2; do
+              report_path="./lighthouse-reports/$name-attempt-$attempt"
+              log_path="./lighthouse-reports/logs/$name-attempt-$attempt.log"
+              extra_flags=()
+
+              if [[ "$attempt" -eq 2 ]]; then
+                echo "First attempt did not complete. Retrying with verbose diagnostics and saved Chrome trace assets."
+                extra_flags+=(--verbose --save-assets)
+              fi
+
+              if timeout --signal=TERM --kill-after=10s 90s lighthouse "$url" \
+                --only-categories=performance,accessibility,best-practices,seo \
+                --output=html --output=json \
+                --output-path="$report_path" \
+                --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                --max-wait-for-load=60000 \
+                "${extra_flags[@]}" >"$log_path" 2>&1; then
+                echo "Lighthouse completed for $url on attempt $attempt."
+                passed=1
+                break
+              else
+                exit_code=$?
+                echo "::warning::Lighthouse attempt $attempt failed for $url (exit code $exit_code)."
+                echo "Last diagnostic lines from $log_path:"
+                tail -n 100 "$log_path" || true
+
+                if [[ "$attempt" -eq 1 ]]; then
+                  echo "Retrying with a fresh Lighthouse and Chrome process."
+                  sleep 3
+                fi
+              fi
+            done
+
+            if [[ "$passed" -ne 1 ]]; then
+              failed_urls+=("$url")
+              echo "::error::Lighthouse failed twice for $url."
             fi
+
             echo "::endgroup::"
           done < ./lighthouse-urls.txt
 
-          if [ "$failed" -ne 0 ]; then
-            echo "One or more live pages were unavailable or could not be audited."
+          if [[ "${#failed_urls[@]}" -gt 0 ]]; then
+            echo "Lighthouse failed for the following URL(s):"
+            printf ' - %s\n' "${failed_urls[@]}"
             exit 1
           fi
 
-      - name: Upload Lighthouse reports
+          echo "Lighthouse completed successfully for every configured URL."
+
+      - name: Upload Lighthouse reports and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
