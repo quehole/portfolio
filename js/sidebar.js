@@ -56,21 +56,30 @@
   backdrop.addEventListener("click",()=>shut());
   sidebar.querySelectorAll("a[href]").forEach(a=>a.addEventListener("click",()=>shut(false)));
   document.addEventListener("keydown",e=>{ if(!sidebar.classList.contains("is-open"))return; if(e.key==="Escape"){e.preventDefault();shut();return;} if(e.key!=="Tab")return; const items=[...sidebar.querySelectorAll(selector)].filter(el=>el.getClientRects().length); if(!items.length)return; if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items[items.length-1].focus();} else if(!e.shiftKey&&document.activeElement===items[items.length-1]){e.preventDefault();items[0].focus();} });
-  document.addEventListener("keydown", event => {
+  window.addEventListener("keydown", event => {
     const target = event.target;
     const typing = target instanceof HTMLElement &&
       (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
     if (typing || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (sidebar.classList.contains("is-open")) return;
+
     const modalOpen = [...document.querySelectorAll('[aria-modal="true"]')].some(element =>
       element !== sidebar && element.getAttribute("aria-hidden") !== "true" && element.getClientRects().length
     );
     if (modalOpen) return;
+
     const key = event.key.toLowerCase();
     if (key !== "j" && key !== "k") return;
+
+    const scroller = document.scrollingElement || document.documentElement;
+    const currentTop = scroller.scrollTop;
+    const maxTop = Math.max(0, scroller.scrollHeight - window.innerHeight);
+    const direction = key === "j" ? 1 : -1;
+    const nextTop = Math.max(0, Math.min(maxTop, currentTop + direction * window.innerHeight * 0.8));
+    if (nextTop === currentTop) return;
+
     event.preventDefault();
-    const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    window.scrollBy({ top: (key === "j" ? 1 : -1) * window.innerHeight * 0.8, behavior });
-  });
+    window.scrollTo({ top: nextTop, behavior: "instant" });
+  }, true);
 
 })();
