@@ -514,8 +514,9 @@ if (homePage.includes("home-featured-section") || homePage.includes("home-work-s
 }
 if (!homePage.includes('data-scramble-text="Abdullah"') ||
     !homePage.includes('data-scramble-text="Al Masud"') ||
-    !homePage.includes("home-quick-nav")) {
-  errors.push("Homepage must use the neutral scramble-in name and centered quick navigation.");
+    homePage.includes("home-quick-nav") ||
+    homePage.includes("data-home-quick-nav")) {
+  errors.push("Homepage must use the neutral scramble-in name and omit page-level quick navigation.");
 }
 const labAudit = await readText("html/lab.html");
 if (!labAudit.includes("Recent development") || !labAudit.includes('id="activity-feed"') ||
@@ -572,15 +573,14 @@ try {
 
 const experienceStyles = await readText("css/site-extras.css");
 if (!experienceStyles.includes("@view-transition") ||
-    !experienceStyles.includes(".qf-section-index") ||
     !experienceStyles.includes(".qf-image-viewer") ||
     !experienceStyles.includes("prefers-reduced-motion")) {
-  errors.push("Shared transition, section navigation, image viewer, and reduced-motion styles must be present.");
+  errors.push("Shared transitions, image viewer, and reduced-motion styles must be present.");
 }
-if (!siteExtras.includes("initSectionIndex") ||
-    !siteExtras.includes("initCaseArtworkViewer") ||
+if (!siteExtras.includes("initCaseArtworkViewer") ||
+    siteExtras.includes("initSectionIndex") ||
     !siteExtras.includes('setAttribute("aria-haspopup", "dialog")')) {
-  errors.push("Shared transition and section navigation system must include accessible page and project interactions.");
+  errors.push("Shared project artwork viewer must remain accessible without generating page-level section navigation.");
 }
 if (!experienceStyles.includes("--qf-ease-standard") ||
     !experienceStyles.includes("--qf-radius-panel") ||
@@ -735,10 +735,11 @@ const homeAudit = await readText("index.html");
 if (!homeAudit.includes("hero-editorial") ||
     !homeAudit.includes('data-scramble-text="Abdullah"') ||
     !homeAudit.includes('data-scramble-text="Al Masud"') ||
-    !homeAudit.includes("home-quick-nav") ||
+    homeAudit.includes("home-quick-nav") ||
+    homeAudit.includes("data-home-quick-nav") ||
     homeAudit.includes("home-featured-section") ||
     homeAudit.includes("home-artifact")) {
-  errors.push("Homepage must use the new typography-led cover and omit featured project artwork.");
+  errors.push("Homepage must use the typography-led cover and omit featured artwork and page-level quick navigation.");
 }
 const labPageAudit = await readText("html/lab.html");
 if (!labPageAudit.includes("Recent development") || !labPageAudit.includes('id="activity-feed"') ||
