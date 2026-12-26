@@ -8997,3 +8997,14 @@ body[data-page="about"] .about-interest-item p {
         backdrop-filter: none;
     }
 }
+
+
+/* Keep the ambient-audio control's pointer target consistent with the other header controls. */
+.site-nav .sound-control > .sound-toggle {
+  box-sizing: border-box;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  flex: 0 0 40px;
+}

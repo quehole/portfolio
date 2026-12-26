@@ -597,7 +597,7 @@ test("shared header stays square and gradient-free while the full Control Panel 
   await expect(panel.locator("#sound-volume")).toBeVisible();
   await expect(panel.locator("#audio-visualizer")).toBeVisible();
   await expect(panel.locator("#mobile-theme-toggle")).toHaveCount(1);
-  await expect(panel.locator(".sidebar-quick-links a")).toHaveCount(7);
+  await expect(panel.locator(".sidebar-quick-links a")).toHaveCount(8);
   await expect(panel.locator(".sidebar-tools-disclosure")).toHaveAttribute("open", "");
 
   const panelSurface = await panel.evaluate(element => {

@@ -2,6 +2,10 @@
 (() => {
     "use strict";
 
+    const footerElements = [...document.querySelectorAll(
+        ".site-footer .footer-brand, .site-footer .footer-link-group, .site-footer .footer-contact, .site-footer .footer-bottom"
+    )];
+    footerElements.forEach((element) => element.classList.add("reveal"));
     const elements = [...document.querySelectorAll(".reveal")];
     if (!elements.length) return;
 

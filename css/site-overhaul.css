@@ -928,3 +928,156 @@ body[data-page="home"] .hero-editorial .hero-role-slot.is-changing {
   flex: 0 0 40px !important;
   padding: 0 !important;
 }
+
+
+/* Editorial motion pass: lighter reveals, clearer sequencing, no blurred paint work. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: none;
+  transition:
+    opacity 680ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+    transform 820ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+  will-change: auto;
+}
+.reveal.reveal-pending { will-change: opacity, transform; }
+.reveal.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: none;
+}
+.site-footer .footer-brand { --reveal-delay: 0ms; }
+.site-footer .footer-link-group { --reveal-delay: 90ms; }
+.site-footer .footer-contact { --reveal-delay: 180ms; }
+.site-footer .footer-bottom { --reveal-delay: 250ms; }
+
+/* A calmer, more deliberate closing section across every Quefolio route. */
+body > footer.site-footer {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: clamp(72px, 9vw, 116px) auto 0;
+  padding: 0 max(22px, calc((100vw - 1220px) / 2));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: none;
+}
+.site-footer .footer-main {
+  grid-template-columns: minmax(190px, 1fr) minmax(280px, 1.16fr) minmax(210px, .82fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 76px);
+  padding: clamp(42px, 5.4vw, 66px) 0 clamp(36px, 4.5vw, 54px);
+}
+.site-footer .footer-wordmark {
+  font-size: clamp(34px, 3.8vw, 43px);
+  letter-spacing: -.085em;
+  transition: color 220ms ease, letter-spacing 260ms cubic-bezier(.22, 1, .36, 1);
+}
+.site-footer .footer-wordmark:hover {
+  letter-spacing: -.065em;
+}
+.site-footer .footer-social-links {
+  gap: 10px 17px;
+  margin-top: 22px;
+}
+.site-footer .footer-social-links a,
+.site-footer .footer-link-group a,
+.site-footer .footer-bottom a {
+  transition: color 180ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.site-footer .footer-social-links a:hover,
+.site-footer .footer-link-group a:hover,
+.site-footer .footer-bottom a:hover {
+  transform: translateY(-2px);
+}
+.site-footer .footer-link-group {
+  column-gap: clamp(14px, 2.4vw, 28px);
+  row-gap: 13px;
+}
+.site-footer .footer-link-group h2 {
+  margin-bottom: 6px;
+  color: var(--dim);
+}
+.site-footer .footer-contact {
+  padding-left: clamp(18px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+.site-footer .footer-contact h2 {
+  margin-top: 0;
+  font-size: clamp(18px, 2vw, 22px);
+}
+.site-footer .footer-email-link {
+  max-width: 100%;
+  font-size: clamp(10px, .9vw, 11px);
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+.site-footer .footer-bottom {
+  min-height: 66px;
+  padding-block: 17px;
+}
+.site-footer .footer-bottom p,
+.site-footer .footer-bottom-meta a {
+  font-size: 9px;
+}
+.site-footer a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+@media (max-width: 900px) {
+  .site-footer .footer-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 34px 42px;
+  }
+  .site-footer .footer-contact {
+    grid-column: 1 / -1;
+    padding: 22px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  body > footer.site-footer {
+    margin-top: 72px;
+    padding-inline: 18px;
+  }
+  .site-footer .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding-block: 36px 30px;
+  }
+  .site-footer .footer-link-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+  .site-footer .footer-contact {
+    grid-column: auto;
+    padding-top: 21px;
+  }
+  .site-footer .footer-email-link {
+    font-size: 10px;
+  }
+  .site-footer .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .site-footer .footer-bottom-meta {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .site-footer .footer-wordmark,
+  .site-footer .footer-social-links a,
+  .site-footer .footer-link-group a,
+  .site-footer .footer-bottom a {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto !important;
+  }
+}
