@@ -1081,3 +1081,32 @@ body > footer.site-footer {
     will-change: auto !important;
   }
 }
+
+
+/* Header contract: flat, square, transparent navigation with accessible controls. */
+.site-nav::before {
+  display: none !important;
+}
+
+body.light-theme .site-nav,
+body.has-scrolled.light-theme .site-nav {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.site-nav .nav-right > .theme-toggle,
+.site-nav .nav-right > .sound-control > .sound-toggle,
+.site-nav .nav-right > #sidebar-toggle.sidebar-toggle {
+  box-sizing: border-box !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+}
