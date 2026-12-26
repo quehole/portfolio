@@ -47,7 +47,7 @@
 
   function createEntry(record) {
     const article = document.createElement("article");
-    article.className = "certificate-entry";
+    article.className = "certificate-entry certificate-entry-reveal";
     article.dataset.certificateId = record.id;
 
     const visual = document.createElement("div");
@@ -163,6 +163,33 @@
     returnFocus = null;
   });
 
+  function revealEntries() {
+    const entries = [...list.querySelectorAll(".certificate-entry-reveal")];
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!entries.length) return;
+
+    const showAll = () => entries.forEach(entry => entry.classList.add("is-visible"));
+    if (motionPreference?.matches || !("IntersectionObserver" in window)) {
+      showAll();
+      return;
+    }
+
+    const observer = new IntersectionObserver((observed, activeObserver) => {
+      observed.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        activeObserver.unobserve(entry.target);
+      });
+    }, { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+
+    entries.forEach(entry => observer.observe(entry));
+    motionPreference?.addEventListener?.("change", event => {
+      if (!event.matches) return;
+      showAll();
+      observer.disconnect();
+    }, { once: true });
+  }
+
   async function loadCertificates() {
     try {
       const response = await fetch("../assets/certificates/manifest.json", { cache: "no-cache" });
@@ -192,6 +219,7 @@
       const fragment = document.createDocumentFragment();
       records.forEach(record => fragment.append(createEntry(record)));
       list.append(fragment);
+      revealEntries();
     } catch (error) {
       count.textContent = "Unavailable";
       status.textContent = "Certificate records could not be loaded.";
