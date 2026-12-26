@@ -11,11 +11,16 @@ on:
       - ".github/workflows/social-previews.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
 jobs:
   render-previews:
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository

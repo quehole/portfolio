@@ -68,100 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePinnedState();
   };
 
-  const initSectionIndex = () => {
-    const main = document.querySelector(".case-main, .team-main, main#main-content, main.page-main, main.archive-page");
-    if (!main || main.querySelector(":scope > .qf-section-index")) return;
-
-    const caseBlocks = [...main.querySelectorAll(".case-grid > .case-block")];
-    const candidates = caseBlocks.length
-      ? caseBlocks
-      : [...main.querySelectorAll("section, .archive-section")].filter(section =>
-          !section.parentElement?.closest("section") &&
-          section.closest("main") === main &&
-          section.querySelector("h2")
-        );
-
-    const entries = candidates.map((section, index) => {
-      const heading = section.querySelector("h2");
-      const label = heading?.textContent?.replace(/\s+/g, " ").trim();
-      if (!label) return null;
-
-      if (!section.id) {
-        const base = label.toLowerCase()
-          .normalize("NFKD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || "section";
-        let id = base;
-        let suffix = 2;
-        while (document.getElementById(id)) id = base + "-" + suffix++;
-        section.id = id;
-      }
-      section.style.scrollMarginTop = "132px";
-      return { section, id: section.id, label, index };
-    }).filter(Boolean);
-
-    const isHomePage = main.hasAttribute("data-home-quick-nav");
-    const minimum = 3;
-    if (entries.length < minimum) return;
-
-    const nav = document.createElement("nav");
-    nav.className = isHomePage ? "qf-section-index home-quick-nav" : "qf-section-index";
-    nav.setAttribute("aria-label", "Page sections");
-    const links = document.createElement("div");
-    links.className = "qf-section-index-links";
-    const linkById = new Map();
-
-    const setActive = id => {
-      linkById.forEach((link, key) => {
-        if (key === id) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-
-      const activeLink = linkById.get(id);
-      if (activeLink && links.scrollWidth > links.clientWidth + 2) {
-        const linkLeft = activeLink.offsetLeft;
-        const targetLeft = Math.max(0, linkLeft - (links.clientWidth - activeLink.offsetWidth) / 2);
-        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-        links.scrollTo({ left: targetLeft, behavior });
-      }
-    };
-
-    entries.forEach(entry => {
-      const link = document.createElement("a");
-      link.href = "#" + entry.id;
-      link.textContent = entry.label;
-      link.addEventListener("click", () => setActive(entry.id));
-      links.append(link);
-      linkById.set(entry.id, link);
-    });
-
-    nav.append(links);
-    const insertionPoint = main.querySelector(":scope > .hero, :scope > .archive-hero, :scope > .case-meta");
-    if (insertionPoint) insertionPoint.after(nav);
-    else entries[0].section.before(nav);
-    nav.style.margin = "0";
-    pinNavigation(nav, "qf-section-index-slot", "qf-section-index-sentinel", "is-fixed");
-
-    const initialId = location.hash.slice(1);
-    setActive(linkById.has(initialId) ? initialId : entries[0].id);
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(observed => {
-        const visible = observed
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      }, { rootMargin: "-22% 0px -66% 0px", threshold: 0 });
-      entries.forEach(entry => observer.observe(entry.section));
-    }
-
-    window.addEventListener("hashchange", () => {
-      const id = location.hash.slice(1);
-      if (linkById.has(id)) setActive(id);
-    });
-  };
-
   const initCaseArtworkViewer = () => {
     const main = document.querySelector(".case-main[data-project-file]");
     const artworkItems = main ? [...main.querySelectorAll(".case-hero .case-brand-logo, .qf-case-gallery img")] : [];
@@ -248,7 +154,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("hashchange", () => setActive(location.hash.slice(1)));
   };
 
-  initSectionIndex();
   initEsportsNavigation();
   initCaseArtworkViewer();
 
