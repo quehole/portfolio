@@ -1110,3 +1110,10 @@ body.has-scrolled.light-theme .site-nav {
   min-height: 40px !important;
   padding: 0 !important;
 }
+.site-nav .nav-right > #theme-toggle.theme-toggle {
+  flex-basis: 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+}
