@@ -56,30 +56,30 @@
   backdrop.addEventListener("click",()=>shut());
   sidebar.querySelectorAll("a[href]").forEach(a=>a.addEventListener("click",()=>shut(false)));
   document.addEventListener("keydown",e=>{ if(!sidebar.classList.contains("is-open"))return; if(e.key==="Escape"){e.preventDefault();shut();return;} if(e.key!=="Tab")return; const items=[...sidebar.querySelectorAll(selector)].filter(el=>el.getClientRects().length); if(!items.length)return; if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items[items.length-1].focus();} else if(!e.shiftKey&&document.activeElement===items[items.length-1]){e.preventDefault();items[0].focus();} });
-  window.addEventListener("keydown", event => {
-    const target = event.target;
-    const typing = target instanceof HTMLElement &&
-      (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-    if (typing || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    if (sidebar.classList.contains("is-open")) return;
+  const handlePageScrollShortcut = event => {
+    const key = event.key.toLowerCase();
+    if (key !== "j" && key !== "k") return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat) return;
 
-    const modalOpen = [...document.querySelectorAll('[aria-modal="true"]')].some(element =>
-      element !== sidebar && element.getAttribute("aria-hidden") !== "true" && element.getClientRects().length
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"], [role="textbox"]')) return;
+    if (sidebar.classList.contains("is-open") || document.body.classList.contains("sidebar-open")) return;
+
+    const modalOpen = [...document.querySelectorAll('[aria-modal="true"], dialog[open]')].some(element =>
+      element !== sidebar &&
+      element.getAttribute("aria-hidden") !== "true" &&
+      getComputedStyle(element).display !== "none" &&
+      getComputedStyle(element).visibility !== "hidden"
     );
     if (modalOpen) return;
 
-    const key = event.key.toLowerCase();
-    if (key !== "j" && key !== "k") return;
-
-    const scroller = document.scrollingElement || document.documentElement;
-    const currentTop = scroller.scrollTop;
-    const maxTop = Math.max(0, scroller.scrollHeight - window.innerHeight);
-    const direction = key === "j" ? 1 : -1;
-    const nextTop = Math.max(0, Math.min(maxTop, currentTop + direction * window.innerHeight * 0.8));
-    if (nextTop === currentTop) return;
-
     event.preventDefault();
-    window.scrollTo({ top: nextTop, behavior: "instant" });
-  }, true);
+    const distance = Math.max(240, Math.round(window.innerHeight * 0.8));
+    const previousBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, window.scrollY + (key === "j" ? distance : -distance)));
+    document.documentElement.style.scrollBehavior = previousBehavior;
+  };
+  window.addEventListener("keydown", handlePageScrollShortcut, true);
 
 })();
