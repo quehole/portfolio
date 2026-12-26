@@ -956,8 +956,12 @@ for (const file of controlPanelPages) {
   }
 }
 const sidebarController = await readText("js/sidebar.js");
-if (!sidebarController.includes('key !== "j" && key !== "k"') ||
-    !sidebarController.includes("window.scrollBy")) {
+const hasKeyboardPaging =
+  sidebarController.includes('key !== "j" && key !== "k"') &&
+  sidebarController.includes('window.addEventListener("keydown"') &&
+  (sidebarController.includes("window.scrollBy") || sidebarController.includes("window.scrollTo")) &&
+  sidebarController.includes("window.innerHeight");
+if (!hasKeyboardPaging) {
   errors.push("Control Panel J and K page-navigation shortcuts must remain functional.");
 }
 const audioController = await readText("js/audio.js");
