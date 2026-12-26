@@ -68,6 +68,71 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePinnedState();
   };
 
+  const initCaseArtworkViewer = () => {
+    const main = document.querySelector(".case-main[data-project-file]");
+    const artworkItems = main ? [...main.querySelectorAll(".case-hero .case-brand-logo, .qf-case-gallery img")] : [];
+    if (!main || !artworkItems.length) return;
+
+    const heroArtwork = main.querySelector(".case-hero .case-brand-logo");
+    const syncArtwork = artwork => {
+      if (!artwork || artwork.hidden || !artwork.naturalWidth) return;
+      artwork.tabIndex = 0;
+      artwork.setAttribute("role", "button");
+      artwork.setAttribute("aria-haspopup", "dialog");
+      artwork.setAttribute("aria-label", "View full-size image: " + (artwork.alt || "Project artwork"));
+      if (artwork === heroArtwork && artwork.naturalWidth >= 520 && artwork.naturalHeight >= 220 && artwork.naturalWidth / artwork.naturalHeight >= 1.25) {
+        artwork.classList.add("qf-case-artwork-wide");
+      }
+    };
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "qf-image-viewer";
+    dialog.setAttribute("aria-label", "Project artwork preview");
+    const close = document.createElement("button");
+    close.className = "qf-image-viewer-close";
+    close.type = "button";
+    close.setAttribute("aria-label", "Close image preview");
+    close.innerHTML = '<span aria-hidden="true">×</span>';
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.alt = "Project artwork";
+    image.decoding = "async";
+    const caption = document.createElement("figcaption");
+    figure.append(image, caption);
+    dialog.append(close, figure);
+    document.body.append(dialog);
+
+    let lastTrigger = null;
+    const open = artwork => {
+      if (!artwork || artwork.hidden || (!artwork.currentSrc && !artwork.src) || typeof dialog.showModal !== "function") return;
+      lastTrigger = artwork;
+      image.src = artwork.currentSrc || artwork.src;
+      image.alt = artwork.alt || "Project artwork";
+      caption.textContent = artwork.alt || "Project artwork";
+      dialog.showModal();
+      close.focus({ preventScroll: true });
+    };
+
+    artworkItems.forEach(artwork => {
+      artwork.addEventListener("load", () => syncArtwork(artwork));
+      if (artwork.complete) syncArtwork(artwork);
+      artwork.addEventListener("click", () => open(artwork));
+      artwork.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        open(artwork);
+      });
+    });
+
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      if (lastTrigger?.isConnected) lastTrigger.focus({ preventScroll: true });
+    });
+  };
+
   const initEsportsNavigation = () => {
     const nav = document.querySelector(".esports-hub-nav");
     if (!nav) return;
