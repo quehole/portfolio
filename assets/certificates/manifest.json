@@ -12,6 +12,18 @@
       "file": "MLH.png",
       "mediaType": "image/png",
       "alt": "Certificate of Achievement awarded to Abdullah Al Masud for first place, hackathon winner at MLH Local Hack Day: Community Innovation Edition, event date October 24, 2026."
+    },
+    {
+      "id": "hands-on-ai-for-cybersecurity",
+      "title": "Certificate of Completion",
+      "award": "Course Completion",
+      "program": "Hands-On AI for Cybersecurity (micro): practical labs — phishing triage, log analysis, prompt-based threat hunting, secure prompting",
+      "issuer": "FreeAcademy.ai",
+      "eventDate": "2026-12-28",
+      "reference": "FA-2026-HOAF-CPPZ99",
+      "file": "Hands-On AI for Cybersecurity.jpg",
+      "mediaType": "image/jpeg",
+      "alt": "Certificate of Completion awarded to Abdullah Al Masud by FreeAcademy.ai for Hands-On AI for Cybersecurity (micro), covering phishing triage, log analysis, prompt-based threat hunting, and secure prompting. Issued December 28, 2026. Verified credential FA-2026-HOAF-CPPZ99."
     }
   ]
 }
