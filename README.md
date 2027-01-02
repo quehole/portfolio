@@ -20,6 +20,27 @@ The site is built with a lightweight HTML, CSS, and JavaScript stack. It uses Ve
 - **Resume and certificates:** Dedicated pages for professional information and certificates.
 - **Site controls:** Dark and light themes, a Control Panel, ambient audio options, and keyboard navigation shortcuts.
 
+## Main site routes
+
+The deployment exposes clean URLs for the main pages:
+
+| Route | Page |
+| --- | --- |
+| [/](https://quefolio.vercel.app/) | Homepage |
+| [/about](https://quefolio.vercel.app/about) | About and background |
+| [/work](https://quefolio.vercel.app/work) | Project archive |
+| [/lab](https://quefolio.vercel.app/lab) | Experiments and developer tools |
+| [/activity](https://quefolio.vercel.app/activity) | Activity feed |
+| [/contact](https://quefolio.vercel.app/contact) | Contact form |
+| [/gaming](https://quefolio.vercel.app/gaming) | Gaming and esports |
+| [/arcade](https://quefolio.vercel.app/arcade) | Browser arcade |
+| [/resume](https://quefolio.vercel.app/resume) | Resume |
+| [/certificates](https://quefolio.vercel.app/certificates) | Certificates |
+| [/archive](https://quefolio.vercel.app/archive) | Earlier work |
+| [/terminal](https://quefolio.vercel.app/terminal) | Terminal interface |
+
+Vercel serves these routes through the rewrite rules in `vercel.json`. Individual project and team pages live under `projects/` and `teams/`.
+
 ## Technology
 
 | Area | Implementation |
